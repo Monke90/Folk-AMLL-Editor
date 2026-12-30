@@ -448,6 +448,8 @@ const elapsed = computed(() => {
 })
 
 useGlobalKeyboard('preferences', () => runtimeStore.toogleSidebar(SidebarKey.Preference))
+useGlobalKeyboard('batchSplitText', () => runtimeStore.toogleSidebar(SidebarKey.SplitText))
+useGlobalKeyboard('metadata', () => runtimeStore.toogleSidebar(SidebarKey.Metadata))
 useGlobalKeyboard('save', handleSaveClick)
 if (compatibilityMap.fileSystem) useGlobalKeyboard('saveAs', handleSaveAsClick)
 useGlobalKeyboard('open', handleOpenClick)

@@ -273,6 +273,17 @@ const zhHans = {
       totalHeapSize: '已分配',
       frameRate: '帧速率',
     },
+    progress: {
+      groupLabel: '进度',
+      lines: '行',
+      words: '单词',
+      noLines: '还没有歌词行',
+      allSynced: '全部已打轴',
+      left: '还剩 {0} 行',
+      mapLabel: '歌曲的所有行（按顺序）',
+      cellLabel: '第 {0} 行',
+      cellRange: '第 {0}–{1} 行',
+    },
   },
   sidebar: {
     syllabify: {

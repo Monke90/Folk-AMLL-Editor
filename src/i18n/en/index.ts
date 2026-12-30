@@ -281,6 +281,17 @@ const en = {
       totalHeapSize: 'Allocated',
       frameRate: 'Frame Rate',
     },
+    progress: {
+      groupLabel: 'Progress',
+      lines: 'Lines',
+      words: 'Words',
+      noLines: 'No lines yet',
+      allSynced: 'All synced',
+      left: '{0} line{{s}} left',
+      mapLabel: 'Lines of the song, in order',
+      cellLabel: 'Line {0}',
+      cellRange: 'Lines {0}–{1}',
+    },
   },
   sidebar: {
     syllabify: {

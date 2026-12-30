@@ -842,6 +842,48 @@ type RootTranslation = {
 			 */
 			frameRate: string
 		}
+		progress: {
+			/**
+			 * 进​度
+			 */
+			groupLabel: string
+			/**
+			 * 行
+			 */
+			lines: string
+			/**
+			 * 单​词
+			 */
+			words: string
+			/**
+			 * 还​没​有​歌​词​行
+			 */
+			noLines: string
+			/**
+			 * 全​部​已​打​轴
+			 */
+			allSynced: string
+			/**
+			 * 还​剩​ ​{​0​}​ ​行
+			 * @param {unknown} 0
+			 */
+			left: RequiredParams<'0'>
+			/**
+			 * 歌​曲​的​所​有​行​（​按​顺​序​）
+			 */
+			mapLabel: string
+			/**
+			 * 第​ ​{​0​}​ ​行
+			 * @param {unknown} 0
+			 */
+			cellLabel: RequiredParams<'0'>
+			/**
+			 * 第​ ​{​0​}​–​{​1​}​ ​行
+			 * @param {unknown} 0
+			 * @param {unknown} 1
+			 */
+			cellRange: RequiredParams<'0' | '1'>
+		}
 	}
 	sidebar: {
 		syllabify: {
@@ -4688,6 +4730,44 @@ export type TranslationFunctions = {
 			 * 帧速率
 			 */
 			frameRate: () => LocalizedString
+		}
+		progress: {
+			/**
+			 * 进度
+			 */
+			groupLabel: () => LocalizedString
+			/**
+			 * 行
+			 */
+			lines: () => LocalizedString
+			/**
+			 * 单词
+			 */
+			words: () => LocalizedString
+			/**
+			 * 还没有歌词行
+			 */
+			noLines: () => LocalizedString
+			/**
+			 * 全部已打轴
+			 */
+			allSynced: () => LocalizedString
+			/**
+			 * 还剩 {0} 行
+			 */
+			left: (arg0: unknown) => LocalizedString
+			/**
+			 * 歌曲的所有行（按顺序）
+			 */
+			mapLabel: () => LocalizedString
+			/**
+			 * 第 {0} 行
+			 */
+			cellLabel: (arg0: unknown) => LocalizedString
+			/**
+			 * 第 {0}–{1} 行
+			 */
+			cellRange: (arg0: unknown, arg1: unknown) => LocalizedString
 		}
 	}
 	sidebar: {
