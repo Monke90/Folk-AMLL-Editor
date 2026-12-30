@@ -53,7 +53,9 @@ watch(
 // Each view is only as wide as its icon and label, as in the concept.
 .view-switcher.view-switcher.p-selectbutton {
   display: inline-flex;
-  padding: 3px;
+  box-sizing: border-box;
+  height: var(--tb-h, 2.75rem);
+  padding: var(--tb-inset, 3px);
   gap: 0;
   border-radius: 11px;
   background: var(--p-content-background);
@@ -70,7 +72,9 @@ watch(
   --p-togglebutton-checked-color: var(--p-text-color);
   .p-togglebutton {
     position: relative;
-    height: 2rem;
+    height: 100%;
+    // PrimeVue squares the inner corners of joined buttons; each view is its own rounded tab
+    border-radius: 8px;
     font-size: 0.92rem;
     &.p-togglebutton-checked {
       box-shadow: inset 0 0 0 1px
@@ -84,8 +88,8 @@ watch(
       content: '';
       position: absolute;
       left: 0;
-      top: 0.5rem;
-      bottom: 0.5rem;
+      top: 0.6rem;
+      bottom: 0.6rem;
       width: 1px;
       background: color-mix(in srgb, var(--p-text-color) 14%, transparent);
     }

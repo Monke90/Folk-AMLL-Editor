@@ -321,7 +321,10 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
 // Every color here comes from the theme (accent, surfaces, text, borders), so the bar follows
 // the accent color picked in Preferences and the light or dark mode.
 .titlebar {
-  --tb-h: 2.5rem;
+  // One height for every control in the bar (Open, the icon group, the view switcher and the
+  // timer), and one inset for the highlights inside them, so their edges line up
+  --tb-h: 2.75rem;
+  --tb-inset: 3px;
   --tb-accent: var(--p-primary-color);
   --tb-pill: var(--p-content-background);
   --tb-border: var(--p-content-border-color);
@@ -377,7 +380,7 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    height: 2.85rem;
+    height: var(--tb-h);
     border: 1px solid var(--tb-accent-border);
     border-radius: 11px;
     background: var(--tb-accent-bg);
@@ -425,7 +428,7 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
     align-items: center;
     flex-shrink: 0;
     height: var(--tb-h);
-    padding: 0 0.25rem;
+    padding: var(--tb-inset);
     border: 1px solid var(--tb-border);
     border-radius: 11px;
     background: var(--tb-pill);
@@ -436,7 +439,7 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
     display: flex;
     align-items: center;
     justify-content: center;
-    height: calc(var(--tb-h) - 0.4rem);
+    height: 100%;
     min-width: 2.6rem;
     padding: 0 0.7rem;
     border-radius: 8px;
@@ -461,8 +464,8 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
       content: '';
       position: absolute;
       left: 0;
-      top: 0.55rem;
-      bottom: 0.55rem;
+      top: 0.6rem;
+      bottom: 0.6rem;
       width: 1px;
       background: var(--tb-sep);
     }
@@ -614,6 +617,14 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
     }
     .view-switcher .p-togglebutton-content > span {
       display: none;
+    }
+    @media (max-width: 600px) {
+      .tb-open-main > span {
+        display: none;
+      }
+      .tb-open .tb-open-main {
+        padding: 0 0.7rem;
+      }
     }
     // Beats the switcher's own padding rule
     .view-switcher.view-switcher.p-selectbutton {
