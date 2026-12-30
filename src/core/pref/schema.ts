@@ -42,6 +42,25 @@ export interface PreferenceSchema {
   spicyShowRomanization: boolean
   spicyBackground: 'animated' | 'color' | 'none'
   spicyShowFps: boolean
+  // Preview renderer choice, the docked preview panel, and the AMLL renderer's options
+  previewRenderer: 'spicy' | 'amll'
+  previewDock: boolean
+  amllAlignAnchor: 'top' | 'center' | 'bottom'
+  /** Where the current line sits, as a fraction of the height from the top */
+  amllAlignPosition: number
+  amllSpring: boolean
+  amllBlur: boolean
+  amllScale: boolean
+  amllHidePassed: boolean
+  amllWordFade: number
+  /** Lyric size in percent of the default */
+  amllFontScale: number
+  amllFontWeight: number
+  amllShowTranslation: boolean
+  amllShowRomanization: boolean
+  amllBackground: 'mesh' | 'pixi' | 'color' | 'none'
+  amllBgFlowSpeed: number
+  amllBgFps: number
   // Theme
   themeMode: 'system' | 'light' | 'dark'
   themeAccent: ThemeAccent
@@ -90,6 +109,22 @@ export const getDefaultPref = (): PreferenceSchema => ({
   spicyShowRomanization: false,
   spicyBackground: 'animated',
   spicyShowFps: false,
+  previewRenderer: 'spicy',
+  previewDock: false,
+  amllAlignAnchor: 'center',
+  amllAlignPosition: 0.4,
+  amllSpring: true,
+  amllBlur: true,
+  amllScale: true,
+  amllHidePassed: false,
+  amllWordFade: 0.5,
+  amllFontScale: 100,
+  amllFontWeight: 600,
+  amllShowTranslation: true,
+  amllShowRomanization: true,
+  amllBackground: 'mesh',
+  amllBgFlowSpeed: 2,
+  amllBgFps: 30,
   themeMode: 'system',
   themeAccent: 'amber',
   spellCheckEnabled: false,

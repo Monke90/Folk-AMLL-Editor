@@ -13,6 +13,7 @@
       <TimingEditor v-else-if="runtimeStore.isTimingView" />
       <Preview v-else-if="runtimeStore.isPreviewView" />
     </div>
+    <PreviewDock v-if="prefStore.previewDock && !runtimeStore.isPreviewView" />
   </main>
   <Player />
   <DialogIndex />
@@ -45,6 +46,7 @@ import DialogIndex from './dialogs/DialogIndex.vue'
 import ContentEditor from './editor/content/Editor.vue'
 import LintHoverCard from './editor/lint/LintHoverCard.vue'
 import Preview from './editor/preview/Preview.vue'
+import PreviewDock from './editor/preview/PreviewDock.vue'
 import TimingEditor from './editor/timing/Editor.vue'
 import Player from './player/Player.vue'
 import ReviewView from './review/ReviewView.vue'

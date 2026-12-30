@@ -223,6 +223,146 @@ type RootTranslation = {
 			 */
 			endTime: string
 		}
+		preview: {
+			options: {
+				/**
+				 * 渲​染​器
+				 */
+				renderer: string
+				/**
+				 * 自​定​义​预​览
+				 */
+				customize: string
+				/**
+				 * 背​景
+				 */
+				background: string
+				/**
+				 * 当​前​行​位​置
+				 */
+				position: string
+				/**
+				 * 顶​部
+				 */
+				top: string
+				/**
+				 * 居​中
+				 */
+				center: string
+				/**
+				 * 底​部
+				 */
+				bottom: string
+				/**
+				 * 行​在​屏​幕​上​的​高​度
+				 */
+				height: string
+				/**
+				 * 文​字​大​小
+				 */
+				textSize: string
+				/**
+				 * 字​重
+				 */
+				weight: string
+				/**
+				 * 常​规
+				 */
+				regular: string
+				/**
+				 * 中​粗
+				 */
+				semibold: string
+				/**
+				 * 粗​体
+				 */
+				bold: string
+				/**
+				 * 逐​字​渐​变​宽​度
+				 */
+				glow: string
+				/**
+				 * 显​示​翻​译
+				 */
+				amllShowTranslation: string
+				/**
+				 * 显​示​音​译
+				 */
+				amllShowRomanization: string
+				/**
+				 * 弹​簧​动​画
+				 */
+				amllSpring: string
+				/**
+				 * 模​糊​其​他​行
+				 */
+				amllBlur: string
+				/**
+				 * 缩​小​其​他​行
+				 */
+				amllScale: string
+				/**
+				 * 隐​藏​已​唱​过​的​行
+				 */
+				amllHidePassed: string
+				/**
+				 * 网​格​渐​变
+				 */
+				bgMesh: string
+				/**
+				 * P​i​x​i
+				 */
+				bgPixi: string
+				/**
+				 * 纯​色
+				 */
+				bgColor: string
+				/**
+				 * 无
+				 */
+				bgNone: string
+				/**
+				 * 流​动​速​度
+				 */
+				flowSpeed: string
+				/**
+				 * 帧​率
+				 */
+				fps: string
+				/**
+				 * 封​面​图​片
+				 */
+				cover: string
+				/**
+				 * 选​择​.​.​.
+				 */
+				chooseCover: string
+				/**
+				 * 更​换​.​.​.
+				 */
+				changeCover: string
+				/**
+				 * 移​除​封​面
+				 */
+				removeCover: string
+				/**
+				 * 重​置​ ​A​M​L​L​ ​选​项
+				 */
+				reset: string
+				/**
+				 * 预​览
+				 */
+				dockTitle: string
+				/**
+				 * 关​闭​预​览​面​板
+				 */
+				closeDock: string
+				/**
+				 * 在​编​辑​器​旁​显​示​预​览
+				 */
+				openDock: string
+			}
+		}
 	}
 	titlebar: {
 		/**
@@ -4606,6 +4746,146 @@ export type TranslationFunctions = {
 			 * 音节结束时间
 			 */
 			endTime: () => LocalizedString
+		}
+		preview: {
+			options: {
+				/**
+				 * 渲染器
+				 */
+				renderer: () => LocalizedString
+				/**
+				 * 自定义预览
+				 */
+				customize: () => LocalizedString
+				/**
+				 * 背景
+				 */
+				background: () => LocalizedString
+				/**
+				 * 当前行位置
+				 */
+				position: () => LocalizedString
+				/**
+				 * 顶部
+				 */
+				top: () => LocalizedString
+				/**
+				 * 居中
+				 */
+				center: () => LocalizedString
+				/**
+				 * 底部
+				 */
+				bottom: () => LocalizedString
+				/**
+				 * 行在屏幕上的高度
+				 */
+				height: () => LocalizedString
+				/**
+				 * 文字大小
+				 */
+				textSize: () => LocalizedString
+				/**
+				 * 字重
+				 */
+				weight: () => LocalizedString
+				/**
+				 * 常规
+				 */
+				regular: () => LocalizedString
+				/**
+				 * 中粗
+				 */
+				semibold: () => LocalizedString
+				/**
+				 * 粗体
+				 */
+				bold: () => LocalizedString
+				/**
+				 * 逐字渐变宽度
+				 */
+				glow: () => LocalizedString
+				/**
+				 * 显示翻译
+				 */
+				amllShowTranslation: () => LocalizedString
+				/**
+				 * 显示音译
+				 */
+				amllShowRomanization: () => LocalizedString
+				/**
+				 * 弹簧动画
+				 */
+				amllSpring: () => LocalizedString
+				/**
+				 * 模糊其他行
+				 */
+				amllBlur: () => LocalizedString
+				/**
+				 * 缩小其他行
+				 */
+				amllScale: () => LocalizedString
+				/**
+				 * 隐藏已唱过的行
+				 */
+				amllHidePassed: () => LocalizedString
+				/**
+				 * 网格渐变
+				 */
+				bgMesh: () => LocalizedString
+				/**
+				 * Pixi
+				 */
+				bgPixi: () => LocalizedString
+				/**
+				 * 纯色
+				 */
+				bgColor: () => LocalizedString
+				/**
+				 * 无
+				 */
+				bgNone: () => LocalizedString
+				/**
+				 * 流动速度
+				 */
+				flowSpeed: () => LocalizedString
+				/**
+				 * 帧率
+				 */
+				fps: () => LocalizedString
+				/**
+				 * 封面图片
+				 */
+				cover: () => LocalizedString
+				/**
+				 * 选择...
+				 */
+				chooseCover: () => LocalizedString
+				/**
+				 * 更换...
+				 */
+				changeCover: () => LocalizedString
+				/**
+				 * 移除封面
+				 */
+				removeCover: () => LocalizedString
+				/**
+				 * 重置 AMLL 选项
+				 */
+				reset: () => LocalizedString
+				/**
+				 * 预览
+				 */
+				dockTitle: () => LocalizedString
+				/**
+				 * 关闭预览面板
+				 */
+				closeDock: () => LocalizedString
+				/**
+				 * 在编辑器旁显示预览
+				 */
+				openDock: () => LocalizedString
+			}
 		}
 	}
 	titlebar: {

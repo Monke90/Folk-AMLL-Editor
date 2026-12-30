@@ -15,6 +15,7 @@ import PrefItem from './PrefItem.vue'
 import PrefNumberItem from './PrefNumberItem.vue'
 import PrefSwitchItem from './PrefSwitchItem.vue'
 import AnimatedFold from '@ui/components/AnimatedFold.vue'
+import PreviewOptions from '@ui/editor/preview/PreviewOptions.vue'
 import { Button, InputText, Select } from 'primevue'
 
 const tt = t.sidebar.preference
@@ -70,11 +71,6 @@ watch(selectedLanguageItem, (val) => {
 const specStyleOptns = [
   { label: 'Bars', value: 'bars' },
   { label: 'Spectrogram', value: 'spectrogram' },
-]
-const spicyBackgroundOptns = [
-  { label: tt.items.spicyBackgroundAnimated(), value: 'animated' },
-  { label: tt.items.spicyBackgroundColor(), value: 'color' },
-  { label: tt.items.spicyBackgroundNone(), value: 'none' },
 ]
 const specColorOptns = [
   { label: 'Amber', value: 'amber' },
@@ -266,21 +262,9 @@ function selectAccent(accent: ThemeAccent) {
     </div>
 
     <div v-else-if="prefTab === 'preview'" class="pref-grid">
-      <PrefItem :label="tt.items.spicyBackground()" :desc="tt.items.spicyBackgroundDesc()">
-        <Select
-          v-model="prefStore.spicyBackground"
-          :options="spicyBackgroundOptns"
-          optionLabel="label"
-          optionValue="value"
-          size="small"
-        />
-      </PrefItem>
-      <PrefSwitchItem pref-key="spicySimpleLyrics" />
-      <PrefSwitchItem pref-key="spicyForceLineSynced" />
-      <PrefSwitchItem pref-key="spicyJoinSplitWords" />
-      <PrefSwitchItem pref-key="spicyShowTranslation" />
-      <PrefSwitchItem pref-key="spicyShowRomanization" />
-      <PrefSwitchItem pref-key="spicyShowFps" />
+      <div class="pref-item pref-wide pref-preview-options">
+        <PreviewOptions />
+      </div>
     </div>
 
     <div v-else-if="prefTab === 'linter'" class="pref-grid">
@@ -389,6 +373,9 @@ function selectAccent(accent: ThemeAccent) {
 }
 .pref-wide {
   grid-column: 1 / -1;
+}
+.pref-item.pref-preview-options {
+  display: block;
 }
 .refresh-tip {
   font-size: 0.9rem;

@@ -54,6 +54,16 @@
           />
         </div>
         <Button
+          icon="mdi mdi-dock-right"
+          :severity="prefStore.previewDock ? 'primary' : 'secondary'"
+          :variant="prefStore.previewDock ? undefined : 'outlined'"
+          class="player-icon-btn"
+          :disabled="runtimeStore.isPreviewView"
+          :aria-label="t.editor.preview.options.openDock()"
+          v-tooltip="t.editor.preview.options.openDock()"
+          @click="prefStore.previewDock = !prefStore.previewDock"
+        />
+        <Button
           icon="mdi mdi-chart-box-outline"
           :severity="showSpectrogram ? 'primary' : 'secondary'"
           :variant="showSpectrogram ? undefined : 'outlined'"
@@ -90,7 +100,7 @@ import {
   spectrogramViewport,
 } from '@core/spectrogram/viewport'
 
-import { usePrefStore } from '@states/stores'
+import { usePrefStore, useRuntimeStore } from '@states/stores'
 
 import { tipHotkey, tipMultiLine } from '@utils/generateTooltip'
 
@@ -166,6 +176,7 @@ useGlobalKeyboard('volumeUp', () => {
 })
 
 const prefStore = usePrefStore()
+const runtimeStore = useRuntimeStore()
 const optimizedStep = computed(
   () => (prefStore.audioSeekingStepMs || 5000) * audioEngine.playbackRateRef.value,
 )
