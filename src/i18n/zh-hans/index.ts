@@ -330,8 +330,6 @@ const zhHans = {
     },
     metadata: {
       header: '元数据',
-      templatePlaceholder: '不使用模板',
-      templateLabel: '元数据字段模板',
       templates: {
         lrc: {
           label: 'LRC 元数据模板',
@@ -360,7 +358,6 @@ const zhHans = {
           songwriters: '词曲作者',
         },
       },
-      addAllPresets: '添加全部预设',
       keyPlaceholder: '键名',
       clear: '清除',
       addField: '添加字段',
@@ -374,6 +371,22 @@ const zhHans = {
         noneFound: 'Genius 上没有这首歌的词曲作者信息',
         fetched: '已从 Genius 获取词曲作者',
         failed: '获取词曲作者失败',
+      },
+      song: '歌曲',
+      ids: '平台 ID',
+      findSpotifyIds: '查找更多 Spotify ID',
+      openLink: '打开链接',
+      otherFields: '其他字段',
+      otherEmpty: '其他元数据（如 LRC 标签）放在这里。',
+      newFieldPlaceholder: '新字段名',
+      removeField: '移除字段',
+      chipsHint: '每个名字后按回车或逗号。双击名字可编辑。',
+      checks: {
+        spotify: 'Spotify 曲目 ID 是 22 位字母和数字',
+        numeric: '应只包含数字',
+        alphanumeric: '应只包含字母和数字',
+        isrc: 'ISRC 格式类似 USRC17607839',
+        github: '不是有效的 GitHub 用户名',
       },
     },
     preference: {

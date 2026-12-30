@@ -1049,14 +1049,6 @@ type RootTranslation = {
 			 * 元​数​据
 			 */
 			header: string
-			/**
-			 * 不​使​用​模​板
-			 */
-			templatePlaceholder: string
-			/**
-			 * 元​数​据​字​段​模​板
-			 */
-			templateLabel: string
 			templates: {
 				lrc: {
 					/**
@@ -1152,10 +1144,6 @@ type RootTranslation = {
 				}
 			}
 			/**
-			 * 添​加​全​部​预​设
-			 */
-			addAllPresets: string
-			/**
 			 * 键​名
 			 */
 			keyPlaceholder: string
@@ -1207,6 +1195,64 @@ type RootTranslation = {
 				 * 获​取​词​曲​作​者​失​败
 				 */
 				failed: string
+			}
+			/**
+			 * 歌​曲
+			 */
+			song: string
+			/**
+			 * 平​台​ ​I​D
+			 */
+			ids: string
+			/**
+			 * 查​找​更​多​ ​S​p​o​t​i​f​y​ ​I​D
+			 */
+			findSpotifyIds: string
+			/**
+			 * 打​开​链​接
+			 */
+			openLink: string
+			/**
+			 * 其​他​字​段
+			 */
+			otherFields: string
+			/**
+			 * 其​他​元​数​据​（​如​ ​L​R​C​ ​标​签​）​放​在​这​里​。
+			 */
+			otherEmpty: string
+			/**
+			 * 新​字​段​名
+			 */
+			newFieldPlaceholder: string
+			/**
+			 * 移​除​字​段
+			 */
+			removeField: string
+			/**
+			 * 每​个​名​字​后​按​回​车​或​逗​号​。​双​击​名​字​可​编​辑​。
+			 */
+			chipsHint: string
+			checks: {
+				/**
+				 * S​p​o​t​i​f​y​ ​曲​目​ ​I​D​ ​是​ ​2​2​ ​位​字​母​和​数​字
+				 */
+				spotify: string
+				/**
+				 * 应​只​包​含​数​字
+				 */
+				numeric: string
+				/**
+				 * 应​只​包​含​字​母​和​数​字
+				 */
+				alphanumeric: string
+				/**
+				 * I​S​R​C​ ​格​式​类​似​ ​U​S​R​C​1​7​6​0​7​8​3​9
+				 */
+				isrc: string
+				/**
+				 * 不​是​有​效​的​ ​G​i​t​H​u​b​ ​用​户​名
+				 */
+				github: string
 			}
 		}
 		preference: {
@@ -5370,14 +5416,6 @@ export type TranslationFunctions = {
 			 * 元数据
 			 */
 			header: () => LocalizedString
-			/**
-			 * 不使用模板
-			 */
-			templatePlaceholder: () => LocalizedString
-			/**
-			 * 元数据字段模板
-			 */
-			templateLabel: () => LocalizedString
 			templates: {
 				lrc: {
 					/**
@@ -5473,10 +5511,6 @@ export type TranslationFunctions = {
 				}
 			}
 			/**
-			 * 添加全部预设
-			 */
-			addAllPresets: () => LocalizedString
-			/**
 			 * 键名
 			 */
 			keyPlaceholder: () => LocalizedString
@@ -5525,6 +5559,64 @@ export type TranslationFunctions = {
 				 * 获取词曲作者失败
 				 */
 				failed: () => LocalizedString
+			}
+			/**
+			 * 歌曲
+			 */
+			song: () => LocalizedString
+			/**
+			 * 平台 ID
+			 */
+			ids: () => LocalizedString
+			/**
+			 * 查找更多 Spotify ID
+			 */
+			findSpotifyIds: () => LocalizedString
+			/**
+			 * 打开链接
+			 */
+			openLink: () => LocalizedString
+			/**
+			 * 其他字段
+			 */
+			otherFields: () => LocalizedString
+			/**
+			 * 其他元数据（如 LRC 标签）放在这里。
+			 */
+			otherEmpty: () => LocalizedString
+			/**
+			 * 新字段名
+			 */
+			newFieldPlaceholder: () => LocalizedString
+			/**
+			 * 移除字段
+			 */
+			removeField: () => LocalizedString
+			/**
+			 * 每个名字后按回车或逗号。双击名字可编辑。
+			 */
+			chipsHint: () => LocalizedString
+			checks: {
+				/**
+				 * Spotify 曲目 ID 是 22 位字母和数字
+				 */
+				spotify: () => LocalizedString
+				/**
+				 * 应只包含数字
+				 */
+				numeric: () => LocalizedString
+				/**
+				 * 应只包含字母和数字
+				 */
+				alphanumeric: () => LocalizedString
+				/**
+				 * ISRC 格式类似 USRC17607839
+				 */
+				isrc: () => LocalizedString
+				/**
+				 * 不是有效的 GitHub 用户名
+				 */
+				github: () => LocalizedString
 			}
 		}
 		preference: {

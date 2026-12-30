@@ -339,8 +339,6 @@ const en = {
     },
     metadata: {
       header: 'Metadata',
-      templatePlaceholder: 'No template',
-      templateLabel: 'Metadata field template',
       templates: {
         lrc: {
           label: 'LRC metadata template',
@@ -369,7 +367,6 @@ const en = {
           songwriters: 'Songwriters',
         },
       },
-      addAllPresets: 'Add all presets',
       keyPlaceholder: 'Key',
       clear: 'Clear',
       addField: 'Add field',
@@ -383,6 +380,22 @@ const en = {
         noneFound: 'Genius has no songwriter credits for this song',
         fetched: 'Fetched songwriters from Genius',
         failed: 'Could not fetch songwriters',
+      },
+      song: 'Song',
+      ids: 'Platform IDs',
+      findSpotifyIds: 'Find more Spotify IDs',
+      openLink: 'Open link',
+      otherFields: 'Other fields',
+      otherEmpty: 'Any other metadata, like LRC tags, goes here.',
+      newFieldPlaceholder: 'New field name',
+      removeField: 'Remove field',
+      chipsHint: 'Press Enter or comma after each name. Double-click a name to edit it.',
+      checks: {
+        spotify: 'a Spotify track ID is 22 letters and digits',
+        numeric: 'should be digits only',
+        alphanumeric: 'should be letters and digits only',
+        isrc: 'an ISRC looks like USRC17607839',
+        github: 'not a valid GitHub username',
       },
     },
     preference: {
