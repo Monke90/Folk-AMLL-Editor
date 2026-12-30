@@ -56,10 +56,6 @@ const specStyleOptns = [
   { label: 'Bars', value: 'bars' },
   { label: 'Spectrogram', value: 'spectrogram' },
 ]
-const vocalModelOptns = [
-  { label: 'Estimate (fast)', value: 'estimate' },
-  { label: 'Neural (Silero)', value: 'neural' },
-]
 const spicyBackgroundOptns = [
   { label: tt.items.spicyBackgroundAnimated(), value: 'animated' },
   { label: tt.items.spicyBackgroundColor(), value: 'color' },
@@ -198,23 +194,6 @@ function selectAccent(accent: ThemeAccent) {
           :options="specStyleOptns"
           optionLabel="label"
           optionValue="value"
-        />
-      </PrefItem>
-      <PrefSwitchItem
-        pref-key="spectrogramDetectVocals"
-        :disabled="prefStore.spectrogramStyle !== 'bars'"
-      />
-      <PrefItem
-        :label="tt.items.spectrogramVocalModel()"
-        :desc="tt.items.spectrogramVocalModelDesc()"
-        :disabled="prefStore.spectrogramStyle !== 'bars' || !prefStore.spectrogramDetectVocals"
-      >
-        <Select
-          v-model="prefStore.spectrogramVocalModel"
-          :options="vocalModelOptns"
-          optionLabel="label"
-          optionValue="value"
-          :disabled="prefStore.spectrogramStyle !== 'bars' || !prefStore.spectrogramDetectVocals"
         />
       </PrefItem>
       <PrefItem :label="tt.items.spectrogramColor()" :desc="tt.items.spectrogramColorDesc()">

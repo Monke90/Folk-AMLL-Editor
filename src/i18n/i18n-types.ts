@@ -93,15 +93,15 @@ type RootTranslation = {
 		}
 		timingHelper: {
 			/**
-			 * 当前音节
+			 * 当​前​音​节
 			 */
 			nowTiming: string
 			/**
-			 * 选择一个音节以在此查看其时间
+			 * 选​择​一​个​音​节​以​在​此​查​看​其​时​间
 			 */
 			nothingSelected: string
 			/**
-			 * 快捷键
+			 * 快​捷​键
 			 */
 			hotkeys: string
 		}
@@ -247,7 +247,7 @@ type RootTranslation = {
 			 */
 			pasteTTML: string
 			/**
-			 * 导​入​歌​词...
+			 * 导​入​歌​词​.​.​.
 			 */
 			importLyrics: string
 			/**
@@ -268,11 +268,11 @@ type RootTranslation = {
 		 */
 		saveTip: string
 		/**
-		 * 文件名
+		 * 文​件​名
 		 */
 		rename: string
 		/**
-		 * 双击重命名。下次保存时会询问保存位置。
+		 * 双​击​重​命​名​。​下​次​保​存​时​会​询​问​保​存​位​置​。
 		 */
 		renameTip: string
 		saveMenu: {
@@ -457,32 +457,6 @@ type RootTranslation = {
 			 */
 			duration: string
 		}
-		syllableAttr: {
-			/**
-			 * 音​节​属​性
-			 */
-			groupLabel: string
-			/**
-			 * 开​始​时​间
-			 */
-			startTime: string
-			/**
-			 * 结​束​时​间
-			 */
-			endTime: string
-			/**
-			 * 持​续​时​长
-			 */
-			duration: string
-			/**
-			 * 占​位​拍
-			 */
-			placeholdingBeat: string
-			/**
-			 * 应​用​到​所​有​相​同​音​节
-			 */
-			applyToAllSameSyls: string
-		}
 		timeShift: {
 			/**
 			 * 时​移
@@ -507,91 +481,91 @@ type RootTranslation = {
 		}
 		romanize: {
 			/**
-			 * 音译
+			 * 音​译
 			 */
 			groupLabel: string
 			/**
-			 * 音译语言
+			 * 音​译​语​言
 			 */
 			language: string
 			/**
-			 * 所选歌词的语言。大多数歌曲可使用自动检测。
+			 * 所​选​歌​词​的​语​言​。​大​多​数​歌​曲​可​使​用​自​动​检​测​。
 			 */
 			languageDesc: string
 			/**
-			 * 自动检测
+			 * 自​动​检​测
 			 */
 			autoDetect: string
 			/**
-			 * 日语（罗马字）
+			 * 日​语​（​罗​马​字​）
 			 */
 			ja: string
 			/**
-			 * 中文（拼音）
+			 * 中​文​（​拼​音​）
 			 */
 			zh: string
 			/**
-			 * 粤语（粤拼）
+			 * 粤​语​（​粤​拼​）
 			 */
 			yue: string
 			/**
-			 * 韩语（罗马字）
+			 * 韩​语​（​罗​马​字​）
 			 */
 			ko: string
 			/**
-			 * 音译
+			 * 音​译
 			 */
 			romanize: string
 			/**
-			 * 为所选行或音节填入音译。优先使用 Genius，其次是 Google 和内置转换器。
+			 * 为​所​选​行​或​音​节​填​入​音​译​。​优​先​使​用​ ​G​e​n​i​u​s​，​其​次​是​ ​G​o​o​g​l​e​ ​和​内​置​转​换​器​。
 			 */
 			romanizeDesc: string
 			/**
-			 * 启用
+			 * 启​用
 			 */
 			enabled: string
 			/**
-			 * 在每个音节下方显示其音译。
+			 * 在​每​个​音​节​下​方​显​示​其​音​译​。
 			 */
 			enabledDesc: string
 			/**
-			 * 关于音译
+			 * 关​于​音​译
 			 */
 			aboutTitle: string
 			/**
-			 * 优先在 Genius 查找（需要在导入歌词中填入 Genius 令牌，并在元数据中填写歌名）。若没有逐行匹配的页面，则使用 Google 音译，再使用内置转换器。
+			 * 优​先​在​ ​G​e​n​i​u​s​ ​查​找​（​需​要​在​导​入​歌​词​中​填​入​ ​G​e​n​i​u​s​ ​令​牌​，​并​在​元​数​据​中​填​写​歌​名​）​。​若​没​有​逐​行​匹​配​的​页​面​，​则​使​用​ ​G​o​o​g​l​e​ ​音​译​，​再​使​用​内​置​转​换​器​。
 			 */
 			aboutHow: string
 			/**
-			 * ✓ 可以：日语罗马字、普通话拼音、粤语粤拼和韩语罗马字，包括汉字。Genius 页面还涵盖其他文字。
+			 * ✓​ ​可​以​：​日​语​罗​马​字​、​普​通​话​拼​音​、​粤​语​粤​拼​和​韩​语​罗​马​字​，​包​括​汉​字​。​G​e​n​i​u​s​ ​页​面​还​涵​盖​其​他​文​字​。
 			 */
 			aboutCanDo: string
 			/**
-			 * ✗ 不能：保证生僻汉字或人名正确。备用方案仅支持中日韩文字，可能有少量错误。
+			 * ✗​ ​不​能​：​保​证​生​僻​汉​字​或​人​名​正​确​。​备​用​方​案​仅​支​持​中​日​韩​文​字​，​可​能​有​少​量​错​误​。
 			 */
 			aboutCannotDo: string
 			/**
-			 * 请先选择行或音节
+			 * 请​先​选​择​行​或​音​节
 			 */
 			noSelection: string
 			/**
-			 * 已填入音译
+			 * 已​填​入​音​译
 			 */
 			done: string
 			/**
-			 * 所选内容无需音译
+			 * 所​选​内​容​无​需​音​译
 			 */
 			nothingToRomanize: string
 			/**
-			 * 音译失败
+			 * 音​译​失​败
 			 */
 			failed: string
 			/**
-			 * Genius
+			 * G​e​n​i​u​s
 			 */
 			sourceGenius: string
 			/**
-			 * 备用
+			 * 备​用
 			 */
 			sourceFallback: string
 		}
@@ -639,31 +613,31 @@ type RootTranslation = {
 			 */
 			addComment: string
 			/**
-			 * 为所选行或音节添加备注。备注会保存在项目和 TTML 文件中，并在对应行显示备注图标。
+			 * 为​所​选​行​或​音​节​添​加​备​注​。​备​注​会​保​存​在​项​目​和​ ​T​T​M​L​ ​文​件​中​，​并​在​对​应​行​显​示​备​注​图​标​。
 			 */
 			commentDesc: string
 			/**
-			 * 备注
+			 * 备​注
 			 */
 			dialogHeader: string
 			/**
-			 * 所选行的备注
+			 * 所​选​行​的​备​注
 			 */
 			commentOnLines: string
 			/**
-			 * 所选音节的备注
+			 * 所​选​音​节​的​备​注
 			 */
 			commentOnSyllables: string
 			/**
-			 * 输入备注…
+			 * 输​入​备​注​…
 			 */
 			commentPlaceholder: string
 			/**
-			 * 保存
+			 * 保​存
 			 */
 			commentSave: string
 			/**
-			 * 移除
+			 * 移​除
 			 */
 			commentRemove: string
 			/**
@@ -898,11 +872,14 @@ type RootTranslation = {
 				 */
 				fetching: string
 				/**
-				 * Look up real (legal) names
+				 * 查​找​真​实​姓​名​（​本​名​）
 				 */
 				realNames: string
 				/**
-				 * Finding real name for {0} ({1}/{2})…
+				 * 正​在​查​找​ ​{​0​}​ ​的​真​实​姓​名​（​{​1​}​/​{​2​}​）​…
+				 * @param {unknown} 0
+				 * @param {unknown} 1
+				 * @param {unknown} 2
 				 */
 				findingRealName: RequiredParams<'0' | '1' | '2'>
 				/**
@@ -910,7 +887,7 @@ type RootTranslation = {
 				 */
 				noneFound: string
 				/**
-				 * 已从 Genius 获取词曲作者
+				 * 已​从​ ​G​e​n​i​u​s​ ​获​取​词​曲​作​者
 				 */
 				fetched: string
 				/**
@@ -921,7 +898,7 @@ type RootTranslation = {
 		}
 		preference: {
 			/**
-			 * 偏​好​设​置
+			 * 设​置
 			 */
 			header: string
 			/**
@@ -963,6 +940,9 @@ type RootTranslation = {
 				 * 频​谱
 				 */
 				spectrogram: string
+				/**
+				 * 预​览
+				 */
 				preview: string
 				/**
 				 * 兼​容​性
@@ -1236,62 +1216,97 @@ type RootTranslation = {
 				 */
 				spectrogramColorDesc: string
 				/**
-				 * 显示样式
+				 * 显​示​样​式
 				 */
 				spectrogramStyle: string
 				/**
-				 * 条形图显示响度，频谱图显示频率
+				 * 条​形​图​显​示​响​度​，​频​谱​图​显​示​频​率
 				 */
 				spectrogramStyleDesc: string
 				/**
-				 * 突出人声
+				 * 显​示​音​节​块
 				 */
-				spectrogramDetectVocals: string
+				spectrogramShowSyllableBlocks: string
 				/**
-				 * 仅条形图样式：听起来像人声的部分保持彩色，其余变灰（估算结果）
+				 * 在​频​谱​图​上​叠​加​可​调​整​的​音​节​时​间​块
 				 */
-				spectrogramDetectVocalsDesc: string
+				spectrogramShowSyllableBlocksDesc: string
 				/**
-				 * 人声检测方式
+				 * 拼​写​检​查
 				 */
-				spectrogramVocalModel: string
+				spellCheckEnabled: string
 				/**
-				 * 估算法速度快且可离线使用；神经网络使用 Silero 模型（首次需联网），加载失败时自动回退到估算法
+				 * 使​用​浏​览​器​内​置​的​拼​写​检​查​标​出​可​能​拼​错​的​单​词
 				 */
-				spectrogramVocalModelDesc: string
-
-
-        
-        spectrogramShowSyllableBlocks: string
-
-
-        
-        spectrogramShowSyllableBlocksDesc: string
-
-
-        
-        spellCheckEnabled: string
-
-        
-
-        spellCheckEnabledDesc: string
-        spicySimpleLyrics: string
-        spicySimpleLyricsDesc: string
-        spicyForceLineSynced: string
-        spicyForceLineSyncedDesc: string
-        spicyJoinSplitWords: string
-        spicyJoinSplitWordsDesc: string
-        spicyShowTranslation: string
-        spicyShowTranslationDesc: string
-        spicyShowRomanization: string
-        spicyShowRomanizationDesc: string
-        spicyBackground: string
-        spicyBackgroundDesc: string
-        spicyShowFps: string
-        spicyShowFpsDesc: string
-        spicyBackgroundAnimated: string
-        spicyBackgroundColor: string
-        spicyBackgroundNone: string
+				spellCheckEnabledDesc: string
+				/**
+				 * 简​易​歌​词​模​式
+				 */
+				spicySimpleLyrics: string
+				/**
+				 * 更​平​静​的​效​果​：​单​词​没​有​弹​跳​和​发​光​，​只​有​平​滑​的​填​充
+				 */
+				spicySimpleLyricsDesc: string
+				/**
+				 * 强​制​逐​行​同​步
+				 */
+				spicyForceLineSynced: string
+				/**
+				 * 整​行​统​一​填​充​，​而​不​是​逐​词​填​充
+				 */
+				spicyForceLineSyncedDesc: string
+				/**
+				 * 合​并​拆​分​的​单​词
+				 */
+				spicyJoinSplitWords: string
+				/**
+				 * 把​被​拆​开​的​音​节​重​新​合​并​，​使​整​词​以​均​匀​的​速​度​填​充
+				 */
+				spicyJoinSplitWordsDesc: string
+				/**
+				 * 显​示​翻​译
+				 */
+				spicyShowTranslation: string
+				/**
+				 * 在​预​览​中​于​每​行​下​方​显​示​翻​译
+				 */
+				spicyShowTranslationDesc: string
+				/**
+				 * 显​示​音​译
+				 */
+				spicyShowRomanization: string
+				/**
+				 * 有​音​译​时​，​用​音​译​替​代​原​文​显​示
+				 */
+				spicyShowRomanizationDesc: string
+				/**
+				 * 预​览​背​景
+				 */
+				spicyBackground: string
+				/**
+				 * 动​态​光​晕​、​纯​强​调​色​，​或​无​背​景
+				 */
+				spicyBackgroundDesc: string
+				/**
+				 * 显​示​帧​率
+				 */
+				spicyShowFps: string
+				/**
+				 * 在​预​览​角​落​显​示​帧​率
+				 */
+				spicyShowFpsDesc: string
+				/**
+				 * 动​态
+				 */
+				spicyBackgroundAnimated: string
+				/**
+				 * 纯​色
+				 */
+				spicyBackgroundColor: string
+				/**
+				 * 无
+				 */
+				spicyBackgroundNone: string
 			}
 		}
 	}
@@ -1313,11 +1328,11 @@ type RootTranslation = {
 		 */
 		volume: string
 		/**
-		 * 速度
+		 * 速​度
 		 */
 		speed: string
 		/**
-		 * 缩放
+		 * 缩​放
 		 */
 		zoom: string
 		/**
@@ -2216,11 +2231,11 @@ type RootTranslation = {
 			 */
 			plainText: string
 			/**
-			 * Genius
+			 * G​e​n​i​u​s
 			 */
 			genius: string
 			/**
-			 * LRCLIB
+			 * L​R​C​L​I​B
 			 */
 			lrclib: string
 		}
@@ -2229,11 +2244,12 @@ type RootTranslation = {
 		 */
 		textLabel: string
 		/**
-		 * 在​此​粘​贴​歌​词​，​每​行​一​句​。[Chorus] 这​类​标​题​行​需​单​独​占​一​行​，​导​入​时​会​被​移​除​。
+		 * 在​此​粘​贴​歌​词​，​每​行​一​句​。​[​C​h​o​r​u​s​]​ ​这​类​标​题​行​需​单​独​占​一​行​，​导​入​时​会​被​移​除​。
 		 */
 		textPlaceholder: string
 		/**
-		 * 共 {0} 行
+		 * 共​ ​{​0​}​ ​行
+		 * @param {unknown} 0
 		 */
 		lineCount: RequiredParams<'0'>
 		/**
@@ -2241,7 +2257,8 @@ type RootTranslation = {
 		 */
 		'import': string
 		/**
-		 * 已​导​入 {0} 行​歌​词
+		 * 已​导​入​ ​{​0​}​ ​行​歌​词
+		 * @param {unknown} 0
 		 */
 		imported: RequiredParams<'0'>
 		/**
@@ -2253,7 +2270,7 @@ type RootTranslation = {
 		 */
 		empty: string
 		/**
-		 * 从 Genius 获​取​词​曲​作​者
+		 * 从​ ​G​e​n​i​u​s​ ​获​取​词​曲​作​者
 		 */
 		songwriters: string
 		/**
@@ -2316,7 +2333,7 @@ type RootTranslation = {
 			 */
 			removeInlineBrackets: string
 			/**
-			 * 删​除​行​中​的 [注​释]，​标​题​行​会​保​留​。
+			 * 删​除​行​中​的​ ​[​注​释​]​，​标​题​行​会​保​留​。
 			 */
 			removeInlineBracketsHint: string
 			/**
@@ -2324,7 +2341,7 @@ type RootTranslation = {
 			 */
 			backgroundVocals: string
 			/**
-			 * 把 (人​声) 移​到​单​独​的​背​景​人​声​行​。
+			 * 把​ ​(​人​声​)​ ​移​到​单​独​的​背​景​人​声​行​。
 			 */
 			backgroundVocalsHint: string
 			/**
@@ -2348,7 +2365,7 @@ type RootTranslation = {
 			 */
 			splitHyphens: string
 			/**
-			 * 在​连​字​符​之​后​拆​分​，​如 mm-hmm。
+			 * 在​连​字​符​之​后​拆​分​，​如​ ​m​m​-​h​m​m​。
 			 */
 			splitHyphensHint: string
 			/**
@@ -2394,11 +2411,11 @@ type RootTranslation = {
 			 */
 			apostrophes: string
 			/**
-			 * 把 ’ ‘ ´ 等​类​似​符​号​换​成​普​通​撇​号​。
+			 * 把​ ​’​ ​‘​ ​´​ ​等​类​似​符​号​换​成​普​通​撇​号​。
 			 */
 			apostrophesHint: string
 			/**
-			 * 修​正​拉​丁​词​中​的​西​里​尔 Е/е
+			 * 修​正​拉​丁​词​中​的​西​里​尔​ ​Е​/​е
 			 */
 			cyrillicEs: string
 			/**
@@ -2421,15 +2438,15 @@ type RootTranslation = {
 				 */
 				lyric: string
 				/**
-				 * 歌​词 + 翻​译
+				 * 歌​词​ ​+​ ​翻​译
 				 */
 				lyricTrans: string
 				/**
-				 * 歌​词 + 音​译
+				 * 歌​词​ ​+​ ​音​译
 				 */
 				lyricRoman: string
 				/**
-				 * 歌​词 + 翻​译 + 音​译
+				 * 歌​词​ ​+​ ​翻​译​ ​+​ ​音​译
 				 */
 				lyricTransRoman: string
 			}
@@ -2490,7 +2507,7 @@ type RootTranslation = {
 			 */
 			split: string
 			/**
-			 * 按​住 Alt 点​击​字​母​之​间​可​拆​分​，​点​击​圆​点​可​合​并​。
+			 * 按​住​ ​A​l​t​ ​点​击​字​母​之​间​可​拆​分​，​点​击​圆​点​可​合​并​。
 			 */
 			hint: string
 			/**
@@ -2534,11 +2551,11 @@ type RootTranslation = {
 		}
 		online: {
 			/**
-			 * 连​接 Genius
+			 * 连​接​ ​G​e​n​i​u​s
 			 */
 			tokenTitle: string
 			/**
-			 * Genius 需​要​你​自​己​的 Client Access Token 才​能​搜​索​。​令​牌​只​保​存​在​此​浏​览​器​中​，​之​后​不​会​再​询​问​。
+			 * G​e​n​i​u​s​ ​需​要​你​自​己​的​ ​C​l​i​e​n​t​ ​A​c​c​e​s​s​ ​T​o​k​e​n​ ​才​能​搜​索​。​令​牌​只​保​存​在​此​浏​览​器​中​，​之​后​不​会​再​询​问​。
 			 */
 			tokenDesc: string
 			/**
@@ -2546,11 +2563,11 @@ type RootTranslation = {
 			 */
 			tokenGuide: string
 			/**
-			 * 打​开 Genius API Clients
+			 * 打​开​ ​G​e​n​i​u​s​ ​A​P​I​ ​C​l​i​e​n​t​s
 			 */
 			tokenCreate: string
 			/**
-			 * 粘​贴 Client Access Token
+			 * 粘​贴​ ​C​l​i​e​n​t​ ​A​c​c​e​s​s​ ​T​o​k​e​n
 			 */
 			tokenPlaceholder: string
 			/**
@@ -2562,7 +2579,7 @@ type RootTranslation = {
 			 */
 			tokenChange: string
 			/**
-			 * Genius 拒​绝​了​该​令​牌​，​请​检​查​后​重​新​输​入​。
+			 * G​e​n​i​u​s​ ​拒​绝​了​该​令​牌​，​请​检​查​后​重​新​输​入​。
 			 */
 			tokenRejected: string
 			/**
@@ -2574,7 +2591,7 @@ type RootTranslation = {
 			 */
 			search: string
 			/**
-			 * 正​在​搜​索…
+			 * 正​在​搜​索​…
 			 */
 			searching: string
 			/**
@@ -2618,7 +2635,9 @@ type RootTranslation = {
 			 */
 			backToText: string
 			/**
-			 * 歌​曲​信​息​来​自 {0}（{1}）
+			 * 歌​曲​信​息​来​自​ ​{​0​}​（​{​1​}​）
+			 * @param {unknown} 0
+			 * @param {unknown} 1
 			 */
 			usingTrack: RequiredParams<'0' | '1'>
 			/**
@@ -3094,7 +3113,7 @@ export type TranslationFunctions = {
 			 */
 			pasteTTML: () => LocalizedString
 			/**
-			 * Import lyrics...
+			 * 导入歌词...
 			 */
 			importLyrics: () => LocalizedString
 			/**
@@ -3299,32 +3318,6 @@ export type TranslationFunctions = {
 			 * 持续时长
 			 */
 			duration: () => LocalizedString
-		}
-		syllableAttr: {
-			/**
-			 * 音节属性
-			 */
-			groupLabel: () => LocalizedString
-			/**
-			 * 开始时间
-			 */
-			startTime: () => LocalizedString
-			/**
-			 * 结束时间
-			 */
-			endTime: () => LocalizedString
-			/**
-			 * 持续时长
-			 */
-			duration: () => LocalizedString
-			/**
-			 * 占位拍
-			 */
-			placeholdingBeat: () => LocalizedString
-			/**
-			 * 应用到所有相同音节
-			 */
-			applyToAllSameSyls: () => LocalizedString
 		}
 		timeShift: {
 			/**
@@ -3702,7 +3695,7 @@ export type TranslationFunctions = {
 					 */
 					ttmlAuthorGithubLogin: () => LocalizedString
 					/**
-					 * Songwriters
+					 * 词曲作者
 					 */
 					songwriters: () => LocalizedString
 				}
@@ -3724,47 +3717,47 @@ export type TranslationFunctions = {
 			 */
 			addField: () => LocalizedString
 			/**
-			 * Fetch songwriters
+			 * 获取词曲作者
 			 */
 			fetchSongwriters: () => LocalizedString
 			songwriters: {
 				/**
-				 * Fetch songwriters from Genius
+				 * 从 Genius 获取词曲作者
 				 */
 				header: () => LocalizedString
 				/**
-				 * Pick the matching song
+				 * 选择匹配的歌曲
 				 */
 				pickSong: () => LocalizedString
 				/**
-				 * Fetching songwriters…
+				 * 正在获取词曲作者…
 				 */
 				fetching: () => LocalizedString
 				/**
-				 * Look up real (legal) names
+				 * 查找真实姓名（本名）
 				 */
 				realNames: () => LocalizedString
 				/**
-				 * Finding real name for {0} ({1}/{2})…
+				 * 正在查找 {0} 的真实姓名（{1}/{2}）…
 				 */
 				findingRealName: (arg0: unknown, arg1: unknown, arg2: unknown) => LocalizedString
 				/**
-				 * Genius has no songwriter credits for this song
+				 * Genius 上没有这首歌的词曲作者信息
 				 */
 				noneFound: () => LocalizedString
 				/**
-				 * Fetched songwriters from Genius
+				 * 已从 Genius 获取词曲作者
 				 */
 				fetched: () => LocalizedString
 				/**
-				 * Could not fetch songwriters
+				 * 获取词曲作者失败
 				 */
 				failed: () => LocalizedString
 			}
 		}
 		preference: {
 			/**
-			 * 偏好设置
+			 * 设置
 			 */
 			header: () => LocalizedString
 			/**
@@ -3806,6 +3799,9 @@ export type TranslationFunctions = {
 				 * 频谱
 				 */
 				spectrogram: () => LocalizedString
+				/**
+				 * 预览
+				 */
 				preview: () => LocalizedString
 				/**
 				 * 兼容性
@@ -3926,35 +3922,35 @@ export type TranslationFunctions = {
 				 */
 				sylRomanEnabledDesc: () => LocalizedString
 				/**
-				 * 允​许​连​续​与​独​立​背​景​人​声
+				 * 允许连续与独立背景人声
 				 */
 				allowConsecutiveBackgroundLines: () => LocalizedString
 				/**
-				 * 将​连​续​的​背​景​人​声​一​起​导​出​，​并​保​留​独​立​的​背​景​人​声​以​兼​容​ ​S​p​i​c​y​ ​L​y​r​i​c​s​。​其​他​播​放​器​可​能​不​支​持​此​结​构​。
+				 * 将连续的背景人声一起导出，并保留独立的背景人声以兼容 Spicy Lyrics。其他播放器可能不支持此结构。
 				 */
 				allowConsecutiveBackgroundLinesDesc: () => LocalizedString
 				/**
-				 * D​i​s​c​o​r​d​ ​丰​富​状​态
+				 * Discord 丰富状态
 				 */
 				discordRichPresenceEnabled: () => LocalizedString
 				/**
-				 * 与​ ​D​i​s​c​o​r​d​ ​桌​面​应​用​分​享​项​目​与​播​放​状​态​。
+				 * 与 Discord 桌面应用分享项目与播放状态。
 				 */
 				discordRichPresenceEnabledDesc: () => LocalizedString
 				/**
-				 * D​i​s​c​o​r​d​ ​丰​富​状​态​仅​在​桌​面​应​用​中​可​用​。​下​载​ ​F​o​l​k​ ​A​M​L​L​ ​T​o​o​l​ ​桌​面​版​以​启​用​。
+				 * Discord 丰富状态仅在桌面应用中可用。下载 Folk AMLL Tool 桌面版以启用。
 				 */
 				discordRichPresenceWebHint: () => LocalizedString
 				/**
-				 * 下​载​桌​面​应​用
+				 * 下载桌面应用
 				 */
 				discordRichPresenceDownload: () => LocalizedString
 				/**
-				 * 高​性​能​模​式
+				 * 高性能模式
 				 */
 				highPerformanceMode: () => LocalizedString
 				/**
-				 * 让​ ​F​o​l​k​ ​A​M​L​L​ ​T​o​o​l​ ​使​用​更​多​电​脑​资​源​，​使​编​辑​器​更​流​畅​：​启​用​显​卡​加​速​，​并​避​免​窗​口​在​后​台​被​降​速​。​会​明​显​占​用​更​多​ ​C​P​U​、​G​P​U​ ​和​内​存​。​仅​限​桌​面​应​用​，​下​次​启​动​应​用​时​生​效​。
+				 * 让 Folk AMLL Tool 使用更多电脑资源，使编辑器更流畅：启用显卡加速，并避免窗口在后台被降速。会明显占用更多 CPU、GPU 和内存。仅限桌面应用，下次启动应用时生效。
 				 */
 				highPerformanceModeDesc: () => LocalizedString
 				/**
@@ -4086,54 +4082,89 @@ export type TranslationFunctions = {
 				 */
 				spectrogramStyleDesc: () => LocalizedString
 				/**
-				 * 突出人声
+				 * 显示音节块
 				 */
-				spectrogramDetectVocals: () => LocalizedString
+				spectrogramShowSyllableBlocks: () => LocalizedString
 				/**
-				 * 仅条形图样式：听起来像人声的部分保持彩色，其余变灰（估算结果）
+				 * 在频谱图上叠加可调整的音节时间块
 				 */
-				spectrogramDetectVocalsDesc: () => LocalizedString
+				spectrogramShowSyllableBlocksDesc: () => LocalizedString
 				/**
-				 * 人声检测方式
+				 * 拼写检查
 				 */
-				spectrogramVocalModel: () => LocalizedString
+				spellCheckEnabled: () => LocalizedString
 				/**
-				 * 估算法速度快且可离线使用；神经网络使用 Silero 模型（首次需联网），加载失败时自动回退到估算法
+				 * 使用浏览器内置的拼写检查标出可能拼错的单词
 				 */
-				spectrogramVocalModelDesc: () => LocalizedString
-
-
-
-        spectrogramShowSyllableBlocks: () => LocalizedString
-
-
-
-        spectrogramShowSyllableBlocksDesc: () => LocalizedString
-
-
-
-        spellCheckEnabled: () => LocalizedString
-
-
-
-        spellCheckEnabledDesc: () => LocalizedString
-        spicySimpleLyrics: () => LocalizedString
-        spicySimpleLyricsDesc: () => LocalizedString
-        spicyForceLineSynced: () => LocalizedString
-        spicyForceLineSyncedDesc: () => LocalizedString
-        spicyJoinSplitWords: () => LocalizedString
-        spicyJoinSplitWordsDesc: () => LocalizedString
-        spicyShowTranslation: () => LocalizedString
-        spicyShowTranslationDesc: () => LocalizedString
-        spicyShowRomanization: () => LocalizedString
-        spicyShowRomanizationDesc: () => LocalizedString
-        spicyBackground: () => LocalizedString
-        spicyBackgroundDesc: () => LocalizedString
-        spicyShowFps: () => LocalizedString
-        spicyShowFpsDesc: () => LocalizedString
-        spicyBackgroundAnimated: () => LocalizedString
-        spicyBackgroundColor: () => LocalizedString
-        spicyBackgroundNone: () => LocalizedString
+				spellCheckEnabledDesc: () => LocalizedString
+				/**
+				 * 简易歌词模式
+				 */
+				spicySimpleLyrics: () => LocalizedString
+				/**
+				 * 更平静的效果：单词没有弹跳和发光，只有平滑的填充
+				 */
+				spicySimpleLyricsDesc: () => LocalizedString
+				/**
+				 * 强制逐行同步
+				 */
+				spicyForceLineSynced: () => LocalizedString
+				/**
+				 * 整行统一填充，而不是逐词填充
+				 */
+				spicyForceLineSyncedDesc: () => LocalizedString
+				/**
+				 * 合并拆分的单词
+				 */
+				spicyJoinSplitWords: () => LocalizedString
+				/**
+				 * 把被拆开的音节重新合并，使整词以均匀的速度填充
+				 */
+				spicyJoinSplitWordsDesc: () => LocalizedString
+				/**
+				 * 显示翻译
+				 */
+				spicyShowTranslation: () => LocalizedString
+				/**
+				 * 在预览中于每行下方显示翻译
+				 */
+				spicyShowTranslationDesc: () => LocalizedString
+				/**
+				 * 显示音译
+				 */
+				spicyShowRomanization: () => LocalizedString
+				/**
+				 * 有音译时，用音译替代原文显示
+				 */
+				spicyShowRomanizationDesc: () => LocalizedString
+				/**
+				 * 预览背景
+				 */
+				spicyBackground: () => LocalizedString
+				/**
+				 * 动态光晕、纯强调色，或无背景
+				 */
+				spicyBackgroundDesc: () => LocalizedString
+				/**
+				 * 显示帧率
+				 */
+				spicyShowFps: () => LocalizedString
+				/**
+				 * 在预览角落显示帧率
+				 */
+				spicyShowFpsDesc: () => LocalizedString
+				/**
+				 * 动态
+				 */
+				spicyBackgroundAnimated: () => LocalizedString
+				/**
+				 * 纯色
+				 */
+				spicyBackgroundColor: () => LocalizedString
+				/**
+				 * 无
+				 */
+				spicyBackgroundNone: () => LocalizedString
 			}
 		}
 	}

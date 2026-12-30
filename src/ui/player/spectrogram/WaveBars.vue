@@ -8,8 +8,6 @@ import { nextTick, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } f
 
 import { audioEngine } from '@core/audio'
 import { useSpectrogramContext } from '@core/spectrogram/SpectrogramContext'
-import { type VocalMap, vocalScoreBetween } from '@core/spectrogram/vocalDetect'
-import { detectVocalsWith } from '@core/spectrogram/vocalNeural'
 import { useEffectiveDark } from '@core/theme'
 
 import { usePrefStore } from '@states/stores'
@@ -56,25 +54,6 @@ function getEnvelope(buffer: AudioBuffer) {
   return envelope
 }
 
-// Which parts sound like a voice. Computed in the background; bars are all colored until it lands
-const vocals = shallowRef<VocalMap | null>(null)
-watch(
-  [
-    () => audioEngine.audioBuffer,
-    () => prefStore.spectrogramDetectVocals,
-    () => prefStore.spectrogramVocalModel,
-  ],
-  async ([buffer, enabled, model]) => {
-    vocals.value = null
-    if (!buffer || !enabled) return
-    const result = await detectVocalsWith(buffer, model)
-    if (audioEngine.audioBuffer === buffer && prefStore.spectrogramVocalModel === model) {
-      vocals.value = result
-    }
-  },
-  { immediate: true },
-)
-
 type Rgb = [number, number, number]
 function readColor(el: HTMLElement, cssColor: string): Rgb {
   el.style.color = cssColor
@@ -112,11 +91,9 @@ function draw() {
 
   const accent = readColor(canvas, 'var(--p-primary-color)')
   const ground = readColor(canvas, 'var(--global-background)')
-  const muted = readColor(canvas, 'var(--p-text-muted-color)')
   // Loud bars are the most saturated, quiet ones fade toward the background
   const shade = (base: Rgb, level: number) =>
     mixRgb(base, ground, level > 0.7 ? 1 : level > 0.45 ? 0.55 : 0.22)
-  const voices = vocals.value
 
   const { peaks, max } = getEnvelope(buffer)
   const zoom = ctx.zoom.value
@@ -137,9 +114,7 @@ function draw() {
     for (let i = from; i < to; i++) if (peaks[i]! > peak) peak = peaks[i]!
     const level = Math.min(1, Math.sqrt(peak / max) * gain)
     const h = Math.max(2, level * baseline * 0.96)
-    // Voice-like bars keep the accent; everything else is pulled toward gray
-    const voice = voices ? vocalScoreBetween(voices, k * barSec, (k + 1) * barSec) : 1
-    g.fillStyle = css(mixRgb(shade(accent, level), shade(muted, level * 0.8), voice))
+    g.fillStyle = css(shade(accent, level))
     g.fillRect(k * BAR_PX - scroll, baseline - h, BAR_PX - GAP_PX, h)
   }
 }
@@ -155,7 +130,6 @@ watch(
     height,
     () => audioEngine.audioBuffer,
     () => prefStore.themeAccent,
-    vocals,
     isDark,
   ],
   scheduleDraw,

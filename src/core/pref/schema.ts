@@ -31,8 +31,6 @@ export interface PreferenceSchema {
   // Spectrogram
   spectrogramColor: SpectrogramColor
   spectrogramStyle: 'bars' | 'spectrogram'
-  spectrogramDetectVocals: boolean
-  spectrogramVocalModel: 'estimate' | 'neural'
   spectrogramShowSyllableBlocks: boolean
   spectrogramBlockScope: 'selected' | 'all'
   // Preview (Spicy Lyrics renderer)
@@ -76,8 +74,6 @@ export const getDefaultPref = (): PreferenceSchema => ({
   hideTranslateRoman: false,
   spectrogramColor: 'amber',
   spectrogramStyle: 'bars',
-  spectrogramDetectVocals: true,
-  spectrogramVocalModel: 'estimate',
   spectrogramShowSyllableBlocks: false,
   spectrogramBlockScope: 'all',
   spicySimpleLyrics: false,
