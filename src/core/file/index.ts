@@ -77,6 +77,8 @@ const createdAtRef = ref<Date | null>(null)
 const readonlyRef = ref<boolean>(true)
 const displayFilenameRef = ref<string>('')
 const savedAtRef = ref<Date | null>(null)
+// When the current file was opened or created. The title bar timer counts from here.
+const openedAtRef = ref(Date.now())
 
 interface FileState {
   handle: FileHandle | null
@@ -94,6 +96,9 @@ function setFileState(state: Partial<FileState> | null) {
   displayFilenameRef.value = state.displayFilename ?? tt.untitled()
   readonlyRef.value = state.isReadonly ?? true
   savedAtRef.value = state.savedAt ?? null
+  // Opening, importing and creating a file always pass createdAt; saving never does,
+  // so a save keeps the timer running
+  if (state.createdAt !== undefined) openedAtRef.value = Date.now()
 }
 
 function useDefaultFormat(basename: string) {
@@ -426,4 +431,5 @@ export const fileState = {
   displayFilenameComputed: readonly(displayFilenameRef),
   readonlyComputed: readonly(readonlyRef),
   savedAtComputed: readonly(savedAtRef),
+  openedAtComputed: readonly(openedAtRef),
 }

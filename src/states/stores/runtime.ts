@@ -27,6 +27,10 @@ export const useRuntimeStore = defineStore('runtime', () => {
     () => isDragging.value && selectedSyllables.size === 0 && selectedLines.size > 0,
   )
 
+  // Problems found in the lyrics, shown in the title bar. Nothing fills these yet: a lint
+  // feature will.
+  const lintCounts = reactive({ warning: 0, error: 0, info: 0 })
+
   const openedSidebars = reactive<SidebarKey[]>([])
   const currentSidebarIndex = ref(0)
   const sidebarShown = computed(() => openedSidebars.length > 0)
@@ -71,6 +75,7 @@ export const useRuntimeStore = defineStore('runtime', () => {
     currentSidebarIndex,
     sidebarShown,
     dialogShown,
+    lintCounts,
     openSidebar,
     closeCurrentSidebar,
     toogleSidebar,

@@ -1,52 +1,61 @@
 <template>
   <header class="titlebar" :data-tauri-drag-region="isDesktopApp || undefined">
-    <div class="leftbar" :data-tauri-drag-region="isDesktopApp || undefined">
-      <img
-        class="brand-mark"
-        :src="isDark ? '/favicons/favicon-light.svg' : '/favicons/favicon-dark.svg'"
-        alt=""
-        draggable="false"
-        aria-hidden="true"
-      />
-      <SplitButton
-        :label="tt.open()"
-        :icon="`mdi ${openWorking ? 'mdi-refresh' : 'mdi-folder-outline'}`"
-        severity="secondary"
-        :model="openMenuItems"
-        @click="handleOpenClick"
-        v-tooltip="tipHotkey(tt.openTip(), 'open')"
-        :disabled="openWorking"
+    <div class="tb-side tb-left" :data-tauri-drag-region="isDesktopApp || undefined">
+      <div class="tb-open">
+        <button
+          type="button"
+          class="tb-open-main"
+          :disabled="openWorking"
+          @click="handleOpenClick"
+          v-tooltip="tipHotkey(tt.openTip(), 'open')"
+        >
+          <TitlebarIcon :name="openWorking ? 'refresh' : 'folder'" :class="{ spin: openWorking }" />
+          <span>{{ tt.open() }}</span>
+        </button>
+        <span class="tb-open-divider" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="tb-open-drop"
+          :aria-label="tt.openTip()"
+          aria-haspopup="true"
+          @click="toggleMenu('open', $event)"
+        >
+          <TitlebarIcon name="chevron" />
+        </button>
+      </div>
+
+      <div class="tb-tools" role="toolbar">
+        <button
+          v-for="tool in tools"
+          :key="tool.key"
+          type="button"
+          class="tb-tool"
+          :class="{ open: openedMenu === tool.key }"
+          :aria-label="tool.label"
+          aria-haspopup="true"
+          @click="toggleMenu(tool.key, $event)"
+        >
+          <TitlebarIcon :name="tool.icon" />
+          <span class="tb-tool-label">{{ tool.label }}</span>
+        </button>
+      </div>
+
+      <TieredMenu
+        v-for="menu in menus"
+        :key="menu.key"
+        :ref="(el) => (menuRefs[menu.key] = el as MenuInstance)"
+        :model="menu.items"
+        popup
+        @show="openedMenu = menu.key"
+        @hide="openedMenu === menu.key && (openedMenu = null)"
       >
         <template #item="{ item, props }">
           <TieredMenuItem :item="item" :binding="props" />
         </template>
-      </SplitButton>
+      </TieredMenu>
 
-      <Button
-        icon="mdi mdi-cog"
-        variant="text"
-        v-tooltip="tipHotkey(tt.preferences(), 'preferences')"
-        :severity="
-          runtimeStore.openedSidebars.includes(SidebarKey.Preference) ? undefined : 'secondary'
-        "
-        @click="runtimeStore.toogleSidebar(SidebarKey.Preference)"
-      />
-      <Button
-        icon="mdi mdi-undo"
-        variant="text"
-        severity="secondary"
-        @click="editHistory.undo()"
-        :disabled="!editHistory.undoable.value"
-        v-tooltip="tipHotkey(tt.undo(), 'undo')"
-      />
-      <Button
-        icon="mdi mdi-redo"
-        variant="text"
-        severity="secondary"
-        @click="editHistory.redo()"
-        :disabled="!editHistory.redoable.value"
-        v-tooltip="tipHotkey(tt.redo(), 'redo')"
-      />
+      <span class="tb-sep" aria-hidden="true"></span>
+
       <div class="filename-section" :data-tauri-drag-region="isDesktopApp || undefined">
         <input
           v-if="renaming"
@@ -61,37 +70,37 @@
         />
         <div v-else class="filename-text" @dblclick="startRename" v-tooltip="tt.renameTip()">
           <span class="name">{{ filename }}</span
-          ><span class="asterisk" v-if="isDirty">*</span>
+          ><span class="asterisk" v-if="isDirty"></span>
         </div>
       </div>
+
+      <div class="tb-issues">
+        <span
+          class="tb-issue warning"
+          v-tooltip="tt.issues.warnings(runtimeStore.lintCounts.warning)"
+        >
+          <TitlebarIcon name="warning" />{{ runtimeStore.lintCounts.warning }}
+        </span>
+        <span class="tb-issue-dot" aria-hidden="true"></span>
+        <span class="tb-issue error" v-tooltip="tt.issues.errors(runtimeStore.lintCounts.error)">
+          <TitlebarIcon name="error" />{{ runtimeStore.lintCounts.error }}
+        </span>
+        <span class="tb-issue-dot" aria-hidden="true"></span>
+        <span class="tb-issue info" v-tooltip="tt.issues.info(runtimeStore.lintCounts.info)">
+          <TitlebarIcon name="info" />{{ runtimeStore.lintCounts.info }}
+        </span>
+      </div>
     </div>
-    <div class="centerbar" :data-tauri-drag-region="isDesktopApp || undefined">
+
+    <div class="tb-center" :data-tauri-drag-region="isDesktopApp || undefined">
       <ViewSwitcher />
     </div>
-    <div class="rightbar" :data-tauri-drag-region="isDesktopApp || undefined">
-      <div class="save-state-section" :data-tauri-drag-region="isDesktopApp || undefined">
-        <span class="readonly" v-if="!compatibilityMap.fileSystem">{{
-          tt.saveStatus.compatMode()
-        }}</span>
-        <span class="readonly" v-else-if="readonlyComputed">{{
-          tt.saveStatus.permissionNotGranted()
-        }}</span>
-        <span class="saved-at" v-if="savedAtDateComputed">{{
-          tt.saveStatus.savedAt(savedAtDateComputed)
-        }}</span>
+
+    <div class="tb-side tb-right" :data-tauri-drag-region="isDesktopApp || undefined">
+      <div class="tb-timer" v-tooltip="tt.timerTip()">
+        <TitlebarIcon name="clock" />
+        <span>{{ elapsed }}</span>
       </div>
-      <SplitButton
-        :label="tt.save()"
-        :icon="`mdi ${saveWorking ? 'mdi-refresh' : 'mdi-content-save-outline'}`"
-        :model="saveMenuItems"
-        @click="handleSaveClick"
-        v-tooltip="tipHotkey(tt.saveTip(), 'save')"
-        :disabled="saveWorking"
-      >
-        <template #item="{ item, props }">
-          <TieredMenuItem :item="item" :binding="props" />
-        </template>
-      </SplitButton>
       <WindowControls v-if="isDesktopApp" />
     </div>
   </header>
@@ -99,12 +108,12 @@
 
 <script setup lang="ts">
 import { t } from '@i18n'
-import { nextTick, ref, useTemplateRef } from 'vue'
+import { useNow } from '@vueuse/core'
+import { computed, nextTick, reactive, ref, useTemplateRef } from 'vue'
 
 import { compatibilityMap } from '@core/compat'
 import { fileState as FS } from '@core/file'
-import { useGlobalKeyboard } from '@core/hotkey'
-import { useEffectiveDark } from '@core/theme'
+import { getHotkeyStr, useGlobalKeyboard } from '@core/hotkey'
 
 import { editHistory } from '@states/services/history'
 import { useRuntimeStore } from '@states/stores'
@@ -113,28 +122,25 @@ import { tipHotkey } from '@utils/generateTooltip'
 
 import { SidebarKey } from '@ui/sidebar'
 
+import TitlebarIcon, { type TitlebarIconName } from './TitlebarIcon.vue'
 import ViewSwitcher from './ViewSwitcher.vue'
 import WindowControls from './WindowControls.vue'
 import TieredMenuItem from '@ui/components/TieredMenuItem.vue'
-import { Button, SplitButton } from 'primevue'
+import { TieredMenu } from 'primevue'
+import type { MenuItem } from 'primevue/menuitem'
 
 import { useTitlebarFileLogics } from './fileLogics'
 
 const tt = t.titlebar
+const tr = t.ribbon
 
 // True inside the Tauri desktop app, which has no native title bar and needs its own window buttons
 const isDesktopApp = '__TAURI_INTERNALS__' in window
 
-const {
-  displayFilenameComputed: filename,
-  readonlyComputed,
-  savedAtComputed: savedAtDateComputed,
-} = FS
+const { displayFilenameComputed: filename, openedAtComputed: openedAt } = FS
 const { isDirty } = editHistory
 
 const runtimeStore = useRuntimeStore()
-// The light icon sits on the dark theme and the dark icon on the light theme
-const isDark = useEffectiveDark()
 
 // Double-click the file name to rename the project
 const renaming = ref(false)
@@ -171,6 +177,126 @@ const {
   saveWorking,
 })
 
+// ---- Menus: the Open arrow and the Edit, Tools and Help buttons each open one ----
+type MenuKey = 'open' | 'edit' | 'tools' | 'help'
+type MenuInstance = InstanceType<typeof TieredMenu> | null
+const menuRefs = reactive<Partial<Record<MenuKey, MenuInstance>>>({})
+const openedMenu = ref<MenuKey | null>(null)
+function toggleMenu(key: MenuKey, event: Event) {
+  menuRefs[key]?.toggle(event)
+}
+
+const toggleDialog = (key: keyof typeof runtimeStore.dialogShown) => () =>
+  (runtimeStore.dialogShown[key] = !runtimeStore.dialogShown[key])
+
+const editMenuItems = computed<MenuItem[]>(() => [
+  {
+    label: tt.undo(),
+    icon: 'mdi mdi-undo',
+    command: () => editHistory.undo(),
+    disabled: !editHistory.undoable.value,
+    tip: getHotkeyStr('undo'),
+  },
+  {
+    label: tt.redo(),
+    icon: 'mdi mdi-redo',
+    command: () => editHistory.redo(),
+    disabled: !editHistory.redoable.value,
+    tip: getHotkeyStr('redo'),
+  },
+  { separator: true },
+  {
+    label: tr.content.findReplace(),
+    icon: 'mdi mdi-find-replace',
+    command: toggleDialog('findReplace'),
+    tip: getHotkeyStr('find'),
+  },
+  {
+    label: tt.renameFile(),
+    icon: 'mdi mdi-rename-outline',
+    command: startRename,
+  },
+  { separator: true },
+  {
+    label: tt.save(),
+    icon: `mdi ${saveWorking.value ? 'mdi-refresh' : 'mdi-content-save-outline'}`,
+    command: handleSaveClick,
+    disabled: saveWorking.value,
+    tip: getHotkeyStr('save'),
+  },
+  ...saveMenuItems.value,
+])
+
+const toolsMenuItems = computed<MenuItem[]>(() => [
+  {
+    label: tt.preferences(),
+    icon: 'mdi mdi-cog-outline',
+    command: () => runtimeStore.toogleSidebar(SidebarKey.Preference),
+    tip: getHotkeyStr('preferences'),
+  },
+  { separator: true },
+  {
+    label: tr.content.batchSyllabify(),
+    icon: 'mdi mdi-format-letter-spacing',
+    command: () => runtimeStore.toogleSidebar(SidebarKey.SplitText),
+    tip: getHotkeyStr('batchSplitText'),
+  },
+  {
+    label: tr.content.metadata(),
+    icon: 'mdi mdi-tag-multiple-outline',
+    command: () => runtimeStore.toogleSidebar(SidebarKey.Metadata),
+    tip: getHotkeyStr('metadata'),
+  },
+  {
+    label: tr.timeShift.batchTimeShift(),
+    icon: 'mdi mdi-timeline-clock-outline',
+    command: toggleDialog('batchTimeShift'),
+    tip: getHotkeyStr('batchTimeShift'),
+  },
+])
+
+const helpMenuItems = computed<MenuItem[]>(() => [
+  {
+    label: tt.keyboardShortcuts(),
+    icon: 'mdi mdi-keyboard-outline',
+    command: toggleDialog('keyBinding'),
+  },
+  {
+    label: tt.compatibility(),
+    icon: 'mdi mdi-monitor',
+    command: toggleDialog('compatibility'),
+  },
+  { separator: true },
+  {
+    label: tt.about(),
+    icon: 'mdi mdi-information-outline',
+    command: toggleDialog('about'),
+  },
+])
+
+const menus = computed(() => [
+  { key: 'open' as const, items: openMenuItems.value },
+  { key: 'edit' as const, items: editMenuItems.value },
+  { key: 'tools' as const, items: toolsMenuItems.value },
+  { key: 'help' as const, items: helpMenuItems.value },
+])
+
+const tools: { key: MenuKey; label: string; icon: TitlebarIconName }[] = [
+  { key: 'edit', label: tt.editMenu(), icon: 'edit' },
+  { key: 'tools', label: tt.toolsMenu(), icon: 'tools' },
+  { key: 'help', label: tt.helpMenu(), icon: 'help' },
+]
+
+// ---- Timer: time spent on the current file, from when it was opened or created ----
+const now = useNow({ interval: 1000 })
+const elapsed = computed(() => {
+  const total = Math.max(0, Math.floor((now.value.getTime() - openedAt.value) / 1000))
+  const h = Math.floor(total / 3600)
+  const m = Math.floor((total % 3600) / 60)
+  const s = String(total % 60).padStart(2, '0')
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`
+})
+
 useGlobalKeyboard('preferences', () => runtimeStore.toogleSidebar(SidebarKey.Preference))
 useGlobalKeyboard('save', handleSaveClick)
 if (compatibilityMap.fileSystem) useGlobalKeyboard('saveAs', handleSaveAsClick)
@@ -181,82 +307,312 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
 </script>
 
 <style lang="scss">
+// Every color here comes from the theme (accent, surfaces, text, borders), so the bar follows
+// the accent color picked in Preferences and the light or dark mode.
 .titlebar {
+  --tb-h: 2.5rem;
+  --tb-accent: var(--p-primary-color);
+  --tb-pill: var(--p-content-background);
+  --tb-border: var(--p-content-border-color);
+  --tb-sep: color-mix(in srgb, var(--p-text-color) 14%, transparent);
+  // Opaque accent tints, so the tools icon's gap can be painted in exactly this color
+  --tb-accent-bg: color-mix(in srgb, var(--tb-accent) 14%, var(--tb-pill));
+  --tb-accent-border: color-mix(in srgb, var(--tb-accent) 45%, var(--tb-border));
+
+  // The switcher sits in the exact middle while both sides fit; when the left side needs
+  // more room it moves right instead of covering the file name or the counts
+  display: grid;
+  grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--p-content-border-color);
   white-space: pre;
-  display: flex;
-  margin: 0 0.5rem 0.5rem;
-  gap: 0.8rem;
-  .leftbar,
-  .rightbar {
-    flex: 1;
-    display: flex;
-    gap: 0.3rem;
+  color: var(--p-text-color);
+
+  // Only this bar's own buttons; the view switcher and window controls style theirs
+  .tb-open button,
+  .tb-tool {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    &:focus-visible {
+      outline: 2px solid var(--tb-accent);
+      outline-offset: 1px;
+    }
+    &:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
   }
-  .leftbar {
-    justify-content: flex-start;
-  }
-  .rightbar {
-    justify-content: flex-end;
-  }
-  .filename-section {
-    padding: 0 0.5rem;
-    opacity: 0.9;
-    width: 0;
-    flex-grow: 1;
+
+  .tb-side {
     display: flex;
     align-items: center;
-    white-space: pre;
-    overflow-x: hidden;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+  .tb-right {
+    justify-content: flex-end;
+  }
+  .tb-center {
+    display: flex;
+    justify-content: center;
+  }
+
+  // ---- Open, with its menu arrow behind a divider ----
+  .tb-open {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 2.85rem;
+    border: 1px solid var(--tb-accent-border);
+    border-radius: 11px;
+    background: var(--tb-accent-bg);
+    overflow: hidden;
+    .tb-open-main {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      height: 100%;
+      padding: 0 1.1rem 0 0.95rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      .tb-icon {
+        width: 1.35rem;
+        height: 1.35rem;
+        color: var(--tb-accent);
+      }
+    }
+    .tb-open-divider {
+      width: 1px;
+      height: 1.4rem;
+      background: var(--tb-accent-border);
+    }
+    .tb-open-drop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.35rem;
+      height: 100%;
+      color: var(--tb-accent);
+      .tb-icon {
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+    .tb-open-main:hover:not(:disabled),
+    .tb-open-drop:hover {
+      background: color-mix(in srgb, var(--tb-accent) 10%, transparent);
+    }
+  }
+
+  // ---- Edit, Tools and Help: icons whose label slides out on hover ----
+  .tb-tools {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: var(--tb-h);
+    padding: 0 0.25rem;
+    border: 1px solid var(--tb-border);
+    border-radius: 11px;
+    background: var(--tb-pill);
+  }
+  .tb-tool {
+    --tb-knock: var(--tb-pill);
     position: relative;
-    mask-image: linear-gradient(to left, transparent, black 1.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(var(--tb-h) - 0.4rem);
+    min-width: 2.6rem;
+    padding: 0 0.7rem;
+    border-radius: 8px;
+    color: var(--tb-accent);
+    transition: background-color 0.18s;
+    .tb-tool-label {
+      display: inline-block;
+      max-width: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateX(-0.5rem);
+      color: var(--p-text-color);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition:
+        max-width 0.22s ease,
+        opacity 0.18s ease,
+        transform 0.22s ease,
+        margin-left 0.22s ease;
+    }
+    & + .tb-tool::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      bottom: 0.55rem;
+      width: 1px;
+      background: var(--tb-sep);
+    }
+    &:hover,
+    &:focus-visible,
+    &.open {
+      --tb-knock: var(--tb-accent-bg);
+      background: var(--tb-accent-bg);
+      .tb-tool-label {
+        max-width: 6rem;
+        opacity: 1;
+        transform: none;
+        margin-left: 0.5rem;
+      }
+    }
+    // The divider next to a highlighted button would cut into its background
+    &:hover::before,
+    &.open::before,
+    &:hover + .tb-tool::before,
+    &.open + .tb-tool::before {
+      opacity: 0;
+    }
+  }
+
+  .tb-sep {
+    flex-shrink: 0;
+    width: 1px;
+    height: 1.75rem;
+    background: var(--tb-sep);
+  }
+
+  // ---- File name (double-click to rename) ----
+  .filename-section {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex: 0 1 auto;
     .filename-input {
       all: unset;
       box-sizing: border-box;
-      width: 100%;
+      width: 14rem;
+      max-width: 100%;
       padding: 0.2rem 0.5rem;
-      border: 1px solid var(--p-primary-color);
+      border: 1px solid var(--tb-accent);
       border-radius: 8px;
-      background: var(--p-content-background);
+      background: var(--tb-pill);
       color: var(--p-text-color);
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
     .filename-text {
+      display: flex;
+      align-items: center;
+      min-width: 0;
       cursor: text;
-      line-height: 1;
+      line-height: 1.2;
+      user-select: none;
       .name {
-        font-size: 1.1rem;
-        user-select: none;
+        max-width: 16rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 0.98rem;
+        font-weight: 600;
       }
+      // Unsaved changes
       .asterisk {
-        color: var(--p-primary-color);
-        font-weight: bold;
-        margin-left: 0.1rem;
-        user-select: none;
+        flex-shrink: 0;
+        width: 0.45rem;
+        height: 0.45rem;
+        margin-left: 0.45rem;
+        border-radius: 50%;
+        background: var(--tb-accent);
       }
     }
     @media (display-mode: standalone) {
       display: none;
     }
   }
-  .save-state-section {
+
+  // ---- Lint counts ----
+  .tb-issues {
     display: flex;
     align-items: center;
-    padding: 0 0.8rem;
-    line-height: 1;
-    color: var(--p-button-text-secondary-color);
-    opacity: 0.9;
-    span + span {
-      &::before {
-        content: '·';
-        margin: 0 0.3rem;
+    flex-shrink: 0;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    .tb-issue {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      .tb-icon {
+        width: 1.05rem;
+        height: 1.05rem;
       }
     }
+    .warning {
+      color: light-dark(var(--p-amber-600), var(--p-amber-400));
+    }
+    .error {
+      color: light-dark(var(--p-red-600), var(--p-red-400));
+    }
+    .info {
+      color: light-dark(var(--p-blue-600), var(--p-blue-400));
+    }
+    .tb-issue-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--p-text-muted-color);
+      opacity: 0.6;
+    }
+  }
+
+  // ---- Timer ----
+  .tb-timer {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: var(--tb-h);
+    padding: 0 0.9rem;
+    border: 1px solid var(--tb-border);
+    border-radius: 11px;
+    background: var(--tb-pill);
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    .tb-icon {
+      color: var(--tb-accent);
+    }
+  }
+
+  .spin {
+    animation: tb-spin 1s linear infinite;
+  }
+
+  // Narrow windows: the file name shortens to make room, then the switcher drops its labels
+  @media screen and (max-width: 1000px) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
   }
   @media screen and (max-width: 720px) {
+    gap: 0.6rem;
+    padding-inline: 0.6rem;
     .filename-section,
-    .save-state-section {
+    .tb-issues,
+    .tb-sep {
       display: none;
     }
+    .view-switcher .p-togglebutton-content > span {
+      display: none;
+    }
+    // Beats the switcher's own padding rule
+    .view-switcher.view-switcher.p-selectbutton {
+      --p-togglebutton-content-padding: 0 0.75rem;
+    }
+  }
+}
+@keyframes tb-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 </style>
