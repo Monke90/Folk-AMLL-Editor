@@ -30,10 +30,11 @@
           :key="tool.key"
           type="button"
           class="tb-tool"
-          :class="{ open: openedMenu === tool.key }"
+          :class="{ open: tool.menu ? openedMenu === tool.menu : tool.active?.() }"
           :aria-label="tool.label"
-          aria-haspopup="true"
-          @click="toggleMenu(tool.key, $event)"
+          :aria-haspopup="tool.menu ? 'true' : undefined"
+          :aria-pressed="tool.menu ? undefined : tool.active?.()"
+          @click="tool.menu ? toggleMenu(tool.menu, $event) : tool.onClick?.()"
         >
           <TitlebarIcon :name="tool.icon" />
           <span class="tb-tool-label">{{ tool.label }}</span>
@@ -229,13 +230,6 @@ const editMenuItems = computed<MenuItem[]>(() => [
 
 const toolsMenuItems = computed<MenuItem[]>(() => [
   {
-    label: tt.preferences(),
-    icon: 'mdi mdi-cog-outline',
-    command: () => runtimeStore.toogleSidebar(SidebarKey.Preference),
-    tip: getHotkeyStr('preferences'),
-  },
-  { separator: true },
-  {
     label: tr.content.batchSyllabify(),
     icon: 'mdi mdi-format-letter-spacing',
     command: () => runtimeStore.toogleSidebar(SidebarKey.SplitText),
@@ -281,10 +275,27 @@ const menus = computed(() => [
   { key: 'help' as const, items: helpMenuItems.value },
 ])
 
-const tools: { key: MenuKey; label: string; icon: TitlebarIconName }[] = [
-  { key: 'edit', label: tt.editMenu(), icon: 'edit' },
-  { key: 'tools', label: tt.toolsMenu(), icon: 'tools' },
-  { key: 'help', label: tt.helpMenu(), icon: 'help' },
+// Edit, Tools and Help open a menu; Settings opens the preferences panel directly and stays
+// highlighted while it is open
+interface ToolButton {
+  key: string
+  label: string
+  icon: TitlebarIconName
+  menu?: MenuKey
+  onClick?: () => void
+  active?: () => boolean
+}
+const tools: ToolButton[] = [
+  { key: 'edit', label: tt.editMenu(), icon: 'edit', menu: 'edit' },
+  { key: 'tools', label: tt.toolsMenu(), icon: 'tools', menu: 'tools' },
+  { key: 'help', label: tt.helpMenu(), icon: 'help', menu: 'help' },
+  {
+    key: 'settings',
+    label: tt.settings(),
+    icon: 'settings',
+    onClick: () => runtimeStore.toogleSidebar(SidebarKey.Preference),
+    active: () => runtimeStore.openedSidebars.includes(SidebarKey.Preference),
+  },
 ]
 
 // ---- Timer: time spent on the current file, from when it was opened or created ----

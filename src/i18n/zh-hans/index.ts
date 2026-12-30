@@ -121,6 +121,7 @@ const zhHans = {
     editMenu: '编辑',
     toolsMenu: '工具',
     helpMenu: '帮助',
+    settings: '设置',
     renameFile: '重命名文件',
     keyboardShortcuts: '快捷键',
     compatibility: '兼容性报告',

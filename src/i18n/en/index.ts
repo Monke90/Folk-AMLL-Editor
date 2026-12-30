@@ -124,6 +124,7 @@ const en = {
     editMenu: 'Edit',
     toolsMenu: 'Tools',
     helpMenu: 'Help',
+    settings: 'Settings',
     renameFile: 'Rename file',
     keyboardShortcuts: 'Keyboard shortcuts',
     compatibility: 'Compatibility report',

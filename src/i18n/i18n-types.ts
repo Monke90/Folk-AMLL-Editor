@@ -322,6 +322,10 @@ type RootTranslation = {
 		 */
 		helpMenu: string
 		/**
+		 * 设​置
+		 */
+		settings: string
+		/**
 		 * 重​命​名​文​件
 		 */
 		renameFile: string
@@ -3172,6 +3176,10 @@ export type TranslationFunctions = {
 		 * 帮助
 		 */
 		helpMenu: () => LocalizedString
+		/**
+		 * 设置
+		 */
+		settings: () => LocalizedString
 		/**
 		 * 重命名文件
 		 */
