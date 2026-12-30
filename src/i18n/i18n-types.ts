@@ -4003,6 +4003,28 @@ type RootTranslation = {
 		 * @param {unknown} 0
 		 */
 		added: RequiredParams<'0'>
+		/**
+		 * 最​低​匹​配
+		 */
+		minMatch: string
+		/**
+		 * 标​题​完​全​一​致
+		 */
+		exactTitle: string
+		/**
+		 * 包​含​原​始​ ​I​D
+		 */
+		includeOriginal: string
+		/**
+		 * 在​复​制​或​添​加​的​ ​I​D​ ​前​加​上​你​搜​索​的​原​始​ ​I​D
+		 */
+		includeOriginalTip: string
+		/**
+		 * 已​选​ ​{​0​}​ ​/​ ​{​1​}
+		 * @param {unknown} 0
+		 * @param {unknown} 1
+		 */
+		selectedOf: RequiredParams<'0' | '1'>
 	}
 }
 
@@ -7951,6 +7973,26 @@ export type TranslationFunctions = {
 		 * 已向元数据添加 {0} 个 Spotify ID
 		 */
 		added: (arg0: unknown) => LocalizedString
+		/**
+		 * 最低匹配
+		 */
+		minMatch: () => LocalizedString
+		/**
+		 * 标题完全一致
+		 */
+		exactTitle: () => LocalizedString
+		/**
+		 * 包含原始 ID
+		 */
+		includeOriginal: () => LocalizedString
+		/**
+		 * 在复制或添加的 ID 前加上你搜索的原始 ID
+		 */
+		includeOriginalTip: () => LocalizedString
+		/**
+		 * 已选 {0} / {1}
+		 */
+		selectedOf: (arg0: unknown, arg1: unknown) => LocalizedString
 	}
 }
 

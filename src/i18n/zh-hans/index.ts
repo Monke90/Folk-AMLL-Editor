@@ -1287,6 +1287,11 @@ const zhHans = {
     copied: 'ID 已复制，可直接用于 Spicy Lyrics 机器人',
     addToMetadata: '添加 {0} 个到元数据',
     added: '已向元数据添加 {0} 个 Spotify ID',
+    minMatch: '最低匹配',
+    exactTitle: '标题完全一致',
+    includeOriginal: '包含原始 ID',
+    includeOriginalTip: '在复制或添加的 ID 前加上你搜索的原始 ID',
+    selectedOf: '已选 {0} / {1}',
   },
 } satisfies BaseTranslation
 

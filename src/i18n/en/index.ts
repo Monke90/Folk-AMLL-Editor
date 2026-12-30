@@ -1327,6 +1327,11 @@ const en = {
     copied: 'IDs copied, ready for the Spicy Lyrics bot',
     addToMetadata: 'Add {0} to metadata',
     added: '{0} Spotify ID{{s}} added to the metadata',
+    minMatch: 'Min match',
+    exactTitle: 'Exact title',
+    includeOriginal: 'Include original ID',
+    includeOriginalTip: 'Put the ID you searched for first in copied or added IDs',
+    selectedOf: '{0} of {1} selected',
   },
 } as const satisfies Translations
 

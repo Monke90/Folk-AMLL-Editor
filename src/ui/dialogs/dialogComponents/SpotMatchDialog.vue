@@ -17,16 +17,32 @@
       />
     </form>
     <div class="spotmatch-options">
-      <span>{{ tt.depth() }}</span>
-      <SelectButton
-        v-model="preset"
-        :options="presets"
-        option-label="label"
-        option-value="value"
-        :allow-empty="false"
-        :disabled="running"
-        size="small"
-      />
+      <label class="spotmatch-option">
+        <span>{{ tt.depth() }}</span>
+        <Select
+          v-model="preset"
+          :options="presets"
+          option-label="label"
+          option-value="value"
+          :disabled="running"
+          size="small"
+        />
+      </label>
+      <label class="spotmatch-option">
+        <span>{{ tt.minMatch() }}</span>
+        <Select
+          v-model="minScore"
+          :options="minScoreOptions"
+          option-label="label"
+          option-value="value"
+          :disabled="running"
+          size="small"
+        />
+      </label>
+      <label class="spotmatch-option">
+        <ToggleSwitch v-model="exactTitle" :disabled="running" />
+        <span>{{ tt.exactTitle() }}</span>
+      </label>
     </div>
 
     <div v-if="running" class="spotmatch-progress">
@@ -50,14 +66,19 @@
         <div class="spotmatch-sub">
           {{ source.artists.join(', ') }}
           <template v-if="source.album"> · {{ source.album }}</template>
-          · {{ formatDuration(source.durationMs) }}
+          · {{ formatMs(source.durationMs) }}
         </div>
       </div>
     </div>
 
     <template v-if="source && !running">
       <div class="spotmatch-results-head">
-        <span>{{ tt.found(matches.length) }}</span>
+        <span>
+          {{ tt.found(matches.length) }}
+          <span v-if="matches.length" class="spotmatch-selected">
+            · {{ tt.selectedOf(selected.size, matches.length) }}
+          </span>
+        </span>
         <button v-if="matches.length" class="spotmatch-link" @click="toggleAll">
           {{ selected.size === matches.length ? tt.selectNone() : tt.selectAll() }}
         </button>
@@ -86,7 +107,7 @@
             <div class="spotmatch-sub">{{ m.artists }} · {{ m.album }}</div>
           </div>
           <div class="spotmatch-num">
-            <div>{{ formatDuration(m.durationMs) }}</div>
+            <div>{{ formatMs(m.durationMs) }}</div>
             <div class="spotmatch-delta">{{ formatDelta(m.durationDeltaMs) }}</div>
           </div>
           <span class="spotmatch-score" :class="scoreClass(m.score)">{{
@@ -108,17 +129,25 @@
     </template>
 
     <template #footer>
+      <label
+        v-if="source"
+        class="spotmatch-option spotmatch-include"
+        v-tooltip.top="tt.includeOriginalTip()"
+      >
+        <ToggleSwitch v-model="includeOriginal" />
+        <span>{{ tt.includeOriginal() }}</span>
+      </label>
       <Button
         :label="tt.copyIds()"
         icon="pi pi-copy"
         severity="secondary"
-        :disabled="!source || !selected.size"
+        :disabled="!idsToUse.length"
         @click="copyIds"
       />
       <Button
-        :label="tt.addToMetadata(selected.size)"
+        :label="tt.addToMetadata(idsToUse.length)"
         icon="pi pi-plus"
-        :disabled="!source || !selected.size"
+        :disabled="!idsToUse.length"
         @click="addToMetadata"
       />
     </template>
@@ -127,6 +156,7 @@
 
 <script setup lang="ts">
 import { t } from '@i18n'
+import { useLocalStorage } from '@vueuse/core'
 import { computed, reactive, ref, watch } from 'vue'
 
 import {
@@ -135,7 +165,6 @@ import {
   type SpotMatchSourceTrack,
   extractSpotifyTrackId,
   findSpotMatches,
-  formatDuration,
   formatSpicyLyricsIds,
 } from '@core/spotmatch/engine'
 
@@ -148,7 +177,8 @@ import {
   InputText,
   Message,
   ProgressBar,
-  SelectButton,
+  Select,
+  ToggleSwitch,
   useToast,
 } from 'primevue'
 
@@ -172,7 +202,11 @@ const presets: { value: SpotMatchPreset; label: string }[] = [
   { value: 'Deep', label: tt.presets.deep() },
   { value: 'Exhaustive', label: tt.presets.exhaustive() },
 ]
-const preset = ref<SpotMatchPreset>('Balanced')
+const preset = useLocalStorage<SpotMatchPreset>('folk-spotmatch-preset', 'Balanced')
+const minScoreOptions = [50, 60, 70, 75, 80, 90].map((v) => ({ value: v, label: `${v}%` }))
+const minScore = useLocalStorage('folk-spotmatch-min-score', 60)
+const exactTitle = useLocalStorage('folk-spotmatch-exact-title', false)
+const includeOriginal = useLocalStorage('folk-spotmatch-include-original', false)
 
 const running = ref(false)
 const progress = ref(0)
@@ -224,14 +258,19 @@ function toggleAll() {
   if (selected.size === matches.value.length) selected.clear()
   else matches.value.forEach((m) => selected.add(m.trackId))
 }
-const chosen = () => matches.value.filter((m) => selected.has(m.trackId))
+/** The IDs to copy or add: the ticked matches, after the searched one if that is wanted */
+const idsToUse = computed(() => {
+  const picked = matches.value.filter((m) => selected.has(m.trackId))
+  const ids = formatSpicyLyricsIds(picked, includeOriginal.value ? source.value?.id : null)
+  return ids ? ids.split(',') : []
+})
 
 async function copyIds() {
-  await navigator.clipboard.writeText(formatSpicyLyricsIds(chosen(), source.value?.id))
+  await navigator.clipboard.writeText(idsToUse.value.join(','))
   toast.add({ severity: 'success', summary: tt.copied(), life: 2500 })
 }
 function addToMetadata() {
-  const ids = formatSpicyLyricsIds(chosen(), source.value?.id).split(',')
+  const ids = idsToUse.value
   const current = coreStore.metadata.spotifyId ?? []
   const merged = [...new Set([...current, ...ids])]
   coreStore.metadata.spotifyId = merged
@@ -242,10 +281,18 @@ function addToMetadata() {
   })
 }
 
+/** m:ss.mmm */
+function formatMs(ms: number | undefined) {
+  const total = Math.max(0, Math.round(ms ?? 0))
+  const m = Math.floor(total / 60000)
+  const s = Math.floor((total % 60000) / 1000)
+  return `${m}:${String(s).padStart(2, '0')}.${String(total % 1000).padStart(3, '0')}`
+}
+/** How much longer or shorter than your track, in seconds with milliseconds */
 function formatDelta(ms: number) {
-  const s = Math.round(ms / 100) / 10
-  if (!s) return '±0s'
-  return `${s > 0 ? '+' : ''}${s}s`
+  const r = Math.round(ms)
+  if (!r) return '±0.000s'
+  return `${r > 0 ? '+' : '−'}${(Math.abs(r) / 1000).toFixed(3)}s`
 }
 // The site only loads pictures from other sites that allow it; hide any that fail
 const hideImage = (e: Event) => ((e.target as HTMLElement).style.visibility = 'hidden')
@@ -268,10 +315,24 @@ const scoreClass = (score: number) => (score >= 85 ? 'high' : score >= 70 ? 'mid
 }
 .spotmatch-options {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
-  margin-top: 0.6rem;
+  gap: 0.6rem 1.2rem;
+  margin-top: 0.7rem;
+}
+.spotmatch-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.9rem;
+  color: var(--p-text-muted-color);
+  cursor: pointer;
+}
+.spotmatch-include {
+  margin-right: auto;
+}
+.spotmatch-selected {
+  font-weight: 400;
   color: var(--p-text-muted-color);
 }
 .spotmatch-progress {
