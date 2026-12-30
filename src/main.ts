@@ -3,6 +3,8 @@ import FloatingVue from 'floating-vue'
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
 
+import { initNativeCore } from '@core/convert/nativeInit'
+
 import { makePrimeColorSet } from '@utils/makePrimeColorSet'
 
 import { definePreset } from '@primeuix/themes'
@@ -61,4 +63,6 @@ app.use(FloatingVue, {
   },
 })
 
-app.mount('#app')
+// Mount once the Rust core has loaded (or failed to), so files opened right
+// away already go through it.
+initNativeCore().finally(() => app.mount('#app'))

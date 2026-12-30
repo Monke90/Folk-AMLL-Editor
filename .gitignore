@@ -35,3 +35,6 @@ __pycache__
 # Tauri desktop build
 src-tauri/target
 src-tauri/gen
+
+# Rust core build output
+/target

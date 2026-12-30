@@ -1,0 +1,18 @@
+[package]
+name = "folk-core-wasm"
+description = "WebAssembly bindings for folk-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+folk-core = { path = "../folk-core" }
+wasm-bindgen = "0.2"
+
+[package.metadata.wasm-pack.profile.release]
+# wasm-opt runs from scripts/build-wasm.mjs (binaryen from npm)
+wasm-opt = false

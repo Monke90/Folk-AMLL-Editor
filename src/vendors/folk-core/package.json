@@ -1,0 +1,20 @@
+{
+  "name": "folk-core-wasm",
+  "type": "module",
+  "collaborators": [
+    "InternalMonke"
+  ],
+  "description": "WebAssembly bindings for folk-core",
+  "version": "1.0.0",
+  "license": "AGPL-3.0-only",
+  "files": [
+    "folk_core_bg.wasm",
+    "folk_core.js",
+    "folk_core.d.ts"
+  ],
+  "main": "folk_core.js",
+  "types": "folk_core.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

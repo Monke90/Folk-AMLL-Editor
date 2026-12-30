@@ -20,7 +20,10 @@
     "format": "prettier --write src/",
     "knip": "knip",
     "dict-rebuild": "python pipelines/prosoticDictGen/scripts/corrected2csv.py && tsx pipelines/prosoticDictGen/scripts/csv2dictJson.ts",
-    "i18n": "typesafe-i18n"
+    "i18n": "typesafe-i18n",
+    "wasm": "node pipelines/folkCore/build.mjs",
+    "test:rust": "cargo test --workspace",
+    "test:parity": "node pipelines/folkCore/parity.mjs"
   },
   "dependencies": {
     "@applemusic-like-lyrics/core": "^0.2.0",
