@@ -340,8 +340,10 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
   grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
   align-items: center;
   gap: 1rem;
-  margin: 0;
-  padding: 0.5rem 1rem;
+  // #app pads its top edge too; cancel that here so the space above the controls matches the
+  // space below them
+  margin: -0.5rem 0 0;
+  padding: 0.3rem 1rem;
   border-bottom: 1px solid var(--p-content-border-color);
   white-space: pre;
   color: var(--p-text-color);
