@@ -912,18 +912,6 @@ type RootTranslation = {
 			 */
 			notRecommended: string
 			/**
-			 * 展​开
-			 */
-			expandDesc: string
-			/**
-			 * 收​起
-			 */
-			collapseDesc: string
-			/**
-			 * 自​定​义​规​则
-			 */
-			customRules: string
-			/**
 			 * 区​分​大​小​写
 			 */
 			caseSensitive: string
@@ -936,21 +924,125 @@ type RootTranslation = {
 			 */
 			addRule: string
 			/**
-			 * 现​有​音​节​属​性​将​丢​失​，​时​长​按​实​义​字​符​线​性​插​值
+			 * 单​词​的​时​间​会​按​字​母​数​分​配​给​新​的​音​节​。
 			 */
 			sylDataLossWarn: string
 			/**
-			 * 应​用​到​选​定​行
+			 * 与​歌​词​一​致
 			 */
-			applyToSelectedLines: string
+			detected: string
 			/**
-			 * 应​用​到​选​定​行​及​之​后
+			 * 使​用​ ​{​0​}​（​检​测​到​）
+			 * @param {unknown} 0
 			 */
-			applyToLinesAndAfter: string
+			useDetected: RequiredParams<'0'>
 			/**
-			 * 应​用​到​所​有​行
+			 * 根​据​歌​词​的​语​言​选​择
 			 */
-			applyToAll: string
+			detectedTip: string
+			/**
+			 * 试​一​试​：​输​入​单​词​或​一​行​.​.​.
+			 */
+			tryPlaceholder: string
+			/**
+			 * 我​的​规​则
+			 */
+			myRules: string
+			/**
+			 * 来​自​这​首​歌
+			 */
+			fromSong: string
+			/**
+			 * 还​没​有​规​则​。​规​则​会​固​定​某​个​单​词​在​所​有​地​方​的​拆​分​方​式​。​把​音​节​拖​到​这​里​，​或​添​加​一​条​。
+			 */
+			rulesEmpty: string
+			/**
+			 * 保​持​完​整
+			 */
+			keptWhole: string
+			/**
+			 * 移​除​规​则
+			 */
+			removeRule: string
+			/**
+			 * 全​部​清​除
+			 */
+			clearRules: string
+			/**
+			 * 在​字​母​之​间​点​击​来​设​置​切​分​位​置​。​没​有​切​分​的​规​则​会​让​单​词​保​持​完​整​。​规​则​会​被​保​存​。
+			 */
+			rulesHint: string
+			/**
+			 * 这​首​歌​里​还​没​有​被​拆​分​成​音​节​的​单​词​。
+			 */
+			learnedEmpty: string
+			/**
+			 * 另​有​ ​{​0​}​ ​处​未​拆​分
+			 * @param {unknown} 0
+			 */
+			unsplitCount: RequiredParams<'0'>
+			/**
+			 * 全​部​已​拆​分
+			 */
+			allSplit: string
+			/**
+			 * 在​仍​未​拆​分​的​地​方​用​同​样​方​式​拆​分
+			 */
+			applyLearnedTip: string
+			/**
+			 * 保​存​为​规​则
+			 */
+			addToRules: string
+			/**
+			 * 已​是​规​则
+			 */
+			inRules: string
+			/**
+			 * 拆​分​ ​{​0​}​ ​个​未​拆​分​的​单​词
+			 * @param {unknown} 0
+			 */
+			applyAllLearned: RequiredParams<'0'>
+			/**
+			 * 全​部​保​存​为​规​则
+			 */
+			saveAllLearned: string
+			/**
+			 * 你​在​这​首​歌​里​已​经​拆​分​过​的​单​词​。​可​以​在​仍​未​拆​分​的​地​方​用​同​样​方​式​拆​分​，​或​保​存​为​规​则​用​于​其​他​歌​曲​。
+			 */
+			learnedHint: string
+			/**
+			 * 选​中​的​行
+			 */
+			scopeSelected: string
+			/**
+			 * 从​选​中​处​起
+			 */
+			scopeAfter: string
+			/**
+			 * 所​有​行
+			 */
+			scopeAll: string
+			/**
+			 * 范​围
+			 */
+			scopeRange: string
+			/**
+			 * 行
+			 */
+			fromLine: string
+			/**
+			 * 至
+			 */
+			toLine: string
+			/**
+			 * 拆​分​ ​{​0​}​ ​行
+			 * @param {unknown} 0
+			 */
+			splitLines: RequiredParams<'0'>
+			/**
+			 * 没​有​要​拆​分​的​行
+			 */
+			nothingToSplit: string
 		}
 		metadata: {
 			/**
@@ -5145,18 +5237,6 @@ export type TranslationFunctions = {
 			 */
 			notRecommended: () => LocalizedString
 			/**
-			 * 展开
-			 */
-			expandDesc: () => LocalizedString
-			/**
-			 * 收起
-			 */
-			collapseDesc: () => LocalizedString
-			/**
-			 * 自定义规则
-			 */
-			customRules: () => LocalizedString
-			/**
 			 * 区分大小写
 			 */
 			caseSensitive: () => LocalizedString
@@ -5169,21 +5249,121 @@ export type TranslationFunctions = {
 			 */
 			addRule: () => LocalizedString
 			/**
-			 * 现有音节属性将丢失，时长按实义字符线性插值
+			 * 单词的时间会按字母数分配给新的音节。
 			 */
 			sylDataLossWarn: () => LocalizedString
 			/**
-			 * 应用到选定行
+			 * 与歌词一致
 			 */
-			applyToSelectedLines: () => LocalizedString
+			detected: () => LocalizedString
 			/**
-			 * 应用到选定行及之后
+			 * 使用 {0}（检测到）
 			 */
-			applyToLinesAndAfter: () => LocalizedString
+			useDetected: (arg0: unknown) => LocalizedString
 			/**
-			 * 应用到所有行
+			 * 根据歌词的语言选择
 			 */
-			applyToAll: () => LocalizedString
+			detectedTip: () => LocalizedString
+			/**
+			 * 试一试：输入单词或一行...
+			 */
+			tryPlaceholder: () => LocalizedString
+			/**
+			 * 我的规则
+			 */
+			myRules: () => LocalizedString
+			/**
+			 * 来自这首歌
+			 */
+			fromSong: () => LocalizedString
+			/**
+			 * 还没有规则。规则会固定某个单词在所有地方的拆分方式。把音节拖到这里，或添加一条。
+			 */
+			rulesEmpty: () => LocalizedString
+			/**
+			 * 保持完整
+			 */
+			keptWhole: () => LocalizedString
+			/**
+			 * 移除规则
+			 */
+			removeRule: () => LocalizedString
+			/**
+			 * 全部清除
+			 */
+			clearRules: () => LocalizedString
+			/**
+			 * 在字母之间点击来设置切分位置。没有切分的规则会让单词保持完整。规则会被保存。
+			 */
+			rulesHint: () => LocalizedString
+			/**
+			 * 这首歌里还没有被拆分成音节的单词。
+			 */
+			learnedEmpty: () => LocalizedString
+			/**
+			 * 另有 {0} 处未拆分
+			 */
+			unsplitCount: (arg0: unknown) => LocalizedString
+			/**
+			 * 全部已拆分
+			 */
+			allSplit: () => LocalizedString
+			/**
+			 * 在仍未拆分的地方用同样方式拆分
+			 */
+			applyLearnedTip: () => LocalizedString
+			/**
+			 * 保存为规则
+			 */
+			addToRules: () => LocalizedString
+			/**
+			 * 已是规则
+			 */
+			inRules: () => LocalizedString
+			/**
+			 * 拆分 {0} 个未拆分的单词
+			 */
+			applyAllLearned: (arg0: unknown) => LocalizedString
+			/**
+			 * 全部保存为规则
+			 */
+			saveAllLearned: () => LocalizedString
+			/**
+			 * 你在这首歌里已经拆分过的单词。可以在仍未拆分的地方用同样方式拆分，或保存为规则用于其他歌曲。
+			 */
+			learnedHint: () => LocalizedString
+			/**
+			 * 选中的行
+			 */
+			scopeSelected: () => LocalizedString
+			/**
+			 * 从选中处起
+			 */
+			scopeAfter: () => LocalizedString
+			/**
+			 * 所有行
+			 */
+			scopeAll: () => LocalizedString
+			/**
+			 * 范围
+			 */
+			scopeRange: () => LocalizedString
+			/**
+			 * 行
+			 */
+			fromLine: () => LocalizedString
+			/**
+			 * 至
+			 */
+			toLine: () => LocalizedString
+			/**
+			 * 拆分 {0} 行
+			 */
+			splitLines: (arg0: unknown) => LocalizedString
+			/**
+			 * 没有要拆分的行
+			 */
+			nothingToSplit: () => LocalizedString
 		}
 		metadata: {
 			/**

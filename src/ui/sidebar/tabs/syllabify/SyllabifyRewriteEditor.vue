@@ -21,7 +21,8 @@ const props = defineProps<{
   original: string
 }>()
 const splitedText = computed(() => [...props.original])
-const breakpoints = reactive(new Set<number>())
+// Starts from the saved cut positions, so rules kept between visits show their splits
+const breakpoints = reactive(new Set<number>(model.value))
 function toggleBreakpoint(index: number) {
   if (breakpoints.has(index)) breakpoints.delete(index)
   else breakpoints.add(index)
@@ -29,17 +30,12 @@ function toggleBreakpoint(index: number) {
 
 watch(
   () => props.original,
-  () => breakpoints.clear(),
+  (_, old) => old !== undefined && breakpoints.clear(),
 )
 
-watch(
-  breakpoints,
-  () => {
-    const indices = [...breakpoints].sort((a, b) => a - b)
-    model.value = indices
-  },
-  { immediate: true },
-)
+watch(breakpoints, () => {
+  model.value = [...breakpoints].sort((a, b) => a - b)
+})
 </script>
 
 <style lang="scss">
