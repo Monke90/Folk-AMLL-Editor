@@ -309,6 +309,59 @@ type RootTranslation = {
 		 * 重​做
 		 */
 		redo: string
+		/**
+		 * 编​辑
+		 */
+		editMenu: string
+		/**
+		 * 工​具
+		 */
+		toolsMenu: string
+		/**
+		 * 帮​助
+		 */
+		helpMenu: string
+		/**
+		 * 设​置
+		 */
+		settings: string
+		/**
+		 * 重​命​名​文​件
+		 */
+		renameFile: string
+		/**
+		 * 快​捷​键
+		 */
+		keyboardShortcuts: string
+		/**
+		 * 兼​容​性​报​告
+		 */
+		compatibility: string
+		/**
+		 * 关​于
+		 */
+		about: string
+		issues: {
+			/**
+			 * 警​告​：​{​0​}
+			 * @param {number} 0
+			 */
+			warnings: RequiredParams<'0'>
+			/**
+			 * 错​误​：​{​0​}
+			 * @param {number} 0
+			 */
+			errors: RequiredParams<'0'>
+			/**
+			 * 提​示​：​{​0​}
+			 * @param {number} 0
+			 */
+			info: RequiredParams<'0'>
+		}
+		/**
+		 * 在​此​文​件​上​花​费​的​时​间
+		 */
+		timerTip: string
 		view: {
 			/**
 			 * 内​容
@@ -3111,6 +3164,56 @@ export type TranslationFunctions = {
 		 * 重做
 		 */
 		redo: () => LocalizedString
+		/**
+		 * 编辑
+		 */
+		editMenu: () => LocalizedString
+		/**
+		 * 工具
+		 */
+		toolsMenu: () => LocalizedString
+		/**
+		 * 帮助
+		 */
+		helpMenu: () => LocalizedString
+		/**
+		 * 设置
+		 */
+		settings: () => LocalizedString
+		/**
+		 * 重命名文件
+		 */
+		renameFile: () => LocalizedString
+		/**
+		 * 快捷键
+		 */
+		keyboardShortcuts: () => LocalizedString
+		/**
+		 * 兼容性报告
+		 */
+		compatibility: () => LocalizedString
+		/**
+		 * 关于
+		 */
+		about: () => LocalizedString
+		issues: {
+			/**
+			 * 警告：{0}
+			 */
+			warnings: (arg0: number) => LocalizedString
+			/**
+			 * 错误：{0}
+			 */
+			errors: (arg0: number) => LocalizedString
+			/**
+			 * 提示：{0}
+			 */
+			info: (arg0: number) => LocalizedString
+		}
+		/**
+		 * 在此文件上花费的时间
+		 */
+		timerTip: () => LocalizedString
 		view: {
 			/**
 			 * 内容
