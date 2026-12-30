@@ -300,7 +300,7 @@ const zhHans = {
       },
     },
     preference: {
-      header: '偏好设置',
+      header: '设置',
       refreshToTakeEffect: '重载页面以生效',
       resetConfirm: {
         header: '重置全部选项',
@@ -379,8 +379,6 @@ const zhHans = {
         githubRepo: 'GitHub 仓库',
         githubRepoDesc: '访问源代码仓库页面',
         githubRepoAction: '前往',
-        sidebarWidth: '侧边栏宽度',
-        sidebarWidthDesc: '侧边栏的默认宽度 (像素)',
         spectrogramHeight: '频谱图高度',
         spectrogramHeightDesc: '频谱图的高度 (像素)',
         spectrogramColor: '配色方案',

@@ -1220,14 +1220,6 @@ type RootTranslation = {
 				 */
 				githubRepoAction: string
 				/**
-				 * 侧​边​栏​宽​度
-				 */
-				sidebarWidth: string
-				/**
-				 * 侧​边​栏​的​默​认​宽​度​ ​(​像​素​)
-				 */
-				sidebarWidthDesc: string
-				/**
 				 * 频​谱​图​高​度
 				 */
 				spectrogramHeight: string
@@ -4069,14 +4061,6 @@ export type TranslationFunctions = {
 				 * 前往
 				 */
 				githubRepoAction: () => LocalizedString
-				/**
-				 * 侧边栏宽度
-				 */
-				sidebarWidth: () => LocalizedString
-				/**
-				 * 侧边栏的默认宽度 (像素)
-				 */
-				sidebarWidthDesc: () => LocalizedString
 				/**
 				 * 频谱图高度
 				 */

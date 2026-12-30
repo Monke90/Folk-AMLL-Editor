@@ -242,7 +242,7 @@ const zoomPercent = computed({
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 0.6rem 1rem;
+    padding: 0.3rem 0.8rem;
   }
   .player-icon-btn.player-icon-btn {
     flex-shrink: 0;

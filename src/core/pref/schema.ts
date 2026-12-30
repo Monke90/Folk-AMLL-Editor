@@ -50,7 +50,6 @@ export interface PreferenceSchema {
   spellCheckEnabled: boolean
   // Misc
   notifyCompatIssuesOnStartup: boolean
-  sidebarWidth: number
   spectrogramHeight: number
   scrollWithPlayback: boolean
 }
@@ -92,7 +91,6 @@ export const getDefaultPref = (): PreferenceSchema => ({
   themeAccent: 'amber',
   spellCheckEnabled: false,
   notifyCompatIssuesOnStartup: true,
-  sidebarWidth: 360,
   spectrogramHeight: 240,
   scrollWithPlayback: false,
 })

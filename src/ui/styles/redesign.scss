@@ -146,8 +146,10 @@
 }
 
 // ---- Player ----
+// The app frame already pads the bottom edge, so the player only adds space above itself:
+// the gaps above and below match
 .player.player {
-  margin: 0.5rem 1rem 1rem;
+  margin: 0.5rem 1rem 0;
   border-radius: 12px;
   border: 1px solid var(--p-content-border-color);
   background: var(--p-content-background);

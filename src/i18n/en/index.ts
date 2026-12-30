@@ -118,7 +118,7 @@ const en = {
       copyTTML: 'Copy TTML',
       exportToOtherFormats: 'Export',
     },
-    preferences: 'Preferences',
+    preferences: 'Settings',
     undo: 'Undo',
     redo: 'Redo',
     editMenu: 'Edit',
@@ -307,7 +307,7 @@ const en = {
       },
     },
     preference: {
-      header: 'Preferences',
+      header: 'Settings',
       refreshToTakeEffect: 'Refresh the page to take effect',
       resetConfirm: {
         header: 'Reset All Settings',
@@ -380,7 +380,7 @@ const en = {
         language: 'Language',
         languageDesc: 'Select the display language',
         resetAll: 'Reset all settings',
-        resetAllDesc: 'Restore all preferences to default values',
+        resetAllDesc: 'Restore all settings to default values',
         resetAllAction: 'Reset',
         aboutApp: 'About {0}',
         aboutAppDesc: 'Show software version information',
@@ -388,8 +388,6 @@ const en = {
         githubRepo: 'GitHub repository',
         githubRepoDesc: 'Visit the source code repository',
         githubRepoAction: 'Visit',
-        sidebarWidth: 'Sidebar width',
-        sidebarWidthDesc: 'Default width of the sidebar (pixels)',
         spectrogramHeight: 'Spectrogram height',
         spectrogramHeightDesc: 'Height of the spectrogram (pixels)',
         spectrogramColor: 'Color scheme',
@@ -671,11 +669,11 @@ const en = {
       exportToClipboard: 'Export to Clipboard',
       importFromClipboard: 'Import from Clipboard',
 
-      switchToContent: 'Switch to Lyrics View',
-      switchToTiming: 'Switch to Timing View',
+      switchToContent: 'Switch to Edit View',
+      switchToTiming: 'Switch to Time View',
       switchToPreview: 'Switch to Preview',
 
-      preferences: 'Preferences',
+      preferences: 'Settings',
       batchSplitText: 'Batch Syllabify',
       metadata: 'Metadata',
 
