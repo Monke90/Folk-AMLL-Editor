@@ -74,7 +74,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, ref, shallowRef, watch } from 'vue'
+import { computed, onDeactivated, onUnmounted, ref, shallowRef, watch } from 'vue'
 
 import { audioEngine } from '@core/audio'
 import { useSpectrogramContext } from '@core/spectrogram/SpectrogramContext'
@@ -301,7 +301,10 @@ function beginDrag(operation: DragOperation) {
   // Line start/end handles snap to the playhead and to the edges of other lines
   if (operation.type === 'divider') {
     const line = processedLines.value.find((l) => l.id === operation.lineId)
-    if (line && (operation.segmentIndex === -1 || operation.segmentIndex === line.segments.length - 1)) {
+    if (
+      line &&
+      (operation.segmentIndex === -1 || operation.segmentIndex === line.segments.length - 1)
+    ) {
       snapTargetsMs = [
         audioEngine.getProgress(),
         ...processedLines.value
@@ -510,10 +513,15 @@ watch(
   },
 )
 
-onUnmounted(() => {
+// The spectrogram is kept alive while hidden, so hiding it deactivates rather than unmounts.
+// Closing it mid-word would otherwise leave the song playing past the word.
+function stopOnClose() {
   endDrag()
+  if (auditionTimer !== null) audioEngine.pause()
   stopAudition()
-})
+}
+onDeactivated(stopOnClose)
+onUnmounted(stopOnClose)
 </script>
 
 <style lang="scss">

@@ -43,6 +43,8 @@
 import { t } from '@i18n'
 import { onBeforeUnmount, ref, watch } from 'vue'
 
+import { audioEngine } from '@core/audio'
+
 import { usePrefStore } from '@states/stores'
 
 import { Button, Dialog } from 'primevue'
@@ -68,6 +70,8 @@ const spread = ref(0)
 let ctx: AudioContext | null = null
 let beatTimes: number[] = []
 let timers: ReturnType<typeof setTimeout>[] = []
+// Every click is scheduled when the test starts, so stopping has to silence these too
+let clicks: OscillatorNode[] = []
 
 function click(at: number, accent: boolean) {
   const osc = ctx!.createOscillator()
@@ -79,10 +83,13 @@ function click(at: number, accent: boolean) {
   osc.connect(gain).connect(ctx!.destination)
   osc.start(at)
   osc.stop(at + 0.08)
+  clicks.push(osc)
 }
 
 async function start() {
   stop()
+  // The song would drown out the clicks
+  audioEngine.pause()
   ctx ??= new AudioContext()
   await ctx.resume()
   taps.value = []
@@ -124,6 +131,7 @@ function tap() {
 }
 
 function finish() {
+  clicks = []
   running.value = false
   const sorted = [...taps.value].sort((a, b) => a - b)
   if (sorted.length < 5) {
@@ -140,6 +148,16 @@ function finish() {
 function stop() {
   timers.forEach(clearTimeout)
   timers = []
+  for (const osc of clicks) {
+    try {
+      osc.stop()
+    } catch {
+      // Already stopped
+    }
+    osc.disconnect()
+  }
+  clicks = []
+  flash.value = false
   running.value = false
 }
 function apply() {
