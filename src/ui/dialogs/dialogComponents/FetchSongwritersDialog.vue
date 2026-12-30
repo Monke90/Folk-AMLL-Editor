@@ -70,7 +70,6 @@ import { t } from '@i18n'
 import { ref, watch } from 'vue'
 
 import { audioEngine } from '@core/audio'
-import { geniusAccessToken } from '@core/lyricsImport/storage'
 import {
   GENIUS_API_CLIENTS_URL,
   GENIUS_TOKEN_GUIDE_URL,
@@ -79,6 +78,7 @@ import {
   fetchGeniusSongwriters,
   searchTracks,
 } from '@core/lyricsImport/sources'
+import { geniusAccessToken } from '@core/lyricsImport/storage'
 import { queryFromFilename } from '@core/lyricsImport/trackUtils'
 import type { ImportTrack } from '@core/lyricsImport/types'
 

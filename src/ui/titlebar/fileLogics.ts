@@ -15,7 +15,7 @@ import { SidebarKey } from '@ui/sidebar'
 import { useToast } from 'primevue'
 import type { MenuItem } from 'primevue/menuitem'
 
-const to = t.titlebar.openMenu
+const tm = t.titlebar.menu
 const ts = t.titlebar.saveMenu
 const tf = t.file
 
@@ -139,41 +139,116 @@ export function useTitlebarFileLogics({ openWorking, saveWorking }: TitlebarFile
     __handleSaveAs(FS.saveAsProjectFile())
   }
 
+  const exportFormatItems = computed<MenuItem[]>(() =>
+    portFormatRegister.map((format) => ({
+      label: format.name,
+      command: () => {
+        const string = format.stringifier(collectPersist())
+        simpleSaveTextFile(
+          string,
+          FS.suggestName(),
+          format.accept,
+          format.name,
+          'export-to-other-format',
+        )
+      },
+      tip: format.accept.join(', '),
+    })),
+  )
+
+  // In the order of the Open menu in the design, with Save As kept beside Save
   const openMenuItems = computed<MenuItem[]>(() => [
     {
-      label: to.project(),
-      icon: 'mdi mdi-movie-outline',
-      command: handleOpenProjClick,
+      label: tm.newLyrics(),
+      icon: 'mdi mdi-file-plus-outline',
+      command: handleCreateBlankProject,
+      tip: getHotkeyStr('new'),
     },
     {
-      label: to.ttml(),
-      icon: 'mdi mdi-file-document-outline',
-      command: handleOpenTTMLClick,
+      label: tm.newWindow(),
+      icon: 'mdi mdi-open-in-new',
+      command: () => window.open(location.href.split('#')[0], '_blank'),
     },
-    { separator: true },
     {
-      label: to.pasteTTML(),
-      icon: 'mdi mdi-clipboard-outline',
+      label: tm.openLyrics(),
+      icon: 'mdi mdi-folder-open-outline',
+      command: handleOpenClick,
+      tip: getHotkeyStr('open'),
+    },
+    {
+      label: tm.openFromClipboard(),
+      icon: 'mdi mdi-clipboard-arrow-down-outline',
       command: handleImportFromClipboard,
       disabled: !compatibilityMap.clipboard,
       tip: getHotkeyStr('importFromClipboard'),
     },
+    { separator: true },
     {
-      label: to.importLyrics(),
-      icon: 'mdi mdi-text-search',
-      command: () => runtimeStore.openSidebar(SidebarKey.ImportLyrics),
+      label: tm.saveLyrics(),
+      icon: `mdi ${saveWorking.value ? 'mdi-refresh' : 'mdi-content-save-outline'}`,
+      command: handleSaveClick,
+      disabled: saveWorking.value,
+      tip: getHotkeyStr('save'),
+    },
+    ...(compatibilityMap.fileSystem ? saveMenuNormalSaveAs.value : []),
+    {
+      label: tm.restoreHistory(),
+      icon: 'mdi mdi-history',
+      command: () => (runtimeStore.dialogShown.history = true),
     },
     {
-      label: to.importFromOtherFormats(),
-      icon: 'mdi mdi-import',
-      command: () => (runtimeStore.dialogShown.fromOtherFormat = true),
+      label: tm.copyTTML(),
+      icon: 'mdi mdi-clipboard-arrow-up-outline',
+      command: handleExportToClipboard,
+      disabled: !compatibilityMap.clipboard,
+      tip: getHotkeyStr('exportToClipboard'),
     },
     { separator: true },
     {
-      label: to.blank(),
-      icon: 'mdi mdi-cancel',
-      command: handleCreateBlankProject,
-      tip: getHotkeyStr('new'),
+      label: tm.metadataEditor(),
+      icon: 'mdi mdi-tag-multiple-outline',
+      command: () => runtimeStore.openSidebar(SidebarKey.Metadata),
+      tip: getHotkeyStr('metadata'),
+    },
+    { separator: true },
+    {
+      label: tm.importLyrics(),
+      icon: 'mdi mdi-import',
+      items: [
+        {
+          label: tm.importSearch(),
+          icon: 'mdi mdi-text-search',
+          command: () => runtimeStore.openSidebar(SidebarKey.ImportLyrics),
+        },
+        {
+          label: tm.importText(),
+          icon: 'mdi mdi-text-long',
+          command: () => (runtimeStore.dialogShown.fromText = true),
+        },
+        {
+          label: tm.importOther(),
+          icon: 'mdi mdi-file-music-outline',
+          command: () => (runtimeStore.dialogShown.fromOtherFormat = true),
+        },
+      ],
+    },
+    {
+      label: tm.exportLyrics(),
+      icon: 'mdi mdi-export',
+      items: [
+        {
+          label: tm.exportTTML(),
+          icon: 'mdi mdi-file-document-outline',
+          command: handleSaveAsTTMLClick,
+        },
+        {
+          label: tm.exportProject(),
+          icon: 'mdi mdi-movie-outline',
+          command: handleSaveAsProjectClick,
+        },
+        { separator: true },
+        ...exportFormatItems.value,
+      ],
     },
   ])
 
@@ -185,49 +260,6 @@ export function useTitlebarFileLogics({ openWorking, saveWorking }: TitlebarFile
       tip: getHotkeyStr('saveAs'),
     },
   ])
-  const saveMenuFallbackSaveAs = computed<MenuItem[]>(() => [
-    {
-      label: ts.exportToProject(),
-      icon: 'mdi mdi-content-save-edit-outline',
-      command: handleSaveAsProjectClick,
-    },
-    {
-      label: ts.exportToTTML(),
-      icon: 'mdi mdi-content-save-edit-outline',
-      command: handleSaveAsTTMLClick,
-    },
-  ])
-  const saveMenuItemsWithoutSaveAs = computed<MenuItem[]>(() => [
-    {
-      label: ts.copyTTML(),
-      icon: 'mdi mdi-clipboard-outline',
-      command: handleExportToClipboard,
-      disabled: !compatibilityMap.clipboard,
-      tip: getHotkeyStr('exportToClipboard'),
-    },
-    {
-      label: ts.exportToOtherFormats(),
-      icon: 'mdi mdi-file-move-outline',
-      items: portFormatRegister.map((format) => ({
-        label: format.name,
-        command: () => {
-          const string = format.stringifier(collectPersist())
-          simpleSaveTextFile(
-            string,
-            FS.suggestName(),
-            format.accept,
-            format.name,
-            'export-to-other-format',
-          )
-        },
-        tip: format.accept.join(', '),
-      })),
-    },
-  ])
-  const saveMenuItems = computed<MenuItem[]>(() => [
-    ...(compatibilityMap.fileSystem ? saveMenuNormalSaveAs.value : saveMenuFallbackSaveAs.value),
-    ...saveMenuItemsWithoutSaveAs.value,
-  ])
   return {
     handleSaveClick,
     handleOpenClick,
@@ -236,6 +268,5 @@ export function useTitlebarFileLogics({ openWorking, saveWorking }: TitlebarFile
     handleExportToClipboard,
     handleImportFromClipboard,
     openMenuItems,
-    saveMenuItems,
   }
 }

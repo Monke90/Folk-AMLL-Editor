@@ -49,7 +49,12 @@
           tt.dontCheckOnStartup()
         }}</label>
       </div>
-      <Button :label="tt.proceed()" severity="secondary" icon="mdi mdi-check" @click="handleClose" />
+      <Button
+        :label="tt.proceed()"
+        severity="secondary"
+        icon="mdi mdi-check"
+        @click="handleClose"
+      />
     </template>
   </Dialog>
 </template>

@@ -31,6 +31,7 @@ import { View } from '@core/types'
 
 import { editHistory } from '@states/services/history'
 import { lintService } from '@states/services/lint'
+import { snapshotService } from '@states/services/snapshots'
 import { useCoreStore, usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 
 import { hasOverlayScrollbar } from '@utils/checkOverlayScrollbar'
@@ -58,6 +59,7 @@ import {
 
 editHistory.init()
 lintService.start()
+snapshotService.start()
 editHistory.markSaved() // Empty state is considered saved
 applyAppTheme()
 

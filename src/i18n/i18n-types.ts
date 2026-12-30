@@ -391,6 +391,181 @@ type RootTranslation = {
 			 */
 			savedAt: RequiredParams<'0|time'>
 		}
+		menu: {
+			/**
+			 * 新​建​歌​词
+			 */
+			newLyrics: string
+			/**
+			 * 新​建​窗​口
+			 */
+			newWindow: string
+			/**
+			 * 打​开​歌​词​.​.​.
+			 */
+			openLyrics: string
+			/**
+			 * 从​剪​贴​板​打​开​ ​T​T​M​L
+			 */
+			openFromClipboard: string
+			/**
+			 * 保​存​歌​词
+			 */
+			saveLyrics: string
+			/**
+			 * 从​历​史​记​录​恢​复​.​.​.
+			 */
+			restoreHistory: string
+			/**
+			 * 将​ ​T​T​M​L​ ​保​存​到​剪​贴​板
+			 */
+			copyTTML: string
+			/**
+			 * 元​数​据​编​辑​器
+			 */
+			metadataEditor: string
+			/**
+			 * 导​入​歌​词
+			 */
+			importLyrics: string
+			/**
+			 * 粘​贴​或​搜​索​歌​词​.​.​.
+			 */
+			importSearch: string
+			/**
+			 * 从​纯​文​本​.​.​.
+			 */
+			importText: string
+			/**
+			 * 从​其​他​格​式​.​.​.
+			 */
+			importOther: string
+			/**
+			 * 导​出​歌​词
+			 */
+			exportLyrics: string
+			/**
+			 * T​T​M​L​ ​文​件
+			 */
+			exportTTML: string
+			/**
+			 * F​o​l​k​ ​项​目​文​件
+			 */
+			exportProject: string
+			/**
+			 * 查​找
+			 */
+			find: string
+			/**
+			 * 替​换
+			 */
+			replace: string
+			/**
+			 * 选​择​所​有​行
+			 */
+			selectAllLines: string
+			/**
+			 * 取​消​全​选
+			 */
+			deselectAll: string
+			/**
+			 * 反​选​行
+			 */
+			invertSelection: string
+			/**
+			 * 选​择​与​所​选​相​同​的​单​词
+			 */
+			selectMatching: string
+			/**
+			 * 删​除​所​选​单​词
+			 */
+			deleteWords: string
+			/**
+			 * 时​间​平​移​.​.​.
+			 */
+			timeShift: string
+			/**
+			 * 时​间​伸​缩​.​.​.
+			 */
+			timeStretch: string
+			/**
+			 * 编​辑​歌​词​元​数​据
+			 */
+			editMetadata: string
+			/**
+			 * 自​动​拆​分​.​.​.
+			 */
+			autoSegment: string
+			/**
+			 * 同​步​行​时​间​戳
+			 */
+			syncLineTimes: string
+			/**
+			 * 行​时​间​已​与​单​词​对​齐
+			 */
+			syncLineTimesDone: string
+			/**
+			 * 更​改​了​ ​{​0​}​ ​行
+			 * @param {unknown} 0
+			 */
+			syncLineTimesDetail: RequiredParams<'0'>
+			/**
+			 * 按​歌​手​自​动​对​唱
+			 */
+			autoDuet: string
+			/**
+			 * 未​找​到​歌​手
+			 */
+			autoDuetNone: string
+			/**
+			 * 自​动​对​唱​读​取​带​名​字​的​段​落​标​题​，​例​如​ ​[​V​e​r​s​e​ ​1​:​ ​名​字​]​ ​或​ ​[​C​h​o​r​u​s​:​ ​A​ ​&​ ​B​]​，​且​至​少​需​要​两​位​歌​手​。
+			 */
+			autoDuetNoneDetail: string
+			/**
+			 * 已​设​置​对​唱​行
+			 */
+			autoDuetDone: string
+			/**
+			 * {​0​}​ ​保​持​主​唱​一​侧​；​{​2​}​ ​的​ ​{​1​}​ ​行​设​为​对​唱​行​。​已​删​除​ ​{​3​}​ ​个​段​落​标​题​。​按​ ​C​t​r​l​+​Z​ ​撤​销​。
+			 * @param {unknown} 0
+			 * @param {unknown} 1
+			 * @param {unknown} 2
+			 * @param {unknown} 3
+			 */
+			autoDuetDetail: RequiredParams<'0' | '1' | '2' | '3'>
+			/**
+			 * 审​查​ ​T​T​M​L
+			 */
+			reviewTTML: string
+			/**
+			 * 语​法​和​拼​写​检​查
+			 */
+			spellCheck: string
+			/**
+			 * 音​频​与​输​入​延​迟​测​试​.​.​.
+			 */
+			latencyTest: string
+			/**
+			 * 入​门​指​南
+			 */
+			startGuide: string
+			/**
+			 * G​i​t​H​u​b
+			 */
+			github: string
+			/**
+			 * S​p​i​c​y​ ​L​y​r​i​c​s​ ​指​南
+			 */
+			spicyGuides: string
+			/**
+			 * 下​载​桌​面​应​用
+			 */
+			downloadApp: string
+			/**
+			 * 更​新​日​志
+			 */
+			changelog: string
+		}
 	}
 	ribbon: {
 		content: {
@@ -3412,6 +3587,260 @@ type RootTranslation = {
 			off: string
 		}
 	}
+	timeStretch: {
+		/**
+		 * 时​间​伸​缩
+		 */
+		header: string
+		/**
+		 * 按​百​分​比​整​体​加​快​或​放​慢​所​有​时​间​。​适​合​歌​词​随​播​放​越​来​越​不​同​步​的​情​况​，​例​如​换​了​另​一​个​版​本​的​音​频​之​后​。
+		 */
+		hint: string
+		/**
+		 * 伸​缩​比​例
+		 */
+		factor: string
+		/**
+		 * 或​者​根​据​两​个​歌​曲​时​长​计​算​（​旧​ ​→​ ​新​）​：
+		 */
+		orLengths: string
+		/**
+		 * 旧​，​例​如​ ​3​:​2​5​.​1​2​0
+		 */
+		from: string
+		/**
+		 * 新​，​例​如​ ​3​:​2​7​.​0​0​0
+		 */
+		to: string
+		/**
+		 * 使​用
+		 */
+		useLengths: string
+		/**
+		 * 固​定​点
+		 */
+		anchor: string
+		/**
+		 * 歌​曲​开​头
+		 */
+		anchorStart: string
+		/**
+		 * 第​一​个​有​时​间​的​单​词
+		 */
+		anchorFirst: string
+		/**
+		 * 应​用​到​选​中​的​ ​{​0​}​ ​行
+		 * @param {unknown} 0
+		 */
+		applyToLines: RequiredParams<'0'>
+		/**
+		 * 应​用​到​所​有​行
+		 */
+		applyToAll: string
+	}
+	history: {
+		/**
+		 * 从​历​史​记​录​恢​复
+		 */
+		header: string
+		/**
+		 * 编​辑​时​，​F​o​l​k​ ​每​隔​几​分​钟​以​及​关​闭​标​签​页​时​，​会​在​此​浏​览​器​中​保​存​一​份​歌​词​副​本​。​最​多​保​留​最​近​ ​3​0​ ​份​。
+		 */
+		hint: string
+		/**
+		 * 还​没​有​副​本​。​开​始​编​辑​后​会​显​示​在​这​里​。
+		 */
+		empty: string
+		/**
+		 * {​0​}​ ​行​，​{​1​}​ ​个​单​词
+		 * @param {unknown} 0
+		 * @param {unknown} 1
+		 */
+		counts: RequiredParams<'0' | '1'>
+		/**
+		 * 恢​复
+		 */
+		restore: string
+		/**
+		 * 删​除​此​副​本
+		 */
+		'delete': string
+		/**
+		 * 立​即​保​存​副​本
+		 */
+		saveNow: string
+	}
+	latencyTest: {
+		/**
+		 * 延​迟​测​试
+		 */
+		header: string
+		/**
+		 * 点​击​“​开​始​”​，​然​后​在​每​次​滴​答​声​时​点​击​下​方​区​域​（​或​按​空​格​）​。​前​四​下​是​练​习​。​F​o​l​k​ ​会​测​量​你​的​点​击​晚​了​多​少​，​并​可​将​“​延​迟​”​设​置​为​该​值​，​让​你​标​记​的​单​词​与​音​乐​对​齐​。
+		 */
+		hint: string
+		/**
+		 * 点​击​“​开​始​”
+		 */
+		ready: string
+		/**
+		 * 跟​着​滴​答​声​点​击
+		 */
+		tapHere: string
+		/**
+		 * 开​始
+		 */
+		start: string
+		/**
+		 * 停​止
+		 */
+		stop: string
+		/**
+		 * 再​测​一​次
+		 */
+		again: string
+		/**
+		 * 使​用​此​延​迟
+		 */
+		apply: string
+		/**
+		 * {​0​}​ ​次​点​击
+		 * @param {unknown} 0
+		 */
+		taps: RequiredParams<'0'>
+		/**
+		 * ±​ ​{​0​}​ ​毫​秒
+		 * @param {unknown} 0
+		 */
+		spread: RequiredParams<'0'>
+		/**
+		 * 当​前​延​迟​：​{​0​}​ ​毫​秒
+		 * @param {unknown} 0
+		 */
+		current: RequiredParams<'0'>
+	}
+	startGuide: {
+		/**
+		 * 入​门​指​南
+		 */
+		header: string
+		/**
+		 * 第​ ​{​0​}​ ​步​，​共​ ​{​1​}​ ​步
+		 * @param {unknown} 0
+		 * @param {unknown} 1
+		 */
+		stepOf: RequiredParams<'0' | '1'>
+		/**
+		 * 上​一​步
+		 */
+		back: string
+		/**
+		 * 下​一​步
+		 */
+		next: string
+		/**
+		 * 完​成
+		 */
+		done: string
+		steps: {
+			load: {
+				/**
+				 * 载​入​歌​曲​和​歌​词
+				 */
+				title: string
+				/**
+				 * 把​音​频​文​件​拖​到​底​部​的​播​放​器​上​。​然​后​粘​贴​或​搜​索​歌​词​，​或​通​过​“​打​开​”​按​钮​打​开​ ​T​T​M​L​、​L​R​C​ ​等​歌​词​文​件​。
+				 */
+				text: string
+				/**
+				 * 导​入​歌​词
+				 */
+				action: string
+			}
+			split: {
+				/**
+				 * 把​行​拆​分​为​单​词
+				 */
+				title: string
+				/**
+				 * 每​一​行​需​要​先​拆​成​单​独​的​单​词​（​或​音​节​）​才​能​打​轴​。​“​拆​分​音​节​”​可​一​次​处​理​整​首​歌​。
+				 */
+				text: string
+				/**
+				 * 打​开​拆​分​音​节
+				 */
+				action: string
+			}
+			sync: {
+				/**
+				 * 为​单​词​打​轴
+				 */
+				title: string
+				/**
+				 * 切​换​到​“​打​轴​”​并​播​放​歌​曲​。​在​每​个​单​词​开​始​和​结​束​时​按​键​，​F​o​l​k​ ​会​自​动​跳​到​下​一​个​单​词​。
+				 */
+				text: string
+				/**
+				 * 播​放​ ​/​ ​暂​停
+				 */
+				play: string
+				/**
+				 * 单​词​开​始
+				 */
+				begin: string
+				/**
+				 * 下​一​个​单​词​开​始
+				 */
+				next: string
+				/**
+				 * 单​词​结​束
+				 */
+				end: string
+				/**
+				 * 前​往​打​轴
+				 */
+				action: string
+			}
+			check: {
+				/**
+				 * 检​查
+				 */
+				title: string
+				/**
+				 * 顶​栏​的​数​字​显​示​检​查​器​按​ ​S​p​i​c​y​ ​L​y​r​i​c​s​ ​指​南​发​现​的​问​题​。​有​问​题​的​单​词​会​被​描​边​，​悬​停​即​可​查​看​原​因​并​一​键​修​复​。
+				 */
+				text: string
+				/**
+				 * 查​看​问​题
+				 */
+				action: string
+			}
+			preview: {
+				/**
+				 * 查​看​预​览
+				 */
+				title: string
+				/**
+				 * “​预​览​”​会​按​听​众​看​到​的​样​子​播​放​歌​词​，​方​便​发​现​看​起​来​不​对​的​时​间​。
+				 */
+				text: string
+				/**
+				 * 打​开​预​览
+				 */
+				action: string
+			}
+			save: {
+				/**
+				 * 保​存​并​分​享
+				 */
+				title: string
+				/**
+				 * 在​“​打​开​”​菜​单​中​另​存​为​ ​T​T​M​L​，​或​把​ ​T​T​M​L​ ​复​制​到​剪​贴​板​。​F​o​l​k​ ​也​会​边​编​辑​边​保​存​副​本​：​“​打​开​ ​→​ ​从​历​史​记​录​恢​复​”​可​找​回​之​前​的​版​本​。
+				 */
+				text: string
+			}
+		}
+	}
 }
 
 export type TranslationFunctions = {
@@ -3787,6 +4216,176 @@ export type TranslationFunctions = {
 			 * 已保存于 {0|time}
 			 */
 			savedAt: (arg0: Date) => LocalizedString
+		}
+		menu: {
+			/**
+			 * 新建歌词
+			 */
+			newLyrics: () => LocalizedString
+			/**
+			 * 新建窗口
+			 */
+			newWindow: () => LocalizedString
+			/**
+			 * 打开歌词...
+			 */
+			openLyrics: () => LocalizedString
+			/**
+			 * 从剪贴板打开 TTML
+			 */
+			openFromClipboard: () => LocalizedString
+			/**
+			 * 保存歌词
+			 */
+			saveLyrics: () => LocalizedString
+			/**
+			 * 从历史记录恢复...
+			 */
+			restoreHistory: () => LocalizedString
+			/**
+			 * 将 TTML 保存到剪贴板
+			 */
+			copyTTML: () => LocalizedString
+			/**
+			 * 元数据编辑器
+			 */
+			metadataEditor: () => LocalizedString
+			/**
+			 * 导入歌词
+			 */
+			importLyrics: () => LocalizedString
+			/**
+			 * 粘贴或搜索歌词...
+			 */
+			importSearch: () => LocalizedString
+			/**
+			 * 从纯文本...
+			 */
+			importText: () => LocalizedString
+			/**
+			 * 从其他格式...
+			 */
+			importOther: () => LocalizedString
+			/**
+			 * 导出歌词
+			 */
+			exportLyrics: () => LocalizedString
+			/**
+			 * TTML 文件
+			 */
+			exportTTML: () => LocalizedString
+			/**
+			 * Folk 项目文件
+			 */
+			exportProject: () => LocalizedString
+			/**
+			 * 查找
+			 */
+			find: () => LocalizedString
+			/**
+			 * 替换
+			 */
+			replace: () => LocalizedString
+			/**
+			 * 选择所有行
+			 */
+			selectAllLines: () => LocalizedString
+			/**
+			 * 取消全选
+			 */
+			deselectAll: () => LocalizedString
+			/**
+			 * 反选行
+			 */
+			invertSelection: () => LocalizedString
+			/**
+			 * 选择与所选相同的单词
+			 */
+			selectMatching: () => LocalizedString
+			/**
+			 * 删除所选单词
+			 */
+			deleteWords: () => LocalizedString
+			/**
+			 * 时间平移...
+			 */
+			timeShift: () => LocalizedString
+			/**
+			 * 时间伸缩...
+			 */
+			timeStretch: () => LocalizedString
+			/**
+			 * 编辑歌词元数据
+			 */
+			editMetadata: () => LocalizedString
+			/**
+			 * 自动拆分...
+			 */
+			autoSegment: () => LocalizedString
+			/**
+			 * 同步行时间戳
+			 */
+			syncLineTimes: () => LocalizedString
+			/**
+			 * 行时间已与单词对齐
+			 */
+			syncLineTimesDone: () => LocalizedString
+			/**
+			 * 更改了 {0} 行
+			 */
+			syncLineTimesDetail: (arg0: unknown) => LocalizedString
+			/**
+			 * 按歌手自动对唱
+			 */
+			autoDuet: () => LocalizedString
+			/**
+			 * 未找到歌手
+			 */
+			autoDuetNone: () => LocalizedString
+			/**
+			 * 自动对唱读取带名字的段落标题，例如 [Verse 1: 名字] 或 [Chorus: A & B]，且至少需要两位歌手。
+			 */
+			autoDuetNoneDetail: () => LocalizedString
+			/**
+			 * 已设置对唱行
+			 */
+			autoDuetDone: () => LocalizedString
+			/**
+			 * {0} 保持主唱一侧；{2} 的 {1} 行设为对唱行。已删除 {3} 个段落标题。按 Ctrl+Z 撤销。
+			 */
+			autoDuetDetail: (arg0: unknown, arg1: unknown, arg2: unknown, arg3: unknown) => LocalizedString
+			/**
+			 * 审查 TTML
+			 */
+			reviewTTML: () => LocalizedString
+			/**
+			 * 语法和拼写检查
+			 */
+			spellCheck: () => LocalizedString
+			/**
+			 * 音频与输入延迟测试...
+			 */
+			latencyTest: () => LocalizedString
+			/**
+			 * 入门指南
+			 */
+			startGuide: () => LocalizedString
+			/**
+			 * GitHub
+			 */
+			github: () => LocalizedString
+			/**
+			 * Spicy Lyrics 指南
+			 */
+			spicyGuides: () => LocalizedString
+			/**
+			 * 下载桌面应用
+			 */
+			downloadApp: () => LocalizedString
+			/**
+			 * 更新日志
+			 */
+			changelog: () => LocalizedString
 		}
 	}
 	ribbon: {
@@ -6786,6 +7385,252 @@ export type TranslationFunctions = {
 			 * 关闭
 			 */
 			off: () => LocalizedString
+		}
+	}
+	timeStretch: {
+		/**
+		 * 时间伸缩
+		 */
+		header: () => LocalizedString
+		/**
+		 * 按百分比整体加快或放慢所有时间。适合歌词随播放越来越不同步的情况，例如换了另一个版本的音频之后。
+		 */
+		hint: () => LocalizedString
+		/**
+		 * 伸缩比例
+		 */
+		factor: () => LocalizedString
+		/**
+		 * 或者根据两个歌曲时长计算（旧 → 新）：
+		 */
+		orLengths: () => LocalizedString
+		/**
+		 * 旧，例如 3:25.120
+		 */
+		from: () => LocalizedString
+		/**
+		 * 新，例如 3:27.000
+		 */
+		to: () => LocalizedString
+		/**
+		 * 使用
+		 */
+		useLengths: () => LocalizedString
+		/**
+		 * 固定点
+		 */
+		anchor: () => LocalizedString
+		/**
+		 * 歌曲开头
+		 */
+		anchorStart: () => LocalizedString
+		/**
+		 * 第一个有时间的单词
+		 */
+		anchorFirst: () => LocalizedString
+		/**
+		 * 应用到选中的 {0} 行
+		 */
+		applyToLines: (arg0: unknown) => LocalizedString
+		/**
+		 * 应用到所有行
+		 */
+		applyToAll: () => LocalizedString
+	}
+	history: {
+		/**
+		 * 从历史记录恢复
+		 */
+		header: () => LocalizedString
+		/**
+		 * 编辑时，Folk 每隔几分钟以及关闭标签页时，会在此浏览器中保存一份歌词副本。最多保留最近 30 份。
+		 */
+		hint: () => LocalizedString
+		/**
+		 * 还没有副本。开始编辑后会显示在这里。
+		 */
+		empty: () => LocalizedString
+		/**
+		 * {0} 行，{1} 个单词
+		 */
+		counts: (arg0: unknown, arg1: unknown) => LocalizedString
+		/**
+		 * 恢复
+		 */
+		restore: () => LocalizedString
+		/**
+		 * 删除此副本
+		 */
+		'delete': () => LocalizedString
+		/**
+		 * 立即保存副本
+		 */
+		saveNow: () => LocalizedString
+	}
+	latencyTest: {
+		/**
+		 * 延迟测试
+		 */
+		header: () => LocalizedString
+		/**
+		 * 点击“开始”，然后在每次滴答声时点击下方区域（或按空格）。前四下是练习。Folk 会测量你的点击晚了多少，并可将“延迟”设置为该值，让你标记的单词与音乐对齐。
+		 */
+		hint: () => LocalizedString
+		/**
+		 * 点击“开始”
+		 */
+		ready: () => LocalizedString
+		/**
+		 * 跟着滴答声点击
+		 */
+		tapHere: () => LocalizedString
+		/**
+		 * 开始
+		 */
+		start: () => LocalizedString
+		/**
+		 * 停止
+		 */
+		stop: () => LocalizedString
+		/**
+		 * 再测一次
+		 */
+		again: () => LocalizedString
+		/**
+		 * 使用此延迟
+		 */
+		apply: () => LocalizedString
+		/**
+		 * {0} 次点击
+		 */
+		taps: (arg0: unknown) => LocalizedString
+		/**
+		 * ± {0} 毫秒
+		 */
+		spread: (arg0: unknown) => LocalizedString
+		/**
+		 * 当前延迟：{0} 毫秒
+		 */
+		current: (arg0: unknown) => LocalizedString
+	}
+	startGuide: {
+		/**
+		 * 入门指南
+		 */
+		header: () => LocalizedString
+		/**
+		 * 第 {0} 步，共 {1} 步
+		 */
+		stepOf: (arg0: unknown, arg1: unknown) => LocalizedString
+		/**
+		 * 上一步
+		 */
+		back: () => LocalizedString
+		/**
+		 * 下一步
+		 */
+		next: () => LocalizedString
+		/**
+		 * 完成
+		 */
+		done: () => LocalizedString
+		steps: {
+			load: {
+				/**
+				 * 载入歌曲和歌词
+				 */
+				title: () => LocalizedString
+				/**
+				 * 把音频文件拖到底部的播放器上。然后粘贴或搜索歌词，或通过“打开”按钮打开 TTML、LRC 等歌词文件。
+				 */
+				text: () => LocalizedString
+				/**
+				 * 导入歌词
+				 */
+				action: () => LocalizedString
+			}
+			split: {
+				/**
+				 * 把行拆分为单词
+				 */
+				title: () => LocalizedString
+				/**
+				 * 每一行需要先拆成单独的单词（或音节）才能打轴。“拆分音节”可一次处理整首歌。
+				 */
+				text: () => LocalizedString
+				/**
+				 * 打开拆分音节
+				 */
+				action: () => LocalizedString
+			}
+			sync: {
+				/**
+				 * 为单词打轴
+				 */
+				title: () => LocalizedString
+				/**
+				 * 切换到“打轴”并播放歌曲。在每个单词开始和结束时按键，Folk 会自动跳到下一个单词。
+				 */
+				text: () => LocalizedString
+				/**
+				 * 播放 / 暂停
+				 */
+				play: () => LocalizedString
+				/**
+				 * 单词开始
+				 */
+				begin: () => LocalizedString
+				/**
+				 * 下一个单词开始
+				 */
+				next: () => LocalizedString
+				/**
+				 * 单词结束
+				 */
+				end: () => LocalizedString
+				/**
+				 * 前往打轴
+				 */
+				action: () => LocalizedString
+			}
+			check: {
+				/**
+				 * 检查
+				 */
+				title: () => LocalizedString
+				/**
+				 * 顶栏的数字显示检查器按 Spicy Lyrics 指南发现的问题。有问题的单词会被描边，悬停即可查看原因并一键修复。
+				 */
+				text: () => LocalizedString
+				/**
+				 * 查看问题
+				 */
+				action: () => LocalizedString
+			}
+			preview: {
+				/**
+				 * 查看预览
+				 */
+				title: () => LocalizedString
+				/**
+				 * “预览”会按听众看到的样子播放歌词，方便发现看起来不对的时间。
+				 */
+				text: () => LocalizedString
+				/**
+				 * 打开预览
+				 */
+				action: () => LocalizedString
+			}
+			save: {
+				/**
+				 * 保存并分享
+				 */
+				title: () => LocalizedString
+				/**
+				 * 在“打开”菜单中另存为 TTML，或把 TTML 复制到剪贴板。Folk 也会边编辑边保存副本：“打开 → 从历史记录恢复”可找回之前的版本。
+				 */
+				text: () => LocalizedString
+			}
 		}
 	}
 }

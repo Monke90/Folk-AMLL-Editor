@@ -145,6 +145,52 @@ const en = {
       permissionNotGranted: 'Write permission not granted',
       savedAt: 'Saved at {0|time}',
     },
+    menu: {
+      newLyrics: 'New lyrics',
+      newWindow: 'New window',
+      openLyrics: 'Open lyrics...',
+      openFromClipboard: 'Open TTML from clipboard',
+      saveLyrics: 'Save lyrics',
+      restoreHistory: 'Restore from history...',
+      copyTTML: 'Save TTML to clipboard',
+      metadataEditor: 'Metadata editor',
+      importLyrics: 'Import lyrics',
+      importSearch: 'Paste or search lyrics...',
+      importText: 'From plain text...',
+      importOther: 'From another format...',
+      exportLyrics: 'Export lyrics',
+      exportTTML: 'TTML file',
+      exportProject: 'Folk project file',
+      find: 'Find',
+      replace: 'Replace',
+      selectAllLines: 'Select all lines',
+      deselectAll: 'Deselect all',
+      invertSelection: 'Invert line selection',
+      selectMatching: 'Select words matching selection',
+      deleteWords: 'Delete selected words',
+      timeShift: 'Time shift...',
+      timeStretch: 'Time stretch...',
+      editMetadata: 'Edit lyrics metadata',
+      autoSegment: 'Auto segment...',
+      syncLineTimes: 'Sync line timestamps',
+      syncLineTimesDone: 'Line times now match their words',
+      syncLineTimesDetail: '{0} line{{s}} changed',
+      autoDuet: 'Auto duet based on singer',
+      autoDuetNone: 'No singers found',
+      autoDuetNoneDetail:
+        'Auto duet reads section headers with names, like [Verse 1: Name] or [Chorus: A & B], and needs at least two singers.',
+      autoDuetDone: 'Duet lines set',
+      autoDuetDetail:
+        'Main singer: {0}. {1} line{{s}} by {2} moved to the duet side, and {3} section header{{s}} removed. Ctrl+Z undoes it.',
+      reviewTTML: 'Review TTML',
+      spellCheck: 'Grammar and spelling check',
+      latencyTest: 'Audio and input delay test...',
+      startGuide: 'Start guide',
+      github: 'GitHub',
+      spicyGuides: 'Spicy Lyrics guides',
+      downloadApp: 'Download desktop app',
+      changelog: 'Changelog and updates',
+    },
   },
   ribbon: {
     content: {
@@ -185,13 +231,17 @@ const en = {
       yue: 'Cantonese (Jyutping)',
       ko: 'Korean (Revised Romanization)',
       romanize: 'Romanize',
-      romanizeDesc: 'Fill in romanization for the selected lines or syllables. Genius is checked first, then Google and the built-in converters.',
+      romanizeDesc:
+        'Fill in romanization for the selected lines or syllables. Genius is checked first, then Google and the built-in converters.',
       enabled: 'Enabled',
-      enabledDesc: 'Show each syllable\'s romanization under it.',
+      enabledDesc: "Show each syllable's romanization under it.",
       aboutTitle: 'About romanization',
-      aboutHow: 'Lines are looked up on Genius first (needs your Genius token from Import Lyrics, and a song title in Metadata). If there is no page that matches line for line, Google transliteration is used, then the built-in converters.',
-      aboutCanDo: '✓ Can do: Japanese romaji, Mandarin pinyin, Cantonese jyutping and Korean romanization, including kanji. Genius pages also cover other scripts.',
-      aboutCannotDo: '✗ Can\'t do: guarantee rare kanji or names are right. The fallback is CJK only, so expect small mistakes.',
+      aboutHow:
+        'Lines are looked up on Genius first (needs your Genius token from Import Lyrics, and a song title in Metadata). If there is no page that matches line for line, Google transliteration is used, then the built-in converters.',
+      aboutCanDo:
+        '✓ Can do: Japanese romaji, Mandarin pinyin, Cantonese jyutping and Korean romanization, including kanji. Genius pages also cover other scripts.',
+      aboutCannotDo:
+        "✗ Can't do: guarantee rare kanji or names are right. The fallback is CJK only, so expect small mistakes.",
       noSelection: 'Select lines or syllables first',
       done: 'Romanization filled in',
       nothingToRomanize: 'Nothing to romanize in the selection',
@@ -213,7 +263,8 @@ const en = {
       bookmarkDesc:
         'Add or remove bookmark on the selected line(s) or syllable(s). Bookmarks help mark important sections and are not exported to the lyric file.',
       addComment: 'Comment',
-      commentDesc: 'Add a note to the selected line(s) or syllable(s). Comments are saved in the project and TTML file, and shown with a comment icon on the line.',
+      commentDesc:
+        'Add a note to the selected line(s) or syllable(s). Comments are saved in the project and TTML file, and shown with a comment icon on the line.',
       dialogHeader: 'Comment',
       commentOnLines: 'Note for the selected line(s)',
       commentOnSyllables: 'Note for the selected syllable(s)',
@@ -347,13 +398,17 @@ const en = {
         sylRomanEnabled: 'Enable syllable romanization',
         sylRomanEnabledDesc: 'Show per-syllable romanization',
         allowConsecutiveBackgroundLines: 'Allow consecutive and standalone background vocals',
-        allowConsecutiveBackgroundLinesDesc: 'Export consecutive background vocals together and preserve standalone background vocals for Spicy Lyrics compatibility. Other players may not support this structure.',
+        allowConsecutiveBackgroundLinesDesc:
+          'Export consecutive background vocals together and preserve standalone background vocals for Spicy Lyrics compatibility. Other players may not support this structure.',
         discordRichPresenceEnabled: 'Discord Rich Presence',
-        discordRichPresenceEnabledDesc: 'Share project and playback details with the Discord desktop app.',
-        discordRichPresenceWebHint: 'Discord Rich Presence is only available in the desktop app. Download Folk AMLL Tool for desktop to turn it on.',
+        discordRichPresenceEnabledDesc:
+          'Share project and playback details with the Discord desktop app.',
+        discordRichPresenceWebHint:
+          'Discord Rich Presence is only available in the desktop app. Download Folk AMLL Tool for desktop to turn it on.',
         discordRichPresenceDownload: 'Download desktop app',
         highPerformanceMode: 'High performance mode',
-        highPerformanceModeDesc: 'Lets Folk AMLL Tool use more of your PC for a smoother, faster editor: it turns on graphics card acceleration and stops the window from being slowed down in the background. Uses noticeably more CPU, GPU and RAM. Desktop app only, and it takes effect the next time you start the app.',
+        highPerformanceModeDesc:
+          'Lets Folk AMLL Tool use more of your PC for a smoother, faster editor: it turns on graphics card acceleration and stops the window from being slowed down in the background. Uses noticeably more CPU, GPU and RAM. Desktop app only, and it takes effect the next time you start the app.',
         globalLatencyMs: 'Global latency compensation',
         globalLatencyMsDesc: 'Positive value = audio is delayed (ms)',
         alwaysIgnoreBackground: 'Always ignore background lines',
@@ -387,19 +442,24 @@ const en = {
         spectrogramStyle: 'Display style',
         spectrogramStyleDesc: 'Bars follow the loudness; Spectrogram shows frequencies',
         spectrogramShowSyllableBlocks: 'Show syllable blocks',
-        spectrogramShowSyllableBlocksDesc: 'Overlay adjustable syllable timing blocks on the spectrogram',
+        spectrogramShowSyllableBlocksDesc:
+          'Overlay adjustable syllable timing blocks on the spectrogram',
         spellCheckEnabled: 'Spell check',
-        spellCheckEnabledDesc: "Underline possibly misspelled words using your browser's built-in spellchecker",
+        spellCheckEnabledDesc:
+          "Underline possibly misspelled words using your browser's built-in spellchecker",
         spicySimpleLyrics: 'Simple Lyrics mode',
-        spicySimpleLyricsDesc: "Spicy's calmer look: no bounce or glow on words, a plain fill sweep instead",
+        spicySimpleLyricsDesc:
+          "Spicy's calmer look: no bounce or glow on words, a plain fill sweep instead",
         spicyForceLineSynced: 'Force line-synced',
         spicyForceLineSyncedDesc: 'Fill each line as a whole instead of word by word',
         spicyJoinSplitWords: 'Join split words',
-        spicyJoinSplitWordsDesc: 'Put the syllables of a split word back together so it fills at one steady pace',
+        spicyJoinSplitWordsDesc:
+          'Put the syllables of a split word back together so it fills at one steady pace',
         spicyShowTranslation: 'Show translation',
         spicyShowTranslationDesc: "Show each line's translation under it in the preview",
         spicyShowRomanization: 'Show romanization',
-        spicyShowRomanizationDesc: 'Show syllable romanization in place of the original text when there is one',
+        spicyShowRomanizationDesc:
+          'Show syllable romanization in place of the original text when there is one',
         spicyBackground: 'Preview background',
         spicyBackgroundDesc: 'Animated glow, a flat accent color, or none',
         spicyShowFps: 'Show FPS counter',
@@ -772,7 +832,7 @@ const en = {
     textPlaceholder:
       'Paste lyrics here, one line per row. Header rows like [Chorus] go on their own row and are removed on import.',
     lineCount: '{0} lines',
-    'import': 'Import lyrics',
+    import: 'Import lyrics',
     imported: 'Imported {0} lines',
     importFailed: 'Import failed',
     empty: 'There are no lyrics to import',
@@ -886,7 +946,7 @@ const en = {
       showResults: 'Show search results',
       backToText: 'Back to text',
       usingTrack: 'Details from {0} by {1}',
-      dropTrack: 'Don\'t use these details',
+      dropTrack: "Don't use these details",
     },
   },
   importFromText: {
@@ -995,7 +1055,8 @@ const en = {
       },
       mixedTimingMode: {
         name: 'Mixed timing modes',
-        message: 'Line-synced and word-synced lines are mixed. Spicy Lyrics needs one mode for the whole song',
+        message:
+          'Line-synced and word-synced lines are mixed. Spicy Lyrics needs one mode for the whole song',
       },
       emptyLine: {
         name: 'Empty line',
@@ -1004,7 +1065,7 @@ const en = {
       },
       sectionHeader: {
         name: 'Section header',
-        message: 'Section headers like [Chorus] aren\'t sung: remove them',
+        message: "Section headers like [Chorus] aren't sung: remove them",
       },
       stageDirection: {
         name: 'Bracketed note',
@@ -1017,12 +1078,13 @@ const en = {
       },
       bgNotAfterMain: {
         name: 'Background line without a main line',
-        message: 'No main line right above this background line: it will be exported as a main line',
+        message:
+          'No main line right above this background line: it will be exported as a main line',
         fix: 'Make it a main line',
       },
       bgParentheses: {
         name: 'Parentheses in background vocals',
-        message: 'Background vocals don\'t need parentheses',
+        message: "Background vocals don't need parentheses",
         fix: 'Remove parentheses',
       },
       capitalizeLineStart: {
@@ -1036,7 +1098,7 @@ const en = {
       },
       ellipsis: {
         name: 'Ellipsis',
-        message: 'Don\'t use ... or … for pauses or gaps',
+        message: "Don't use ... or … for pauses or gaps",
         fix: 'Remove it',
       },
       trailingPunctuation: {
@@ -1046,7 +1108,7 @@ const en = {
       },
       stackedMarks: {
         name: 'Stacked ! or ?',
-        message: 'Don\'t stack marks like !! or ?!',
+        message: "Don't stack marks like !! or ?!",
         fix: 'Use one mark',
       },
       curlyQuotes: {
@@ -1061,7 +1123,7 @@ const en = {
       },
       markAfterEmDash: {
         name: 'Punctuation after em dash',
-        message: 'Don\'t put punctuation right after an em dash',
+        message: "Don't put punctuation right after an em dash",
         fix: 'Remove it',
       },
       censorFormat: {
@@ -1071,12 +1133,12 @@ const en = {
       },
       allCaps: {
         name: 'Line in all caps',
-        message: 'Don\'t write a whole line in capitals',
+        message: "Don't write a whole line in capitals",
         fix: 'Use normal capitals',
       },
       elongatedWord: {
         name: 'Stretched spelling',
-        message: 'Don\'t add letters for a held note: timing shows the length',
+        message: "Don't add letters for a held note: timing shows the length",
       },
       spelledNumber: {
         name: 'Number in digits',
@@ -1094,7 +1156,7 @@ const en = {
       },
       trademarkSymbol: {
         name: 'Trademark symbol',
-        message: 'Don\'t add ™, ® or © symbols',
+        message: "Don't add ™, ® or © symbols",
         fix: 'Remove it',
       },
       extraSpace: {
@@ -1140,6 +1202,84 @@ const en = {
       rulesHeader: 'Rules',
       resetRules: 'Reset all rules',
       off: 'Off',
+    },
+  },
+  timeStretch: {
+    header: 'Time Stretch',
+    hint: 'Speed every time up or down by a percentage. Use it when lyrics drift further out of sync as the song goes on, for example after the audio was swapped for another version.',
+    factor: 'Stretch by',
+    orLengths: 'Or work it out from two song lengths (old → new):',
+    from: '3:25.120',
+    to: '3:27.000',
+    useLengths: 'Use',
+    anchor: 'Keep in place',
+    anchorStart: 'Song start',
+    anchorFirst: 'First timed word',
+    applyToLines: 'Apply to {0} selected line{{s}}',
+    applyToAll: 'Apply to all lines',
+  },
+  history: {
+    header: 'Restore from history',
+    hint: 'Folk keeps a copy of your lyrics in this browser every few minutes while you edit, and when you close the tab. The last 30 are kept.',
+    empty: 'No copies yet. They appear here once you start editing.',
+    counts: '{0} line{{s}}, {1} word{{s}}',
+    restore: 'Restore',
+    delete: 'Delete this copy',
+    saveNow: 'Keep a copy now',
+  },
+  latencyTest: {
+    header: 'Delay test',
+    hint: 'Press Start, then tap the pad (or press Space) on every click. The first four clicks are practice. Folk measures how late your taps land and can set the Delay setting to match, so words you mark line up with the music.',
+    ready: 'Press Start to begin',
+    tapHere: 'Tap on every click',
+    start: 'Start',
+    stop: 'Stop',
+    again: 'Test again',
+    apply: 'Use this delay',
+    taps: '{0} tap{{s}}',
+    spread: '± {0} ms',
+    current: 'Current delay: {0} ms',
+  },
+  startGuide: {
+    header: 'Start Guide',
+    stepOf: 'Step {0} of {1}',
+    back: 'Back',
+    next: 'Next',
+    done: 'Done',
+    steps: {
+      load: {
+        title: 'Load the song and its lyrics',
+        text: 'Drop an audio file on the player at the bottom. Then paste or search the lyrics, or open a TTML, LRC or other lyrics file from the Open button.',
+        action: 'Import lyrics',
+      },
+      split: {
+        title: 'Split lines into words',
+        text: 'Each line needs its words (or syllables) as separate pieces before you can time them. Syllabify does it for the whole song at once.',
+        action: 'Open Syllabify',
+      },
+      sync: {
+        title: 'Time the words',
+        text: 'Switch to Time and play the song. Press a key as each word starts and ends; Folk moves on to the next word by itself.',
+        play: 'play / pause',
+        begin: 'word starts',
+        next: 'next word starts',
+        end: 'word ends',
+        action: 'Go to Time',
+      },
+      check: {
+        title: 'Check it',
+        text: 'The counts in the top bar show problems the linter found, following the Spicy Lyrics guides. Words with a problem are outlined; hover one to see why and fix it in one click.',
+        action: 'Show problems',
+      },
+      preview: {
+        title: 'Watch the preview',
+        text: 'Preview plays the lyrics the way listeners will see them, so you can catch timing that looks off.',
+        action: 'Open Preview',
+      },
+      save: {
+        title: 'Save and share',
+        text: 'Save as TTML from the Open menu, or copy the TTML to the clipboard. Folk also keeps copies as you go: Open → Restore from history brings back an earlier one.',
+      },
     },
   },
 } as const satisfies Translations

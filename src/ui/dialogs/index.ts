@@ -10,8 +10,12 @@ import FetchSongwritersDialog from './dialogComponents/FetchSongwritersDialog.vu
 import FindReplaceDialog from './dialogComponents/FindReplaceDialog.vue'
 import FromOtherFormatModal from './dialogComponents/FromOtherFormatModal.vue'
 import FromTextModal from './dialogComponents/FromTextModal.vue'
+import HistoryDialog from './dialogComponents/HistoryDialog.vue'
 import KeyBindingDialog from './dialogComponents/KeyBindingDialog.vue'
+import LatencyTestDialog from './dialogComponents/LatencyTestDialog.vue'
 import LintDialog from './dialogComponents/LintDialog.vue'
+import StartGuideDialog from './dialogComponents/StartGuideDialog.vue'
+import TimeStretchDialog from './dialogComponents/TimeStretchDialog.vue'
 
 export const DialogKey = {
   BatchTimeShift: 'batchTimeShift',
@@ -24,6 +28,10 @@ export const DialogKey = {
   Compatibility: 'compatibility',
   Comment: 'comment',
   Lint: 'lint',
+  TimeStretch: 'timeStretch',
+  History: 'history',
+  LatencyTest: 'latencyTest',
+  StartGuide: 'startGuide',
 } as const
 export type DialogKey = ValueOf<typeof DialogKey>
 
@@ -43,4 +51,8 @@ export const dialogRegs: DialogReg[] = [
   { key: DialogKey.Compatibility, component: CompatibilityDialog },
   { key: DialogKey.Comment, component: CommentDialog },
   { key: DialogKey.Lint, component: LintDialog },
+  { key: DialogKey.TimeStretch, component: TimeStretchDialog },
+  { key: DialogKey.History, component: HistoryDialog },
+  { key: DialogKey.LatencyTest, component: LatencyTestDialog },
+  { key: DialogKey.StartGuide, component: StartGuideDialog },
 ]

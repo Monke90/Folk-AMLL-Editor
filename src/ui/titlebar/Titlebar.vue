@@ -123,11 +123,12 @@ import { computed, nextTick, reactive, ref, useTemplateRef } from 'vue'
 
 import { compatibilityMap } from '@core/compat'
 import { fileState as FS } from '@core/file'
-import { getHotkeyStr, useGlobalKeyboard } from '@core/hotkey'
+import { emitGlobalKeyboard, getHotkeyStr, useGlobalKeyboard } from '@core/hotkey'
 
+import { editActions } from '@states/services/editActions'
 import { editHistory } from '@states/services/history'
 import { lintService } from '@states/services/lint'
-import { useRuntimeStore } from '@states/stores'
+import { usePrefStore, useRuntimeStore } from '@states/stores'
 
 import { tipHotkey } from '@utils/generateTooltip'
 
@@ -137,7 +138,7 @@ import TitlebarIcon, { type TitlebarIconName } from './TitlebarIcon.vue'
 import ViewSwitcher from './ViewSwitcher.vue'
 import WindowControls from './WindowControls.vue'
 import TieredMenuItem from '@ui/components/TieredMenuItem.vue'
-import { TieredMenu } from 'primevue'
+import { TieredMenu, useToast } from 'primevue'
 import type { MenuItem } from 'primevue/menuitem'
 
 import { useTitlebarFileLogics } from './fileLogics'
@@ -182,7 +183,6 @@ const {
   handleExportToClipboard,
   handleImportFromClipboard,
   openMenuItems,
-  saveMenuItems,
 } = useTitlebarFileLogics({
   openWorking,
   saveWorking,
@@ -204,6 +204,46 @@ const openLint = (kind: 'error' | 'warning' | 'info') => {
   runtimeStore.dialogShown.lint = true
 }
 
+const tm = tt.menu
+const prefStore = usePrefStore()
+const toast = useToast()
+const hasSelectedWords = computed(() => runtimeStore.selectedSyllables.size > 0)
+
+function syncLineTimes() {
+  const changed = editActions.syncLineTimestamps()
+  toast.add({
+    severity: 'success',
+    summary: tm.syncLineTimesDone(),
+    detail: tm.syncLineTimesDetail(changed),
+    life: 3000,
+  })
+}
+function autoDuet() {
+  const plan = editActions.planAutoDuet()
+  if (plan.singers.length < 2) {
+    toast.add({
+      severity: 'info',
+      summary: tm.autoDuetNone(),
+      detail: tm.autoDuetNoneDetail(),
+      life: 6000,
+    })
+    return
+  }
+  editActions.applyAutoDuet(plan, true)
+  toast.add({
+    severity: 'success',
+    summary: tm.autoDuetDone(),
+    detail: tm.autoDuetDetail(
+      plan.singers[0]!,
+      plan.duetLines.length,
+      plan.singers.slice(1).join(', '),
+      plan.headers.length,
+    ),
+    life: 6000,
+  })
+}
+const openUrl = (url: string) => () => window.open(url, '_blank', 'noopener')
+
 const editMenuItems = computed<MenuItem[]>(() => [
   {
     label: tt.undo(),
@@ -221,64 +261,150 @@ const editMenuItems = computed<MenuItem[]>(() => [
   },
   { separator: true },
   {
-    label: tr.content.findReplace(),
-    icon: 'mdi mdi-find-replace',
-    command: toggleDialog('findReplace'),
+    label: tm.find(),
+    icon: 'mdi mdi-magnify',
+    command: () => emitGlobalKeyboard('find'),
     tip: getHotkeyStr('find'),
   },
   {
-    label: tt.renameFile(),
-    icon: 'mdi mdi-rename-outline',
-    command: startRename,
+    label: tm.replace(),
+    icon: 'mdi mdi-find-replace',
+    command: () => emitGlobalKeyboard('replace'),
+    tip: getHotkeyStr('replace'),
   },
   { separator: true },
   {
-    label: tt.save(),
-    icon: `mdi ${saveWorking.value ? 'mdi-refresh' : 'mdi-content-save-outline'}`,
-    command: handleSaveClick,
-    disabled: saveWorking.value,
-    tip: getHotkeyStr('save'),
+    label: tm.selectAllLines(),
+    icon: 'mdi mdi-select-all',
+    command: editActions.selectAllLines,
+    tip: getHotkeyStr('selectAllLines'),
   },
-  ...saveMenuItems.value,
+  {
+    label: tm.deselectAll(),
+    icon: 'mdi mdi-select-off',
+    command: editActions.deselectAll,
+    disabled: !runtimeStore.selectedLines.size && !hasSelectedWords.value,
+  },
+  {
+    label: tm.invertSelection(),
+    icon: 'mdi mdi-select-inverse',
+    command: editActions.invertLineSelection,
+  },
+  {
+    label: tm.selectMatching(),
+    icon: 'mdi mdi-select-search',
+    command: editActions.selectMatchingWords,
+    disabled: !hasSelectedWords.value,
+  },
+  {
+    label: tm.deleteWords(),
+    icon: 'mdi mdi-delete-outline',
+    command: editActions.deleteSelectedWords,
+    disabled: !hasSelectedWords.value,
+    tip: getHotkeyStr('delete'),
+  },
+  { separator: true },
+  {
+    label: tm.timeShift(),
+    icon: 'mdi mdi-timeline-clock-outline',
+    command: toggleDialog('batchTimeShift'),
+    tip: getHotkeyStr('batchTimeShift'),
+  },
+  {
+    label: tm.timeStretch(),
+    icon: 'mdi mdi-arrow-expand-horizontal',
+    command: toggleDialog('timeStretch'),
+  },
+  { separator: true },
+  {
+    label: tm.editMetadata(),
+    icon: 'mdi mdi-tag-multiple-outline',
+    command: () => runtimeStore.toogleSidebar(SidebarKey.Metadata),
+    tip: getHotkeyStr('metadata'),
+  },
 ])
 
 const toolsMenuItems = computed<MenuItem[]>(() => [
   {
-    label: tr.content.batchSyllabify(),
+    label: tm.autoSegment(),
     icon: 'mdi mdi-format-letter-spacing',
     command: () => runtimeStore.toogleSidebar(SidebarKey.SplitText),
     tip: getHotkeyStr('batchSplitText'),
   },
   {
-    label: tr.content.metadata(),
-    icon: 'mdi mdi-tag-multiple-outline',
-    command: () => runtimeStore.toogleSidebar(SidebarKey.Metadata),
-    tip: getHotkeyStr('metadata'),
+    label: tm.syncLineTimes(),
+    icon: 'mdi mdi-format-align-justify',
+    command: syncLineTimes,
   },
   {
-    label: tr.timeShift.batchTimeShift(),
+    label: tm.autoDuet(),
+    icon: 'mdi mdi-account-multiple-outline',
+    command: autoDuet,
+  },
+  { separator: true },
+  {
+    label: tm.timeShift(),
     icon: 'mdi mdi-timeline-clock-outline',
     command: toggleDialog('batchTimeShift'),
     tip: getHotkeyStr('batchTimeShift'),
+  },
+  {
+    label: tm.timeStretch(),
+    icon: 'mdi mdi-arrow-expand-horizontal',
+    command: toggleDialog('timeStretch'),
+  },
+  { separator: true },
+  {
+    label: tm.reviewTTML(),
+    icon: 'mdi mdi-clipboard-check-outline',
+    command: () => {
+      lintService.filter.value = 'all'
+      runtimeStore.dialogShown.lint = true
+    },
+  },
+  {
+    label: tm.spellCheck(),
+    icon: `mdi ${prefStore.spellCheckEnabled ? 'mdi-checkbox-marked-outline' : 'mdi-checkbox-blank-outline'}`,
+    command: () => (prefStore.spellCheckEnabled = !prefStore.spellCheckEnabled),
+  },
+  { separator: true },
+  {
+    label: tm.latencyTest(),
+    icon: 'mdi mdi-timer-music-outline',
+    command: toggleDialog('latencyTest'),
   },
 ])
 
 const helpMenuItems = computed<MenuItem[]>(() => [
   {
-    label: tt.keyboardShortcuts(),
-    icon: 'mdi mdi-keyboard-outline',
-    command: toggleDialog('keyBinding'),
-  },
-  {
-    label: tt.compatibility(),
-    icon: 'mdi mdi-monitor',
-    command: toggleDialog('compatibility'),
+    label: tm.startGuide(),
+    icon: 'mdi mdi-map-marker-path',
+    command: toggleDialog('startGuide'),
   },
   { separator: true },
   {
-    label: tt.about(),
-    icon: 'mdi mdi-information-outline',
-    command: toggleDialog('about'),
+    label: tm.github(),
+    icon: 'mdi mdi-github',
+    command: openUrl(__REPO_URL__),
+  },
+  {
+    label: tm.spicyGuides(),
+    icon: 'mdi mdi-book-open-variant-outline',
+    command: openUrl('https://guides.spicylyrics.org/s/guides'),
+  },
+  ...(isDesktopApp
+    ? []
+    : [
+        {
+          label: tm.downloadApp(),
+          icon: 'mdi mdi-download-outline',
+          command: openUrl(`${__REPO_URL__}/releases/latest`),
+        },
+      ]),
+  {
+    label: tm.changelog(),
+    icon: 'mdi mdi-update',
+    command: openUrl(`${__REPO_URL__}/releases`),
   },
 ])
 
