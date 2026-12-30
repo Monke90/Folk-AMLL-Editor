@@ -144,7 +144,6 @@ import type { MenuItem } from 'primevue/menuitem'
 import { useTitlebarFileLogics } from './fileLogics'
 
 const tt = t.titlebar
-const tr = t.ribbon
 
 // True inside the Tauri desktop app, which has no native title bar and needs its own window buttons
 const isDesktopApp = '__TAURI_INTERNALS__' in window

@@ -59,12 +59,6 @@ export function useTitlebarFileLogics({ openWorking, saveWorking }: TitlebarFile
   function handleOpenClick() {
     __handleOpen(FS.openFile)
   }
-  function handleOpenProjClick() {
-    __handleOpen(FS.openProjFile)
-  }
-  function handleOpenTTMLClick() {
-    __handleOpen(FS.openTTMLFile)
-  }
 
   async function handleImportFromClipboard() {
     const text = await navigator.clipboard.readText()
