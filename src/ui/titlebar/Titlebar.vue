@@ -321,9 +321,10 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
 // Every color here comes from the theme (accent, surfaces, text, borders), so the bar follows
 // the accent color picked in Preferences and the light or dark mode.
 .titlebar {
-  // One height for every control in the bar (Open, the icon group, the view switcher and the
-  // timer), and one inset for the highlights inside them, so their edges line up
-  --tb-h: 2.75rem;
+  // Height of the icon group, the view switcher and the timer (Open is a little taller), and
+  // one inset for the highlights inside them
+  --tb-h: 2.5rem;
+  --tb-open-h: 2.85rem;
   --tb-inset: 3px;
   --tb-accent: var(--p-primary-color);
   --tb-pill: var(--p-content-background);
@@ -380,7 +381,7 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    height: var(--tb-h);
+    height: var(--tb-open-h);
     border: 1px solid var(--tb-accent-border);
     border-radius: 11px;
     background: var(--tb-accent-bg);
@@ -464,8 +465,8 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
       content: '';
       position: absolute;
       left: 0;
-      top: 0.6rem;
-      bottom: 0.6rem;
+      top: 0.45rem;
+      bottom: 0.45rem;
       width: 1px;
       background: var(--tb-sep);
     }

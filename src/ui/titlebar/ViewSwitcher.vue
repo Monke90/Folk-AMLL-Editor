@@ -54,7 +54,7 @@ watch(
 .view-switcher.view-switcher.p-selectbutton {
   display: inline-flex;
   box-sizing: border-box;
-  height: var(--tb-h, 2.75rem);
+  height: var(--tb-h, 2.5rem);
   padding: var(--tb-inset, 3px);
   gap: 0;
   border-radius: 11px;
@@ -88,8 +88,8 @@ watch(
       content: '';
       position: absolute;
       left: 0;
-      top: 0.6rem;
-      bottom: 0.6rem;
+      top: 0.45rem;
+      bottom: 0.45rem;
       width: 1px;
       background: color-mix(in srgb, var(--p-text-color) 14%, transparent);
     }
