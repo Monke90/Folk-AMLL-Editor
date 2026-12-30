@@ -11,6 +11,7 @@ import FindReplaceDialog from './dialogComponents/FindReplaceDialog.vue'
 import FromOtherFormatModal from './dialogComponents/FromOtherFormatModal.vue'
 import FromTextModal from './dialogComponents/FromTextModal.vue'
 import KeyBindingDialog from './dialogComponents/KeyBindingDialog.vue'
+import LintDialog from './dialogComponents/LintDialog.vue'
 
 export const DialogKey = {
   BatchTimeShift: 'batchTimeShift',
@@ -22,6 +23,7 @@ export const DialogKey = {
   FetchSongwriters: 'fetchSongwriters',
   Compatibility: 'compatibility',
   Comment: 'comment',
+  Lint: 'lint',
 } as const
 export type DialogKey = ValueOf<typeof DialogKey>
 
@@ -40,4 +42,5 @@ export const dialogRegs: DialogReg[] = [
   { key: DialogKey.FetchSongwriters, component: FetchSongwritersDialog },
   { key: DialogKey.Compatibility, component: CompatibilityDialog },
   { key: DialogKey.Comment, component: CommentDialog },
+  { key: DialogKey.Lint, component: LintDialog },
 ]

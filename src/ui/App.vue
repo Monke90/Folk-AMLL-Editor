@@ -15,6 +15,7 @@
   </main>
   <Player />
   <DialogIndex />
+  <LintHoverCard />
   <Toast />
   <ConfirmDialog />
 </template>
@@ -29,6 +30,7 @@ import { applyAppTheme } from '@core/theme'
 import { View } from '@core/types'
 
 import { editHistory } from '@states/services/history'
+import { lintService } from '@states/services/lint'
 import { useCoreStore, usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 
 import { hasOverlayScrollbar } from '@utils/checkOverlayScrollbar'
@@ -38,6 +40,7 @@ import DiscordPresence from './DiscordPresence.vue'
 import FontLoader from './components/FontLoader.vue'
 import DialogIndex from './dialogs/DialogIndex.vue'
 import ContentEditor from './editor/content/Editor.vue'
+import LintHoverCard from './editor/lint/LintHoverCard.vue'
 import Preview from './editor/preview/Preview.vue'
 import TimingEditor from './editor/timing/Editor.vue'
 import Player from './player/Player.vue'
@@ -54,6 +57,7 @@ import {
 } from '../core/hotkey'
 
 editHistory.init()
+lintService.start()
 editHistory.markSaved() // Empty state is considered saved
 applyAppTheme()
 

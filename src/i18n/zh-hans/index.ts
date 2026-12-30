@@ -398,6 +398,10 @@ const zhHans = {
         spicyBackgroundAnimated: '动态',
         spicyBackgroundColor: '纯色',
         spicyBackgroundNone: '无',
+        lintEnabled: '检查',
+        lintEnabledDesc: '编辑时按照 Spicy Lyrics 指南检查歌词',
+        lintInlineHints: '单词提示',
+        lintInlineHintsDesc: '为有问题的单词加上轮廓，悬停时显示说明',
       },
     },
   },
@@ -925,6 +929,189 @@ const zhHans = {
     applyToAll: '应用到全文',
   },
   consoleArt,
+  lint: {
+    rules: {
+      wordUntimed: {
+        name: '未打轴的单词',
+        message: '该单词没有时间',
+      },
+      linesUnsynced: {
+        name: '未打轴的行',
+        message: '{0:number} 行尚未打轴',
+      },
+      wordEndsBeforeStart: {
+        name: '单词结束早于开始',
+        message: '该单词的结束时间早于开始时间',
+        fix: '交换开始和结束',
+      },
+      wordOutsideLine: {
+        name: '单词超出所在行',
+        message: '有单词在行开始前开始或在行结束后结束',
+        fix: '让行贴合单词',
+      },
+      wordsOverlap: {
+        name: '单词时间重叠',
+        message: '相邻单词的时间重叠',
+        fix: '在下一个单词开始处结束',
+      },
+      tinyGap: {
+        name: '单词几乎相接',
+        message: '单词几乎相接（间隔 {0:number} 毫秒）',
+        fix: '连接',
+      },
+      linesOutOfOrder: {
+        name: '行顺序错乱',
+        message: '该行早于上一行开始',
+      },
+      mixedTimingMode: {
+        name: '混用打轴方式',
+        message: '逐行和逐字打轴的行混在一起，Spicy Lyrics 要求整首歌使用同一种方式',
+      },
+      emptyLine: {
+        name: '空行',
+        message: '空行',
+        fix: '删除该行',
+      },
+      sectionHeader: {
+        name: '段落标题',
+        message: '[Chorus] 这类段落标题不会被唱出，请删除',
+      },
+      stageDirection: {
+        name: '方括号注释',
+        message: '“{0}”不会被唱出，请删除方括号注释和占位符',
+        fix: '删除',
+      },
+      repeatMarker: {
+        name: '重复标记',
+        message: '请完整写出重复部分，不要用 x2 或 “repeat”',
+      },
+      bgNotAfterMain: {
+        name: '没有主歌词的背景行',
+        message: '该背景行上方没有主歌词行，导出时会变成主歌词行',
+        fix: '改为主歌词行',
+      },
+      bgParentheses: {
+        name: '背景人声带括号',
+        message: '背景人声不需要括号',
+        fix: '删除括号',
+      },
+      capitalizeLineStart: {
+        name: '行首小写',
+        message: '行首应使用大写字母',
+        fix: '改为大写',
+      },
+      capitalizeInParens: {
+        name: '括号内首字母小写',
+        message: '括号内的第一个单词应首字母大写',
+      },
+      ellipsis: {
+        name: '省略号',
+        message: '不要用 ... 或 … 表示停顿或间隔',
+        fix: '删除',
+      },
+      trailingPunctuation: {
+        name: '行尾逗号或句号',
+        message: '行尾不应有逗号或句号',
+        fix: '删除',
+      },
+      stackedMarks: {
+        name: '连续的 ! 或 ?',
+        message: '不要连用 !! 或 ?! 这类标点',
+        fix: '只保留一个',
+      },
+      curlyQuotes: {
+        name: '弯引号',
+        message: '请使用直引号和直撇号',
+        fix: '改为直引号',
+      },
+      hyphenNotEmDash: {
+        name: '用连字符表示中断',
+        message: '被打断的词请使用破折号（—）',
+        fix: '改为 —',
+      },
+      markAfterEmDash: {
+        name: '破折号后的标点',
+        message: '破折号后不要紧跟标点',
+        fix: '删除',
+      },
+      censorFormat: {
+        name: '屏蔽词格式',
+        message: '被消音的词请写成四个星号：****',
+        fix: '改为 ****',
+      },
+      allCaps: {
+        name: '整行大写',
+        message: '不要把整行写成大写',
+        fix: '改为正常大小写',
+      },
+      elongatedWord: {
+        name: '拉长的拼写',
+        message: '不要为长音添加字母，长度由时间体现',
+      },
+      spelledNumber: {
+        name: '数字写法',
+        message: '考虑把数字写成单词',
+      },
+      preferredSpelling: {
+        name: '推荐拼写',
+        message: '请用“{use}”代替“{found}”',
+        fix: '改为“{0}”',
+      },
+      ampersand: {
+        name: '& 符号',
+        message: '请把 & 写成 “and”',
+        fix: '改为 “and”',
+      },
+      trademarkSymbol: {
+        name: '商标符号',
+        message: '不要添加 ™、® 或 © 符号',
+        fix: '删除',
+      },
+      extraSpace: {
+        name: '多余空格',
+        message: '单词之间有多个空格',
+        fix: '删除多余空格',
+      },
+      noSongwriters: {
+        name: '没有词曲作者',
+        message: '元数据中没有词曲作者',
+        fix: '打开元数据',
+      },
+      songwritersCombined: {
+        name: '一个标签里有多位作者',
+        message: '“{0}”看起来是把几个名字写在了一个标签里',
+        fix: '拆分为单独的名字',
+      },
+    },
+    ui: {
+      title: '检查结果',
+      all: '全部',
+      fix: '修复',
+      ignore: '本次会话中忽略',
+      jump: '跳转到该行',
+      line: '第 {0:number} 行',
+      file: '文件',
+      noIssues: '没有发现问题',
+      disabled: '检查已关闭，可在设置中开启。',
+      showIgnored: '显示 {0:number} 个已忽略的问题',
+      refresh: '重新检查',
+      close: '关闭',
+      severity: {
+        error: '错误',
+        warning: '警告',
+        info: '提示',
+      },
+      category: {
+        timing: '时间',
+        text: '文本',
+        structure: '结构',
+        metadata: '元数据',
+      },
+      rulesHeader: '规则',
+      resetRules: '重置所有规则',
+      off: '关闭',
+    },
+  },
 } satisfies BaseTranslation
 
 export default zhHans

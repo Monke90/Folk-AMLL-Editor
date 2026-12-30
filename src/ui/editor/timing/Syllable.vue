@@ -2,7 +2,9 @@
   <div
     class="tsyl"
     @mousedown.stop="handleMouseDown"
-    :class="{ selected: isSelected, active: isActive }"
+    @mouseenter="onLintEnter"
+    @mouseleave="onLintLeave"
+    :class="[{ selected: isSelected, active: isActive }, lintClass]"
   >
     <Timestamp
       class="tsyl-timestamp"
@@ -44,6 +46,8 @@ import { usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 import { forceOutsideBlur } from '@utils/forceOutsideBlur'
 import { tryRaf } from '@utils/tryRaf'
 
+import { useSyllableLint } from '@ui/editor/lint/hover'
+
 import Timestamp from './Timestamp.vue'
 
 const tt = t.editor.syllable
@@ -53,6 +57,7 @@ const props = defineProps<{
   parent: LyricLine
   parentIndex: number
 }>()
+const { lintClass, onLintEnter, onLintLeave } = useSyllableLint(() => props.syllable.id)
 const runtimeStore = useRuntimeStore()
 const prefStore = usePrefStore()
 function handleMouseDown() {

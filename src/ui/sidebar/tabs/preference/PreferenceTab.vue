@@ -9,6 +9,7 @@ import { THEME_ACCENTS, THEME_ACCENT_LABELS, type ThemeAccent } from '@core/them
 
 import { usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 
+import LintRulesPref from './LintRulesPref.vue'
 import PrefItem from './PrefItem.vue'
 import PrefNumberItem from './PrefNumberItem.vue'
 import PrefSwitchItem from './PrefSwitchItem.vue'
@@ -137,6 +138,12 @@ function selectAccent(accent: ThemeAccent) {
           @click="openReleases"
         />
       </div>
+    </div>
+    <div class="pref-group">
+      <div class="pref-group-title">{{ tt.items.lintEnabled() }}</div>
+      <PrefSwitchItem pref-key="lintEnabled" />
+      <PrefSwitchItem pref-key="lintInlineHints" :disabled="!prefStore.lintEnabled" />
+      <LintRulesPref v-if="prefStore.lintEnabled" />
     </div>
     <div class="pref-group">
       <div class="pref-group-title">Appearance</div>

@@ -76,20 +76,29 @@
       </div>
 
       <div class="tb-issues">
-        <span
+        <button
           class="tb-issue warning"
           v-tooltip="tt.issues.warnings(runtimeStore.lintCounts.warning)"
+          @click="openLint('warning')"
         >
           <TitlebarIcon name="warning" />{{ runtimeStore.lintCounts.warning }}
-        </span>
+        </button>
         <span class="tb-issue-dot" aria-hidden="true"></span>
-        <span class="tb-issue error" v-tooltip="tt.issues.errors(runtimeStore.lintCounts.error)">
+        <button
+          class="tb-issue error"
+          v-tooltip="tt.issues.errors(runtimeStore.lintCounts.error)"
+          @click="openLint('error')"
+        >
           <TitlebarIcon name="error" />{{ runtimeStore.lintCounts.error }}
-        </span>
+        </button>
         <span class="tb-issue-dot" aria-hidden="true"></span>
-        <span class="tb-issue info" v-tooltip="tt.issues.info(runtimeStore.lintCounts.info)">
+        <button
+          class="tb-issue info"
+          v-tooltip="tt.issues.info(runtimeStore.lintCounts.info)"
+          @click="openLint('info')"
+        >
           <TitlebarIcon name="info" />{{ runtimeStore.lintCounts.info }}
-        </span>
+        </button>
       </div>
     </div>
 
@@ -117,6 +126,7 @@ import { fileState as FS } from '@core/file'
 import { getHotkeyStr, useGlobalKeyboard } from '@core/hotkey'
 
 import { editHistory } from '@states/services/history'
+import { lintService } from '@states/services/lint'
 import { useRuntimeStore } from '@states/stores'
 
 import { tipHotkey } from '@utils/generateTooltip'
@@ -189,6 +199,10 @@ function toggleMenu(key: MenuKey, event: Event) {
 
 const toggleDialog = (key: keyof typeof runtimeStore.dialogShown) => () =>
   (runtimeStore.dialogShown[key] = !runtimeStore.dialogShown[key])
+const openLint = (kind: 'error' | 'warning' | 'info') => {
+  lintService.filter.value = kind
+  runtimeStore.dialogShown.lint = true
+}
 
 const editMenuItems = computed<MenuItem[]>(() => [
   {
@@ -557,9 +571,19 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     .tb-issue {
+      all: unset;
       display: flex;
       align-items: center;
       gap: 0.3rem;
+      padding: 0.15rem 0.2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      &:hover {
+        background: color-mix(in srgb, currentColor 12%, transparent);
+      }
+      &:focus-visible {
+        outline: 2px solid currentColor;
+      }
       .tb-icon {
         width: 1.05rem;
         height: 1.05rem;

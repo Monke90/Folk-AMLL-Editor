@@ -1307,6 +1307,22 @@ type RootTranslation = {
 				 * 无
 				 */
 				spicyBackgroundNone: string
+				/**
+				 * 检​查
+				 */
+				lintEnabled: string
+				/**
+				 * 编​辑​时​按​照​ ​S​p​i​c​y​ ​L​y​r​i​c​s​ ​指​南​检​查​歌​词
+				 */
+				lintEnabledDesc: string
+				/**
+				 * 单​词​提​示
+				 */
+				lintInlineHints: string
+				/**
+				 * 为​有​问​题​的​单​词​加​上​轮​廓​，​悬​停​时​显​示​说​明
+				 */
+				lintInlineHintsDesc: string
 			}
 		}
 	}
@@ -2877,6 +2893,525 @@ type RootTranslation = {
 ​另​请​注​意​:​ ​D​e​v​T​o​o​l​s​、​插​件​、​用​户​脚​本​均​可​能​对​性​能​有​显​著​负​面​影​响​。
 	 */
 	consoleArt: string
+	lint: {
+		rules: {
+			wordUntimed: {
+				/**
+				 * 未​打​轴​的​单​词
+				 */
+				name: string
+				/**
+				 * 该​单​词​没​有​时​间
+				 */
+				message: string
+			}
+			linesUnsynced: {
+				/**
+				 * 未​打​轴​的​行
+				 */
+				name: string
+				/**
+				 * {​0​}​ ​行​尚​未​打​轴
+				 * @param {number} 0
+				 */
+				message: RequiredParams<'0'>
+			}
+			wordEndsBeforeStart: {
+				/**
+				 * 单​词​结​束​早​于​开​始
+				 */
+				name: string
+				/**
+				 * 该​单​词​的​结​束​时​间​早​于​开​始​时​间
+				 */
+				message: string
+				/**
+				 * 交​换​开​始​和​结​束
+				 */
+				fix: string
+			}
+			wordOutsideLine: {
+				/**
+				 * 单​词​超​出​所​在​行
+				 */
+				name: string
+				/**
+				 * 有​单​词​在​行​开​始​前​开​始​或​在​行​结​束​后​结​束
+				 */
+				message: string
+				/**
+				 * 让​行​贴​合​单​词
+				 */
+				fix: string
+			}
+			wordsOverlap: {
+				/**
+				 * 单​词​时​间​重​叠
+				 */
+				name: string
+				/**
+				 * 相​邻​单​词​的​时​间​重​叠
+				 */
+				message: string
+				/**
+				 * 在​下​一​个​单​词​开​始​处​结​束
+				 */
+				fix: string
+			}
+			tinyGap: {
+				/**
+				 * 单​词​几​乎​相​接
+				 */
+				name: string
+				/**
+				 * 单​词​几​乎​相​接​（​间​隔​ ​{​0​}​ ​毫​秒​）
+				 * @param {number} 0
+				 */
+				message: RequiredParams<'0'>
+				/**
+				 * 连​接
+				 */
+				fix: string
+			}
+			linesOutOfOrder: {
+				/**
+				 * 行​顺​序​错​乱
+				 */
+				name: string
+				/**
+				 * 该​行​早​于​上​一​行​开​始
+				 */
+				message: string
+			}
+			mixedTimingMode: {
+				/**
+				 * 混​用​打​轴​方​式
+				 */
+				name: string
+				/**
+				 * 逐​行​和​逐​字​打​轴​的​行​混​在​一​起​，​S​p​i​c​y​ ​L​y​r​i​c​s​ ​要​求​整​首​歌​使​用​同​一​种​方​式
+				 */
+				message: string
+			}
+			emptyLine: {
+				/**
+				 * 空​行
+				 */
+				name: string
+				/**
+				 * 空​行
+				 */
+				message: string
+				/**
+				 * 删​除​该​行
+				 */
+				fix: string
+			}
+			sectionHeader: {
+				/**
+				 * 段​落​标​题
+				 */
+				name: string
+				/**
+				 * [​C​h​o​r​u​s​]​ ​这​类​段​落​标​题​不​会​被​唱​出​，​请​删​除
+				 */
+				message: string
+			}
+			stageDirection: {
+				/**
+				 * 方​括​号​注​释
+				 */
+				name: string
+				/**
+				 * “​{​0​}​”​不​会​被​唱​出​，​请​删​除​方​括​号​注​释​和​占​位​符
+				 * @param {unknown} 0
+				 */
+				message: RequiredParams<'0'>
+				/**
+				 * 删​除
+				 */
+				fix: string
+			}
+			repeatMarker: {
+				/**
+				 * 重​复​标​记
+				 */
+				name: string
+				/**
+				 * 请​完​整​写​出​重​复​部​分​，​不​要​用​ ​x​2​ ​或​ ​“​r​e​p​e​a​t​”
+				 */
+				message: string
+			}
+			bgNotAfterMain: {
+				/**
+				 * 没​有​主​歌​词​的​背​景​行
+				 */
+				name: string
+				/**
+				 * 该​背​景​行​上​方​没​有​主​歌​词​行​，​导​出​时​会​变​成​主​歌​词​行
+				 */
+				message: string
+				/**
+				 * 改​为​主​歌​词​行
+				 */
+				fix: string
+			}
+			bgParentheses: {
+				/**
+				 * 背​景​人​声​带​括​号
+				 */
+				name: string
+				/**
+				 * 背​景​人​声​不​需​要​括​号
+				 */
+				message: string
+				/**
+				 * 删​除​括​号
+				 */
+				fix: string
+			}
+			capitalizeLineStart: {
+				/**
+				 * 行​首​小​写
+				 */
+				name: string
+				/**
+				 * 行​首​应​使​用​大​写​字​母
+				 */
+				message: string
+				/**
+				 * 改​为​大​写
+				 */
+				fix: string
+			}
+			capitalizeInParens: {
+				/**
+				 * 括​号​内​首​字​母​小​写
+				 */
+				name: string
+				/**
+				 * 括​号​内​的​第​一​个​单​词​应​首​字​母​大​写
+				 */
+				message: string
+			}
+			ellipsis: {
+				/**
+				 * 省​略​号
+				 */
+				name: string
+				/**
+				 * 不​要​用​ ​.​.​.​ ​或​ ​…​ ​表​示​停​顿​或​间​隔
+				 */
+				message: string
+				/**
+				 * 删​除
+				 */
+				fix: string
+			}
+			trailingPunctuation: {
+				/**
+				 * 行​尾​逗​号​或​句​号
+				 */
+				name: string
+				/**
+				 * 行​尾​不​应​有​逗​号​或​句​号
+				 */
+				message: string
+				/**
+				 * 删​除
+				 */
+				fix: string
+			}
+			stackedMarks: {
+				/**
+				 * 连​续​的​ ​!​ ​或​ ​?
+				 */
+				name: string
+				/**
+				 * 不​要​连​用​ ​!​!​ ​或​ ​?​!​ ​这​类​标​点
+				 */
+				message: string
+				/**
+				 * 只​保​留​一​个
+				 */
+				fix: string
+			}
+			curlyQuotes: {
+				/**
+				 * 弯​引​号
+				 */
+				name: string
+				/**
+				 * 请​使​用​直​引​号​和​直​撇​号
+				 */
+				message: string
+				/**
+				 * 改​为​直​引​号
+				 */
+				fix: string
+			}
+			hyphenNotEmDash: {
+				/**
+				 * 用​连​字​符​表​示​中​断
+				 */
+				name: string
+				/**
+				 * 被​打​断​的​词​请​使​用​破​折​号​（​—​）
+				 */
+				message: string
+				/**
+				 * 改​为​ ​—
+				 */
+				fix: string
+			}
+			markAfterEmDash: {
+				/**
+				 * 破​折​号​后​的​标​点
+				 */
+				name: string
+				/**
+				 * 破​折​号​后​不​要​紧​跟​标​点
+				 */
+				message: string
+				/**
+				 * 删​除
+				 */
+				fix: string
+			}
+			censorFormat: {
+				/**
+				 * 屏​蔽​词​格​式
+				 */
+				name: string
+				/**
+				 * 被​消​音​的​词​请​写​成​四​个​星​号​：​*​*​*​*
+				 */
+				message: string
+				/**
+				 * 改​为​ ​*​*​*​*
+				 */
+				fix: string
+			}
+			allCaps: {
+				/**
+				 * 整​行​大​写
+				 */
+				name: string
+				/**
+				 * 不​要​把​整​行​写​成​大​写
+				 */
+				message: string
+				/**
+				 * 改​为​正​常​大​小​写
+				 */
+				fix: string
+			}
+			elongatedWord: {
+				/**
+				 * 拉​长​的​拼​写
+				 */
+				name: string
+				/**
+				 * 不​要​为​长​音​添​加​字​母​，​长​度​由​时​间​体​现
+				 */
+				message: string
+			}
+			spelledNumber: {
+				/**
+				 * 数​字​写​法
+				 */
+				name: string
+				/**
+				 * 考​虑​把​数​字​写​成​单​词
+				 */
+				message: string
+			}
+			preferredSpelling: {
+				/**
+				 * 推​荐​拼​写
+				 */
+				name: string
+				/**
+				 * 请​用​“​{​u​s​e​}​”​代​替​“​{​f​o​u​n​d​}​”
+				 * @param {unknown} found
+				 * @param {unknown} use
+				 */
+				message: RequiredParams<'found' | 'use'>
+				/**
+				 * 改​为​“​{​0​}​”
+				 * @param {unknown} 0
+				 */
+				fix: RequiredParams<'0'>
+			}
+			ampersand: {
+				/**
+				 * &​ ​符​号
+				 */
+				name: string
+				/**
+				 * 请​把​ ​&​ ​写​成​ ​“​a​n​d​”
+				 */
+				message: string
+				/**
+				 * 改​为​ ​“​a​n​d​”
+				 */
+				fix: string
+			}
+			trademarkSymbol: {
+				/**
+				 * 商​标​符​号
+				 */
+				name: string
+				/**
+				 * 不​要​添​加​ ​™​、​®​ ​或​ ​©​ ​符​号
+				 */
+				message: string
+				/**
+				 * 删​除
+				 */
+				fix: string
+			}
+			extraSpace: {
+				/**
+				 * 多​余​空​格
+				 */
+				name: string
+				/**
+				 * 单​词​之​间​有​多​个​空​格
+				 */
+				message: string
+				/**
+				 * 删​除​多​余​空​格
+				 */
+				fix: string
+			}
+			noSongwriters: {
+				/**
+				 * 没​有​词​曲​作​者
+				 */
+				name: string
+				/**
+				 * 元​数​据​中​没​有​词​曲​作​者
+				 */
+				message: string
+				/**
+				 * 打​开​元​数​据
+				 */
+				fix: string
+			}
+			songwritersCombined: {
+				/**
+				 * 一​个​标​签​里​有​多​位​作​者
+				 */
+				name: string
+				/**
+				 * “​{​0​}​”​看​起​来​是​把​几​个​名​字​写​在​了​一​个​标​签​里
+				 * @param {unknown} 0
+				 */
+				message: RequiredParams<'0'>
+				/**
+				 * 拆​分​为​单​独​的​名​字
+				 */
+				fix: string
+			}
+		}
+		ui: {
+			/**
+			 * 检​查​结​果
+			 */
+			title: string
+			/**
+			 * 全​部
+			 */
+			all: string
+			/**
+			 * 修​复
+			 */
+			fix: string
+			/**
+			 * 本​次​会​话​中​忽​略
+			 */
+			ignore: string
+			/**
+			 * 跳​转​到​该​行
+			 */
+			jump: string
+			/**
+			 * 第​ ​{​0​}​ ​行
+			 * @param {number} 0
+			 */
+			line: RequiredParams<'0'>
+			/**
+			 * 文​件
+			 */
+			file: string
+			/**
+			 * 没​有​发​现​问​题
+			 */
+			noIssues: string
+			/**
+			 * 检​查​已​关​闭​，​可​在​设​置​中​开​启​。
+			 */
+			disabled: string
+			/**
+			 * 显​示​ ​{​0​}​ ​个​已​忽​略​的​问​题
+			 * @param {number} 0
+			 */
+			showIgnored: RequiredParams<'0'>
+			/**
+			 * 重​新​检​查
+			 */
+			refresh: string
+			/**
+			 * 关​闭
+			 */
+			close: string
+			severity: {
+				/**
+				 * 错​误
+				 */
+				error: string
+				/**
+				 * 警​告
+				 */
+				warning: string
+				/**
+				 * 提​示
+				 */
+				info: string
+			}
+			category: {
+				/**
+				 * 时​间
+				 */
+				timing: string
+				/**
+				 * 文​本
+				 */
+				text: string
+				/**
+				 * 结​构
+				 */
+				structure: string
+				/**
+				 * 元​数​据
+				 */
+				metadata: string
+			}
+			/**
+			 * 规​则
+			 */
+			rulesHeader: string
+			/**
+			 * 重​置​所​有​规​则
+			 */
+			resetRules: string
+			/**
+			 * 关​闭
+			 */
+			off: string
+		}
+	}
 }
 
 export type TranslationFunctions = {
@@ -4165,6 +4700,22 @@ export type TranslationFunctions = {
 				 * 无
 				 */
 				spicyBackgroundNone: () => LocalizedString
+				/**
+				 * 检查
+				 */
+				lintEnabled: () => LocalizedString
+				/**
+				 * 编辑时按照 Spicy Lyrics 指南检查歌词
+				 */
+				lintEnabledDesc: () => LocalizedString
+				/**
+				 * 单词提示
+				 */
+				lintInlineHints: () => LocalizedString
+				/**
+				 * 为有问题的单词加上轮廓，悬停时显示说明
+				 */
+				lintInlineHintsDesc: () => LocalizedString
 			}
 		}
 	}
@@ -5727,6 +6278,516 @@ export type TranslationFunctions = {
 另请注意: DevTools、插件、用户脚本均可能对性能有显著负面影响。
 	 */
 	consoleArt: () => LocalizedString
+	lint: {
+		rules: {
+			wordUntimed: {
+				/**
+				 * 未打轴的单词
+				 */
+				name: () => LocalizedString
+				/**
+				 * 该单词没有时间
+				 */
+				message: () => LocalizedString
+			}
+			linesUnsynced: {
+				/**
+				 * 未打轴的行
+				 */
+				name: () => LocalizedString
+				/**
+				 * {0} 行尚未打轴
+				 */
+				message: (arg0: number) => LocalizedString
+			}
+			wordEndsBeforeStart: {
+				/**
+				 * 单词结束早于开始
+				 */
+				name: () => LocalizedString
+				/**
+				 * 该单词的结束时间早于开始时间
+				 */
+				message: () => LocalizedString
+				/**
+				 * 交换开始和结束
+				 */
+				fix: () => LocalizedString
+			}
+			wordOutsideLine: {
+				/**
+				 * 单词超出所在行
+				 */
+				name: () => LocalizedString
+				/**
+				 * 有单词在行开始前开始或在行结束后结束
+				 */
+				message: () => LocalizedString
+				/**
+				 * 让行贴合单词
+				 */
+				fix: () => LocalizedString
+			}
+			wordsOverlap: {
+				/**
+				 * 单词时间重叠
+				 */
+				name: () => LocalizedString
+				/**
+				 * 相邻单词的时间重叠
+				 */
+				message: () => LocalizedString
+				/**
+				 * 在下一个单词开始处结束
+				 */
+				fix: () => LocalizedString
+			}
+			tinyGap: {
+				/**
+				 * 单词几乎相接
+				 */
+				name: () => LocalizedString
+				/**
+				 * 单词几乎相接（间隔 {0} 毫秒）
+				 */
+				message: (arg0: number) => LocalizedString
+				/**
+				 * 连接
+				 */
+				fix: () => LocalizedString
+			}
+			linesOutOfOrder: {
+				/**
+				 * 行顺序错乱
+				 */
+				name: () => LocalizedString
+				/**
+				 * 该行早于上一行开始
+				 */
+				message: () => LocalizedString
+			}
+			mixedTimingMode: {
+				/**
+				 * 混用打轴方式
+				 */
+				name: () => LocalizedString
+				/**
+				 * 逐行和逐字打轴的行混在一起，Spicy Lyrics 要求整首歌使用同一种方式
+				 */
+				message: () => LocalizedString
+			}
+			emptyLine: {
+				/**
+				 * 空行
+				 */
+				name: () => LocalizedString
+				/**
+				 * 空行
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除该行
+				 */
+				fix: () => LocalizedString
+			}
+			sectionHeader: {
+				/**
+				 * 段落标题
+				 */
+				name: () => LocalizedString
+				/**
+				 * [Chorus] 这类段落标题不会被唱出，请删除
+				 */
+				message: () => LocalizedString
+			}
+			stageDirection: {
+				/**
+				 * 方括号注释
+				 */
+				name: () => LocalizedString
+				/**
+				 * “{0}”不会被唱出，请删除方括号注释和占位符
+				 */
+				message: (arg0: unknown) => LocalizedString
+				/**
+				 * 删除
+				 */
+				fix: () => LocalizedString
+			}
+			repeatMarker: {
+				/**
+				 * 重复标记
+				 */
+				name: () => LocalizedString
+				/**
+				 * 请完整写出重复部分，不要用 x2 或 “repeat”
+				 */
+				message: () => LocalizedString
+			}
+			bgNotAfterMain: {
+				/**
+				 * 没有主歌词的背景行
+				 */
+				name: () => LocalizedString
+				/**
+				 * 该背景行上方没有主歌词行，导出时会变成主歌词行
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为主歌词行
+				 */
+				fix: () => LocalizedString
+			}
+			bgParentheses: {
+				/**
+				 * 背景人声带括号
+				 */
+				name: () => LocalizedString
+				/**
+				 * 背景人声不需要括号
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除括号
+				 */
+				fix: () => LocalizedString
+			}
+			capitalizeLineStart: {
+				/**
+				 * 行首小写
+				 */
+				name: () => LocalizedString
+				/**
+				 * 行首应使用大写字母
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为大写
+				 */
+				fix: () => LocalizedString
+			}
+			capitalizeInParens: {
+				/**
+				 * 括号内首字母小写
+				 */
+				name: () => LocalizedString
+				/**
+				 * 括号内的第一个单词应首字母大写
+				 */
+				message: () => LocalizedString
+			}
+			ellipsis: {
+				/**
+				 * 省略号
+				 */
+				name: () => LocalizedString
+				/**
+				 * 不要用 ... 或 … 表示停顿或间隔
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除
+				 */
+				fix: () => LocalizedString
+			}
+			trailingPunctuation: {
+				/**
+				 * 行尾逗号或句号
+				 */
+				name: () => LocalizedString
+				/**
+				 * 行尾不应有逗号或句号
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除
+				 */
+				fix: () => LocalizedString
+			}
+			stackedMarks: {
+				/**
+				 * 连续的 ! 或 ?
+				 */
+				name: () => LocalizedString
+				/**
+				 * 不要连用 !! 或 ?! 这类标点
+				 */
+				message: () => LocalizedString
+				/**
+				 * 只保留一个
+				 */
+				fix: () => LocalizedString
+			}
+			curlyQuotes: {
+				/**
+				 * 弯引号
+				 */
+				name: () => LocalizedString
+				/**
+				 * 请使用直引号和直撇号
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为直引号
+				 */
+				fix: () => LocalizedString
+			}
+			hyphenNotEmDash: {
+				/**
+				 * 用连字符表示中断
+				 */
+				name: () => LocalizedString
+				/**
+				 * 被打断的词请使用破折号（—）
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为 —
+				 */
+				fix: () => LocalizedString
+			}
+			markAfterEmDash: {
+				/**
+				 * 破折号后的标点
+				 */
+				name: () => LocalizedString
+				/**
+				 * 破折号后不要紧跟标点
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除
+				 */
+				fix: () => LocalizedString
+			}
+			censorFormat: {
+				/**
+				 * 屏蔽词格式
+				 */
+				name: () => LocalizedString
+				/**
+				 * 被消音的词请写成四个星号：****
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为 ****
+				 */
+				fix: () => LocalizedString
+			}
+			allCaps: {
+				/**
+				 * 整行大写
+				 */
+				name: () => LocalizedString
+				/**
+				 * 不要把整行写成大写
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为正常大小写
+				 */
+				fix: () => LocalizedString
+			}
+			elongatedWord: {
+				/**
+				 * 拉长的拼写
+				 */
+				name: () => LocalizedString
+				/**
+				 * 不要为长音添加字母，长度由时间体现
+				 */
+				message: () => LocalizedString
+			}
+			spelledNumber: {
+				/**
+				 * 数字写法
+				 */
+				name: () => LocalizedString
+				/**
+				 * 考虑把数字写成单词
+				 */
+				message: () => LocalizedString
+			}
+			preferredSpelling: {
+				/**
+				 * 推荐拼写
+				 */
+				name: () => LocalizedString
+				/**
+				 * 请用“{use}”代替“{found}”
+				 */
+				message: (arg: { found: unknown, use: unknown }) => LocalizedString
+				/**
+				 * 改为“{0}”
+				 */
+				fix: (arg0: unknown) => LocalizedString
+			}
+			ampersand: {
+				/**
+				 * & 符号
+				 */
+				name: () => LocalizedString
+				/**
+				 * 请把 & 写成 “and”
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为 “and”
+				 */
+				fix: () => LocalizedString
+			}
+			trademarkSymbol: {
+				/**
+				 * 商标符号
+				 */
+				name: () => LocalizedString
+				/**
+				 * 不要添加 ™、® 或 © 符号
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除
+				 */
+				fix: () => LocalizedString
+			}
+			extraSpace: {
+				/**
+				 * 多余空格
+				 */
+				name: () => LocalizedString
+				/**
+				 * 单词之间有多个空格
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除多余空格
+				 */
+				fix: () => LocalizedString
+			}
+			noSongwriters: {
+				/**
+				 * 没有词曲作者
+				 */
+				name: () => LocalizedString
+				/**
+				 * 元数据中没有词曲作者
+				 */
+				message: () => LocalizedString
+				/**
+				 * 打开元数据
+				 */
+				fix: () => LocalizedString
+			}
+			songwritersCombined: {
+				/**
+				 * 一个标签里有多位作者
+				 */
+				name: () => LocalizedString
+				/**
+				 * “{0}”看起来是把几个名字写在了一个标签里
+				 */
+				message: (arg0: unknown) => LocalizedString
+				/**
+				 * 拆分为单独的名字
+				 */
+				fix: () => LocalizedString
+			}
+		}
+		ui: {
+			/**
+			 * 检查结果
+			 */
+			title: () => LocalizedString
+			/**
+			 * 全部
+			 */
+			all: () => LocalizedString
+			/**
+			 * 修复
+			 */
+			fix: () => LocalizedString
+			/**
+			 * 本次会话中忽略
+			 */
+			ignore: () => LocalizedString
+			/**
+			 * 跳转到该行
+			 */
+			jump: () => LocalizedString
+			/**
+			 * 第 {0} 行
+			 */
+			line: (arg0: number) => LocalizedString
+			/**
+			 * 文件
+			 */
+			file: () => LocalizedString
+			/**
+			 * 没有发现问题
+			 */
+			noIssues: () => LocalizedString
+			/**
+			 * 检查已关闭，可在设置中开启。
+			 */
+			disabled: () => LocalizedString
+			/**
+			 * 显示 {0} 个已忽略的问题
+			 */
+			showIgnored: (arg0: number) => LocalizedString
+			/**
+			 * 重新检查
+			 */
+			refresh: () => LocalizedString
+			/**
+			 * 关闭
+			 */
+			close: () => LocalizedString
+			severity: {
+				/**
+				 * 错误
+				 */
+				error: () => LocalizedString
+				/**
+				 * 警告
+				 */
+				warning: () => LocalizedString
+				/**
+				 * 提示
+				 */
+				info: () => LocalizedString
+			}
+			category: {
+				/**
+				 * 时间
+				 */
+				timing: () => LocalizedString
+				/**
+				 * 文本
+				 */
+				text: () => LocalizedString
+				/**
+				 * 结构
+				 */
+				structure: () => LocalizedString
+				/**
+				 * 元数据
+				 */
+				metadata: () => LocalizedString
+			}
+			/**
+			 * 规则
+			 */
+			rulesHeader: () => LocalizedString
+			/**
+			 * 重置所有规则
+			 */
+			resetRules: () => LocalizedString
+			/**
+			 * 关闭
+			 */
+			off: () => LocalizedString
+		}
+	}
 }
 
 export type Formatters = {

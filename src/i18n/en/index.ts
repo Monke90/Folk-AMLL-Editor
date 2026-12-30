@@ -407,6 +407,10 @@ const en = {
         spicyBackgroundAnimated: 'Animated',
         spicyBackgroundColor: 'Color',
         spicyBackgroundNone: 'None',
+        lintEnabled: 'Linter',
+        lintEnabledDesc: 'Check the lyrics against the Spicy Lyrics guides while you edit',
+        lintInlineHints: 'Hints under words',
+        lintInlineHintsDesc: 'Outline words with a problem and explain it on hover',
       },
     },
   },
@@ -955,6 +959,189 @@ const en = {
     applyToAll: 'Apply to All',
   },
   consoleArt,
+  lint: {
+    rules: {
+      wordUntimed: {
+        name: 'Untimed word',
+        message: 'This word has no timing',
+      },
+      linesUnsynced: {
+        name: 'Unsynced lines',
+        message: '{0} line{{s}} not synced yet',
+      },
+      wordEndsBeforeStart: {
+        name: 'Word ends before it starts',
+        message: 'This word ends before it starts',
+        fix: 'Swap start and end',
+      },
+      wordOutsideLine: {
+        name: 'Word outside its line',
+        message: 'Words start before or end after their line',
+        fix: 'Fit line to its words',
+      },
+      wordsOverlap: {
+        name: 'Overlapping words',
+        message: 'Adjacent words overlap in time',
+        fix: 'End it where the next word starts',
+      },
+      tinyGap: {
+        name: 'Words almost touch',
+        message: 'Words almost touch ({0} ms gap)',
+        fix: 'Join them',
+      },
+      linesOutOfOrder: {
+        name: 'Lines out of order',
+        message: 'This line starts before the line above it',
+      },
+      mixedTimingMode: {
+        name: 'Mixed timing modes',
+        message: 'Line-synced and word-synced lines are mixed. Spicy Lyrics needs one mode for the whole song',
+      },
+      emptyLine: {
+        name: 'Empty line',
+        message: 'Empty line',
+        fix: 'Delete line',
+      },
+      sectionHeader: {
+        name: 'Section header',
+        message: 'Section headers like [Chorus] aren\'t sung: remove them',
+      },
+      stageDirection: {
+        name: 'Bracketed note',
+        message: '"{0}" isn\'t sung. Remove bracketed notes and placeholders',
+        fix: 'Remove it',
+      },
+      repeatMarker: {
+        name: 'Repeat marker',
+        message: 'Write repeats out in full instead of x2 or "repeat"',
+      },
+      bgNotAfterMain: {
+        name: 'Background line without a main line',
+        message: 'No main line right above this background line: it will be exported as a main line',
+        fix: 'Make it a main line',
+      },
+      bgParentheses: {
+        name: 'Parentheses in background vocals',
+        message: 'Background vocals don\'t need parentheses',
+        fix: 'Remove parentheses',
+      },
+      capitalizeLineStart: {
+        name: 'Line starts lowercase',
+        message: 'Line should start with a capital letter',
+        fix: 'Capitalize',
+      },
+      capitalizeInParens: {
+        name: 'Lowercase in parentheses',
+        message: 'Capitalize the first word in parentheses',
+      },
+      ellipsis: {
+        name: 'Ellipsis',
+        message: 'Don\'t use ... or … for pauses or gaps',
+        fix: 'Remove it',
+      },
+      trailingPunctuation: {
+        name: 'Comma or period at line end',
+        message: 'Line should not end with a comma or period',
+        fix: 'Remove it',
+      },
+      stackedMarks: {
+        name: 'Stacked ! or ?',
+        message: 'Don\'t stack marks like !! or ?!',
+        fix: 'Use one mark',
+      },
+      curlyQuotes: {
+        name: 'Curly quotes',
+        message: 'Use straight quotes and apostrophes',
+        fix: 'Straighten',
+      },
+      hyphenNotEmDash: {
+        name: 'Hyphen for a cut-off',
+        message: 'Use an em dash (—) for a cut-off word',
+        fix: 'Use —',
+      },
+      markAfterEmDash: {
+        name: 'Punctuation after em dash',
+        message: 'Don\'t put punctuation right after an em dash',
+        fix: 'Remove it',
+      },
+      censorFormat: {
+        name: 'Censored word format',
+        message: 'Write a beeped word as exactly four asterisks: ****',
+        fix: 'Use ****',
+      },
+      allCaps: {
+        name: 'Line in all caps',
+        message: 'Don\'t write a whole line in capitals',
+        fix: 'Use normal capitals',
+      },
+      elongatedWord: {
+        name: 'Stretched spelling',
+        message: 'Don\'t add letters for a held note: timing shows the length',
+      },
+      spelledNumber: {
+        name: 'Number in digits',
+        message: 'Consider spelling out the number',
+      },
+      preferredSpelling: {
+        name: 'Preferred spelling',
+        message: 'Use "{use}" instead of "{found}"',
+        fix: 'Change to "{0}"',
+      },
+      ampersand: {
+        name: 'Ampersand',
+        message: 'Write & as "and"',
+        fix: 'Use "and"',
+      },
+      trademarkSymbol: {
+        name: 'Trademark symbol',
+        message: 'Don\'t add ™, ® or © symbols',
+        fix: 'Remove it',
+      },
+      extraSpace: {
+        name: 'Extra space',
+        message: 'More than one space between words',
+        fix: 'Remove extra space',
+      },
+      noSongwriters: {
+        name: 'No songwriters',
+        message: 'No songwriters in the metadata',
+        fix: 'Open metadata',
+      },
+      songwritersCombined: {
+        name: 'Several songwriters in one tag',
+        message: '"{0}" looks like several names in one tag',
+        fix: 'Split into separate names',
+      },
+    },
+    ui: {
+      title: 'Linter issues',
+      all: 'All',
+      fix: 'Fix',
+      ignore: 'Ignore for this session',
+      jump: 'Go to line',
+      line: 'Line {0}',
+      file: 'File',
+      noIssues: 'No problems found',
+      disabled: 'The linter is off. Turn it on in Settings.',
+      showIgnored: 'Show {0} ignored',
+      refresh: 'Check again',
+      close: 'Close',
+      severity: {
+        error: 'Error',
+        warning: 'Warning',
+        info: 'Info',
+      },
+      category: {
+        timing: 'Timing',
+        text: 'Text',
+        structure: 'Structure',
+        metadata: 'Metadata',
+      },
+      rulesHeader: 'Rules',
+      resetRules: 'Reset all rules',
+      off: 'Off',
+    },
+  },
 } as const satisfies Translations
 
 export default en

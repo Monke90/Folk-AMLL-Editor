@@ -1,4 +1,5 @@
 import { type HotKey, getDefaultHotkeyMap } from '@core/hotkey'
+import type { RuleSetting } from '@core/lint'
 import type { SpectrogramColor } from '@core/spectrogram/colors'
 import type { ThemeAccent } from '@core/theme'
 
@@ -46,6 +47,10 @@ export interface PreferenceSchema {
   themeAccent: ThemeAccent
   // Spell check
   spellCheckEnabled: boolean
+  // Linter
+  lintEnabled: boolean
+  lintInlineHints: boolean
+  lintRules: Record<string, RuleSetting>
   // Misc
   notifyCompatIssuesOnStartup: boolean
   spectrogramHeight: number
@@ -86,6 +91,9 @@ export const getDefaultPref = (): PreferenceSchema => ({
   themeMode: 'system',
   themeAccent: 'amber',
   spellCheckEnabled: false,
+  lintEnabled: true,
+  lintInlineHints: true,
+  lintRules: {},
   notifyCompatIssuesOnStartup: true,
   spectrogramHeight: 240,
   scrollWithPlayback: false,

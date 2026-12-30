@@ -1,10 +1,15 @@
 <template>
   <div
     class="csyl"
-    :class="{
-      selected: isSelected,
-      removing: isSelected && runtimeStore.isDragging && !runtimeStore.isDraggingCopy,
-    }"
+    :class="[
+      {
+        selected: isSelected,
+        removing: isSelected && runtimeStore.isDragging && !runtimeStore.isDraggingCopy,
+      },
+      lintClass,
+    ]"
+    @mouseenter="onLintEnter"
+    @mouseleave="onLintLeave"
     @mousedown.stop
     @click.stop
     @dblclick.stop
@@ -82,6 +87,8 @@ import { toLazyModel } from '@utils/toLazyModel'
 import { digit2Sup } from '@utils/toSupSub'
 import type { Maybe, TimeoutHandle } from '@utils/types'
 
+import { useSyllableLint } from '@ui/editor/lint/hover'
+
 import InputText from '@ui/components/InputText.vue'
 
 import { handleSylInputKeydown } from './syllableLogics/inputHotkeys'
@@ -98,6 +105,7 @@ const props = defineProps<{
   parent: LyricLine
   lineIndex: number
 }>()
+const { lintClass, onLintEnter, onLintLeave } = useSyllableLint(() => props.syllable.id)
 
 // Input Element
 const inputComponent = useTemplateRef('sylInputComponent')
