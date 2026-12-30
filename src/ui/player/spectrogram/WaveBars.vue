@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 import { useElementSize } from '@vueuse/core'
-import { nextTick, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { nextTick, onMounted, onUnmounted, useTemplateRef, watch } from 'vue'
 
 import { audioEngine } from '@core/audio'
 import { useSpectrogramContext } from '@core/spectrogram/SpectrogramContext'
