@@ -9,7 +9,6 @@ import { qrcReg } from './formats/qrc'
 import { splReg } from './formats/spl'
 import { yrcReg } from './formats/yrc'
 import MANIFEST from './manifest.json'
-import { nativeFormatHandler } from './native'
 import type { Convert as CV } from './types'
 
 export type { Convert } from './types'
@@ -18,9 +17,7 @@ export { detectFormat } from './detect'
 
 export const portFormats = ['lrc', 'lrcA2', 'yrc', 'qrc', 'lyl', 'lys', 'lqe', 'spl'] as const
 
-// The TypeScript converters, kept as the fallback and as the reference the
-// Rust ones are checked against (pnpm test:parity).
-const tsFormatHandlers: Record<CV.PortFormatKey, CV.FormatHandler> = {
+const portFormatHandlers: Record<CV.PortFormatKey, CV.FormatHandler> = {
   lrc: lrcReg,
   lrcA2: lrcA2Reg,
   yrc: yrcReg,
@@ -30,10 +27,6 @@ const tsFormatHandlers: Record<CV.PortFormatKey, CV.FormatHandler> = {
   lqe: lqeReg,
   spl: splReg,
 } as const
-
-const portFormatHandlers = Object.fromEntries(
-  portFormats.map((key) => [key, nativeFormatHandler(key, tsFormatHandlers[key])]),
-) as Record<CV.PortFormatKey, CV.FormatHandler>
 
 const tt = t.formats.sharedReferences
 const formatReferences: Partial<Record<CV.PortFormatKey, CV.FormatCaption['reference']>> = {

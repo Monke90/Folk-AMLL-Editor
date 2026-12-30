@@ -205,7 +205,7 @@ onMounted(() => {
   document.documentElement.dataset.scrollbar = hasOverlay ? 'overlay' : 'normal'
 })
 
-function revealApp() {
+window.addEventListener('load', () => {
   const appEl = document.getElementById('app')
   if (!appEl) return
   appEl.style.removeProperty('opacity')
@@ -213,10 +213,7 @@ function revealApp() {
   const loadingEl = document.getElementById('loading')
   if (!loadingEl) return
   loadingEl.remove()
-}
-// The app mounts after the Rust core loads, by which time the page may have loaded.
-if (document.readyState === 'complete') revealApp()
-else window.addEventListener('load', revealApp, { once: true })
+})
 </script>
 
 <style lang="scss">
