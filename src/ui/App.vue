@@ -2,8 +2,9 @@
   <FontLoader />
   <DiscordPresence v-if="isDesktopApp" />
   <Titlebar />
-  <Ribbon v-if="!runtimeStore.isPreviewView" />
-  <main>
+  <ReviewView v-if="reviewService.open.value" />
+  <Ribbon v-else-if="!runtimeStore.isPreviewView" />
+  <main v-if="!reviewService.open.value">
     <KeepAlive>
       <Sidebar v-if="!runtimeStore.isPreviewView && runtimeStore.sidebarShown" />
     </KeepAlive>
@@ -31,6 +32,7 @@ import { View } from '@core/types'
 
 import { editHistory } from '@states/services/history'
 import { lintService } from '@states/services/lint'
+import { reviewService } from '@states/services/review'
 import { snapshotService } from '@states/services/snapshots'
 import { useCoreStore, usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 
@@ -45,6 +47,7 @@ import LintHoverCard from './editor/lint/LintHoverCard.vue'
 import Preview from './editor/preview/Preview.vue'
 import TimingEditor from './editor/timing/Editor.vue'
 import Player from './player/Player.vue'
+import ReviewView from './review/ReviewView.vue'
 import Ribbon from './ribbon/Ribbon.vue'
 import Sidebar from './sidebar/Sidebar.vue'
 import Titlebar from './titlebar/Titlebar.vue'

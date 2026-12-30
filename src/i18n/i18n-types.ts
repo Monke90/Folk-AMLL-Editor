@@ -4026,6 +4026,207 @@ type RootTranslation = {
 		 */
 		selectedOf: RequiredParams<'0' | '1'>
 	}
+	review: {
+		/**
+		 * T​T​M​L​ ​审​阅
+		 */
+		title: string
+		/**
+		 * 在​ ​T​T​M​L​ ​上​标​记​问​题​并​发​到​ ​D​i​s​c​o​r​d
+		 */
+		subtitle: string
+		/**
+		 * 当​前​项​目
+		 */
+		currentProject: string
+		/**
+		 * 打​开​ ​T​T​M​L​.​.​.
+		 */
+		openTtml: string
+		/**
+		 * 保​存
+		 */
+		save: string
+		/**
+		 * 已​保​存
+		 */
+		saved: string
+		/**
+		 * 复​制​为​ ​D​i​s​c​o​r​d​ ​格​式
+		 */
+		copyForDiscord: string
+		/**
+		 * 复​制​为​ ​S​p​i​c​y​ ​格​式
+		 */
+		copyForSpicy: string
+		/**
+		 * 下​载​ ​.​m​d​ ​文​件
+		 */
+		downloadMd: string
+		/**
+		 * 退​出​审​阅
+		 */
+		exit: string
+		/**
+		 * {​0​}​ ​个​标​记
+		 * @param {unknown} 0
+		 */
+		flagCount: RequiredParams<'0'>
+		/**
+		 * 还​没​有​标​记​。​点​击​单​词​或​作​者​来​标​记​。
+		 */
+		noFlags: string
+		/**
+		 * 缩​放
+		 */
+		zoom: string
+		/**
+		 * 放​大
+		 */
+		zoomIn: string
+		/**
+		 * 缩​小
+		 */
+		zoomOut: string
+		/**
+		 * 行​号
+		 */
+		lineNumbers: string
+		/**
+		 * 准​备​审​阅​ ​T​T​M​L
+		 */
+		emptyTitle: string
+		/**
+		 * 载​入​编​辑​器​中​的​歌​词​或​打​开​任​意​ ​T​T​M​L​ ​文​件​，​开​始​校​对​、​标​记​问​题​并​导​出​到​ ​D​i​s​c​o​r​d​。
+		 */
+		emptyBody: string
+		/**
+		 * 审​阅​当​前​项​目
+		 */
+		reviewProject: string
+		/**
+		 * 选​择​ ​T​T​M​L​ ​文​件
+		 */
+		chooseFile: string
+		/**
+		 * 当​前​项​目​没​有​歌​词​行​。
+		 */
+		projectEmpty: string
+		/**
+		 * 无​法​读​取​这​个​ ​T​T​M​L​ ​文​件​。
+		 */
+		openFailed: string
+		/**
+		 * 词​曲​作​者
+		 */
+		songwriters: string
+		/**
+		 * 未​列​出
+		 */
+		noWriters: string
+		/**
+		 * 点​击​标​记​这​位​作​者
+		 */
+		clickToFlagWriter: string
+		/**
+		 * 标​记​作​者​.​.​.
+		 */
+		flagWriter: string
+		/**
+		 * 从​这​里​播​放
+		 */
+		playFromHere: string
+		/**
+		 * —​ ​空​行​ ​—
+		 */
+		emptyLine: string
+		/**
+		 * 背​景
+		 */
+		bg: string
+		/**
+		 * 标​记​整​行
+		 */
+		flagLine: string
+		/**
+		 * 已​复​制​ ​{​0​}​ ​个​标​记
+		 * @param {unknown} 0
+		 */
+		copied: RequiredParams<'0'>
+		/**
+		 * 无​法​复​制​到​剪​贴​板​。
+		 */
+		copyFailed: string
+		/**
+		 * 已​保​存​的​审​阅
+		 */
+		savedHeading: string
+		/**
+		 * 还​没​有​保​存​的​审​阅​。
+		 */
+		noSaved: string
+		/**
+		 * 未​命​名
+		 */
+		untitled: string
+		/**
+		 * 删​除​已​保​存​的​审​阅
+		 */
+		deleteSaved: string
+		/**
+		 * 已​保​存​「​{​0​}​」​的​审​阅
+		 * @param {unknown} 0
+		 */
+		reviewSaved: RequiredParams<'0'>
+		/**
+		 * 编​辑
+		 */
+		edit: string
+		/**
+		 * 移​除
+		 */
+		remove: string
+		/**
+		 * 编​辑​标​记
+		 */
+		editFlag: string
+		/**
+		 * 新​标​记
+		 */
+		newFlag: string
+		/**
+		 * 词​曲​作​者
+		 */
+		songwriter: string
+		/**
+		 * 标​记​的​文​字
+		 */
+		flagged: string
+		/**
+		 * 问​题​类​型
+		 */
+		category: string
+		/**
+		 * 当​前​拆​分​（​音​节​之​间​用​ ​\​）
+		 */
+		splitAs: string
+		/**
+		 * 备​注
+		 */
+		note: string
+		/**
+		 * 移​除​标​记
+		 */
+		removeFlag: string
+		/**
+		 * 取​消
+		 */
+		cancel: string
+		/**
+		 * 保​存​标​记
+		 */
+		saveFlag: string
+	}
 }
 
 export type TranslationFunctions = {
@@ -7993,6 +8194,204 @@ export type TranslationFunctions = {
 		 * 已选 {0} / {1}
 		 */
 		selectedOf: (arg0: unknown, arg1: unknown) => LocalizedString
+	}
+	review: {
+		/**
+		 * TTML 审阅
+		 */
+		title: () => LocalizedString
+		/**
+		 * 在 TTML 上标记问题并发到 Discord
+		 */
+		subtitle: () => LocalizedString
+		/**
+		 * 当前项目
+		 */
+		currentProject: () => LocalizedString
+		/**
+		 * 打开 TTML...
+		 */
+		openTtml: () => LocalizedString
+		/**
+		 * 保存
+		 */
+		save: () => LocalizedString
+		/**
+		 * 已保存
+		 */
+		saved: () => LocalizedString
+		/**
+		 * 复制为 Discord 格式
+		 */
+		copyForDiscord: () => LocalizedString
+		/**
+		 * 复制为 Spicy 格式
+		 */
+		copyForSpicy: () => LocalizedString
+		/**
+		 * 下载 .md 文件
+		 */
+		downloadMd: () => LocalizedString
+		/**
+		 * 退出审阅
+		 */
+		exit: () => LocalizedString
+		/**
+		 * {0} 个标记
+		 */
+		flagCount: (arg0: unknown) => LocalizedString
+		/**
+		 * 还没有标记。点击单词或作者来标记。
+		 */
+		noFlags: () => LocalizedString
+		/**
+		 * 缩放
+		 */
+		zoom: () => LocalizedString
+		/**
+		 * 放大
+		 */
+		zoomIn: () => LocalizedString
+		/**
+		 * 缩小
+		 */
+		zoomOut: () => LocalizedString
+		/**
+		 * 行号
+		 */
+		lineNumbers: () => LocalizedString
+		/**
+		 * 准备审阅 TTML
+		 */
+		emptyTitle: () => LocalizedString
+		/**
+		 * 载入编辑器中的歌词或打开任意 TTML 文件，开始校对、标记问题并导出到 Discord。
+		 */
+		emptyBody: () => LocalizedString
+		/**
+		 * 审阅当前项目
+		 */
+		reviewProject: () => LocalizedString
+		/**
+		 * 选择 TTML 文件
+		 */
+		chooseFile: () => LocalizedString
+		/**
+		 * 当前项目没有歌词行。
+		 */
+		projectEmpty: () => LocalizedString
+		/**
+		 * 无法读取这个 TTML 文件。
+		 */
+		openFailed: () => LocalizedString
+		/**
+		 * 词曲作者
+		 */
+		songwriters: () => LocalizedString
+		/**
+		 * 未列出
+		 */
+		noWriters: () => LocalizedString
+		/**
+		 * 点击标记这位作者
+		 */
+		clickToFlagWriter: () => LocalizedString
+		/**
+		 * 标记作者...
+		 */
+		flagWriter: () => LocalizedString
+		/**
+		 * 从这里播放
+		 */
+		playFromHere: () => LocalizedString
+		/**
+		 * — 空行 —
+		 */
+		emptyLine: () => LocalizedString
+		/**
+		 * 背景
+		 */
+		bg: () => LocalizedString
+		/**
+		 * 标记整行
+		 */
+		flagLine: () => LocalizedString
+		/**
+		 * 已复制 {0} 个标记
+		 */
+		copied: (arg0: unknown) => LocalizedString
+		/**
+		 * 无法复制到剪贴板。
+		 */
+		copyFailed: () => LocalizedString
+		/**
+		 * 已保存的审阅
+		 */
+		savedHeading: () => LocalizedString
+		/**
+		 * 还没有保存的审阅。
+		 */
+		noSaved: () => LocalizedString
+		/**
+		 * 未命名
+		 */
+		untitled: () => LocalizedString
+		/**
+		 * 删除已保存的审阅
+		 */
+		deleteSaved: () => LocalizedString
+		/**
+		 * 已保存「{0}」的审阅
+		 */
+		reviewSaved: (arg0: unknown) => LocalizedString
+		/**
+		 * 编辑
+		 */
+		edit: () => LocalizedString
+		/**
+		 * 移除
+		 */
+		remove: () => LocalizedString
+		/**
+		 * 编辑标记
+		 */
+		editFlag: () => LocalizedString
+		/**
+		 * 新标记
+		 */
+		newFlag: () => LocalizedString
+		/**
+		 * 词曲作者
+		 */
+		songwriter: () => LocalizedString
+		/**
+		 * 标记的文字
+		 */
+		flagged: () => LocalizedString
+		/**
+		 * 问题类型
+		 */
+		category: () => LocalizedString
+		/**
+		 * 当前拆分（音节之间用 \）
+		 */
+		splitAs: () => LocalizedString
+		/**
+		 * 备注
+		 */
+		note: () => LocalizedString
+		/**
+		 * 移除标记
+		 */
+		removeFlag: () => LocalizedString
+		/**
+		 * 取消
+		 */
+		cancel: () => LocalizedString
+		/**
+		 * 保存标记
+		 */
+		saveFlag: () => LocalizedString
 	}
 }
 

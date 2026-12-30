@@ -128,6 +128,7 @@ import { emitGlobalKeyboard, getHotkeyStr, useGlobalKeyboard } from '@core/hotke
 import { editActions } from '@states/services/editActions'
 import { editHistory } from '@states/services/history'
 import { lintService } from '@states/services/lint'
+import { reviewService } from '@states/services/review'
 import { usePrefStore, useRuntimeStore } from '@states/stores'
 
 import { tipHotkey } from '@utils/generateTooltip'
@@ -356,10 +357,7 @@ const toolsMenuItems = computed<MenuItem[]>(() => [
   {
     label: tm.reviewTTML(),
     icon: 'mdi mdi-clipboard-check-outline',
-    command: () => {
-      lintService.filter.value = 'all'
-      runtimeStore.dialogShown.lint = true
-    },
+    command: () => reviewService.enter(),
   },
   {
     label: tm.spellCheck(),
