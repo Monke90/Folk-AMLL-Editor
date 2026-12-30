@@ -50,6 +50,7 @@ const desc = tt[`${props.prefKey}Desc`]()
       class="pref-number"
       fluid
       show-buttons
+      size="small"
       :input-id="props.prefKey"
     />
   </PrefItem>
@@ -57,6 +58,6 @@ const desc = tt[`${props.prefKey}Desc`]()
 
 <style lang="scss">
 .pref-number {
-  max-width: 8rem;
+  max-width: 6.5rem;
 }
 </style>

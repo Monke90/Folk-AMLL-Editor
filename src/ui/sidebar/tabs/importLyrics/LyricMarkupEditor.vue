@@ -46,6 +46,8 @@ import { computed, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } f
 
 import type { ImportTextFormat } from '@core/lyricsImport/types'
 
+import { Button } from 'primevue'
+
 import {
   type LyricMarkupLabels,
   formatFacet,
@@ -54,7 +56,6 @@ import {
   splitOrJoin,
   toggleLinePrefix,
 } from './markupExtensions'
-import { Button } from 'primevue'
 
 const tt = t.importLyrics.markup
 

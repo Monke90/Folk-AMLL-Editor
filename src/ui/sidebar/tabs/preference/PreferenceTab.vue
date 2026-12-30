@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { currentLocaleItem, localeItemList, localeOptNotMatch, localeOptRef, t } from '@i18n'
+import { useLocalStorage } from '@vueuse/core'
 import { shallowRef, watch } from 'vue'
 
 import { compatibilityMap } from '@core/compat'
@@ -17,6 +18,19 @@ import AnimatedFold from '@ui/components/AnimatedFold.vue'
 import { Button, InputText, Select } from 'primevue'
 
 const tt = t.sidebar.preference
+
+const prefTabs = [
+  { key: 'general', icon: 'mdi mdi-tune-variant', label: tt.tabs.general() },
+  { key: 'appearance', icon: 'mdi mdi-palette-outline', label: tt.tabs.appearance() },
+  { key: 'editing', icon: 'mdi mdi-pencil-outline', label: tt.tabs.editing() },
+  { key: 'preview', icon: 'mdi mdi-play-box-outline', label: tt.tabs.preview() },
+  { key: 'linter', icon: 'mdi mdi-check-decagram-outline', label: tt.tabs.linter() },
+  { key: 'services', icon: 'mdi mdi-connection', label: tt.tabs.services() },
+  { key: 'about', icon: 'mdi mdi-information-outline', label: tt.tabs.about() },
+] as const
+type PrefTabKey = (typeof prefTabs)[number]['key']
+const prefTab = useLocalStorage<PrefTabKey>('folk-settings-tab', 'general')
+if (!prefTabs.some((x) => x.key === prefTab.value)) prefTab.value = 'general'
 
 const prefStore = usePrefStore()
 const staticStore = useStaticStore()
@@ -107,8 +121,30 @@ function selectAccent(accent: ThemeAccent) {
 
 <template>
   <div class="pref-panel">
-    <div class="pref-group">
-      <div class="pref-group-title">{{ tt.groups.data() }}</div>
+    <nav class="pref-tabs" role="tablist" :aria-label="tt.header()">
+      <button
+        v-for="tab in prefTabs"
+        :key="tab.key"
+        role="tab"
+        class="pref-tab"
+        :class="{ active: prefTab === tab.key }"
+        :aria-selected="prefTab === tab.key"
+        @click="prefTab = tab.key"
+      >
+        <i :class="tab.icon" />
+        {{ tab.label }}
+      </button>
+    </nav>
+
+    <div v-if="prefTab === 'general'" class="pref-grid">
+      <PrefItem :label="tt.items.language()" :desc="tt.items.languageDesc()">
+        <Select
+          v-model="selectedLanguageItem"
+          :options="localeItemList"
+          optionLabel="name"
+          size="small"
+        />
+      </PrefItem>
       <PrefSwitchItem pref-key="autoSaveEnabled" :disabled="!compatibilityMap.fileSystem" />
       <PrefNumberItem
         pref-key="autoSaveIntervalMinutes"
@@ -120,14 +156,146 @@ function selectAccent(accent: ThemeAccent) {
       <PrefSwitchItem pref-key="packAudioToProject" />
       <PrefSwitchItem pref-key="ttmlAsDefault" />
       <PrefSwitchItem pref-key="askPermissionOnOpen" />
+      <PrefSwitchItem v-if="isDesktopApp" pref-key="highPerformanceMode" />
+      <PrefSwitchItem v-if="isDesktopApp" pref-key="discordRichPresenceEnabled" />
+      <PrefItem
+        v-else
+        :label="tt.items.discordRichPresenceEnabled()"
+        :desc="tt.items.discordRichPresenceWebHint()"
+      >
+        <Button
+          size="small"
+          severity="secondary"
+          icon="mdi mdi-download"
+          :aria-label="tt.items.discordRichPresenceDownload()"
+          v-tooltip.left="tt.items.discordRichPresenceDownload()"
+          @click="openReleases"
+        />
+      </PrefItem>
+      <PrefSwitchItem pref-key="notifyCompatIssuesOnStartup" />
+      <PrefItem :label="tt.items.compatibilityReport()" :desc="tt.items.compatibilityReportDesc()">
+        <Button
+          size="small"
+          severity="secondary"
+          :label="tt.items.compatibilityReportAction()"
+          @click="runtimeStore.dialogShown.compatibility = !runtimeStore.dialogShown.compatibility"
+        />
+      </PrefItem>
+      <AnimatedFold :folded="!localeOptNotMatch" class="pref-wide">
+        <div class="refresh-tip p-color-warn">
+          <i class="mdi mdi-refresh"></i>
+          {{ tt.refreshToTakeEffect() }}
+        </div>
+      </AnimatedFold>
+      <PrefItem :label="tt.items.resetAll()" :desc="tt.items.resetAllDesc()" wide>
+        <Button
+          size="small"
+          severity="danger"
+          variant="outlined"
+          :label="tt.items.resetAllAction()"
+          icon="mdi mdi-restore"
+          @click="handleReset"
+        />
+      </PrefItem>
     </div>
-    <div class="pref-group">
-      <div class="pref-group-title">{{ t.titlebar.menu.spotMatch().replace('...', '') }}</div>
+
+    <div v-else-if="prefTab === 'appearance'" class="pref-grid">
+      <PrefItem label="Theme" desc="Follow the system, or force light/dark mode">
+        <Select
+          v-model="selectedThemeModeOptn"
+          :options="themeModeOptns"
+          optionLabel="label"
+          size="small"
+        />
+      </PrefItem>
+      <PrefItem label="Accent color" desc="Pick a basic accent color theme for the app">
+        <div class="theme-accent-swatches">
+          <button
+            v-for="optn in themeAccentOptns"
+            :key="optn.accent"
+            class="theme-accent-swatch"
+            :class="[
+              `theme-swatch-${optn.accent}`,
+              { selected: prefStore.themeAccent === optn.accent },
+            ]"
+            :title="optn.label"
+            :aria-label="optn.label"
+            @click="selectAccent(optn.accent)"
+          ></button>
+        </div>
+      </PrefItem>
+      <PrefItem :label="tt.items.spectrogramStyle()" :desc="tt.items.spectrogramStyleDesc()">
+        <Select
+          v-model="prefStore.spectrogramStyle"
+          :options="specStyleOptns"
+          optionLabel="label"
+          optionValue="value"
+          size="small"
+        />
+      </PrefItem>
+      <PrefItem :label="tt.items.spectrogramColor()" :desc="tt.items.spectrogramColorDesc()">
+        <Select
+          v-model="selectedSpecColorOptn"
+          :options="specColorOptns"
+          optionLabel="label"
+          size="small"
+        />
+      </PrefItem>
+    </div>
+
+    <div v-else-if="prefTab === 'editing'" class="pref-grid">
+      <PrefItem :label="tt.items.keyBinding()" :desc="tt.items.keyBindingDesc()">
+        <Button
+          size="small"
+          severity="secondary"
+          :label="tt.items.keyBindingAction()"
+          icon="mdi mdi-keyboard-outline"
+          @click="runtimeStore.dialogShown.keyBinding = !runtimeStore.dialogShown.keyBinding"
+        />
+      </PrefItem>
+      <PrefSwitchItem pref-key="macStyleShortcuts" />
+      <PrefNumberItem pref-key="audioSeekingStepMs" :min="100" :max="20000" placeholder="5,000" />
+      <PrefNumberItem pref-key="globalLatencyMs" placeholder="0" :min="-5000" :max="5000" />
+      <PrefSwitchItem pref-key="swapTranslateRoman" />
+      <PrefSwitchItem pref-key="hideTranslateRoman" />
+      <PrefSwitchItem pref-key="sylRomanEnabled" />
+      <PrefSwitchItem pref-key="allowConsecutiveBackgroundLines" />
+      <PrefSwitchItem pref-key="alwaysIgnoreBackground" />
+      <PrefSwitchItem pref-key="hideLineTiming" />
+      <PrefSwitchItem pref-key="highlightSelectedLineOnProgress" />
+    </div>
+
+    <div v-else-if="prefTab === 'preview'" class="pref-grid">
+      <PrefItem :label="tt.items.spicyBackground()" :desc="tt.items.spicyBackgroundDesc()">
+        <Select
+          v-model="prefStore.spicyBackground"
+          :options="spicyBackgroundOptns"
+          optionLabel="label"
+          optionValue="value"
+          size="small"
+        />
+      </PrefItem>
+      <PrefSwitchItem pref-key="spicySimpleLyrics" />
+      <PrefSwitchItem pref-key="spicyForceLineSynced" />
+      <PrefSwitchItem pref-key="spicyJoinSplitWords" />
+      <PrefSwitchItem pref-key="spicyShowTranslation" />
+      <PrefSwitchItem pref-key="spicyShowRomanization" />
+      <PrefSwitchItem pref-key="spicyShowFps" />
+    </div>
+
+    <div v-else-if="prefTab === 'linter'" class="pref-grid">
+      <PrefSwitchItem pref-key="lintEnabled" />
+      <PrefSwitchItem pref-key="lintInlineHints" :disabled="!prefStore.lintEnabled" />
+      <LintRulesPref v-if="prefStore.lintEnabled" class="pref-wide" />
+    </div>
+
+    <div v-else-if="prefTab === 'services'" class="pref-grid">
       <PrefItem
         :label="tt.items.spotMatchProxy()"
         :desc="tt.items.spotMatchProxyDesc()"
         for="spotMatchProxy"
-        class="pref-item-wide"
+        wide
+        stacked
       >
         <InputText
           id="spotMatchProxy"
@@ -138,154 +306,20 @@ function selectAccent(accent: ThemeAccent) {
         />
       </PrefItem>
     </div>
-    <div v-if="isDesktopApp" class="pref-group">
-      <div class="pref-group-title">Performance</div>
-      <PrefSwitchItem pref-key="highPerformanceMode" />
-    </div>
-    <div class="pref-group">
-      <div class="pref-group-title">Discord</div>
-      <PrefSwitchItem pref-key="discordRichPresenceEnabled" :disabled="!isDesktopApp" />
-      <div v-if="!isDesktopApp" class="desktop-only-hint">
-        <span>{{ tt.items.discordRichPresenceWebHint() }}</span>
+
+    <div v-else class="pref-grid">
+      <PrefItem :label="tt.items.aboutApp(displayName)" :desc="tt.items.aboutAppDesc()" wide>
         <Button
           size="small"
-          severity="secondary"
-          icon="mdi mdi-download"
-          :label="tt.items.discordRichPresenceDownload()"
-          @click="openReleases"
-        />
-      </div>
-    </div>
-    <div class="pref-group">
-      <div class="pref-group-title">{{ tt.items.lintEnabled() }}</div>
-      <PrefSwitchItem pref-key="lintEnabled" />
-      <PrefSwitchItem pref-key="lintInlineHints" :disabled="!prefStore.lintEnabled" />
-      <LintRulesPref v-if="prefStore.lintEnabled" />
-    </div>
-    <div class="pref-group">
-      <div class="pref-group-title">Appearance</div>
-      <PrefItem label="Theme" desc="Follow the system, or force light/dark mode">
-        <Select v-model="selectedThemeModeOptn" :options="themeModeOptns" optionLabel="label" />
-      </PrefItem>
-      <PrefItem label="Accent color" desc="Pick a basic accent color theme for the app">
-        <div class="theme-accent-swatches">
-          <div
-            v-for="optn in themeAccentOptns"
-            :key="optn.accent"
-            class="theme-accent-swatch"
-            :class="[
-              `theme-swatch-${optn.accent}`,
-              { selected: prefStore.themeAccent === optn.accent },
-            ]"
-            :title="optn.label"
-            @click="selectAccent(optn.accent)"
-          ></div>
-        </div>
-      </PrefItem>
-    </div>
-    <div class="pref-group">
-      <div class="pref-group-title">{{ tt.groups.key() }}</div>
-      <PrefItem :label="tt.items.keyBinding()" :desc="tt.items.keyBindingDesc()">
-        <Button
-          severity="secondary"
-          :label="tt.items.keyBindingAction()"
-          icon="mdi mdi-keyboard-outline"
-          @click="runtimeStore.dialogShown.keyBinding = !runtimeStore.dialogShown.keyBinding"
-        />
-      </PrefItem>
-      <PrefSwitchItem pref-key="macStyleShortcuts" />
-      <PrefNumberItem pref-key="audioSeekingStepMs" :min="100" :max="20000" placeholder="5,000" />
-    </div>
-    <div class="pref-group">
-      <div class="pref-group-title">{{ tt.groups.content() }}</div>
-      <PrefSwitchItem pref-key="swapTranslateRoman" />
-      <PrefSwitchItem pref-key="hideTranslateRoman" />
-      <PrefSwitchItem pref-key="sylRomanEnabled" />
-      <PrefSwitchItem pref-key="allowConsecutiveBackgroundLines" />
-    </div>
-    <div class="pref-group">
-      <div class="pref-group-title">{{ tt.groups.timing() }}</div>
-      <PrefNumberItem pref-key="globalLatencyMs" placeholder="0" :min="-5000" :max="5000" />
-      <PrefSwitchItem pref-key="alwaysIgnoreBackground" />
-      <PrefSwitchItem pref-key="hideLineTiming" />
-      <PrefSwitchItem pref-key="highlightSelectedLineOnProgress" />
-    </div>
-    <div class="pref-group">
-      <div class="pref-group-title">{{ tt.groups.spectrogram() }}</div>
-      <PrefItem :label="tt.items.spectrogramStyle()" :desc="tt.items.spectrogramStyleDesc()">
-        <Select
-          v-model="prefStore.spectrogramStyle"
-          :options="specStyleOptns"
-          optionLabel="label"
-          optionValue="value"
-        />
-      </PrefItem>
-      <PrefItem :label="tt.items.spectrogramColor()" :desc="tt.items.spectrogramColorDesc()">
-        <Select v-model="selectedSpecColorOptn" :options="specColorOptns" optionLabel="label" />
-      </PrefItem>
-    </div>
-    <div class="pref-group">
-      <div class="pref-group-title">{{ tt.groups.preview() }}</div>
-      <PrefSwitchItem pref-key="spicySimpleLyrics" />
-      <PrefSwitchItem pref-key="spicyForceLineSynced" />
-      <PrefSwitchItem pref-key="spicyJoinSplitWords" />
-      <PrefSwitchItem pref-key="spicyShowTranslation" />
-      <PrefSwitchItem pref-key="spicyShowRomanization" />
-      <PrefItem :label="tt.items.spicyBackground()" :desc="tt.items.spicyBackgroundDesc()">
-        <Select
-          v-model="prefStore.spicyBackground"
-          :options="spicyBackgroundOptns"
-          optionLabel="label"
-          optionValue="value"
-        />
-      </PrefItem>
-      <PrefSwitchItem pref-key="spicyShowFps" />
-    </div>
-    <div class="pref-group">
-      <div class="pref-group-title">{{ tt.groups.compatibility() }}</div>
-      <PrefSwitchItem pref-key="notifyCompatIssuesOnStartup" />
-      <PrefItem :label="tt.items.compatibilityReport()" :desc="tt.items.compatibilityReportDesc()">
-        <Button
-          severity="secondary"
-          :label="tt.items.compatibilityReportAction()"
-          icon="mdi mdi-monitor"
-          @click="runtimeStore.dialogShown.compatibility = !runtimeStore.dialogShown.compatibility"
-        />
-      </PrefItem>
-    </div>
-    <div class="pref-group">
-      <div class="pref-group-title">{{ tt.groups.misc() }}</div>
-      <PrefItem :label="tt.items.language()" :desc="tt.items.languageDesc()">
-        <Select v-model="selectedLanguageItem" :options="localeItemList" optionLabel="name" />
-      </PrefItem>
-      <AnimatedFold :folded="!localeOptNotMatch">
-        <div class="refresh-tip p-color-warn">
-          <i class="mdi mdi-refresh"></i>
-          {{ tt.refreshToTakeEffect() }}
-        </div>
-      </AnimatedFold>
-      <PrefItem :label="tt.items.resetAll()" :desc="tt.items.resetAllDesc()">
-        <Button
-          severity="danger"
-          variant="outlined"
-          :label="tt.items.resetAllAction()"
-          icon="mdi mdi-restore"
-          @click="handleReset"
-        />
-      </PrefItem>
-    </div>
-    <div class="pref-group">
-      <div class="pref-group-title">{{ tt.groups.about() }}</div>
-      <PrefItem :label="tt.items.aboutApp(displayName)" :desc="tt.items.aboutAppDesc()">
-        <Button
           severity="secondary"
           :label="tt.items.aboutAppAction()"
           icon="mdi mdi-information-outline"
           @click="runtimeStore.dialogShown.about = !runtimeStore.dialogShown.about"
         />
       </PrefItem>
-      <PrefItem :label="tt.items.githubRepo()" :desc="tt.items.githubRepoDesc()">
+      <PrefItem :label="tt.items.githubRepo()" :desc="tt.items.githubRepoDesc()" wide>
         <Button
+          size="small"
           severity="secondary"
           :label="tt.items.githubRepoAction()"
           icon="pi pi-github"
@@ -297,33 +331,65 @@ function selectAccent(accent: ThemeAccent) {
 </template>
 
 <style lang="scss">
-.pref-group {
-  margin-bottom: 2rem;
+.pref-panel {
+  padding: 0 0.9rem 1.5rem;
 }
-.pref-group-title {
-  color: var(--p-primary-color);
-  font-weight: bold;
-}
-.pref-item-wide {
-  grid-template-columns: 1fr;
-  row-gap: 0.5rem;
-}
-.desktop-only-hint {
+.pref-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.2rem 0 0.7rem;
+  background: var(--p-content-background);
+}
+.pref-tab {
+  all: unset;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-  font-size: 0.8rem;
-  opacity: 0.8;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  color: var(--p-text-muted-color);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+  i {
+    font-size: 1rem;
+  }
+  &:hover {
+    color: var(--p-text-color);
+    background: color-mix(in srgb, var(--p-text-color) 6%, transparent);
+  }
+  &.active {
+    color: var(--p-primary-color);
+    background: color-mix(in srgb, var(--p-primary-color) 13%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-primary-color) 45%, transparent);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: 1px;
+  }
+}
+.pref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.45rem;
+  animation: fade 0.2s;
+}
+.pref-wide {
+  grid-column: 1 / -1;
 }
 .refresh-tip {
-  padding-top: 0.5rem;
   font-size: 0.9rem;
 }
 .theme-accent-swatches {
   display: flex;
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 @each $accent in (emerald, blue, violet, rose, amber, teal) {
   .theme-swatch-#{$accent} {

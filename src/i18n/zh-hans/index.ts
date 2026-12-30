@@ -469,6 +469,15 @@ const zhHans = {
         spotMatchProxy: 'SpotMatch 代理',
         spotMatchProxyDesc: 'Spotify 只响应自己的网站，所以 SpotMatch 通过 CORS 代理请求。留空则使用 corsproxy.io，或填写你自己的代理，以地址所在位置结尾（如 https://proxy.example/?url=）。',
       },
+      tabs: {
+        general: '常规',
+        appearance: '外观',
+        editing: '编辑',
+        preview: '预览',
+        linter: '检查',
+        services: '服务',
+        about: '关于',
+      },
     },
   },
   player: {

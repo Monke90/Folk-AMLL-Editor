@@ -1,5 +1,5 @@
 <template>
-  <aside class="sidebar">
+  <aside class="sidebar" :class="{ wide: currentSidebarTab?.key === SidebarKey.Preference }">
     <div
       v-if="currentSidebarTab && runtimeStore.openedSidebars.length === 1"
       class="sidebar-title single"
@@ -52,7 +52,7 @@ import { useRuntimeStore } from '@states/stores'
 
 import { Button, Tab, TabList, Tabs } from 'primevue'
 
-import { sidebarRegs } from '.'
+import { SidebarKey, sidebarRegs } from '.'
 
 const runtimeStore = useRuntimeStore()
 
@@ -77,10 +77,17 @@ const currentSidebarTab = computed(() => openedSidebarTabs.value[runtimeStore.cu
   }
 }
 // One fixed width, wide enough for every tab, capped on small screens so the editor keeps
-// room. It cannot be dragged.
+// room. It cannot be dragged. Settings gets more room, for two columns of settings.
 .sidebar {
   width: 460px;
   max-width: 45vw;
+  transition:
+    width 0.25s var(--global-ease),
+    max-width 0.25s var(--global-ease);
+  &.wide {
+    width: 660px;
+    max-width: 58vw;
+  }
   flex-shrink: 0;
   display: flex;
   flex-direction: column;

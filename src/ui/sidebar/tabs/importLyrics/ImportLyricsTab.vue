@@ -137,8 +137,9 @@ import ImportOptions from './ImportOptions.vue'
 import LyricMarkupEditor from './LyricMarkupEditor.vue'
 import OnlineResults from './OnlineResults.vue'
 import OnlineSearchBar from './OnlineSearchBar.vue'
-import { importText, originalText, pickedTrack } from './state'
 import { Button, SelectButton, useToast } from 'primevue'
+
+import { importText, originalText, pickedTrack } from './state'
 
 const tt = t.importLyrics
 const toast = useToast()

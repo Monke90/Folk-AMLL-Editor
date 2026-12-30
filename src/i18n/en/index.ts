@@ -487,6 +487,15 @@ const en = {
         spotMatchProxyDesc:
           'Spotify only answers its own site, so SpotMatch asks through a CORS proxy. Leave empty for corsproxy.io, or enter your own, ending where the address goes (like https://proxy.example/?url=).',
       },
+      tabs: {
+        general: 'General',
+        appearance: 'Appearance',
+        editing: 'Editing',
+        preview: 'Preview',
+        linter: 'Linter',
+        services: 'Services',
+        about: 'About',
+      },
     },
   },
   player: {

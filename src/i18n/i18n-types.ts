@@ -1553,6 +1553,36 @@ type RootTranslation = {
 				 */
 				spotMatchProxyDesc: string
 			}
+			tabs: {
+				/**
+				 * 常​规
+				 */
+				general: string
+				/**
+				 * 外​观
+				 */
+				appearance: string
+				/**
+				 * 编​辑
+				 */
+				editing: string
+				/**
+				 * 预​览
+				 */
+				preview: string
+				/**
+				 * 检​查
+				 */
+				linter: string
+				/**
+				 * 服​务
+				 */
+				services: string
+				/**
+				 * 关​于
+				 */
+				about: string
+			}
 		}
 	}
 	player: {
@@ -5751,6 +5781,36 @@ export type TranslationFunctions = {
 				 * Spotify 只响应自己的网站，所以 SpotMatch 通过 CORS 代理请求。留空则使用 corsproxy.io，或填写你自己的代理，以地址所在位置结尾（如 https://proxy.example/?url=）。
 				 */
 				spotMatchProxyDesc: () => LocalizedString
+			}
+			tabs: {
+				/**
+				 * 常规
+				 */
+				general: () => LocalizedString
+				/**
+				 * 外观
+				 */
+				appearance: () => LocalizedString
+				/**
+				 * 编辑
+				 */
+				editing: () => LocalizedString
+				/**
+				 * 预览
+				 */
+				preview: () => LocalizedString
+				/**
+				 * 检查
+				 */
+				linter: () => LocalizedString
+				/**
+				 * 服务
+				 */
+				services: () => LocalizedString
+				/**
+				 * 关于
+				 */
+				about: () => LocalizedString
 			}
 		}
 	}
