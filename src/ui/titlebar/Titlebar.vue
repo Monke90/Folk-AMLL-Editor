@@ -368,6 +368,11 @@ const toolsMenuItems = computed<MenuItem[]>(() => [
   },
   { separator: true },
   {
+    label: tm.spotMatch(),
+    icon: 'mdi mdi-spotify',
+    command: toggleDialog('spotMatch'),
+  },
+  {
     label: tm.latencyTest(),
     icon: 'mdi mdi-timer-music-outline',
     command: toggleDialog('latencyTest'),

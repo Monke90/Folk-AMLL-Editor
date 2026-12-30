@@ -565,6 +565,10 @@ type RootTranslation = {
 			 * 更​新​日​志
 			 */
 			changelog: string
+			/**
+			 * S​p​o​t​M​a​t​c​h​.​.​.
+			 */
+			spotMatch: string
 		}
 	}
 	ribbon: {
@@ -1540,6 +1544,14 @@ type RootTranslation = {
 				 * 为​有​问​题​的​单​词​加​上​轮​廓​，​悬​停​时​显​示​说​明
 				 */
 				lintInlineHintsDesc: string
+				/**
+				 * S​p​o​t​M​a​t​c​h​ ​代​理
+				 */
+				spotMatchProxy: string
+				/**
+				 * S​p​o​t​i​f​y​ ​只​响​应​自​己​的​网​站​，​所​以​ ​S​p​o​t​M​a​t​c​h​ ​通​过​ ​C​O​R​S​ ​代​理​请​求​。​留​空​则​使​用​ ​c​o​r​s​p​r​o​x​y​.​i​o​，​或​填​写​你​自​己​的​代​理​，​以​地​址​所​在​位​置​结​尾​（​如​ ​h​t​t​p​s​:​/​/​p​r​o​x​y​.​e​x​a​m​p​l​e​/​?​u​r​l​=​）​。
+				 */
+				spotMatchProxyDesc: string
 			}
 		}
 	}
@@ -3909,6 +3921,89 @@ type RootTranslation = {
 		 */
 		openTTML: string
 	}
+	spotMatch: {
+		/**
+		 * S​p​o​t​M​a​t​c​h
+		 */
+		header: string
+		/**
+		 * 查​找​同​一​录​音​的​其​他​ ​S​p​o​t​i​f​y​ ​I​D​（​如​单​曲​、​专​辑​和​合​辑​版​本​）​，​让​歌​词​在​所​有​版​本​上​显​示​。​只​查​询​曲​目​信​息​，​不​涉​及​音​频​。​基​于​ ​T​h​e​X​2​4​ ​的​ ​S​p​o​t​M​a​t​c​h​。
+		 */
+		hint: string
+		/**
+		 * S​p​o​t​i​f​y​ ​链​接​或​曲​目​ ​I​D
+		 */
+		placeholder: string
+		/**
+		 * 查​找​匹​配
+		 */
+		find: string
+		/**
+		 * 正​在​搜​索​.​.​.
+		 */
+		searching: string
+		/**
+		 * 搜​索​深​度
+		 */
+		depth: string
+		presets: {
+			/**
+			 * 快​速
+			 */
+			quick: string
+			/**
+			 * 均​衡
+			 */
+			balanced: string
+			/**
+			 * 深​入
+			 */
+			deep: string
+			/**
+			 * 全​面
+			 */
+			exhaustive: string
+		}
+		/**
+		 * 你​的​曲​目
+		 */
+		source: string
+		/**
+		 * 找​到​ ​{​0​}​ ​个​匹​配
+		 * @param {unknown} 0
+		 */
+		found: RequiredParams<'0'>
+		/**
+		 * 全​选
+		 */
+		selectAll: string
+		/**
+		 * 全​不​选
+		 */
+		selectNone: string
+		/**
+		 * 在​ ​S​p​o​t​i​f​y​ ​中​打​开
+		 */
+		openInSpotify: string
+		/**
+		 * 复​制​ ​I​D
+		 */
+		copyIds: string
+		/**
+		 * I​D​ ​已​复​制​，​可​直​接​用​于​ ​S​p​i​c​y​ ​L​y​r​i​c​s​ ​机​器​人
+		 */
+		copied: string
+		/**
+		 * 添​加​ ​{​0​}​ ​个​到​元​数​据
+		 * @param {unknown} 0
+		 */
+		addToMetadata: RequiredParams<'0'>
+		/**
+		 * 已​向​元​数​据​添​加​ ​{​0​}​ ​个​ ​S​p​o​t​i​f​y​ ​I​D
+		 * @param {unknown} 0
+		 */
+		added: RequiredParams<'0'>
+	}
 }
 
 export type TranslationFunctions = {
@@ -4454,6 +4549,10 @@ export type TranslationFunctions = {
 			 * 更新日志
 			 */
 			changelog: () => LocalizedString
+			/**
+			 * SpotMatch...
+			 */
+			spotMatch: () => LocalizedString
 		}
 	}
 	ribbon: {
@@ -5421,6 +5520,14 @@ export type TranslationFunctions = {
 				 * 为有问题的单词加上轮廓，悬停时显示说明
 				 */
 				lintInlineHintsDesc: () => LocalizedString
+				/**
+				 * SpotMatch 代理
+				 */
+				spotMatchProxy: () => LocalizedString
+				/**
+				 * Spotify 只响应自己的网站，所以 SpotMatch 通过 CORS 代理请求。留空则使用 corsproxy.io，或填写你自己的代理，以地址所在位置结尾（如 https://proxy.example/?url=）。
+				 */
+				spotMatchProxyDesc: () => LocalizedString
 			}
 		}
 	}
@@ -7764,6 +7871,86 @@ export type TranslationFunctions = {
 		 * 打开 TTML
 		 */
 		openTTML: () => LocalizedString
+	}
+	spotMatch: {
+		/**
+		 * SpotMatch
+		 */
+		header: () => LocalizedString
+		/**
+		 * 查找同一录音的其他 Spotify ID（如单曲、专辑和合辑版本），让歌词在所有版本上显示。只查询曲目信息，不涉及音频。基于 TheX24 的 SpotMatch。
+		 */
+		hint: () => LocalizedString
+		/**
+		 * Spotify 链接或曲目 ID
+		 */
+		placeholder: () => LocalizedString
+		/**
+		 * 查找匹配
+		 */
+		find: () => LocalizedString
+		/**
+		 * 正在搜索...
+		 */
+		searching: () => LocalizedString
+		/**
+		 * 搜索深度
+		 */
+		depth: () => LocalizedString
+		presets: {
+			/**
+			 * 快速
+			 */
+			quick: () => LocalizedString
+			/**
+			 * 均衡
+			 */
+			balanced: () => LocalizedString
+			/**
+			 * 深入
+			 */
+			deep: () => LocalizedString
+			/**
+			 * 全面
+			 */
+			exhaustive: () => LocalizedString
+		}
+		/**
+		 * 你的曲目
+		 */
+		source: () => LocalizedString
+		/**
+		 * 找到 {0} 个匹配
+		 */
+		found: (arg0: unknown) => LocalizedString
+		/**
+		 * 全选
+		 */
+		selectAll: () => LocalizedString
+		/**
+		 * 全不选
+		 */
+		selectNone: () => LocalizedString
+		/**
+		 * 在 Spotify 中打开
+		 */
+		openInSpotify: () => LocalizedString
+		/**
+		 * 复制 ID
+		 */
+		copyIds: () => LocalizedString
+		/**
+		 * ID 已复制，可直接用于 Spicy Lyrics 机器人
+		 */
+		copied: () => LocalizedString
+		/**
+		 * 添加 {0} 个到元数据
+		 */
+		addToMetadata: (arg0: unknown) => LocalizedString
+		/**
+		 * 已向元数据添加 {0} 个 Spotify ID
+		 */
+		added: (arg0: unknown) => LocalizedString
 	}
 }
 

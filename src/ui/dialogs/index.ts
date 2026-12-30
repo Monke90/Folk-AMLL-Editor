@@ -14,6 +14,7 @@ import HistoryDialog from './dialogComponents/HistoryDialog.vue'
 import KeyBindingDialog from './dialogComponents/KeyBindingDialog.vue'
 import LatencyTestDialog from './dialogComponents/LatencyTestDialog.vue'
 import LintDialog from './dialogComponents/LintDialog.vue'
+import SpotMatchDialog from './dialogComponents/SpotMatchDialog.vue'
 import StartGuideDialog from './dialogComponents/StartGuideDialog.vue'
 import TimeStretchDialog from './dialogComponents/TimeStretchDialog.vue'
 
@@ -32,6 +33,7 @@ export const DialogKey = {
   History: 'history',
   LatencyTest: 'latencyTest',
   StartGuide: 'startGuide',
+  SpotMatch: 'spotMatch',
 } as const
 export type DialogKey = ValueOf<typeof DialogKey>
 
@@ -55,4 +57,5 @@ export const dialogRegs: DialogReg[] = [
   { key: DialogKey.History, component: HistoryDialog },
   { key: DialogKey.LatencyTest, component: LatencyTestDialog },
   { key: DialogKey.StartGuide, component: StartGuideDialog },
+  { key: DialogKey.SpotMatch, component: SpotMatchDialog },
 ]

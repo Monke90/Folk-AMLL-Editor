@@ -14,7 +14,7 @@ import PrefItem from './PrefItem.vue'
 import PrefNumberItem from './PrefNumberItem.vue'
 import PrefSwitchItem from './PrefSwitchItem.vue'
 import AnimatedFold from '@ui/components/AnimatedFold.vue'
-import { Button, Select } from 'primevue'
+import { Button, InputText, Select } from 'primevue'
 
 const tt = t.sidebar.preference
 
@@ -120,6 +120,23 @@ function selectAccent(accent: ThemeAccent) {
       <PrefSwitchItem pref-key="packAudioToProject" />
       <PrefSwitchItem pref-key="ttmlAsDefault" />
       <PrefSwitchItem pref-key="askPermissionOnOpen" />
+    </div>
+    <div class="pref-group">
+      <div class="pref-group-title">{{ t.titlebar.menu.spotMatch().replace('...', '') }}</div>
+      <PrefItem
+        :label="tt.items.spotMatchProxy()"
+        :desc="tt.items.spotMatchProxyDesc()"
+        for="spotMatchProxy"
+        class="pref-item-wide"
+      >
+        <InputText
+          id="spotMatchProxy"
+          v-model.trim="prefStore.spotMatchProxy"
+          placeholder="https://corsproxy.io/?url="
+          size="small"
+          fluid
+        />
+      </PrefItem>
     </div>
     <div v-if="isDesktopApp" class="pref-group">
       <div class="pref-group-title">Performance</div>
@@ -286,6 +303,10 @@ function selectAccent(accent: ThemeAccent) {
 .pref-group-title {
   color: var(--p-primary-color);
   font-weight: bold;
+}
+.pref-item-wide {
+  grid-template-columns: 1fr;
+  row-gap: 0.5rem;
 }
 .desktop-only-hint {
   display: flex;

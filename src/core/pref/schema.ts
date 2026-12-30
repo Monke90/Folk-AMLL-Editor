@@ -47,6 +47,8 @@ export interface PreferenceSchema {
   themeAccent: ThemeAccent
   // Spell check
   spellCheckEnabled: boolean
+  /** CORS proxy for SpotMatch, with the page address added at the end; empty for the default */
+  spotMatchProxy: string
   // Linter
   lintEnabled: boolean
   lintInlineHints: boolean
@@ -91,6 +93,7 @@ export const getDefaultPref = (): PreferenceSchema => ({
   themeMode: 'system',
   themeAccent: 'amber',
   spellCheckEnabled: false,
+  spotMatchProxy: '',
   lintEnabled: true,
   lintInlineHints: true,
   lintRules: {},

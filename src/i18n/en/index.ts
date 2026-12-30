@@ -190,6 +190,7 @@ const en = {
       spicyGuides: 'Spicy Lyrics guides',
       downloadApp: 'Download desktop app',
       changelog: 'Changelog and updates',
+      spotMatch: 'SpotMatch...',
     },
   },
   ribbon: {
@@ -482,6 +483,9 @@ const en = {
         lintEnabledDesc: 'Check the lyrics against the Spicy Lyrics guides while you edit',
         lintInlineHints: 'Hints under words',
         lintInlineHintsDesc: 'Outline words with a problem and explain it on hover',
+        spotMatchProxy: 'SpotMatch proxy',
+        spotMatchProxyDesc:
+          'Spotify only answers its own site, so SpotMatch asks through a CORS proxy. Leave empty for corsproxy.io, or enter your own, ending where the address goes (like https://proxy.example/?url=).',
       },
     },
   },
@@ -1300,6 +1304,29 @@ const en = {
     startGuide: 'Start guide',
     importLyrics: 'Import lyrics',
     openTTML: 'Open TTML',
+  },
+  spotMatch: {
+    header: 'SpotMatch',
+    hint: 'Finds other Spotify IDs for the same recording, such as the single, the album and compilation versions, so the lyrics show on all of them. Only track details are looked up, never audio. Based on SpotMatch by TheX24.',
+    placeholder: 'Spotify link or track ID',
+    find: 'Find matches',
+    searching: 'Searching...',
+    depth: 'Search depth',
+    presets: {
+      quick: 'Quick',
+      balanced: 'Balanced',
+      deep: 'Deep',
+      exhaustive: 'Exhaustive',
+    },
+    source: 'Your track',
+    found: '{0} match{{es}} found',
+    selectAll: 'Select all',
+    selectNone: 'Select none',
+    openInSpotify: 'Open in Spotify',
+    copyIds: 'Copy IDs',
+    copied: 'IDs copied, ready for the Spicy Lyrics bot',
+    addToMetadata: 'Add {0} to metadata',
+    added: '{0} Spotify ID{{s}} added to the metadata',
   },
 } as const satisfies Translations
 

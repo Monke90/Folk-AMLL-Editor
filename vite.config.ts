@@ -7,6 +7,7 @@ import { simpleGit } from 'simple-git'
 import { defineConfig } from 'vite'
 
 import packageJSON from './package.json'
+import { apiDevPlugin } from './pipelines/apiDev/plugin'
 import { coiPlugin } from './pipelines/coi/plugin'
 import { faviconPlugin } from './pipelines/favicon/plugin'
 import { viteStaticCopyPyodide } from './pipelines/pyodide/plugin'
@@ -51,6 +52,7 @@ export default defineConfig(({ mode }) => ({
     manifestPlugin(),
     faviconPlugin(),
     coiPlugin(),
+    apiDevPlugin(),
     viteStaticCopyPyodide(mode === 'development'),
     vue(),
     visualizer({
