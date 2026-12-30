@@ -1243,6 +1243,14 @@ const zhHans = {
       },
     },
   },
+  emptyLyrics: {
+    title: '没有歌词行',
+    text: '通过右键菜单添加歌词行，或打开、导入已有的歌词。',
+    textTiming: '还没有可以打轴的内容。请先导入歌词，或在“编辑”中添加。',
+    startGuide: '入门指南',
+    importLyrics: '导入歌词',
+    openTTML: '打开 TTML',
+  },
 } satisfies BaseTranslation
 
 export default zhHans

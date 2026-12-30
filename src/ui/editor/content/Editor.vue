@@ -49,11 +49,7 @@
         <TieredMenuItem :item="item" :binding="props" context />
       </template>
     </ContextMenu>
-    <EmptyTip
-      v-if="coreStore.lyricLines.length === 0"
-      :title="tt.emptyTip.title.noLines()"
-      :tip="tt.emptyTip.detail.goLoadOrCreate()"
-    />
+    <EmptyLyrics v-if="coreStore.lyricLines.length === 0" />
     <Teleport to="body">
       <DragGhost v-if="runtimeStore.isDragging" />
     </Teleport>
@@ -89,8 +85,8 @@ import Line from './Line.vue'
 import LineInsertIndicator from './LineInsertIndicator.vue'
 import Syllable from './Syllable.vue'
 import WordInsertIndicator from './SyllableInsertIndicator.vue'
-import EmptyTip from '@ui/components/EmptyTip.vue'
 import TieredMenuItem from '@ui/components/TieredMenuItem.vue'
+import EmptyLyrics from '@ui/editor/EmptyLyrics.vue'
 import { Button, ContextMenu } from 'primevue'
 import type { MenuItem } from 'primevue/menuitem'
 

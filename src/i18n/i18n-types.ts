@@ -3605,11 +3605,11 @@ type RootTranslation = {
 		 */
 		orLengths: string
 		/**
-		 * 旧​，​例​如​ ​3​:​2​5​.​1​2​0
+		 * 3​:​2​5​.​1​2​0
 		 */
 		from: string
 		/**
-		 * 新​，​例​如​ ​3​:​2​7​.​0​0​0
+		 * 3​:​2​7​.​0​0​0
 		 */
 		to: string
 		/**
@@ -3840,6 +3840,32 @@ type RootTranslation = {
 				text: string
 			}
 		}
+	}
+	emptyLyrics: {
+		/**
+		 * 没​有​歌​词​行
+		 */
+		title: string
+		/**
+		 * 通​过​右​键​菜​单​添​加​歌​词​行​，​或​打​开​、​导​入​已​有​的​歌​词​。
+		 */
+		text: string
+		/**
+		 * 还​没​有​可​以​打​轴​的​内​容​。​请​先​导​入​歌​词​，​或​在​“​编​辑​”​中​添​加​。
+		 */
+		textTiming: string
+		/**
+		 * 入​门​指​南
+		 */
+		startGuide: string
+		/**
+		 * 导​入​歌​词
+		 */
+		importLyrics: string
+		/**
+		 * 打​开​ ​T​T​M​L
+		 */
+		openTTML: string
 	}
 }
 
@@ -7405,11 +7431,11 @@ export type TranslationFunctions = {
 		 */
 		orLengths: () => LocalizedString
 		/**
-		 * 旧，例如 3:25.120
+		 * 3:25.120
 		 */
 		from: () => LocalizedString
 		/**
-		 * 新，例如 3:27.000
+		 * 3:27.000
 		 */
 		to: () => LocalizedString
 		/**
@@ -7632,6 +7658,32 @@ export type TranslationFunctions = {
 				text: () => LocalizedString
 			}
 		}
+	}
+	emptyLyrics: {
+		/**
+		 * 没有歌词行
+		 */
+		title: () => LocalizedString
+		/**
+		 * 通过右键菜单添加歌词行，或打开、导入已有的歌词。
+		 */
+		text: () => LocalizedString
+		/**
+		 * 还没有可以打轴的内容。请先导入歌词，或在“编辑”中添加。
+		 */
+		textTiming: () => LocalizedString
+		/**
+		 * 入门指南
+		 */
+		startGuide: () => LocalizedString
+		/**
+		 * 导入歌词
+		 */
+		importLyrics: () => LocalizedString
+		/**
+		 * 打开 TTML
+		 */
+		openTTML: () => LocalizedString
 	}
 }
 

@@ -96,10 +96,10 @@ import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { audioEngine } from '@core/audio'
 import { findSpicyScrollIndex } from '@core/spicy/activeLine'
 import { createSpicyAnimator } from '@core/spicy/animator'
+import type { SpringSet } from '@core/spicy/animator'
 import { joinSplitWordsInLines } from '@core/spicy/joinSplit'
 import { Spring } from '@core/spicy/math'
 import { type SpicyLine, buildSpicyLines, groupSpicyTokens, keyFor } from '@core/spicy/model'
-import type { SpringSet } from '@core/spicy/animator'
 
 import { useCoreStore, usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 

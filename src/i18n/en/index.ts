@@ -1282,6 +1282,14 @@ const en = {
       },
     },
   },
+  emptyLyrics: {
+    title: 'No lyric lines',
+    text: 'Add lines from the right-click menu, or open or import existing lyrics.',
+    textTiming: 'There is nothing to time yet. Import lyrics, or add them in Edit first.',
+    startGuide: 'Start guide',
+    importLyrics: 'Import lyrics',
+    openTTML: 'Open TTML',
+  },
 } as const satisfies Translations
 
 export default en
