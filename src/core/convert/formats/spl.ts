@@ -59,8 +59,11 @@ export function parseSPL(spl: string): Persist {
     while (lineStr.length) {
       const timeStampMatch = lineStr.match(sylTimestampRegex)
       if (!timeStampMatch) {
-        const textMatch = lineStr.match(textRegex)![0]
-        lineItems.push(textMatch)
+        // A '<' or '[' that does not start a timestamp is plain text: take it with
+        // the text after it, so the loop always moves forward.
+        const textMatch = lineStr[0] + lineStr.slice(1).match(textRegex)![0]
+        if (typeof lineItems.at(-1) === 'string') lineItems[lineItems.length - 1] += textMatch
+        else lineItems.push(textMatch)
         lineStr = lineStr.slice(textMatch.length)
       } else {
         const [sylTimeStamp, sylTimeStr] = timeStampMatch
@@ -104,7 +107,12 @@ export function parseSPL(spl: string): Persist {
 export function stringifySPL(data: Persist): string {
   const lineStrs: string[] = []
   data.lines.forEach((line) => {
-    if (line.syllables.length === 0) return `[${ms2str(line.startTime)}]`
+    if (line.syllables.length === 0) {
+      lineStrs.push(`[${ms2str(line.startTime)}]`)
+      if (line.translation) lineStrs.push(line.translation)
+      if (line.romanization) lineStrs.push(line.romanization)
+      return
+    }
     const normalizedSyls: { text: string; startTime: number; endTime: number }[] = []
     line.syllables.forEach((s) => {
       if (!s.text.trim() && normalizedSyls.length) {
