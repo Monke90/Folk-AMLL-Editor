@@ -18,7 +18,74 @@
       @search="handleSearch"
     />
 
-    <template v-if="resultsVisible">
+    <section v-if="syncedPick" class="synced-pick" :aria-label="syncedPick.name">
+      <div class="synced-head">
+        <img
+          v-if="syncedPick.cover"
+          :src="syncedPick.cover"
+          crossorigin="anonymous"
+          alt=""
+          class="synced-cover"
+        />
+        <div class="synced-info">
+          <div class="synced-name">{{ syncedPick.name }}</div>
+          <div class="synced-meta">
+            {{ syncedPick.artist
+            }}<template v-if="syncedPick.album"> · {{ syncedPick.album }}</template>
+          </div>
+          <div class="synced-badges">
+            <span class="badge" :class="`sync-${syncedPick.sync}`">
+              {{ syncedPick.sync ? tt.online.sync[syncedPick.sync]() : '' }}
+            </span>
+            <span v-if="syncedPick.aiSynced" class="badge ai">
+              <i class="mdi mdi-robot-outline" aria-hidden="true" /> {{ tt.online.aiSynced() }}
+            </span>
+          </div>
+        </div>
+      </div>
+      <p v-if="syncedPick.aiSynced" class="ai-note">
+        <i class="mdi mdi-alert-outline" aria-hidden="true" /> {{ tt.online.aiSyncedTip() }}
+      </p>
+      <p class="synced-desc">{{ tt.online.syncedDesc() }}</p>
+      <div class="synced-actions">
+        <Button
+          :label="tt.online.openWithTiming()"
+          icon="mdi mdi-timer-music-outline"
+          :loading="openingTimed"
+          :disabled="openingTimed || loadingId !== null"
+          @click="openWithTiming(syncedPick)"
+        />
+        <Button
+          :label="tt.online.textOnly()"
+          icon="mdi mdi-text"
+          severity="secondary"
+          :loading="loadingId === syncedPick.id"
+          :disabled="openingTimed || loadingId !== null"
+          @click="useTextOnly(syncedPick)"
+        />
+      </div>
+      <div class="synced-foot">
+        <Button
+          :label="tt.online.backToResults()"
+          icon="mdi mdi-arrow-left"
+          variant="text"
+          severity="secondary"
+          size="small"
+          @click="syncedPick = null"
+        />
+        <a
+          v-if="syncedPick.pageUrl"
+          :href="syncedPick.pageUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ tt.online.viewOn({ site: 'lrc.red' }) }}
+        </a>
+      </div>
+      <div class="error" v-if="error">{{ error }}</div>
+    </section>
+
+    <template v-else-if="resultsVisible">
       <OnlineResults
         :results="sortedResults"
         :searching="searching"
@@ -27,6 +94,7 @@
         :audioSeconds="audioSeconds"
         :loadingId="loadingId"
         :proxyCovers="onlineSource === 'genius'"
+        :credit="onlineSource === 'lrcred' ? { name: 'lrc.red', url: LRCRED_URL } : undefined"
         @pick="handlePick"
       />
       <Button
@@ -65,6 +133,14 @@
       <span class="picked-text">{{
         tt.online.usingTrack(pickedTrack.track.name, pickedTrack.track.artist)
       }}</span>
+      <a
+        v-if="pickedTrack.source === 'lrcred' && pickedTrack.track.pageUrl"
+        :href="pickedTrack.track.pageUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="picked-credit"
+        >lrc.red</a
+      >
       <Button
         icon="mdi mdi-close"
         variant="text"
@@ -77,6 +153,7 @@
     </div>
 
     <ImportOptions
+      v-if="!syncedPick"
       :hasText="!!importText.trim()"
       :canRestore="originalText !== null"
       :canSplit="!!importText.trim() && !!format.wordSeparator"
@@ -103,7 +180,7 @@
 <script setup lang="ts">
 import { t } from '@i18n'
 import { cloneDeep } from 'lodash-es'
-import { computed, onMounted, ref, toRaw, watch } from 'vue'
+import { computed, onMounted, ref, shallowRef, toRaw, watch } from 'vue'
 
 import { audioEngine } from '@core/audio'
 import { fileState as FS } from '@core/file'
@@ -112,8 +189,10 @@ import { DEFAULT_LYRIC_PREP_OPTIONS, prepareTextImport } from '@core/lyricsImpor
 import { normalizeDrafts } from '@core/lyricsImport/normalize'
 import {
   ImportHttpError,
+  LRCRED_URL,
   applyGeniusSongMetadata,
   fetchGeniusSongwriters,
+  lrcRedDetails,
   searchTracks,
 } from '@core/lyricsImport/sources'
 import { geniusAccessToken, lyricsImportPrefs as prefs } from '@core/lyricsImport/storage'
@@ -146,8 +225,7 @@ const toast = useToast()
 const coreStore = useCoreStore()
 const runtimeStore = useRuntimeStore()
 
-// Lyrically is not offered here, as in ttml-tool
-const visibleSources: ImportSourceId[] = ['plainText', 'lrclib', 'genius']
+const visibleSources: ImportSourceId[] = ['plainText', 'lrclib', 'lrcred', 'genius', 'lyrically']
 const source = computed<ImportSourceId>({
   get: () => (visibleSources.includes(prefs.value.source) ? prefs.value.source : 'plainText'),
   set: (value) => (prefs.value.source = value),
@@ -155,7 +233,9 @@ const source = computed<ImportSourceId>({
 const sourceOptions = computed(() => [
   { value: 'plainText', label: tt.sources.plainText() },
   { value: 'lrclib', label: tt.sources.lrclib() },
+  { value: 'lrcred', label: tt.sources.lrcred() },
   { value: 'genius', label: tt.sources.genius() },
+  { value: 'lyrically', label: tt.sources.lyrically() },
 ])
 const onlineSource = computed<OnlineSourceId | null>(() =>
   source.value === 'plainText' ? null : (source.value as OnlineSourceId),
@@ -214,6 +294,7 @@ watch(suggestedQuery, (next) => {
 })
 
 function changeSource() {
+  syncedPick.value = null
   results.value = []
   hasSearched.value = false
   error.value = ''
@@ -260,9 +341,72 @@ async function handleSearch() {
   }
 }
 
+/** An lrc.red song with timing: it can open with its timing or as text */
+const syncedPick = shallowRef<ImportTrack | null>(null)
+const openingTimed = ref(false)
+
 async function handlePick(track: ImportTrack) {
   const source = onlineSource.value
   if (!source) return
+  error.value = ''
+  if (source === 'lrcred') {
+    if (!track.sync) {
+      // Only the top results were looked up during the search
+      loadingId.value = track.id
+      try {
+        track = await lrcRedDetails(track)
+      } catch (e) {
+        error.value = describeError(e, tt.online.lyricsFailed())
+        return
+      } finally {
+        loadingId.value = null
+      }
+    }
+    if (track.fetchTtml) {
+      syncedPick.value = track
+      return
+    }
+  }
+  await loadText(track, source)
+}
+
+function useTextOnly(track: ImportTrack) {
+  const source = onlineSource.value
+  if (source) loadText(track, source).then(() => !error.value && (syncedPick.value = null))
+}
+
+async function openWithTiming(track: ImportTrack) {
+  if (!track.fetchTtml) return
+  openingTimed.value = true
+  error.value = ''
+  try {
+    const { parseTTML } = await import('@core/convert/formats/ttml')
+    const persist = parseTTML(await track.fetchTtml())
+    if (!persist.lines.length) {
+      error.value = tt.online.noLyrics()
+      return
+    }
+    persist.metadata = applyTrackMetadata(persist.metadata, track)
+    await FS.importPersist(persist, `${track.artist} - ${track.name}`)
+  } catch (e) {
+    if (e instanceof Error && e.message === 'The user aborted a request.') return
+    console.error(e)
+    error.value = describeError(e, tt.online.lyricsFailed())
+    return
+  } finally {
+    openingTimed.value = false
+  }
+  toast.add({
+    severity: track.aiSynced ? 'warn' : 'success',
+    summary: tt.online.openedTimed({ name: track.name }),
+    detail: track.aiSynced ? tt.online.aiSyncedTip() : undefined,
+    life: track.aiSynced ? 7000 : 3000,
+  })
+  syncedPick.value = null
+  runtimeStore.closeCurrentSidebar()
+}
+
+async function loadText(track: ImportTrack, source: OnlineSourceId) {
   loadingId.value = track.id
   error.value = ''
   try {
@@ -421,6 +565,97 @@ async function doImport() {
   min-height: 12rem;
   resize: vertical;
   overflow: hidden;
+}
+.synced-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.8rem;
+  border: 1px solid var(--p-content-border-color);
+  border-radius: var(--p-content-border-radius);
+  animation: synced-in 0.2s ease-out;
+}
+.synced-head {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+.synced-cover {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: none;
+}
+.synced-info {
+  min-width: 0;
+}
+.synced-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.synced-meta {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.synced-badges {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+}
+.badge {
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: var(--p-content-hover-background);
+  &.sync-word {
+    background: color-mix(in srgb, var(--p-primary-color), transparent 80%);
+    color: var(--p-primary-color);
+  }
+  &.sync-line {
+    background: color-mix(in srgb, var(--p-sky-500), transparent 82%);
+    color: var(--p-sky-500);
+  }
+  &.ai {
+    background: color-mix(in srgb, var(--p-orange-500), transparent 80%);
+    color: var(--p-orange-500);
+  }
+}
+.ai-note {
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  background: color-mix(in srgb, var(--p-orange-500), transparent 88%);
+  color: var(--p-orange-600, var(--p-orange-500));
+}
+.synced-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+.synced-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  > * {
+    flex: 1 1 10rem;
+  }
+}
+.synced-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+@keyframes synced-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.picked-credit {
+  font-size: 0.8rem;
 }
 .picked {
   display: flex;

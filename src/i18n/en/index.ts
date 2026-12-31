@@ -1009,6 +1009,8 @@ const en = {
       plainText: 'Paste',
       genius: 'Genius',
       lrclib: 'LRCLIB',
+      lrcred: 'lrc.red',
+      lyrically: 'Lyrically',
     },
     textLabel: 'Lyrics text',
     textPlaceholder:
@@ -1129,6 +1131,21 @@ const en = {
       backToText: 'Back to text',
       usingTrack: 'Details from {0} by {1}',
       dropTrack: "Don't use these details",
+      sync: {
+        word: 'Word synced',
+        line: 'Line synced',
+        none: 'Plain text',
+      },
+      aiSynced: 'AI synced',
+      aiSyncedTip: 'These timings were made by AI. Check them against the song before you publish.',
+      lyricsFrom: 'Lyrics from',
+      syncedDesc:
+        'This song comes with timing. Open it with the timing to edit it straight away, or take only the text and time it yourself.',
+      openWithTiming: 'Open with timing',
+      textOnly: 'Use the text only',
+      backToResults: 'Back to results',
+      viewOn: 'View on {site}',
+      openedTimed: 'Opened {name} with its timing',
     },
   },
   importFromText: {

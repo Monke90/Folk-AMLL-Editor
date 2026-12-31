@@ -3087,6 +3087,14 @@ type RootTranslation = {
 			 * L​R​C​L​I​B
 			 */
 			lrclib: string
+			/**
+			 * l​r​c​.​r​e​d
+			 */
+			lrcred: string
+			/**
+			 * L​y​r​i​c​a​l​l​y
+			 */
+			lyrically: string
 		}
 		/**
 		 * 歌​词​文​本
@@ -3493,6 +3501,58 @@ type RootTranslation = {
 			 * 不​使​用​这​些​信​息
 			 */
 			dropTrack: string
+			sync: {
+				/**
+				 * 逐​字​同​步
+				 */
+				word: string
+				/**
+				 * 逐​行​同​步
+				 */
+				line: string
+				/**
+				 * 纯​文​本
+				 */
+				none: string
+			}
+			/**
+			 * A​I​ ​同​步
+			 */
+			aiSynced: string
+			/**
+			 * 这​些​时​间​轴​由​ ​A​I​ ​生​成​。​发​布​前​请​对​照​歌​曲​检​查​。
+			 */
+			aiSyncedTip: string
+			/**
+			 * 歌​词​来​自
+			 */
+			lyricsFrom: string
+			/**
+			 * 这​首​歌​带​有​时​间​轴​。​可​以​连​同​时​间​轴​打​开​直​接​编​辑​，​也​可​以​只​取​文​本​自​行​打​轴​。
+			 */
+			syncedDesc: string
+			/**
+			 * 连​同​时​间​轴​打​开
+			 */
+			openWithTiming: string
+			/**
+			 * 只​用​文​本
+			 */
+			textOnly: string
+			/**
+			 * 返​回​结​果
+			 */
+			backToResults: string
+			/**
+			 * 在​ ​{​s​i​t​e​}​ ​上​查​看
+			 * @param {string} site
+			 */
+			viewOn: RequiredParams<'site'>
+			/**
+			 * 已​连​同​时​间​轴​打​开​“​{​n​a​m​e​}​”
+			 * @param {string} name
+			 */
+			openedTimed: RequiredParams<'name'>
 		}
 	}
 	importFromText: {
@@ -8149,6 +8209,14 @@ export type TranslationFunctions = {
 			 * LRCLIB
 			 */
 			lrclib: () => LocalizedString
+			/**
+			 * lrc.red
+			 */
+			lrcred: () => LocalizedString
+			/**
+			 * Lyrically
+			 */
+			lyrically: () => LocalizedString
 		}
 		/**
 		 * 歌词文本
@@ -8551,6 +8619,56 @@ export type TranslationFunctions = {
 			 * 不使用这些信息
 			 */
 			dropTrack: () => LocalizedString
+			sync: {
+				/**
+				 * 逐字同步
+				 */
+				word: () => LocalizedString
+				/**
+				 * 逐行同步
+				 */
+				line: () => LocalizedString
+				/**
+				 * 纯文本
+				 */
+				none: () => LocalizedString
+			}
+			/**
+			 * AI 同步
+			 */
+			aiSynced: () => LocalizedString
+			/**
+			 * 这些时间轴由 AI 生成。发布前请对照歌曲检查。
+			 */
+			aiSyncedTip: () => LocalizedString
+			/**
+			 * 歌词来自
+			 */
+			lyricsFrom: () => LocalizedString
+			/**
+			 * 这首歌带有时间轴。可以连同时间轴打开直接编辑，也可以只取文本自行打轴。
+			 */
+			syncedDesc: () => LocalizedString
+			/**
+			 * 连同时间轴打开
+			 */
+			openWithTiming: () => LocalizedString
+			/**
+			 * 只用文本
+			 */
+			textOnly: () => LocalizedString
+			/**
+			 * 返回结果
+			 */
+			backToResults: () => LocalizedString
+			/**
+			 * 在 {site} 上查看
+			 */
+			viewOn: (arg: { site: string }) => LocalizedString
+			/**
+			 * 已连同时间轴打开“{name}”
+			 */
+			openedTimed: (arg: { name: string }) => LocalizedString
 		}
 	}
 	importFromText: {

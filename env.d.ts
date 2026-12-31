@@ -10,6 +10,11 @@ declare const __APP_IS_BETA__: boolean
 declare const __AMLL_CORE_VERSION__: string
 declare const __AMLL_VUE_VERSION__: string
 
+interface ImportMetaEnv {
+  /** Contact email sent to lrc.red with each request, as its API rules ask */
+  readonly VITE_LRCRED_CONTACT?: string
+}
+
 interface NavigatorUAData {
   platform: string
   brands?: { brand: string; version: string }[]

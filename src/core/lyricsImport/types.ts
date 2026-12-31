@@ -1,7 +1,7 @@
-// Shared types for the lyrics import feature (plain text, Genius, LRCLIB, Lyrically)
+// Shared types for the lyrics import feature (plain text, Genius, LRCLIB, Lyrically, lrc.red)
 import type { LyricPrepOptions } from './lyricPrep'
 
-export type ImportSourceId = 'plainText' | 'genius' | 'lrclib' | 'lyrically'
+export type ImportSourceId = 'plainText' | 'genius' | 'lrclib' | 'lyrically' | 'lrcred'
 export type OnlineSourceId = Exclude<ImportSourceId, 'plainText'>
 
 /** A song found by an online source */
@@ -20,6 +20,16 @@ export interface ImportTrack {
   note?: string
   /** Fetches the lyrics for sources whose search results do not carry them */
   fetchLyrics?: () => Promise<string>
+  /** How the source's lyrics are timed, when it says */
+  sync?: 'word' | 'line' | 'none'
+  /** The source marks these timings as made by AI */
+  aiSynced?: boolean
+  /** Fetches a ready TTML file with timing, for sources that have one */
+  fetchTtml?: () => Promise<string>
+  /** The song's page at the source, linked wherever its lyrics are shown */
+  pageUrl?: string
+  /** Extra metadata the source knows, applied when the TTML is opened */
+  extraMetadata?: Record<string, string[]>
 }
 
 export type TextImportMode = 'lyric' | 'lyric-trans' | 'lyric-roman' | 'lyric-trans-roman'
