@@ -4,6 +4,17 @@
     <div class="spectrogram-slider">
       <div class="spectrogram-block-toolbar">
         <Button
+          icon="mdi mdi-tune-variant"
+          size="small"
+          severity="secondary"
+          :aria-label="t.spectrogram.options.button()"
+          v-tooltip="t.spectrogram.options.button()"
+          @click="(e) => optionsPopover?.toggle(e)"
+        />
+        <Popover ref="optionsPopover">
+          <SpectrogramOptions />
+        </Popover>
+        <Button
           icon="pi pi-th-large"
           size="small"
           v-tooltip="'Show syllable blocks'"
@@ -31,7 +42,8 @@
     </div>
     <div
       class="spectrogram-ruler-container"
-      @wheel.prevent="handleWheel"
+      @wheel.prevent="onWheel"
+      @pointerdown="follow.onPointerDown"
       @mousemove="handleMouseMove"
       @mouseenter="handleMouseEnter"
       @mouseleave="handleMouseLeave"
@@ -53,6 +65,10 @@
           <Tile v-for="tile in visibleTiles" :key="tile.id" v-bind="tile" />
         </div>
 
+        <FrequencyRuler
+          v-if="!barsMode && audioEngine.audioBuffer"
+          :sample-rate="audioEngine.audioBuffer.sampleRate"
+        />
         <Playhead />
         <SyllableBlocks />
 
@@ -86,6 +102,7 @@ import { computed, ref, watch } from 'vue'
 import { audioEngine } from '@core/audio/index.ts'
 import { useSpectrogramProvider } from '@core/spectrogram/SpectrogramContext'
 import { parseSpectrogramColor } from '@core/spectrogram/colors'
+import { useFollowPlayhead } from '@core/spectrogram/useFollowPlayhead'
 import { useSpectrogramInteraction } from '@core/spectrogram/useSpectrogramInteraction'
 import { useSpectrogramResize } from '@core/spectrogram/useSpectrogramResize'
 import { useSpectrogramTiles } from '@core/spectrogram/useSpectrogramTiles'
@@ -93,13 +110,15 @@ import { spectrogramViewport } from '@core/spectrogram/viewport'
 
 import { usePrefStore } from '@states/stores'
 
+import FrequencyRuler from './FrequencyRuler.vue'
 import Playhead from './Playhead.vue'
 import Ruler from './Ruler.vue'
+import SpectrogramOptions from './SpectrogramOptions.vue'
 import SyllableBlocks from './SyllableBlocks.vue'
 import Tile from './Tile.vue'
 import WaveBars from './WaveBars.vue'
 import EmptyTip from '@ui/components/EmptyTip.vue'
-import { Button, Slider } from 'primevue'
+import { Button, Popover, Slider } from 'primevue'
 
 const tt = t.spectrogram
 
@@ -139,6 +158,14 @@ const { handleWheel, handleMouseMove, handleMouseEnter, handleMouseLeave } =
     ctx,
     containerEl,
   })
+
+// Keep the playhead in view while playing; scrolling by hand pauses it for a moment
+const follow = useFollowPlayhead(ctx)
+function onWheel(e: WheelEvent) {
+  follow.markUser()
+  handleWheel(e)
+}
+const optionsPopover = ref<InstanceType<typeof Popover>>()
 
 // 高度调整相关
 const {

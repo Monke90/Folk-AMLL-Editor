@@ -73,6 +73,21 @@ const specStyleOptns = [
   { label: 'Bars', value: 'bars' },
   { label: 'Spectrogram', value: 'spectrogram' },
 ]
+const so = t.spectrogram.options
+const specScaleOptns = [
+  { label: so.linear(), value: 'linear' },
+  { label: so.log(), value: 'log' },
+  { label: so.mel(), value: 'mel' },
+]
+const specTopOptns = [
+  { label: so.full(), value: 'full' },
+  { label: so.voice(), value: 'voice' },
+]
+const specFollowOptns = [
+  { label: so.off(), value: 'off' },
+  { label: so.page(), value: 'page' },
+  { label: so.centre(), value: 'smooth' },
+]
 const specColorOptns = [
   { label: 'Amber', value: 'amber' },
   { label: 'Icy Blue', value: 'icyBlue' },
@@ -235,6 +250,34 @@ function selectAccent(accent: ThemeAccent) {
           v-model="selectedSpecColorOptn"
           :options="specColorOptns"
           optionLabel="label"
+          size="small"
+        />
+      </PrefItem>
+      <PrefItem :label="tt.items.spectrogramScale()" :desc="tt.items.spectrogramScaleDesc()">
+        <Select
+          v-model="prefStore.spectrogramFrequencyScale"
+          :options="specScaleOptns"
+          optionLabel="label"
+          optionValue="value"
+          size="small"
+        />
+      </PrefItem>
+      <PrefItem :label="tt.items.spectrogramTop()" :desc="tt.items.spectrogramTopDesc()">
+        <Select
+          v-model="prefStore.spectrogramTopFrequency"
+          :options="specTopOptns"
+          optionLabel="label"
+          optionValue="value"
+          size="small"
+        />
+      </PrefItem>
+      <PrefSwitchItem pref-key="spectrogramLanes" />
+      <PrefItem :label="tt.items.spectrogramFollow()" :desc="tt.items.spectrogramFollowDesc()">
+        <Select
+          v-model="prefStore.spectrogramFollow"
+          :options="specFollowOptns"
+          optionLabel="label"
+          optionValue="value"
           size="small"
         />
       </PrefItem>

@@ -1,6 +1,7 @@
 import { type HotKey, getDefaultHotkeyMap } from '@core/hotkey'
 import type { RuleSetting } from '@core/lint'
 import type { SpectrogramColor } from '@core/spectrogram/colors'
+import type { FrequencyScale, TopFrequency } from '@core/spectrogram/frequencyScale'
 import type { ThemeAccent } from '@core/theme'
 
 import { isAppleDevice } from '@utils/detectAppleDevice'
@@ -32,6 +33,14 @@ export interface PreferenceSchema {
   // Spectrogram
   spectrogramColor: SpectrogramColor
   spectrogramStyle: 'bars' | 'spectrogram'
+  /** How frequencies spread over the height: log and mel give voices more room */
+  spectrogramFrequencyScale: FrequencyScale
+  /** Full range, or stop at 8 kHz so a voice fills the height */
+  spectrogramTopFrequency: TopFrequency
+  /** Keep the playhead in view while playing: off, a page at a time, or centred */
+  spectrogramFollow: 'off' | 'page' | 'smooth'
+  /** Give lines that overlap in time their own row of word blocks */
+  spectrogramLanes: boolean
   spectrogramShowSyllableBlocks: boolean
   spectrogramBlockScope: 'selected' | 'all'
   // Preview (Spicy Lyrics renderer)
@@ -104,6 +113,10 @@ export const getDefaultPref = (): PreferenceSchema => ({
   hideTranslateRoman: false,
   spectrogramColor: 'amber',
   spectrogramStyle: 'bars',
+  spectrogramFrequencyScale: 'mel',
+  spectrogramTopFrequency: 'full',
+  spectrogramFollow: 'page',
+  spectrogramLanes: true,
   spectrogramShowSyllableBlocks: false,
   spectrogramBlockScope: 'all',
   spicySimpleLyrics: false,

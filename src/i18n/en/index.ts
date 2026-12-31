@@ -564,6 +564,15 @@ const en = {
         spotMatchProxy: 'SpotMatch proxy',
         spotMatchProxyDesc:
           'Spotify only answers its own site, so SpotMatch asks through a CORS proxy. Leave empty for corsproxy.io, or enter your own, ending where the address goes (like https://proxy.example/?url=).',
+        spectrogramScale: 'Frequency scale',
+        spectrogramScaleDesc: 'Log and Mel give voices more room than Linear',
+        spectrogramTop: 'Frequency range',
+        spectrogramTopDesc: 'Voice stops at 8 kHz so singing fills the height',
+        spectrogramFollow: 'Follow the playhead',
+        spectrogramFollowDesc: 'Scroll the spectrogram along while the song plays',
+        spectrogramLanes: 'Rows for overlapping lines',
+        spectrogramLanesDesc:
+          'Background vocals and other lines that overlap get their own row of word blocks',
       },
       tabs: {
         general: 'General',
@@ -601,6 +610,33 @@ const en = {
     emptyTip: {
       title: 'No Audio Data',
       detail: 'Load an audio file to render the spectrogram',
+    },
+    options: {
+      button: 'Spectrogram options',
+      style: 'Show',
+      styleTip: 'Bars follow the loudness; Frequencies shows the pitch content',
+      bars: 'Bars',
+      frequencies: 'Frequencies',
+      scale: 'Scale',
+      scaleTip: 'Log and Mel give voices more of the height; Linear squeezes them into the bottom',
+      linear: 'Linear',
+      log: 'Log',
+      mel: 'Mel',
+      top: 'Range',
+      topTip: 'Full goes up to 20 kHz; Voice stops at 8 kHz so singing fills the height',
+      full: 'Full',
+      voice: 'Voice',
+      follow: 'Follow',
+      followTip:
+        'Keep the playhead in view while playing. Scrolling yourself pauses it for a moment.',
+      off: 'Off',
+      page: 'Page',
+      centre: 'Centre',
+      overlaps: 'Overlaps',
+      overlapsTip:
+        'Word blocks of lines that overlap in time, like background vocals, get their own row',
+      ownRows: 'Own rows',
+      onTop: 'On top',
     },
   },
   compat: {
@@ -1535,16 +1571,20 @@ const en = {
       empty: 'Untranslated',
     },
     privacy: {
-      google: 'No key needed. Lines go to Google Translate\'s free web service, through Folk\'s proxy if needed.',
-      deepl: 'Your key is kept in this browser only. DeepL doesn\'t accept browser requests, so they pass through Folk\'s proxy, which stores nothing.',
-      libre: 'Lines go to the LibreTranslate server you choose; the key, if any, is kept in this browser only.',
-      direct: 'Your key is kept in this browser only and sent straight to {0}, which bills your account.',
+      google:
+        "No key needed. Lines go to Google Translate's free web service, through Folk's proxy if needed.",
+      deepl:
+        "Your key is kept in this browser only. DeepL doesn't accept browser requests, so they pass through Folk's proxy, which stores nothing.",
+      libre:
+        'Lines go to the LibreTranslate server you choose; the key, if any, is kept in this browser only.',
+      direct:
+        'Your key is kept in this browser only and sent straight to {0}, which bills your account.',
     },
     lineCount: '{0} lines to translate',
     translate: 'Translate',
     again: 'Translate again',
     stop: 'Stop',
-    networkError: 'Couldn\'t reach {0}. Check your connection, or the address and key.',
+    networkError: "Couldn't reach {0}. Check your connection, or the address and key.",
     review: '{0} of {1} lines picked',
     replaces: 'Replaces {0} existing translations',
     now: 'Now:',
@@ -1552,7 +1592,8 @@ const en = {
     apply: 'Use {0} translations',
     applied: 'Added {0} translations. Ctrl+Z undoes this.',
     servicesTitle: 'Translation keys',
-    servicesDesc: 'Keys for the translate tool (Tools → Translate lyrics). They stay in this browser and go only to their own service.',
+    servicesDesc:
+      'Keys for the translate tool (Tools → Translate lyrics). They stay in this browser and go only to their own service.',
     clearKey: 'Remove key',
   },
 } as const satisfies Translations

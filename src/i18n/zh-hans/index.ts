@@ -548,6 +548,14 @@ const zhHans = {
         spotMatchProxy: 'SpotMatch 代理',
         spotMatchProxyDesc:
           'Spotify 只响应自己的网站，所以 SpotMatch 通过 CORS 代理请求。留空则使用 corsproxy.io，或填写你自己的代理，以地址所在位置结尾（如 https://proxy.example/?url=）。',
+        spectrogramScale: '频率刻度',
+        spectrogramScaleDesc: '对数和梅尔刻度比线性刻度给人声更多空间',
+        spectrogramTop: '频率范围',
+        spectrogramTopDesc: '人声范围止于 8 kHz，让歌声占满高度',
+        spectrogramFollow: '跟随播放头',
+        spectrogramFollowDesc: '播放时让频谱图随之滚动',
+        spectrogramLanes: '重叠行分行显示',
+        spectrogramLanesDesc: '背景人声等时间重叠的行各占一行字块',
       },
       tabs: {
         general: '常规',
@@ -585,6 +593,31 @@ const zhHans = {
     emptyTip: {
       title: '没有音频数据',
       detail: '加载音频文件后将渲染频谱图',
+    },
+    options: {
+      button: '频谱图选项',
+      style: '显示',
+      styleTip: '条形显示响度；频率显示音高内容',
+      bars: '条形',
+      frequencies: '频率',
+      scale: '频率刻度',
+      scaleTip: '对数和梅尔刻度给人声更多高度；线性刻度会把人声挤在底部',
+      linear: '线性',
+      log: '对数',
+      mel: '梅尔',
+      top: '频率范围',
+      topTip: '完整范围到 20 kHz；人声范围止于 8 kHz，让歌声占满高度',
+      full: '完整',
+      voice: '人声',
+      follow: '跟随播放',
+      followTip: '播放时保持播放头可见。手动滚动会让它暂停片刻。',
+      off: '关闭',
+      page: '翻页',
+      centre: '居中',
+      overlaps: '重叠的行',
+      overlapsTip: '时间上重叠的行（如背景人声）的字块各占一行',
+      ownRows: '分行',
+      onTop: '叠放',
     },
   },
   compat: {
@@ -1496,7 +1529,8 @@ const zhHans = {
     },
     privacy: {
       google: '无需密钥。歌词会发送到 Google 翻译的免费服务，必要时经由 Folk 的代理。',
-      deepl: '密钥只保存在此浏览器中。DeepL 不接受浏览器直接请求，因此会经过 Folk 的代理转发，代理不保存任何内容。',
+      deepl:
+        '密钥只保存在此浏览器中。DeepL 不接受浏览器直接请求，因此会经过 Folk 的代理转发，代理不保存任何内容。',
       libre: '歌词会发送到你选择的 LibreTranslate 服务器；密钥（如有）只保存在此浏览器中。',
       direct: '密钥只保存在此浏览器中，并直接发送给 {0:string}，费用由你的账户承担。',
     },
@@ -1512,7 +1546,8 @@ const zhHans = {
     apply: '应用 {0:number} 条翻译',
     applied: '已添加 {0:number} 条翻译，可按 Ctrl+Z 撤销。',
     servicesTitle: '翻译密钥',
-    servicesDesc: '翻译工具（工具 → 翻译歌词）使用的密钥。只保存在此浏览器中，并只发送给对应的服务。',
+    servicesDesc:
+      '翻译工具（工具 → 翻译歌词）使用的密钥。只保存在此浏览器中，并只发送给对应的服务。',
     clearKey: '移除密钥',
   },
 } satisfies BaseTranslation

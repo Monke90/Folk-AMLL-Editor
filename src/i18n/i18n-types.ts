@@ -1842,6 +1842,38 @@ type RootTranslation = {
 				 * S​p​o​t​i​f​y​ ​只​响​应​自​己​的​网​站​，​所​以​ ​S​p​o​t​M​a​t​c​h​ ​通​过​ ​C​O​R​S​ ​代​理​请​求​。​留​空​则​使​用​ ​c​o​r​s​p​r​o​x​y​.​i​o​，​或​填​写​你​自​己​的​代​理​，​以​地​址​所​在​位​置​结​尾​（​如​ ​h​t​t​p​s​:​/​/​p​r​o​x​y​.​e​x​a​m​p​l​e​/​?​u​r​l​=​）​。
 				 */
 				spotMatchProxyDesc: string
+				/**
+				 * 频​率​刻​度
+				 */
+				spectrogramScale: string
+				/**
+				 * 对​数​和​梅​尔​刻​度​比​线​性​刻​度​给​人​声​更​多​空​间
+				 */
+				spectrogramScaleDesc: string
+				/**
+				 * 频​率​范​围
+				 */
+				spectrogramTop: string
+				/**
+				 * 人​声​范​围​止​于​ ​8​ ​k​H​z​，​让​歌​声​占​满​高​度
+				 */
+				spectrogramTopDesc: string
+				/**
+				 * 跟​随​播​放​头
+				 */
+				spectrogramFollow: string
+				/**
+				 * 播​放​时​让​频​谱​图​随​之​滚​动
+				 */
+				spectrogramFollowDesc: string
+				/**
+				 * 重​叠​行​分​行​显​示
+				 */
+				spectrogramLanes: string
+				/**
+				 * 背​景​人​声​等​时​间​重​叠​的​行​各​占​一​行​字​块
+				 */
+				spectrogramLanesDesc: string
 			}
 			tabs: {
 				/**
@@ -1958,6 +1990,100 @@ type RootTranslation = {
 			 * 加​载​音​频​文​件​后​将​渲​染​频​谱​图
 			 */
 			detail: string
+		}
+		options: {
+			/**
+			 * 频​谱​图​选​项
+			 */
+			button: string
+			/**
+			 * 显​示
+			 */
+			style: string
+			/**
+			 * 条​形​显​示​响​度​；​频​率​显​示​音​高​内​容
+			 */
+			styleTip: string
+			/**
+			 * 条​形
+			 */
+			bars: string
+			/**
+			 * 频​率
+			 */
+			frequencies: string
+			/**
+			 * 频​率​刻​度
+			 */
+			scale: string
+			/**
+			 * 对​数​和​梅​尔​刻​度​给​人​声​更​多​高​度​；​线​性​刻​度​会​把​人​声​挤​在​底​部
+			 */
+			scaleTip: string
+			/**
+			 * 线​性
+			 */
+			linear: string
+			/**
+			 * 对​数
+			 */
+			log: string
+			/**
+			 * 梅​尔
+			 */
+			mel: string
+			/**
+			 * 频​率​范​围
+			 */
+			top: string
+			/**
+			 * 完​整​范​围​到​ ​2​0​ ​k​H​z​；​人​声​范​围​止​于​ ​8​ ​k​H​z​，​让​歌​声​占​满​高​度
+			 */
+			topTip: string
+			/**
+			 * 完​整
+			 */
+			full: string
+			/**
+			 * 人​声
+			 */
+			voice: string
+			/**
+			 * 跟​随​播​放
+			 */
+			follow: string
+			/**
+			 * 播​放​时​保​持​播​放​头​可​见​。​手​动​滚​动​会​让​它​暂​停​片​刻​。
+			 */
+			followTip: string
+			/**
+			 * 关​闭
+			 */
+			off: string
+			/**
+			 * 翻​页
+			 */
+			page: string
+			/**
+			 * 居​中
+			 */
+			centre: string
+			/**
+			 * 重​叠​的​行
+			 */
+			overlaps: string
+			/**
+			 * 时​间​上​重​叠​的​行​（​如​背​景​人​声​）​的​字​块​各​占​一​行
+			 */
+			overlapsTip: string
+			/**
+			 * 分​行
+			 */
+			ownRows: string
+			/**
+			 * 叠​放
+			 */
+			onTop: string
 		}
 	}
 	compat: {
@@ -6651,6 +6777,38 @@ export type TranslationFunctions = {
 				 * Spotify 只响应自己的网站，所以 SpotMatch 通过 CORS 代理请求。留空则使用 corsproxy.io，或填写你自己的代理，以地址所在位置结尾（如 https://proxy.example/?url=）。
 				 */
 				spotMatchProxyDesc: () => LocalizedString
+				/**
+				 * 频率刻度
+				 */
+				spectrogramScale: () => LocalizedString
+				/**
+				 * 对数和梅尔刻度比线性刻度给人声更多空间
+				 */
+				spectrogramScaleDesc: () => LocalizedString
+				/**
+				 * 频率范围
+				 */
+				spectrogramTop: () => LocalizedString
+				/**
+				 * 人声范围止于 8 kHz，让歌声占满高度
+				 */
+				spectrogramTopDesc: () => LocalizedString
+				/**
+				 * 跟随播放头
+				 */
+				spectrogramFollow: () => LocalizedString
+				/**
+				 * 播放时让频谱图随之滚动
+				 */
+				spectrogramFollowDesc: () => LocalizedString
+				/**
+				 * 重叠行分行显示
+				 */
+				spectrogramLanes: () => LocalizedString
+				/**
+				 * 背景人声等时间重叠的行各占一行字块
+				 */
+				spectrogramLanesDesc: () => LocalizedString
 			}
 			tabs: {
 				/**
@@ -6766,6 +6924,100 @@ export type TranslationFunctions = {
 			 * 加载音频文件后将渲染频谱图
 			 */
 			detail: () => LocalizedString
+		}
+		options: {
+			/**
+			 * 频谱图选项
+			 */
+			button: () => LocalizedString
+			/**
+			 * 显示
+			 */
+			style: () => LocalizedString
+			/**
+			 * 条形显示响度；频率显示音高内容
+			 */
+			styleTip: () => LocalizedString
+			/**
+			 * 条形
+			 */
+			bars: () => LocalizedString
+			/**
+			 * 频率
+			 */
+			frequencies: () => LocalizedString
+			/**
+			 * 频率刻度
+			 */
+			scale: () => LocalizedString
+			/**
+			 * 对数和梅尔刻度给人声更多高度；线性刻度会把人声挤在底部
+			 */
+			scaleTip: () => LocalizedString
+			/**
+			 * 线性
+			 */
+			linear: () => LocalizedString
+			/**
+			 * 对数
+			 */
+			log: () => LocalizedString
+			/**
+			 * 梅尔
+			 */
+			mel: () => LocalizedString
+			/**
+			 * 频率范围
+			 */
+			top: () => LocalizedString
+			/**
+			 * 完整范围到 20 kHz；人声范围止于 8 kHz，让歌声占满高度
+			 */
+			topTip: () => LocalizedString
+			/**
+			 * 完整
+			 */
+			full: () => LocalizedString
+			/**
+			 * 人声
+			 */
+			voice: () => LocalizedString
+			/**
+			 * 跟随播放
+			 */
+			follow: () => LocalizedString
+			/**
+			 * 播放时保持播放头可见。手动滚动会让它暂停片刻。
+			 */
+			followTip: () => LocalizedString
+			/**
+			 * 关闭
+			 */
+			off: () => LocalizedString
+			/**
+			 * 翻页
+			 */
+			page: () => LocalizedString
+			/**
+			 * 居中
+			 */
+			centre: () => LocalizedString
+			/**
+			 * 重叠的行
+			 */
+			overlaps: () => LocalizedString
+			/**
+			 * 时间上重叠的行（如背景人声）的字块各占一行
+			 */
+			overlapsTip: () => LocalizedString
+			/**
+			 * 分行
+			 */
+			ownRows: () => LocalizedString
+			/**
+			 * 叠放
+			 */
+			onTop: () => LocalizedString
 		}
 	}
 	compat: {

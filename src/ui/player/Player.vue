@@ -78,6 +78,7 @@
           :severity="showSpectrogram ? 'primary' : 'secondary'"
           :variant="showSpectrogram ? undefined : 'outlined'"
           class="player-icon-btn"
+          :aria-label="showSpectrogram ? tt.hideSpectrogram() : tt.showSpectrogram()"
           @click="showSpectrogram = !showSpectrogram"
           v-tooltip="
             !compatibilityMap.sharedArrayBuffer
