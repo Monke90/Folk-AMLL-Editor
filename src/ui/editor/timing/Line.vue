@@ -11,79 +11,76 @@
   >
     <div class="tline-head">
       <div class="tline-head-btns">
-        <Button
+        <button
           v-if="lineComments.length"
-          severity="info"
-          variant="text"
-          size="small"
-          icon="mdi mdi-comment-text-outline"
-          class="active"
+          type="button"
+          class="p-button p-component p-button-icon-only p-button-info p-button-text p-button-sm active"
           @click.stop="openComments"
-          v-tooltip="commentTip"
-        />
-        <Button
-          :severity="props.line.bookmarked ? 'warn' : 'secondary'"
-          variant="text"
-          size="small"
-          :icon="`mdi mdi-bookmark${props.line.bookmarked ? '' : '-outline'}`"
-          :class="{ active: props.line.bookmarked }"
+          :data-tip="commentTip"
+        >
+          <span class="p-button-icon mdi mdi-comment-text-outline"></span>
+        </button>
+        <button
+          type="button"
+          class="p-button p-component p-button-icon-only p-button-text p-button-sm"
+          :class="props.line.bookmarked ? 'p-button-warn active' : 'p-button-secondary'"
           @click.stop="props.line.bookmarked = !props.line.bookmarked"
-          v-tooltip="tt.bookmark()"
-        />
-        <Button
-          :severity="props.line.duet ? undefined : 'secondary'"
-          variant="text"
-          size="small"
-          icon="mdi mdi-align-horizontal-right"
-          class="tline-tag-duet"
-          :class="{ active: props.line.duet }"
+          :data-tip="tt.bookmark()"
+        >
+          <span
+            class="p-button-icon mdi"
+            :class="props.line.bookmarked ? 'mdi-bookmark' : 'mdi-bookmark-outline'"
+          ></span>
+        </button>
+        <button
+          type="button"
+          class="p-button p-component p-button-icon-only p-button-text p-button-sm tline-tag-duet"
+          :class="props.line.duet ? 'active' : 'p-button-secondary'"
           @click.stop="props.line.duet = !props.line.duet"
-          v-tooltip="tt.duet()"
-        />
-        <Button
-          :severity="props.line.background ? undefined : 'secondary'"
-          variant="text"
-          size="small"
-          icon="mdi mdi-focus-field"
-          class="tline-tag-background"
-          :class="{ active: props.line.background }"
+          :data-tip="tt.duet()"
+        >
+          <span class="p-button-icon mdi mdi-align-horizontal-right"></span>
+        </button>
+        <button
+          type="button"
+          class="p-button p-component p-button-icon-only p-button-text p-button-sm tline-tag-background"
+          :class="props.line.background ? 'active' : 'p-button-secondary'"
           @click.stop="props.line.background = !props.line.background"
-          v-tooltip="tt.background()"
-        />
+          :data-tip="tt.background()"
+        >
+          <span class="p-button-icon mdi mdi-focus-field"></span>
+        </button>
       </div>
       <div class="tline-head-timestamps" :class="{ 'time-hidden': prefStore.hideLineTiming }">
         <Timestamp
           begin
           v-model="props.line.startTime"
-          v-tooltip="tt.startTime()"
+          :data-tip="tt.startTime()"
           v-if="!prefStore.hideLineTiming"
         />
         <span
           class="tline-index"
           @dblclick="props.line.ignoreInTiming = !props.line.ignoreInTiming"
-          v-tooltip="tipMultiLine(tt.index(), tt.indexDbClickToToogleIgnore())"
+          :data-tip="tipLines(tt.index(), tt.indexDbClickToToogleIgnore())"
           >{{ props.index + 1 }}</span
         >
 
         <TimeConnectSwitch
           v-model="props.line.endTime"
           v-model:connect="props.line.connectNext"
-          v-tooltip="
-            tipMultiLine(tt.endTime(), tt.endTimeClickToConnect(), tt.endTimeDbClickToEdit())
-          "
+          :data-tip="tipLines(tt.endTime(), tt.endTimeClickToConnect(), tt.endTimeDbClickToEdit())"
           v-if="!prefStore.hideLineTiming"
         />
-        <Button
+        <button
           v-else
-          class="tline-connect-button"
-          :severity="props.line.connectNext ? 'danger' : 'secondary'"
-          variant="text"
-          size="small"
-          icon="mdi mdi-link-variant"
-          :class="{ active: props.line.connectNext }"
+          type="button"
+          class="p-button p-component p-button-icon-only p-button-text p-button-sm tline-connect-button"
+          :class="props.line.connectNext ? 'p-button-danger active' : 'p-button-secondary'"
           @click.stop="props.line.connectNext = !props.line.connectNext"
-          v-tooltip="tt.connectNext()"
-        />
+          :data-tip="tt.connectNext()"
+        >
+          <span class="p-button-icon mdi mdi-link-variant"></span>
+        </button>
       </div>
     </div>
     <div class="tline-content">
@@ -102,11 +99,11 @@ import type { LyricLine } from '@core/types'
 import { usePrefStore, useRuntimeStore } from '@states/stores'
 
 import { forceOutsideBlur } from '@utils/forceOutsideBlur'
-import { tipMultiLine } from '@utils/generateTooltip'
+
+import { tipLines } from '@ui/components/fastTip'
 
 import TimeConnectSwitch from './TimeConnectSwitch.vue'
 import Timestamp from './Timestamp.vue'
-import { Button } from 'primevue'
 
 const tt = t.editor.line
 
@@ -124,7 +121,7 @@ const runtimeStore = useRuntimeStore()
 
 const lineComments = computed(() => commentsOfLine(props.line))
 const commentTip = computed(() =>
-  tipMultiLine(...lineComments.value.map((c) => (c.target ? `${c.target}: ${c.text}` : c.text))),
+  tipLines(...lineComments.value.map((c) => (c.target ? `${c.target}: ${c.text}` : c.text))),
 )
 function openComments() {
   runtimeStore.selectLine(props.line)

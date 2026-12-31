@@ -24,7 +24,9 @@
         </Line>
       </div>
     </VList>
-    <TimingHelper />
+    <Teleport to="#right-rail" defer>
+      <TimingHelper />
+    </Teleport>
     <EmptyLyrics v-if="coreStore.lyricLines.length === 0" timing />
     <EmptyTip
       v-else-if="coreStore.lyricLines.every((line) => !line.syllables.some((s) => s.text.trim()))"

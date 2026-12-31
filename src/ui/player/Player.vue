@@ -53,42 +53,47 @@
             :disabled="!showSpectrogram"
           />
         </div>
-        <Button
-          icon="mdi mdi-dock-right"
-          :severity="prefStore.previewDock ? 'primary' : 'secondary'"
-          :variant="prefStore.previewDock ? undefined : 'outlined'"
-          class="player-icon-btn"
-          :disabled="runtimeStore.isPreviewView"
-          :aria-label="t.editor.preview.options.openDock()"
-          v-tooltip="t.editor.preview.options.openDock()"
-          @click="toggleRightPanel('previewDock')"
-        />
-        <Button
-          icon="mdi mdi-text-box-search-outline"
-          :severity="prefStore.geniusPanel ? 'primary' : 'secondary'"
-          :variant="prefStore.geniusPanel ? undefined : 'outlined'"
-          class="player-icon-btn"
-          :disabled="runtimeStore.isPreviewView"
-          :aria-label="t.genius.toggle()"
-          v-tooltip="t.genius.toggle()"
-          @click="toggleRightPanel('geniusPanel')"
-        />
-        <Button
-          icon="mdi mdi-chart-box-outline"
-          :severity="showSpectrogram ? 'primary' : 'secondary'"
-          :variant="showSpectrogram ? undefined : 'outlined'"
-          class="player-icon-btn"
-          :aria-label="showSpectrogram ? tt.hideSpectrogram() : tt.showSpectrogram()"
-          @click="showSpectrogram = !showSpectrogram"
-          v-tooltip="
-            !compatibilityMap.sharedArrayBuffer
-              ? tt.spectrogramUnavailable()
-              : showSpectrogram
-                ? tt.hideSpectrogram()
-                : tt.showSpectrogram()
-          "
-          :disabled="!compatibilityMap.sharedArrayBuffer"
-        />
+        <div class="seg-group player-views" role="group">
+          <button
+            type="button"
+            class="seg-btn"
+            :aria-pressed="prefStore.previewDock"
+            :disabled="runtimeStore.isPreviewView"
+            :aria-label="t.editor.preview.options.openDock()"
+            v-tooltip="t.editor.preview.options.openDock()"
+            @click="toggleRightPanel('previewDock')"
+          >
+            <i class="mdi mdi-dock-right"></i>
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            :aria-pressed="prefStore.geniusPanel"
+            :disabled="runtimeStore.isPreviewView"
+            :aria-label="t.genius.toggle()"
+            v-tooltip="t.genius.toggle()"
+            @click="toggleRightPanel('geniusPanel')"
+          >
+            <i class="mdi mdi-text-box-search-outline"></i>
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            :aria-pressed="showSpectrogram"
+            :disabled="!compatibilityMap.sharedArrayBuffer"
+            :aria-label="showSpectrogram ? tt.hideSpectrogram() : tt.showSpectrogram()"
+            v-tooltip="
+              !compatibilityMap.sharedArrayBuffer
+                ? tt.spectrogramUnavailable()
+                : showSpectrogram
+                  ? tt.hideSpectrogram()
+                  : tt.showSpectrogram()
+            "
+            @click="showSpectrogram = !showSpectrogram"
+          >
+            <i class="mdi mdi-chart-box-outline"></i>
+          </button>
+        </div>
       </div>
     </template>
   </Card>
@@ -285,6 +290,11 @@ const zoomPercent = computed({
     &.p-button-primary {
       border-color: var(--p-primary-color);
     }
+  }
+  .player-views {
+    flex-shrink: 0;
+    height: 2.4rem;
+    --seg-btn-w: 2.15rem;
   }
   .player-play {
     flex-shrink: 0;

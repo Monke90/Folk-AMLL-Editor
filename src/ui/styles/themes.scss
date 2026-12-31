@@ -33,6 +33,26 @@
   }
 }
 
+// A custom accent: one color from the picker, with the lighter and darker steps mixed from it
+:root[data-accent='custom'] {
+  --custom-accent: #e0884a;
+  --p-primary-50: color-mix(in oklab, var(--custom-accent) 8%, white);
+  --p-primary-100: color-mix(in oklab, var(--custom-accent) 18%, white);
+  --p-primary-200: color-mix(in oklab, var(--custom-accent) 35%, white);
+  --p-primary-300: color-mix(in oklab, var(--custom-accent) 58%, white);
+  --p-primary-400: color-mix(in oklab, var(--custom-accent) 80%, white);
+  --p-primary-500: var(--custom-accent);
+  --p-primary-600: color-mix(in oklab, var(--custom-accent) 84%, black);
+  --p-primary-700: color-mix(in oklab, var(--custom-accent) 68%, black);
+  --p-primary-800: color-mix(in oklab, var(--custom-accent) 52%, black);
+  --p-primary-900: color-mix(in oklab, var(--custom-accent) 40%, black);
+  --p-primary-950: color-mix(in oklab, var(--custom-accent) 26%, black);
+  --p-primary-color: light-dark(var(--p-primary-500), var(--p-primary-400));
+  --p-primary-contrast-color: light-dark(var(--p-surface-0), var(--p-surface-900));
+  --p-primary-hover-color: light-dark(var(--p-primary-600), var(--p-primary-300));
+  --p-primary-active-color: light-dark(var(--p-primary-700), var(--p-primary-200));
+}
+
 // Small color swatches used by the accent picker in Preferences.
 .theme-accent-swatch {
   width: 1.4rem;

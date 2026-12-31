@@ -21,6 +21,20 @@ import {
   serializeClipboardData,
   setClipboardData,
 } from './clipboard'
+import {
+  allBookmarked,
+  canMergeSyllables,
+  canMoveLines,
+  canPlay,
+  copyLineText,
+  mergeSyllables,
+  moveLines,
+  playFromSelectedLine,
+  playSelectedLines,
+  playSelectedSyllables,
+  selectWholeLines,
+  toggleBookmark,
+} from './contextExtras'
 
 interface ContentCtxStates {
   lineIndex: Ref<number | undefined>
@@ -211,6 +225,16 @@ export function useContentCtxItems({ lineIndex }: ContentCtxStates) {
         runtimeStore.selectLine(newLine)
       },
     },
+    ...(coreStore.lyricLines.length
+      ? [
+          {
+            label: tt.blank.selectAll(),
+            icon: 'mdi mdi-select-all',
+            command: () => runtimeStore.selectLine(...coreStore.lyricLines),
+            tip: getHotkeyStr('selectAllLines'),
+          },
+        ]
+      : []),
   ])
   //#endregion
 
@@ -241,8 +265,19 @@ export function useContentCtxItems({ lineIndex }: ContentCtxStates) {
   //#endregion
 
   //#region Line
-  const toggleDuet = () => toogleAttr('duet')
-  const toggleBackground = () => toogleAttr('background')
+  type LineFlag = 'duet' | 'background' | 'ignoreInTiming' | 'connectNext'
+  // A line flag as a menu item that shows whether all selected lines have it
+  const lineFlag = (label: string, flag: LineFlag, hotkey?: 'duet' | 'background'): MenuItem => {
+    const on =
+      runtimeStore.selectedLines.size > 0 && [...runtimeStore.selectedLines].every((l) => l[flag])
+    return {
+      label,
+      icon: on ? 'mdi mdi-checkbox-marked' : 'mdi mdi-checkbox-blank-outline',
+      class: on ? 'menu-checked' : undefined,
+      command: () => toogleAttr(flag),
+      tip: hotkey ? getHotkeyStr(hotkey) : undefined,
+    }
+  }
 
   function insertLine(delta: 0 | 1) {
     const newLines: LyricLine[] = []
@@ -313,16 +348,40 @@ export function useContentCtxItems({ lineIndex }: ContentCtxStates) {
         ]
       : []),
     {
-      label: tt.line.toggleDuet(),
-      icon: 'mdi mdi-align-horizontal-right',
-      command: toggleDuet,
-      tip: getHotkeyStr('duet'),
+      label: tt.line.copyText(),
+      icon: 'mdi mdi-format-text',
+      command: copyLineText,
+    },
+    { separator: true },
+    ...(canPlay()
+      ? [
+          {
+            label: runtimeStore.selectedLines.size > 1 ? tt.line.playLines() : tt.line.playLine(),
+            icon: 'mdi mdi-play-circle-outline',
+            command: playSelectedLines,
+          },
+          {
+            label: tt.line.playFromHere(),
+            icon: 'mdi mdi-play-speed',
+            command: playFromSelectedLine,
+          },
+          { separator: true },
+        ]
+      : []),
+    {
+      label: tt.line.lineType(),
+      icon: 'mdi mdi-tag-outline',
+      items: [
+        lineFlag(tt.line.toggleDuet(), 'duet', 'duet'),
+        lineFlag(tt.line.toggleBackground(), 'background', 'background'),
+        lineFlag(tt.line.ignoreInTiming(), 'ignoreInTiming'),
+        lineFlag(tt.line.endToNext(), 'connectNext'),
+      ],
     },
     {
-      label: tt.line.toggleBackground(),
-      icon: 'mdi mdi-focus-field',
-      command: toggleBackground,
-      tip: getHotkeyStr('background'),
+      label: allBookmarked('lines') ? tt.shared.removeBookmark() : tt.shared.bookmark(),
+      icon: allBookmarked('lines') ? 'mdi mdi-bookmark-remove-outline' : 'mdi mdi-bookmark-outline',
+      command: () => toggleBookmark('lines'),
     },
     { separator: true },
     // multi-line operations
@@ -352,6 +411,19 @@ export function useContentCtxItems({ lineIndex }: ContentCtxStates) {
       icon: 'mdi mdi-plus-box-multiple-outline',
       command: duplicateLine,
     },
+    {
+      label: tt.line.moveUp(),
+      icon: 'mdi mdi-chevron-up',
+      command: () => moveLines(-1),
+      disabled: !canMoveLines(-1),
+    },
+    {
+      label: tt.line.moveDown(),
+      icon: 'mdi mdi-chevron-down',
+      command: () => moveLines(1),
+      disabled: !canMoveLines(1),
+    },
+    { separator: true },
     {
       label: tt.line.deleteLine(),
       icon: 'mdi mdi-trash-can-outline',
@@ -409,6 +481,16 @@ export function useContentCtxItems({ lineIndex }: ContentCtxStates) {
           { separator: true },
         ]
       : []),
+    ...(canPlay()
+      ? [
+          {
+            label: tt.syllable.play(),
+            icon: 'mdi mdi-play-circle-outline',
+            command: playSelectedSyllables,
+          },
+          { separator: true },
+        ]
+      : []),
     {
       label: tt.syllable.insertSylBefore(),
       icon: 'mdi mdi-arrow-left',
@@ -420,11 +502,32 @@ export function useContentCtxItems({ lineIndex }: ContentCtxStates) {
       command: insertSylAfter,
     },
     {
+      label:
+        runtimeStore.selectedSyllables.size > 1 ? tt.syllable.mergeSyls() : tt.syllable.mergeNext(),
+      icon: 'mdi mdi-set-merge',
+      command: mergeSyllables,
+      disabled: !canMergeSyllables(),
+    },
+    {
       label: tt.syllable.breakLineAtSyl(),
       icon: 'mdi mdi-subdirectory-arrow-left',
       command: breakLine,
       tip: getHotkeyStr('breakLine'),
     },
+    { separator: true },
+    {
+      label: allBookmarked('syllables') ? tt.shared.removeBookmark() : tt.shared.bookmark(),
+      icon: allBookmarked('syllables')
+        ? 'mdi mdi-bookmark-remove-outline'
+        : 'mdi mdi-bookmark-outline',
+      command: () => toggleBookmark('syllables'),
+    },
+    {
+      label: tt.syllable.selectLine(),
+      icon: 'mdi mdi-select-group',
+      command: selectWholeLines,
+    },
+    { separator: true },
     {
       label: tt.syllable.deleteSyl(),
       icon: 'mdi mdi-trash-can-outline',

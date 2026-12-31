@@ -67,13 +67,24 @@ onMounted(async () => {
   }
 })
 onUnmounted(() => revokeListeners?.())
+// Drawn once per frame at most, however many scroll steps arrive in it
+let frame = 0
+onUnmounted(() => cancelAnimationFrame(frame))
 watch(
   [() => props.scrollLeft, () => props.zoom, () => props.duration, () => props.width, isDark],
-  () => drawRuler(),
+  () => {
+    if (frame) return
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      drawRuler()
+    })
+  },
 )
 
 let cachedDPR = -1
 let cachedWidth = -1
+let cachedDark: boolean | null = null
+let offscreen: OffscreenCanvas | null = null
 function drawRuler() {
   if (!canvasReady) return
   const canvas = canvasEl.value
@@ -83,28 +94,35 @@ function drawRuler() {
   const height = RULER_HEIGHT * dpr
   const lineWidth = Math.ceil(strokeWidth * dpr)
 
-  if (cachedDPR !== dpr || cachedWidth !== props.width) {
+  const target = canvas.getContext('2d')
+  if (!target) return
+  const dark = isDark.value
+  if (!offscreen || cachedDPR !== dpr || cachedWidth !== props.width || cachedDark !== dark) {
     canvas.style.width = `${props.width}px`
     canvas.style.height = `${RULER_HEIGHT}px`
     canvas.width = width
     canvas.height = height
+    // Text is drawn on a canvas outside the page, then copied over: drawing text on a canvas
+    // in the page makes the browser bring the page's styles up to date first, which stuttered
+    // while new spectrogram tiles were being added
+    offscreen = new OffscreenCanvas(width, height)
     cachedDPR = dpr
     cachedWidth = props.width
+    cachedDark = dark
+    const ctx = offscreen.getContext('2d')!
+    // Resizing resets the drawing state. Setting the font makes the browser work out the
+    // page's styles, so it is only set here, not on every frame.
+    ctx.fillStyle = giveColor(textOpacity)
+    ctx.strokeStyle = giveColor(markOpacity)
+    ctx.textAlign = 'center'
+    // The default ('inherit') makes every label look up the page's styles
+    ctx.direction = 'ltr'
+    ctx.font = `${markFontSize * dpr}px ${fontFamily}`
+    ctx.lineWidth = lineWidth
   }
 
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return
-
+  const ctx = offscreen.getContext('2d')!
   ctx.clearRect(0, 0, width, height)
-
-  const textColor = giveColor(textOpacity)
-  const lineColor = giveColor(markOpacity)
-
-  ctx.fillStyle = textColor
-  ctx.strokeStyle = lineColor
-  ctx.textAlign = 'center'
-  ctx.font = `${markFontSize * dpr}px ${fontFamily}`
-  ctx.lineWidth = lineWidth
 
   const { major, minor, ratio } = getTickInterval(props.zoom)
 
@@ -135,5 +153,7 @@ function drawRuler() {
     ctx.lineTo(x, props.flip ? minorMarkHeight * dpr : height)
   }
   ctx.stroke()
+  target.clearRect(0, 0, width, height)
+  target.drawImage(offscreen, 0, 0)
 }
 </script>

@@ -144,6 +144,7 @@ import { GENIUS_TOKEN_GUIDE_URL } from '@core/lyricsImport/sources/genius'
 import { ImportHttpError } from '@core/lyricsImport/sources/http'
 import { geniusAccessToken } from '@core/lyricsImport/storage'
 
+import { lyricsVersion } from '@states/services/lyricsVersion'
 import { useCoreStore, usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 
 import { Button, InputText, ToggleSwitch } from 'primevue'
@@ -250,9 +251,9 @@ function readEditor() {
   }))
 }
 watchDebounced(
-  () => coreStore.lyricLines,
+  () => lyricsVersion.value,
   () => (editorText.value = readEditor()),
-  { deep: true, debounce: 250 },
+  { debounce: 250 },
 )
 const compared = computed(() => compareWithEditor(items.value, editorText.value))
 const counts = computed(() => {

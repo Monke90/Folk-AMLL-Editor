@@ -12,22 +12,77 @@
 
     <form class="cl-add" @submit.prevent="submit">
       <div class="cl-add-row">
-        <InputText
-          ref="songInput"
-          v-model="form.song"
-          :placeholder="tt.songPlaceholder()"
-          :aria-label="tt.songPlaceholder()"
-          :maxlength="CHECKLIST_LIMITS.song"
-          class="cl-song-input"
-        />
-        <InputText
-          v-model="form.artist"
-          :placeholder="tt.artistPlaceholder()"
-          :aria-label="tt.artistPlaceholder()"
-          :maxlength="CHECKLIST_LIMITS.artist"
-          class="cl-artist-input"
-        />
+        <Select
+          v-model="mode"
+          :options="modeOptions"
+          optionLabel="label"
+          optionValue="value"
+          class="cl-mode"
+          :aria-label="tt.addBy()"
+        >
+          <template #value="{ value }">
+            <i :class="modeIcon(value)" aria-hidden="true" />
+          </template>
+          <template #option="{ option }">
+            <i :class="modeIcon(option.value)" aria-hidden="true" />
+            <span class="cl-mode-label">{{ option.label }}</span>
+          </template>
+        </Select>
+        <template v-if="mode === 'spotify'">
+          <IconField class="cl-link-field">
+            <InputIcon :class="lookupIcon" />
+            <InputText
+              ref="linkInput"
+              v-model="link"
+              autofocus
+              :placeholder="tt.linkPlaceholder()"
+              :aria-label="tt.linkPlaceholder()"
+              :invalid="!!lookupError"
+              fluid
+              spellcheck="false"
+              autocomplete="off"
+            />
+          </IconField>
+        </template>
+        <template v-else>
+          <InputText
+            ref="songInput"
+            v-model="form.song"
+            autofocus
+            :placeholder="tt.songPlaceholder()"
+            :aria-label="tt.songPlaceholder()"
+            :maxlength="CHECKLIST_LIMITS.song"
+            class="cl-song-input"
+          />
+          <InputText
+            v-model="form.artist"
+            :placeholder="tt.artistPlaceholder()"
+            :aria-label="tt.artistPlaceholder()"
+            :maxlength="CHECKLIST_LIMITS.artist"
+            class="cl-artist-input"
+          />
+        </template>
       </div>
+      <Transition name="cl-found">
+        <div v-if="mode === 'spotify' && form.song" class="cl-found">
+          <img v-if="form.cover" :src="form.cover" alt="" class="cl-found-cover" />
+          <div v-else class="cl-found-cover placeholder"><i class="mdi mdi-music-note" /></div>
+          <div class="cl-found-text">
+            <span class="cl-found-song">{{ form.song }}</span>
+            <span class="cl-found-artist">{{ form.artist }}</span>
+          </div>
+          <button
+            type="button"
+            class="cl-found-clear mdi mdi-close"
+            :aria-label="tt.clearLink()"
+            :data-tip="tt.clearLink()"
+            @click="clearLink"
+          ></button>
+        </div>
+        <p v-else-if="mode === 'spotify' && lookupError" class="cl-lookup-error">
+          {{ lookupError }}
+        </p>
+      </Transition>
       <Textarea
         v-model="form.notes"
         :placeholder="tt.notesPlaceholder()"
@@ -39,7 +94,7 @@
       />
       <div class="cl-add-actions">
         <Button
-          v-if="projectSong"
+          v-if="projectSong && mode === 'manual'"
           type="button"
           :label="tt.fromProject()"
           icon="mdi mdi-file-music-outline"
@@ -133,7 +188,7 @@ import { t } from '@i18n'
 import { computed, nextTick, reactive, ref, useTemplateRef, watch } from 'vue'
 
 import { discordSignInAvailable, signedIn } from '@core/account/discord'
-import { CHECKLIST_LIMITS, type ChecklistEntry } from '@core/checklist/logic'
+import { CHECKLIST_LIMITS, type ChecklistEntry, type ChecklistInput } from '@core/checklist/logic'
 import { checklist, checklistActions, openCount, sync } from '@core/checklist/store'
 
 import { useCoreStore } from '@states/stores'
@@ -145,6 +200,7 @@ import {
   IconField,
   InputIcon,
   InputText,
+  Select,
   Textarea,
   Toast,
   useToast,
@@ -155,7 +211,94 @@ const toast = useToast()
 const coreStore = useCoreStore()
 const [visible] = defineModel<boolean>({ required: true })
 
-const form = reactive({ song: '', artist: '', notes: '' })
+const form = reactive<
+  Required<Pick<ChecklistInput, 'song' | 'artist' | 'notes'>> &
+    Pick<ChecklistInput, 'cover' | 'spotifyId'>
+>({ song: '', artist: '', notes: '' })
+
+// Songs are added from a Spotify link by default; the dropdown switches to typing them in
+type AddMode = 'spotify' | 'manual'
+const mode = ref<AddMode>('spotify')
+const modeOptions = [
+  { value: 'spotify' as const, label: tt.bySpotify() },
+  { value: 'manual' as const, label: tt.byHand() },
+]
+const modeIcon = (m: AddMode) => (m === 'spotify' ? 'mdi mdi-spotify' : 'mdi mdi-form-textbox')
+const link = ref('')
+const lookingUp = ref(false)
+const lookupError = ref('')
+const linkInput = useTemplateRef<{ $el: HTMLInputElement }>('linkInput')
+const lookupIcon = computed(() =>
+  lookingUp.value
+    ? 'pi pi-spin pi-spinner'
+    : lookupError.value
+      ? 'mdi mdi-alert-circle-outline'
+      : 'mdi mdi-link-variant',
+)
+
+// Each paste or edit of the link starts a new lookup; an older one finishing late is ignored
+let lookupRun = 0
+watch(link, async (value) => {
+  const run = ++lookupRun
+  lookupError.value = ''
+  const text = value.trim()
+  if (!text) {
+    lookingUp.value = false
+    clearSpotify()
+    return
+  }
+  if (/open\.spotify\.com\/(album|playlist|artist|episode|show)\//.test(text)) {
+    lookupError.value = tt.notATrack()
+    return
+  }
+  const id =
+    text.match(
+      /(?:spotify:track:|open\.spotify\.com\/(?:intl-[a-z-]+\/)?track\/)([A-Za-z0-9]{22})/,
+    )?.[1] ?? (/^[A-Za-z0-9]{22}$/.test(text) ? text : null)
+  if (!id) {
+    lookupError.value = tt.badLink()
+    return
+  }
+  if (id === form.spotifyId) return
+  lookingUp.value = true
+  try {
+    const { resolveSourceTrack } = await import('@core/spotmatch/engine')
+    const track = await resolveSourceTrack(id)
+    if (run !== lookupRun) return
+    form.song = track.title.slice(0, CHECKLIST_LIMITS.song)
+    form.artist = track.artists.join(', ').slice(0, CHECKLIST_LIMITS.artist)
+    form.cover = track.cover
+    form.spotifyId = id
+  } catch {
+    if (run !== lookupRun) return
+    clearSpotify()
+    lookupError.value = tt.lookupFailed()
+  } finally {
+    if (run === lookupRun) lookingUp.value = false
+  }
+})
+function clearSpotify() {
+  if (mode.value !== 'spotify') return
+  form.song = form.artist = ''
+  form.cover = form.spotifyId = undefined
+}
+function clearLink() {
+  link.value = ''
+  clearSpotify()
+  nextTick(() => linkInput.value?.$el?.focus())
+}
+// Switching to typing keeps what the link found, so it can be corrected by hand. A song typed
+// by hand has no cover.
+watch(mode, (m) => {
+  lookupError.value = ''
+  if (m === 'manual') {
+    form.cover = form.spotifyId = undefined
+    link.value = ''
+  } else if (!form.spotifyId) {
+    form.song = form.artist = ''
+  }
+  focusSong()
+})
 const editingId = ref<string | null>(null)
 const query = ref('')
 const showDone = ref(false)
@@ -196,10 +339,15 @@ const syncLabel = computed(() =>
 
 function resetForm() {
   form.song = form.artist = form.notes = ''
+  form.cover = form.spotifyId = undefined
+  lookupRun++
+  link.value = ''
+  lookingUp.value = false
+  lookupError.value = ''
   editingId.value = null
 }
 function focusSong() {
-  nextTick(() => songInput.value?.$el?.focus())
+  nextTick(() => (mode.value === 'spotify' ? linkInput : songInput).value?.$el?.focus())
 }
 function submit() {
   if (!form.song.trim()) return
@@ -210,10 +358,18 @@ function submit() {
 }
 function startEdit(entry: ChecklistEntry) {
   editingId.value = entry.id
+  // Set the link first: its lookup sees the same ID and leaves the fields alone
+  form.spotifyId = entry.spotifyId
+  mode.value = entry.spotifyId ? 'spotify' : 'manual'
+  link.value = entry.spotifyId ? `https://open.spotify.com/track/${entry.spotifyId}` : ''
   form.song = entry.song
   form.artist = entry.artist
   form.notes = entry.notes
-  focusSong()
+  form.cover = entry.cover
+  nextTick(() => {
+    lookupError.value = ''
+    focusSong()
+  })
 }
 function fillFromProject() {
   if (!projectSong.value) return
@@ -241,9 +397,9 @@ function undo() {
   toast.removeGroup('checklist-undo')
 }
 
+// The dialog focuses the field marked autofocus when it opens
 watch(visible, (open) => {
-  if (open) focusSong()
-  else {
+  if (!open) {
     resetForm()
     query.value = ''
   }
@@ -304,6 +460,102 @@ watch(visible, (open) => {
   border: 1px solid var(--p-content-border-color);
   border-radius: var(--p-content-border-radius);
   background: color-mix(in srgb, var(--p-content-hover-background), transparent 50%);
+}
+.cl-mode {
+  flex: none;
+  --p-select-padding-x: 0.65rem;
+  .p-select-label {
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+  }
+  .mdi-spotify {
+    color: #1db954;
+  }
+}
+.cl-mode-label {
+  margin-left: 0.5rem;
+}
+.p-select-option .mdi-spotify {
+  color: #1db954;
+}
+.cl-link-field {
+  flex: 1;
+  min-width: 0;
+}
+.cl-found {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: calc(var(--p-content-border-radius) + 2px);
+  background: color-mix(in srgb, var(--p-primary-color), transparent 92%);
+  border: 1px solid color-mix(in srgb, var(--p-primary-color), transparent 70%);
+}
+.cl-found-cover {
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  border-radius: 0.45rem;
+  object-fit: cover;
+  box-shadow: 0 2px 8px #0003;
+  &.placeholder {
+    display: grid;
+    place-items: center;
+    background: var(--p-content-hover-background);
+    color: var(--p-text-muted-color);
+    font-size: 1.3rem;
+  }
+}
+.cl-found-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.cl-found-song {
+  font-weight: 600;
+}
+.cl-found-artist {
+  font-size: 0.875rem;
+  color: var(--p-text-muted-color);
+}
+.cl-found-clear {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--p-text-muted-color);
+  cursor: pointer;
+  font-size: 1.05rem;
+  &:hover {
+    background: var(--p-content-hover-background);
+    color: var(--p-text-color);
+  }
+}
+.cl-lookup-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--p-red-400);
+}
+.cl-found-enter-active,
+.cl-found-leave-active {
+  transition:
+    opacity 0.18s,
+    transform 0.18s;
+}
+.cl-found-enter-from,
+.cl-found-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 .cl-add-row {
   display: flex;

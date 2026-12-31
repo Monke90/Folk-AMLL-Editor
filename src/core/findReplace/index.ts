@@ -78,7 +78,8 @@ export function useFindReplaceEngine(
   const currPos = shallowRef<FR.AbstractPos | null>(null)
   let isTriggeredBySelf = false
   watch(
-    [() => runtimeStore.selectedLines, () => runtimeStore.selectedSyllables],
+    // Membership only: a deep watch walked every selected line's syllables
+    () => [...runtimeStore.selectedLines, ...runtimeStore.selectedSyllables],
     () =>
       nextTick(() => {
         if (isTriggeredBySelf) {
@@ -87,7 +88,7 @@ export function useFindReplaceEngine(
         }
         currPos.value = getCurrPos()
       }),
-    { immediate: true, deep: true },
+    { immediate: true },
   )
 
   // Order:

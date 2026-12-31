@@ -1,5 +1,5 @@
 <template>
-  <RibbonGroup :label="tt.groupLabel()">
+  <RibbonGroup :label="tt.groupLabel()" icon="mdi mdi-eye-outline">
     <div class="kvgrid">
       <Checkbox
         input-id="ribbon-show-syl-roman"

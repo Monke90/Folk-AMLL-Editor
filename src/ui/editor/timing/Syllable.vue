@@ -10,7 +10,7 @@
       class="tsyl-timestamp"
       begin
       v-model="props.syllable.startTime"
-      v-tooltip="tt.startTime()"
+      :data-tip="tt.startTime()"
     />
     <div class="tsyl-content">
       <i
@@ -29,7 +29,7 @@
       class="tsyl-timestamp"
       end
       v-model="props.syllable.endTime"
-      v-tooltip="tt.endTime()"
+      :data-tip="tt.endTime()"
     />
   </div>
 </template>

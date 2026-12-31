@@ -29,12 +29,24 @@ type RootTranslation = {
 				 * 粘​贴
 				 */
 				paste: string
+				/**
+				 * 添​加​书​签
+				 */
+				bookmark: string
+				/**
+				 * 移​除​书​签
+				 */
+				removeBookmark: string
 			}
 			blank: {
 				/**
 				 * 插​入​行
 				 */
 				insertLine: string
+				/**
+				 * 全​选​所​有​行
+				 */
+				selectAll: string
 			}
 			betweenLines: {
 				/**
@@ -71,6 +83,42 @@ type RootTranslation = {
 				 * 删​除​行
 				 */
 				deleteLine: string
+				/**
+				 * 复​制​为​文​本
+				 */
+				copyText: string
+				/**
+				 * 播​放​此​行
+				 */
+				playLine: string
+				/**
+				 * 播​放​这​些​行
+				 */
+				playLines: string
+				/**
+				 * 从​此​处​播​放
+				 */
+				playFromHere: string
+				/**
+				 * 行​类​型
+				 */
+				lineType: string
+				/**
+				 * 打​轴​时​忽​略
+				 */
+				ignoreInTiming: string
+				/**
+				 * 结​束​时​间​接​到​下​一​行
+				 */
+				endToNext: string
+				/**
+				 * 上​移
+				 */
+				moveUp: string
+				/**
+				 * 下​移
+				 */
+				moveDown: string
 			}
 			syllable: {
 				/**
@@ -89,6 +137,22 @@ type RootTranslation = {
 				 * 删​除​音​节
 				 */
 				deleteSyl: string
+				/**
+				 * 播​放​此​音​节
+				 */
+				play: string
+				/**
+				 * 与​下​一​个​合​并
+				 */
+				mergeNext: string
+				/**
+				 * 合​并​音​节
+				 */
+				mergeSyls: string
+				/**
+				 * 选​中​整​行
+				 */
+				selectLine: string
 			}
 		}
 		timingHelper: {
@@ -211,6 +275,14 @@ type RootTranslation = {
 				 * 行​音​译
 				 */
 				roman: string
+				/**
+				 * 添​加​翻​译
+				 */
+				transPlaceholder: string
+				/**
+				 * 添​加​音​译
+				 */
+				romanPlaceholder: string
 			}
 		}
 		syllable: {
@@ -1882,6 +1954,22 @@ type RootTranslation = {
 				 * 背​景​人​声​等​时​间​重​叠​的​行​各​占​一​行​字​块
 				 */
 				spectrogramLanesDesc: string
+				/**
+				 * 背​景​图​片​强​度
+				 */
+				appBackdropStrength: string
+				/**
+				 * 背​景​图​片​的​显​示​强​度
+				 */
+				appBackdropStrengthDesc: string
+				/**
+				 * 背​景​图​片​模​糊
+				 */
+				appBackdropBlur: string
+				/**
+				 * 背​景​图​片​的​模​糊​程​度​（​像​素​）
+				 */
+				appBackdropBlurDesc: string
 			}
 			tabs: {
 				/**
@@ -1912,6 +2000,193 @@ type RootTranslation = {
 				 * 关​于
 				 */
 				about: string
+			}
+			appearance: {
+				/**
+				 * 个​性​化
+				 */
+				title: string
+				/**
+				 * 选​择​主​题​、​强​调​色​和​背​景​，​更​改​会​立​即​生​效​。
+				 */
+				desc: string
+				/**
+				 * 主​题
+				 */
+				theme: string
+				/**
+				 * 浅​色
+				 */
+				light: string
+				/**
+				 * 深​色
+				 */
+				dark: string
+				/**
+				 * 跟​随​系​统
+				 */
+				system: string
+				/**
+				 * 强​调​色
+				 */
+				accent: string
+				/**
+				 * 自​定​义​颜​色
+				 */
+				custom: string
+				/**
+				 * 自​定​义​颜​色​（​十​六​进​制​）
+				 */
+				customHex: string
+				/**
+				 * 背​景​图​片
+				 */
+				background: string
+				/**
+				 * 选​择​或​拖​入​图​片
+				 */
+				chooseImage: string
+				/**
+				 * 更​换
+				 */
+				changeImage: string
+				/**
+				 * 移​除
+				 */
+				removeImage: string
+				/**
+				 * 强​度
+				 */
+				strength: string
+				/**
+				 * 模​糊
+				 */
+				blur: string
+				/**
+				 * 该​文​件​不​是​图​片​。
+				 */
+				notAnImage: string
+				/**
+				 * 无​法​读​取​该​图​片​。
+				 */
+				imageFailed: string
+				/**
+				 * 频​谱​图​配​色
+				 */
+				palette: string
+				/**
+				 * 频​谱​图
+				 */
+				spectrogram: string
+			}
+			about: {
+				/**
+				 * 逐​字​ ​T​T​M​L​ ​歌​词​编​辑​器
+				 */
+				tagline: string
+				/**
+				 * G​i​t​H​u​b
+				 */
+				github: string
+				/**
+				 * 反​馈​问​题
+				 */
+				reportIssue: string
+				/**
+				 * 致​谢
+				 */
+				credits: string
+				/**
+				 * 更​新
+				 */
+				updates: string
+				/**
+				 * 已​是​最​新​版​本
+				 */
+				latest: string
+				/**
+				 * 新​版​本​ ​{​v​}​ ​可​用
+				 * @param {unknown} v
+				 */
+				available: RequiredParams<'v'>
+				/**
+				 * 无​法​检​查​更​新
+				 */
+				checkFailed: string
+				/**
+				 * 版​本​ ​{​v​}
+				 * @param {unknown} v
+				 */
+				current: RequiredParams<'v'>
+				/**
+				 * 检​查​更​新
+				 */
+				check: string
+				/**
+				 * 下​载
+				 */
+				download: string
+				/**
+				 * 重​新​加​载
+				 */
+				reload: string
+				/**
+				 * 构​建​信​息
+				 */
+				buildInfo: string
+				/**
+				 * 版​本
+				 */
+				version: string
+				/**
+				 * 构​建​日​期
+				 */
+				buildDate: string
+				/**
+				 * G​i​t​ ​提​交
+				 */
+				commit: string
+				/**
+				 * 平​台
+				 */
+				platform: string
+				/**
+				 * 桌​面​应​用
+				 */
+				desktop: string
+				/**
+				 * 网​页​版
+				 */
+				web: string
+				/**
+				 * 歌​词​渲​染​器
+				 */
+				renderer: string
+				/**
+				 * 调​试​信​息
+				 */
+				debugInfo: string
+				/**
+				 * 版​本​、​浏​览​器​和​屏​幕​信​息​，​可​粘​贴​到​问​题​反​馈​中
+				 */
+				debugInfoDesc: string
+				/**
+				 * 复​制
+				 */
+				copy: string
+				/**
+				 * 已​复​制
+				 */
+				copied: string
+				/**
+				 * 有​新​版​本​可​用
+				 */
+				availableBuild: string
+				/**
+				 * 自​此​版​本​以​来​有​ ​{​n​}​ ​项​新​更​改
+				 * @param {unknown} n
+				 */
+				changes: RequiredParams<'n'>
 			}
 		}
 	}
@@ -5375,6 +5650,42 @@ type RootTranslation = {
 		 * @param {number} n
 		 */
 		daysAgo: RequiredParams<'n'>
+		/**
+		 * 添​加​方​式
+		 */
+		addBy: string
+		/**
+		 * 通​过​ ​S​p​o​t​i​f​y​ ​链​接
+		 */
+		bySpotify: string
+		/**
+		 * 手​动​输​入
+		 */
+		byHand: string
+		/**
+		 * 粘​贴​ ​S​p​o​t​i​f​y​ ​歌​曲​链​接
+		 */
+		linkPlaceholder: string
+		/**
+		 * 清​除
+		 */
+		clearLink: string
+		/**
+		 * 这​不​是​歌​曲​链​接​，​请​粘​贴​单​曲​链​接​。
+		 */
+		notATrack: string
+		/**
+		 * 这​看​起​来​不​是​ ​S​p​o​t​i​f​y​ ​歌​曲​链​接​。
+		 */
+		badLink: string
+		/**
+		 * 无​法​从​ ​S​p​o​t​i​f​y​ ​加​载​这​首​歌​。​请​重​试​或​手​动​输​入​。
+		 */
+		lookupFailed: string
+		/**
+		 * 在​ ​S​p​o​t​i​f​y​ ​中​打​开
+		 */
+		openSpotify: string
 	}
 }
 
@@ -5394,12 +5705,24 @@ export type TranslationFunctions = {
 				 * 粘贴
 				 */
 				paste: () => LocalizedString
+				/**
+				 * 添加书签
+				 */
+				bookmark: () => LocalizedString
+				/**
+				 * 移除书签
+				 */
+				removeBookmark: () => LocalizedString
 			}
 			blank: {
 				/**
 				 * 插入行
 				 */
 				insertLine: () => LocalizedString
+				/**
+				 * 全选所有行
+				 */
+				selectAll: () => LocalizedString
 			}
 			betweenLines: {
 				/**
@@ -5436,6 +5759,42 @@ export type TranslationFunctions = {
 				 * 删除行
 				 */
 				deleteLine: () => LocalizedString
+				/**
+				 * 复制为文本
+				 */
+				copyText: () => LocalizedString
+				/**
+				 * 播放此行
+				 */
+				playLine: () => LocalizedString
+				/**
+				 * 播放这些行
+				 */
+				playLines: () => LocalizedString
+				/**
+				 * 从此处播放
+				 */
+				playFromHere: () => LocalizedString
+				/**
+				 * 行类型
+				 */
+				lineType: () => LocalizedString
+				/**
+				 * 打轴时忽略
+				 */
+				ignoreInTiming: () => LocalizedString
+				/**
+				 * 结束时间接到下一行
+				 */
+				endToNext: () => LocalizedString
+				/**
+				 * 上移
+				 */
+				moveUp: () => LocalizedString
+				/**
+				 * 下移
+				 */
+				moveDown: () => LocalizedString
 			}
 			syllable: {
 				/**
@@ -5454,6 +5813,22 @@ export type TranslationFunctions = {
 				 * 删除音节
 				 */
 				deleteSyl: () => LocalizedString
+				/**
+				 * 播放此音节
+				 */
+				play: () => LocalizedString
+				/**
+				 * 与下一个合并
+				 */
+				mergeNext: () => LocalizedString
+				/**
+				 * 合并音节
+				 */
+				mergeSyls: () => LocalizedString
+				/**
+				 * 选中整行
+				 */
+				selectLine: () => LocalizedString
 			}
 		}
 		timingHelper: {
@@ -5576,6 +5951,14 @@ export type TranslationFunctions = {
 				 * 行音译
 				 */
 				roman: () => LocalizedString
+				/**
+				 * 添加翻译
+				 */
+				transPlaceholder: () => LocalizedString
+				/**
+				 * 添加音译
+				 */
+				romanPlaceholder: () => LocalizedString
 			}
 		}
 		syllable: {
@@ -7226,6 +7609,22 @@ export type TranslationFunctions = {
 				 * 背景人声等时间重叠的行各占一行字块
 				 */
 				spectrogramLanesDesc: () => LocalizedString
+				/**
+				 * 背景图片强度
+				 */
+				appBackdropStrength: () => LocalizedString
+				/**
+				 * 背景图片的显示强度
+				 */
+				appBackdropStrengthDesc: () => LocalizedString
+				/**
+				 * 背景图片模糊
+				 */
+				appBackdropBlur: () => LocalizedString
+				/**
+				 * 背景图片的模糊程度（像素）
+				 */
+				appBackdropBlurDesc: () => LocalizedString
 			}
 			tabs: {
 				/**
@@ -7256,6 +7655,190 @@ export type TranslationFunctions = {
 				 * 关于
 				 */
 				about: () => LocalizedString
+			}
+			appearance: {
+				/**
+				 * 个性化
+				 */
+				title: () => LocalizedString
+				/**
+				 * 选择主题、强调色和背景，更改会立即生效。
+				 */
+				desc: () => LocalizedString
+				/**
+				 * 主题
+				 */
+				theme: () => LocalizedString
+				/**
+				 * 浅色
+				 */
+				light: () => LocalizedString
+				/**
+				 * 深色
+				 */
+				dark: () => LocalizedString
+				/**
+				 * 跟随系统
+				 */
+				system: () => LocalizedString
+				/**
+				 * 强调色
+				 */
+				accent: () => LocalizedString
+				/**
+				 * 自定义颜色
+				 */
+				custom: () => LocalizedString
+				/**
+				 * 自定义颜色（十六进制）
+				 */
+				customHex: () => LocalizedString
+				/**
+				 * 背景图片
+				 */
+				background: () => LocalizedString
+				/**
+				 * 选择或拖入图片
+				 */
+				chooseImage: () => LocalizedString
+				/**
+				 * 更换
+				 */
+				changeImage: () => LocalizedString
+				/**
+				 * 移除
+				 */
+				removeImage: () => LocalizedString
+				/**
+				 * 强度
+				 */
+				strength: () => LocalizedString
+				/**
+				 * 模糊
+				 */
+				blur: () => LocalizedString
+				/**
+				 * 该文件不是图片。
+				 */
+				notAnImage: () => LocalizedString
+				/**
+				 * 无法读取该图片。
+				 */
+				imageFailed: () => LocalizedString
+				/**
+				 * 频谱图配色
+				 */
+				palette: () => LocalizedString
+				/**
+				 * 频谱图
+				 */
+				spectrogram: () => LocalizedString
+			}
+			about: {
+				/**
+				 * 逐字 TTML 歌词编辑器
+				 */
+				tagline: () => LocalizedString
+				/**
+				 * GitHub
+				 */
+				github: () => LocalizedString
+				/**
+				 * 反馈问题
+				 */
+				reportIssue: () => LocalizedString
+				/**
+				 * 致谢
+				 */
+				credits: () => LocalizedString
+				/**
+				 * 更新
+				 */
+				updates: () => LocalizedString
+				/**
+				 * 已是最新版本
+				 */
+				latest: () => LocalizedString
+				/**
+				 * 新版本 {v} 可用
+				 */
+				available: (arg: { v: unknown }) => LocalizedString
+				/**
+				 * 无法检查更新
+				 */
+				checkFailed: () => LocalizedString
+				/**
+				 * 版本 {v}
+				 */
+				current: (arg: { v: unknown }) => LocalizedString
+				/**
+				 * 检查更新
+				 */
+				check: () => LocalizedString
+				/**
+				 * 下载
+				 */
+				download: () => LocalizedString
+				/**
+				 * 重新加载
+				 */
+				reload: () => LocalizedString
+				/**
+				 * 构建信息
+				 */
+				buildInfo: () => LocalizedString
+				/**
+				 * 版本
+				 */
+				version: () => LocalizedString
+				/**
+				 * 构建日期
+				 */
+				buildDate: () => LocalizedString
+				/**
+				 * Git 提交
+				 */
+				commit: () => LocalizedString
+				/**
+				 * 平台
+				 */
+				platform: () => LocalizedString
+				/**
+				 * 桌面应用
+				 */
+				desktop: () => LocalizedString
+				/**
+				 * 网页版
+				 */
+				web: () => LocalizedString
+				/**
+				 * 歌词渲染器
+				 */
+				renderer: () => LocalizedString
+				/**
+				 * 调试信息
+				 */
+				debugInfo: () => LocalizedString
+				/**
+				 * 版本、浏览器和屏幕信息，可粘贴到问题反馈中
+				 */
+				debugInfoDesc: () => LocalizedString
+				/**
+				 * 复制
+				 */
+				copy: () => LocalizedString
+				/**
+				 * 已复制
+				 */
+				copied: () => LocalizedString
+				/**
+				 * 有新版本可用
+				 */
+				availableBuild: () => LocalizedString
+				/**
+				 * 自此版本以来有 {n} 项新更改
+				 */
+				changes: (arg: { n: unknown }) => LocalizedString
 			}
 		}
 	}
@@ -10657,6 +11240,42 @@ export type TranslationFunctions = {
 		 * {n} 天前
 		 */
 		daysAgo: (arg: { n: number }) => LocalizedString
+		/**
+		 * 添加方式
+		 */
+		addBy: () => LocalizedString
+		/**
+		 * 通过 Spotify 链接
+		 */
+		bySpotify: () => LocalizedString
+		/**
+		 * 手动输入
+		 */
+		byHand: () => LocalizedString
+		/**
+		 * 粘贴 Spotify 歌曲链接
+		 */
+		linkPlaceholder: () => LocalizedString
+		/**
+		 * 清除
+		 */
+		clearLink: () => LocalizedString
+		/**
+		 * 这不是歌曲链接，请粘贴单曲链接。
+		 */
+		notATrack: () => LocalizedString
+		/**
+		 * 这看起来不是 Spotify 歌曲链接。
+		 */
+		badLink: () => LocalizedString
+		/**
+		 * 无法从 Spotify 加载这首歌。请重试或手动输入。
+		 */
+		lookupFailed: () => LocalizedString
+		/**
+		 * 在 Spotify 中打开
+		 */
+		openSpotify: () => LocalizedString
 	}
 }
 

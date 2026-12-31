@@ -16,6 +16,12 @@ export const THEME_ACCENT_LABELS: Record<ThemeAccent, string> = {
   teal: 'Teal',
 }
 
+export const HEX_RE = /^#[0-9a-f]{6}$/i
+
+/** The accent's main color as CSS, for previews */
+export const accentCss = (accent: ThemeAccent | 'custom', custom: string) =>
+  accent === 'custom' ? (HEX_RE.test(custom) ? custom : '#e0884a') : `var(--p-${accent}-500)`
+
 export function useEffectiveDark() {
   const prefStore = usePrefStore()
   const prefersDark = usePreferredDark()
@@ -33,8 +39,14 @@ export function applyAppTheme() {
     root.classList.toggle('app-dark', isDark.value)
     root.style.colorScheme = prefStore.themeMode === 'system' ? 'light dark' : prefStore.themeMode
     root.dataset.accent = prefStore.themeAccent
+    if (prefStore.themeAccent === 'custom' && HEX_RE.test(prefStore.themeCustomAccent))
+      root.style.setProperty('--custom-accent', prefStore.themeCustomAccent)
+    else root.style.removeProperty('--custom-accent')
 
-    root.style.setProperty('--p-primary-color', 'light-dark(var(--p-primary-500), var(--p-primary-400))')
+    root.style.setProperty(
+      '--p-primary-color',
+      'light-dark(var(--p-primary-500), var(--p-primary-400))',
+    )
     root.style.setProperty(
       '--p-primary-contrast-color',
       'light-dark(var(--p-surface-0), var(--p-surface-900))',

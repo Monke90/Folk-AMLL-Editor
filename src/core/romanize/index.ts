@@ -32,7 +32,7 @@ export interface RomanizeReport {
   geniusFound: boolean
 }
 
-const PARALLEL_LINES = 4
+const PARALLEL_LINES = 8
 const NON_LATIN_LETTER = /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u
 
 /** Only lines with something other than Latin script have a romanization worth looking up */
@@ -46,6 +46,17 @@ async function inBatches<T>(items: readonly T[], size: number, work: (item: T) =
 }
 
 export async function romanize(input: RomanizeInput): Promise<RomanizeReport> {
+  // Changes are gathered and made together at the end: one redraw and one undo step, instead
+  // of one per line while the readings come in
+  const writes: (() => void)[] = []
+  try {
+    return await collect(input, writes)
+  } finally {
+    for (const write of writes) write()
+  }
+}
+
+async function collect(input: RomanizeInput, writes: (() => void)[]): Promise<RomanizeReport> {
   const report: RomanizeReport = { fromGenius: 0, fromFallback: 0, geniusFound: false }
   const capsulesOf = (line: LyricLine) => line.syllables.map((syl) => syl.text)
   const songLanguage = detectSongLanguage(
@@ -62,9 +73,11 @@ export async function romanize(input: RomanizeInput): Promise<RomanizeReport> {
       const capsules = capsulesOf(line)
       if (capsules.join('').trim() === '') return
       const readings = (await readLine(capsules))?.syllables ?? []
-      line.syllables.forEach((syl, i) => {
-        if (chosen.has(syl.id)) syl.romanization = readings[i] ?? ''
-      })
+      writes.push(() =>
+        line.syllables.forEach((syl, i) => {
+          if (chosen.has(syl.id)) syl.romanization = readings[i] ?? ''
+        }),
+      )
       report.fromFallback++
     })
     return report
@@ -97,21 +110,25 @@ export async function romanize(input: RomanizeInput): Promise<RomanizeReport> {
     const fromGenius = geniusFor.get(line.id)
 
     if (fromGenius && needsRomanizing(line)) {
-      line.romanization = fromGenius
+      writes.push(() => (line.romanization = fromGenius))
       // One word of romanization per syllable, when the counts line up
       const filled = line.syllables.filter((syl) => syl.text.trim() !== '')
       const words = fromGenius.split(/\s+/).filter(Boolean)
       if (words.length === filled.length) {
-        let w = 0
-        for (const syl of line.syllables) {
-          syl.romanization = syl.text.trim() === '' ? '' : words[w++]!
-        }
+        writes.push(() => {
+          let w = 0
+          for (const syl of line.syllables) {
+            syl.romanization = syl.text.trim() === '' ? '' : words[w++]!
+          }
+        })
       } else {
         // Otherwise syllables get the fallback's per-syllable readings, line keeps Genius' text
         const readings = (await readLine(capsules))?.syllables ?? []
-        line.syllables.forEach((syl, i) => {
-          if (readings[i]) syl.romanization = readings[i]!
-        })
+        writes.push(() =>
+          line.syllables.forEach((syl, i) => {
+            if (readings[i]) syl.romanization = readings[i]!
+          }),
+        )
       }
       report.fromGenius++
       return
@@ -119,9 +136,11 @@ export async function romanize(input: RomanizeInput): Promise<RomanizeReport> {
 
     const result = await readLine(capsules)
     if (!result || !result.syllables.some(Boolean)) return
-    line.romanization = result.line
-    line.syllables.forEach((syl, i) => {
-      syl.romanization = result.syllables[i] ?? ''
+    writes.push(() => {
+      line.romanization = result.line
+      line.syllables.forEach((syl, i) => {
+        syl.romanization = result.syllables[i] ?? ''
+      })
     })
     report.fromFallback++
   })

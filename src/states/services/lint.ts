@@ -2,6 +2,7 @@ import { computed, reactive, ref, shallowRef, watch } from 'vue'
 
 import { type LintIssue, type LintSeverity, runLint } from '@core/lint'
 
+import { lyricsVersion, startLyricsVersion } from '@states/services/lyricsVersion'
 import { useCoreStore, usePrefStore, useRuntimeStore } from '@states/stores'
 
 import { SidebarKey } from '@ui/sidebar'
@@ -54,9 +55,9 @@ let started = false
 function start() {
   if (started) return
   started = true
-  const { coreStore, prefStore } = stores()
-  watch(() => coreStore.lyricLines, schedule, { deep: true, immediate: true })
-  watch(() => coreStore.metadata, schedule, { deep: true })
+  const { prefStore } = stores()
+  startLyricsVersion()
+  watch(() => lyricsVersion.value, schedule, { immediate: true })
   watch(
     [
       () => prefStore.lintEnabled,

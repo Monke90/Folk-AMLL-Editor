@@ -1,21 +1,19 @@
 <template>
   <div class="ribbon-group">
+    <div class="ribbon-group-head">
+      <i v-if="props.icon" class="ribbon-group-icon" :class="props.icon" aria-hidden="true"></i>
+      <span class="ribbon-group-label-text">{{ props.label }}</span>
+      <Button
+        v-if="props.more"
+        class="ribbon-group-label-button"
+        icon="pi pi-arrow-down-right"
+        size="small"
+        variant="text"
+        severity="secondary"
+      />
+    </div>
     <div class="ribbon-group-content">
       <slot></slot>
-    </div>
-    <div class="ribbon-group-label">
-      <div></div>
-      <span class="ribbon-group-label-text">{{ props.label }}</span>
-      <div class="hflex" style="justify-content: end">
-        <Button
-          v-if="props.more"
-          class="ribbon-group-label-button"
-          icon="pi pi-arrow-down-right"
-          size="small"
-          variant="text"
-          severity="secondary"
-        />
-      </div>
     </div>
   </div>
 </template>
@@ -25,6 +23,8 @@ import { Button } from 'primevue'
 
 const props = defineProps<{
   label: string
+  /** An mdi icon class shown before the label */
+  icon?: string
   more?: boolean // to do
   direction?: 'row' | 'column'
 }>()
@@ -50,7 +50,7 @@ const props = defineProps<{
 }
 .ribbon-group-content {
   flex: 1;
-  padding: 0.2rem 0.8rem 0;
+  padding: 0 0.75rem 0.45rem;
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
@@ -63,15 +63,23 @@ const props = defineProps<{
   --p-inputtext-sm-padding-x: 0.5em;
   --p-button-sm-padding-y: 0.3rem;
 }
-.ribbon-group-label {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: end;
+.ribbon-group-head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.5rem;
+  padding: 0.4rem 0.6rem 0 0.75rem;
+}
+.ribbon-group-icon {
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--p-primary-color);
 }
 .ribbon-group-label-text {
+  flex: 1;
   color: var(--p-text-muted-color);
   font-size: 0.85rem;
-  margin: 0.1rem 0.5rem 0.25rem;
+  white-space: nowrap;
 }
 .ribbon-group-label-button {
   --p-button-sm-padding-y: 0.25rem;

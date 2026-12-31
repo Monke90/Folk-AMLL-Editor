@@ -1,5 +1,5 @@
 <template>
-  <RibbonGroup :label="tt.groupLabel()">
+  <RibbonGroup :label="tt.groupLabel()" icon="mdi mdi-alphabet-latin">
     <div class="romanize-grid">
       <Select
         v-model="language"

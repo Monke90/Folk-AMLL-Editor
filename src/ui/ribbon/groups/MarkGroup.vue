@@ -1,5 +1,5 @@
 <template>
-  <RibbonGroup :label="tt.groupLabel()" more>
+  <RibbonGroup :label="tt.groupLabel()" icon="mdi mdi-bookmark-outline" more>
     <Button
       :icon="`mdi mdi-bookmark-${bookmarkAdd ? 'plus' : 'minus'}-outline`"
       :label="bookmarkAdd ? tt.addBookmark() : tt.removeBookmark()"

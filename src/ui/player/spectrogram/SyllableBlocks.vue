@@ -6,10 +6,7 @@
     :style="{ height: `${ctx.displayHeight.value}px` }"
   >
     <!-- Same coordinate space as the spectrogram tiles, so blocks line up with them exactly -->
-    <div
-      class="syl-blocks-content"
-      :style="{ transform: `translate3d(${-Math.round(ctx.scrollLeft.value)}px, 0, 0)` }"
-    >
+    <div class="syl-blocks-content" ref="contentEl">
       <div
         v-for="entry in lineEntries"
         :key="entry.id"
@@ -147,6 +144,20 @@ interface LineEntry {
 }
 
 const layerEl = ref<HTMLElement | null>(null)
+const contentEl = ref<HTMLElement | null>(null)
+
+// The blocks follow the scroll position by a direct style write, and the set of blocks is
+// worked out per stretch of BUCKET_PX instead of per pixel: rebuilding every block on every
+// scroll frame made the spectrogram stutter
+const BUCKET_PX = 400
+const scrollBucket = computed(() => Math.floor(ctx.scrollLeft.value / BUCKET_PX))
+watch(
+  [() => ctx.scrollLeft.value, contentEl],
+  ([left, el]) => {
+    if (el) el.style.transform = `translate3d(${-Math.round(left)}px, 0, 0)`
+  },
+  { immediate: true, flush: 'sync' },
+)
 
 // Every line, split into words and gaps. Drags edit `preview` instead of the lyrics and are
 // only written back on mouse up, so this is not recomputed on every mouse move.
@@ -258,9 +269,9 @@ const lineEntries = computed<LineEntry[]>(() => {
   const zoom = ctx.zoom.value
   if (zoom <= 0) return []
 
-  const scrollLeft = ctx.scrollLeft.value
+  const scrollLeft = scrollBucket.value * BUCKET_PX
   const viewStartMs = ((scrollLeft - BUFFER_PX) / zoom) * 1000
-  const viewEndMs = ((scrollLeft + ctx.containerWidth.value + BUFFER_PX) / zoom) * 1000
+  const viewEndMs = ((scrollLeft + BUCKET_PX + ctx.containerWidth.value + BUFFER_PX) / zoom) * 1000
 
   // Everything in the buffered view, plus the nearest line on each side
   const toRender = new Set<ProcessedLine>()

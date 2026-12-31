@@ -40,15 +40,15 @@
       <div class="csyl-input-placeholder csyl-input-alike">
         {{ placeholder }}
       </div>
-      <InputText
-        ref="sylInputComponent"
-        class="csyl-input"
+      <input
+        ref="sylInput"
+        type="text"
+        class="p-inputtext p-component p-inputtext-lg csyl-input"
         v-model="inputModel"
-        size="large"
         @keydown="handleKeydown"
-        @focus="handleFocus"
+        @focus="((focused = true), handleFocus())"
         @compositionend="hijackCompositionBackquote"
-        @blur="flushInputModel"
+        @blur="((focused = false), flushInputModel())"
         data-syllable-field
         :name="`syl/${props.syllable.id}`"
       />
@@ -57,14 +57,14 @@
       <div class="csyl-roman-widthcontrol csyl-roman-input-alike">
         {{ romanModel }}
       </div>
-      <InputText
-        ref="romanInputComponent"
-        class="csyl-roman-input roman-text"
-        size="small"
+      <input
+        ref="romanInput"
+        type="text"
+        class="p-inputtext p-component p-inputtext-sm csyl-roman-input roman-text"
         v-model="romanModel"
         @keydown="handleRomanKeydown"
-        @focus="handleFocus"
-        @blur="flushRomanModel"
+        @focus="((romanFocused = true), handleFocus())"
+        @blur="((romanFocused = false), flushRomanModel())"
         @compositionend="hijackCompositionBackquote"
         data-syllable-roman-field
         :name="`syl-romanization/${props.syllable.id}`"
@@ -73,8 +73,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { useFocus } from '@vueuse/core'
-import { type Ref, computed, onMounted, onUnmounted, useTemplateRef } from 'vue'
+import { type Ref, computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
 
 import type { LyricLine, LyricSyllable } from '@core/types'
 
@@ -88,8 +87,6 @@ import { digit2Sup } from '@utils/toSupSub'
 import type { Maybe, TimeoutHandle } from '@utils/types'
 
 import { useSyllableLint } from '@ui/editor/lint/hover'
-
-import InputText from '@ui/components/InputText.vue'
 
 import { handleSylInputKeydown } from './syllableLogics/inputHotkeys'
 import { handleSylRomanInputKeydown } from './syllableLogics/romanHotkeys'
@@ -108,12 +105,10 @@ const props = defineProps<{
 const { lintClass, onLintEnter, onLintLeave } = useSyllableLint(() => props.syllable.id)
 
 // Input Element
-const inputComponent = useTemplateRef('sylInputComponent')
-const inputEl = computed(() => inputComponent.value?.input)
-const romanInputComponent = useTemplateRef('romanInputComponent')
-const romanInputEl = computed(() => romanInputComponent.value?.input)
-const { focused } = useFocus(inputEl)
-const { focused: romanFocused } = useFocus(romanInputEl)
+const inputEl = useTemplateRef<HTMLInputElement>('sylInput')
+const romanInputEl = useTemplateRef<HTMLInputElement>('romanInput')
+const focused = ref(false)
+const romanFocused = ref(false)
 
 const [inputModel, flushInputModel] = toLazyModel(
   computed({
@@ -238,10 +233,13 @@ const makeState = (): SyllableState => ({
   inputEl: inputEl.value,
   romanInputEl: romanInputEl.value,
 })
+// Enter leaves the box, as the text boxes elsewhere do
 function handleKeydown(e: KeyboardEvent) {
+  if (e.key === 'Enter') inputEl.value?.blur()
   handleSylInputKeydown(e, makeState())
 }
 function handleRomanKeydown(e: KeyboardEvent) {
+  if (e.key === 'Enter') romanInputEl.value?.blur()
   handleSylRomanInputKeydown(e, makeState())
 }
 
@@ -252,11 +250,12 @@ function __focusGivenInput(
   elRef: Ref<Maybe<HTMLInputElement>>,
   position?: number,
 ) {
-  focusRef.value = true
   if (!elRef.value) {
     console.warn('Input element not found')
     return
   }
+  elRef.value.focus()
+  focusRef.value = true
   if (position === undefined || Number.isNaN(position)) elRef.value.select()
   else if (position < 0) {
     const length = elRef.value.value.length

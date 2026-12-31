@@ -1,0 +1,180 @@
+// Menus: the top bar's menus, the Open dropdown, right-click menus and dropdown lists share
+// one look: a rounded glassy card that springs open, items that fade in one after another, an
+// accent-tinted highlight, and shortcuts shown as small keys.
+
+$menu-spring: cubic-bezier(0.2, 1.25, 0.4, 1);
+
+.p-tieredmenu.p-tieredmenu-overlay,
+.p-contextmenu,
+.p-tieredmenu-submenu,
+.p-contextmenu-submenu,
+.p-select-overlay {
+  --menu-bg: color-mix(in srgb, var(--p-content-background) 86%, transparent);
+  --menu-border: color-mix(in srgb, var(--p-text-color) 11%, transparent);
+  --menu-hover: color-mix(in srgb, var(--p-primary-color) 14%, transparent);
+  border-radius: 12px !important;
+  border: 1px solid var(--menu-border) !important;
+  background: var(--menu-bg) !important;
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 6%, transparent) inset,
+    0 14px 38px -10px rgb(0 0 0 / 0.45),
+    0 4px 12px -4px rgb(0 0 0 / 0.25) !important;
+  padding: 0.3rem !important;
+}
+.p-tieredmenu.p-tieredmenu-overlay,
+.p-contextmenu {
+  min-width: 13.5rem;
+}
+
+// ---- Opening ----
+// The whole card grows from the corner it opened at, with a little overshoot
+.p-connected-overlay-enter-active,
+.p-contextmenu-enter-active {
+  transition:
+    opacity 0.14s ease-out,
+    transform 0.22s $menu-spring !important;
+}
+.p-connected-overlay-leave-active,
+.p-contextmenu-leave-active {
+  transition:
+    opacity 0.1s ease-in,
+    transform 0.1s ease-in !important;
+}
+.p-connected-overlay-enter-from,
+.p-contextmenu-enter-from {
+  opacity: 0 !important;
+  transform: scale(0.94) translateY(-6px) !important;
+}
+.p-connected-overlay-leave-to,
+.p-contextmenu-leave-to {
+  opacity: 0 !important;
+  transform: scale(0.97) !important;
+}
+.p-tieredmenu-overlay,
+.p-contextmenu {
+  transform-origin: top left;
+}
+// Submenus slide in from the side they open on
+.p-tieredmenu-submenu,
+.p-contextmenu-submenu {
+  animation: menu-sub-in 0.18s $menu-spring;
+}
+@keyframes menu-sub-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px) scale(0.97);
+  }
+}
+
+// Items arrive one after another
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+.p-tieredmenu-overlay > .p-tieredmenu-root-list > .p-tieredmenu-item,
+.p-contextmenu > .p-contextmenu-root-list > .p-contextmenu-item,
+.p-tieredmenu-submenu > .p-tieredmenu-item,
+.p-contextmenu-submenu > .p-contextmenu-item {
+  animation: menu-item-in 0.2s ease-out backwards;
+  @for $i from 1 through 16 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 14}ms;
+    }
+  }
+}
+
+// ---- Items ----
+.p-tieredmenu-item-content,
+.p-contextmenu-item-content {
+  border-radius: 8px !important;
+  transition:
+    background-color 0.12s,
+    color 0.12s !important;
+}
+.p-tieredmenu-item.p-focus > .p-tieredmenu-item-content,
+.p-tieredmenu-item:not(.p-disabled) > .p-tieredmenu-item-content:hover,
+.p-contextmenu-item.p-focus > .p-contextmenu-item-content,
+.p-contextmenu-item:not(.p-disabled) > .p-contextmenu-item-content:hover,
+.p-tieredmenu-item-active > .p-tieredmenu-item-content,
+.p-contextmenu-item-active > .p-contextmenu-item-content {
+  background: var(--menu-hover) !important;
+  color: var(--p-text-color) !important;
+  .p-tieredmenu-item-icon,
+  .p-contextmenu-item-icon,
+  .p-tieredmenu-submenu-icon {
+    color: var(--p-primary-color) !important;
+  }
+}
+.p-tieredmenu-item-link {
+  gap: 0.15rem;
+}
+.p-tieredmenu-item-icon {
+  transition:
+    color 0.12s,
+    transform 0.18s $menu-spring;
+}
+.p-tieredmenu-item:not(.p-disabled) > .p-tieredmenu-item-content:hover .p-tieredmenu-item-icon,
+.p-contextmenu-item:not(.p-disabled) > .p-contextmenu-item-content:hover .p-tieredmenu-item-icon {
+  transform: scale(1.12);
+}
+.p-tieredmenu-item.p-disabled,
+.p-contextmenu-item.p-disabled {
+  opacity: 0.4;
+}
+// Danger: delete items turn red on hover
+.p-tieredmenu-item:has(.mdi-trash-can-outline):not(.p-disabled),
+.p-contextmenu-item:has(.mdi-trash-can-outline):not(.p-disabled) {
+  > .p-tieredmenu-item-content:hover,
+  > .p-contextmenu-item-content:hover,
+  &.p-focus > .p-tieredmenu-item-content,
+  &.p-focus > .p-contextmenu-item-content {
+    background: color-mix(in srgb, var(--p-red-500) 16%, transparent) !important;
+    color: var(--p-red-400) !important;
+    .p-tieredmenu-item-icon {
+      color: var(--p-red-400) !important;
+    }
+  }
+}
+// A checked flag in a submenu
+.menu-checked .p-tieredmenu-item-icon {
+  color: var(--p-primary-color) !important;
+}
+
+// Shortcut hints as small keys
+.p-tieredmenu-item-tip {
+  padding: 0.18rem 0.38rem;
+  border-radius: 5px;
+  font-family: var(--font-monospace);
+  font-size: 0.72rem !important;
+  color: var(--p-text-muted-color) !important;
+  background: color-mix(in srgb, var(--p-text-color) 7%, transparent);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--p-text-color) 12%, transparent);
+  margin-left: 1rem;
+}
+
+// Separators: a thin line that does not touch the edges
+.p-tieredmenu-separator,
+.p-contextmenu-separator {
+  border-top-color: var(--menu-border) !important;
+  margin: 0.25rem 0.55rem !important;
+}
+
+// Dropdown lists (Select) use the same item shape
+.p-select-overlay .p-select-list {
+  padding: 0 !important;
+  gap: 1px;
+}
+.p-select-option {
+  border-radius: 8px !important;
+  transition:
+    background-color 0.12s,
+    color 0.12s !important;
+}
+.p-select-option:not(.p-select-option-selected):not(.p-disabled).p-focus,
+.p-select-option:not(.p-select-option-selected):not(.p-disabled):hover {
+  background: var(--menu-hover) !important;
+}

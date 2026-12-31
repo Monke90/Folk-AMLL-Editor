@@ -8,7 +8,7 @@
           size="small"
           severity="secondary"
           :aria-label="t.spectrogram.options.button()"
-          v-tooltip="t.spectrogram.options.button()"
+          :data-tip="t.spectrogram.options.button()"
           @click="(e) => optionsPopover?.toggle(e)"
         />
         <Popover ref="optionsPopover">
@@ -17,7 +17,7 @@
         <Button
           icon="pi pi-th-large"
           size="small"
-          v-tooltip="'Show syllable blocks'"
+          data-tip="Show syllable blocks"
           :severity="prefStore.spectrogramShowSyllableBlocks ? 'primary' : 'secondary'"
           :class="{ 'no-audio-block': !audioEngine.audioBuffer, 'flash-error': noAudioFlash }"
           @click="handleToggleBlocksClick"
@@ -27,7 +27,7 @@
           :icon="prefStore.spectrogramBlockScope === 'all' ? 'pi pi-bars' : 'pi pi-align-left'"
           size="small"
           severity="secondary"
-          v-tooltip="
+          :data-tip="
             prefStore.spectrogramBlockScope === 'all'
               ? 'Editing all lines — click to switch to selected line only'
               : 'Editing selected line only — click to switch to all lines'
@@ -56,11 +56,9 @@
         <WaveBars v-if="barsMode" />
         <div
           v-else
+          ref="contentEl"
           class="spectrogram-content"
-          :style="{
-            width: `${ctx.totalContentWidth.value}px`,
-            transform: `translate3d(${-Math.round(ctx.scrollLeft.value)}px, 0, 0)`,
-          }"
+          :style="{ width: `${ctx.totalContentWidth.value}px` }"
         >
           <Tile v-for="tile in visibleTiles" :key="tile.id" v-bind="tile" />
         </div>
@@ -81,13 +79,7 @@
         />
       </div>
       <div class="spectrogram-ruler-clickable" @mousedown="handleRulerMouseDown">
-        <Ruler
-          :zoom="ctx.zoom.value"
-          :scrollLeft="ctx.scrollLeft.value"
-          :duration="audioEngine.lengthComputed.value / 1000"
-          :width="containerWidth"
-          flip
-        />
+        <ViewRuler :width="containerWidth" />
       </div>
     </div>
   </div>
@@ -112,10 +104,10 @@ import { usePrefStore } from '@states/stores'
 
 import FrequencyRuler from './FrequencyRuler.vue'
 import Playhead from './Playhead.vue'
-import Ruler from './Ruler.vue'
 import SpectrogramOptions from './SpectrogramOptions.vue'
 import SyllableBlocks from './SyllableBlocks.vue'
 import Tile from './Tile.vue'
+import ViewRuler from './ViewRuler.vue'
 import WaveBars from './WaveBars.vue'
 import EmptyTip from '@ui/components/EmptyTip.vue'
 import { Button, Popover, Slider } from 'primevue'
@@ -125,6 +117,7 @@ const tt = t.spectrogram
 const prefStore = usePrefStore()
 
 const containerEl = ref<HTMLElement | null>(null)
+const contentEl = ref<HTMLElement | null>(null)
 const { width: containerWidth } = useElementSize(containerEl)
 const { audioBufferComputed } = audioEngine
 
@@ -190,6 +183,16 @@ watch(
     }
   },
   { immediate: true },
+)
+
+// The tile strip follows the scroll position by a direct style write, so scrolling does not
+// redraw this whole panel (toolbar and tooltips included) on every frame
+watch(
+  [() => ctx.scrollLeft.value, contentEl],
+  ([left, el]) => {
+    if (el) el.style.transform = `translate3d(${-Math.round(left)}px, 0, 0)`
+  },
+  { immediate: true, flush: 'sync' },
 )
 
 // 获取瓦片

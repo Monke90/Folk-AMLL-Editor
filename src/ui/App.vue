@@ -1,26 +1,46 @@
 <template>
+  <div
+    v-if="backdropImage"
+    class="app-backdrop"
+    aria-hidden="true"
+    :style="{
+      backgroundImage: `url(${backdropImage})`,
+      opacity: prefStore.appBackdropStrength / 100,
+      filter: prefStore.appBackdropBlur ? `blur(${prefStore.appBackdropBlur}px)` : undefined,
+    }"
+  ></div>
   <FontLoader />
   <DiscordPresence v-if="isDesktopApp" />
   <Titlebar />
   <ReviewView v-if="reviewService.open.value" />
-  <Ribbon v-else-if="!runtimeStore.isPreviewView" />
-  <main v-if="!reviewService.open.value">
-    <KeepAlive>
-      <Sidebar v-if="!runtimeStore.isPreviewView && runtimeStore.sidebarShown" />
-    </KeepAlive>
-    <div class="editor-shell">
-      <ContentEditor v-if="runtimeStore.isContentView" />
-      <TimingEditor v-else-if="runtimeStore.isTimingView" />
-      <Preview v-else-if="runtimeStore.isPreviewView" />
+  <div v-else class="workspace">
+    <div class="workspace-main">
+      <Ribbon v-if="!runtimeStore.isPreviewView" />
+      <main>
+        <KeepAlive>
+          <Sidebar v-if="!runtimeStore.isPreviewView && runtimeStore.sidebarShown" />
+        </KeepAlive>
+        <div class="editor-shell">
+          <ContentEditor v-if="runtimeStore.isContentView" />
+          <TimingEditor v-else-if="runtimeStore.isTimingView" />
+          <Preview v-else-if="runtimeStore.isPreviewView" />
+        </div>
+      </main>
     </div>
-    <PreviewDock v-if="prefStore.previewDock && !runtimeStore.isPreviewView" />
-    <GeniusPanel v-else-if="prefStore.geniusPanel && !runtimeStore.isPreviewView" />
-  </main>
+    <!-- Right column: runs from under the top bar to the player, beside the ribbon. The Time
+         view's Now timing panel is moved in here too. Empty, it takes no room. -->
+    <div id="right-rail" class="right-rail">
+      <PreviewDock v-if="prefStore.previewDock && !runtimeStore.isPreviewView" />
+      <GeniusPanel v-else-if="prefStore.geniusPanel && !runtimeStore.isPreviewView" />
+    </div>
+  </div>
   <Player />
   <DialogIndex />
   <LintHoverCard />
   <Toast />
   <ConfirmDialog />
+  <!-- Keeps PrimeVue's text box styles loaded: editor rows use plain inputs with its classes -->
+  <InputText class="style-preload" aria-hidden="true" tabindex="-1" style="display: none" />
 </template>
 
 <script setup lang="ts">
@@ -30,6 +50,7 @@ import { onMounted, onUnmounted, watch } from 'vue'
 
 import { fileState } from '@core/file'
 import { applyAppTheme } from '@core/theme'
+import { backdropImage } from '@core/theme/backdrop'
 import { View } from '@core/types'
 
 import { editHistory } from '@states/services/history'
@@ -55,7 +76,14 @@ import ReviewView from './review/ReviewView.vue'
 import Ribbon from './ribbon/Ribbon.vue'
 import Sidebar from './sidebar/Sidebar.vue'
 import Titlebar from './titlebar/Titlebar.vue'
-import { ConfirmDialog, Toast, type ToastMessageOptions, useConfirm, useToast } from 'primevue'
+import {
+  ConfirmDialog,
+  InputText,
+  Toast,
+  type ToastMessageOptions,
+  useConfirm,
+  useToast,
+} from 'primevue'
 
 import {
   emitGlobalKeyboard,
@@ -63,9 +91,11 @@ import {
   parseKeyEvent,
   shouldEscapeInInput,
 } from '../core/hotkey'
+import { startFastTips } from './components/fastTip'
 
 editHistory.init()
 lintService.start()
+startFastTips()
 snapshotService.start()
 editHistory.markSaved() // Empty state is considered saved
 applyAppTheme()
@@ -233,6 +263,16 @@ window.addEventListener('load', () => {
 :root {
   font-size: 14px;
 }
+// Behind everything; panels keep their own backgrounds, so the picture shows around them
+.app-backdrop {
+  position: fixed;
+  inset: -40px;
+  z-index: -1;
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
+  transition: opacity 0.2s;
+}
 body {
   position: fixed;
   top: 0;
@@ -251,11 +291,33 @@ body {
   display: flex;
   flex-direction: column;
 }
+.workspace {
+  height: 0;
+  flex: 1;
+  display: flex;
+}
+.workspace-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
 main {
   height: 0;
   flex: 1;
   display: flex;
   animation: main-in 0.5s;
+}
+.right-rail {
+  display: flex;
+  flex-shrink: 0;
+  animation: main-in 0.5s;
+  > * {
+    margin: 0 0.5rem 0.5rem 0 !important;
+  }
+  .timing-helper {
+    order: -1;
+  }
 }
 @keyframes main-in {
   0%,

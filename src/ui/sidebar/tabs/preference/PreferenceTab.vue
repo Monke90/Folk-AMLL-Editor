@@ -5,11 +5,11 @@ import { shallowRef, watch } from 'vue'
 
 import { compatibilityMap } from '@core/compat'
 import { type PreferenceSchema, getDefaultPref } from '@core/pref'
-import type { SpectrogramColor } from '@core/spectrogram/colors'
-import { THEME_ACCENTS, THEME_ACCENT_LABELS, type ThemeAccent } from '@core/theme'
 
 import { usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 
+import AboutPref from './AboutPref.vue'
+import AppearancePref from './AppearancePref.vue'
 import LintRulesPref from './LintRulesPref.vue'
 import PrefItem from './PrefItem.vue'
 import PrefNumberItem from './PrefNumberItem.vue'
@@ -58,11 +58,6 @@ function openReleases() {
   window.open(`${__REPO_URL__}/releases`, '_blank')
 }
 
-function openGithubRepo() {
-  window.open(__REPO_URL__, '_blank')
-}
-const displayName = __APP_DISPLAY_NAME__
-
 const selectedLanguageItem = shallowRef(currentLocaleItem)
 watch(selectedLanguageItem, (val) => {
   if (!val) return
@@ -88,47 +83,6 @@ const specFollowOptns = [
   { label: so.page(), value: 'page' },
   { label: so.centre(), value: 'smooth' },
 ]
-const specColorOptns = [
-  { label: 'Amber', value: 'amber' },
-  { label: 'Icy Blue', value: 'icyBlue' },
-  { label: 'Inferno', value: 'inferno' },
-  { label: 'Cubehelix', value: 'cubehelix' },
-  { label: 'Viridis', value: 'viridis' },
-  { label: 'Gray', value: 'gray' },
-]
-const selectedSpecColorOptn = shallowRef(
-  (() => {
-    if (typeof prefStore.spectrogramColor === 'string')
-      return (
-        specColorOptns.find((opt) => opt.value === prefStore.spectrogramColor) ?? specColorOptns[0]
-      )
-  })(),
-)
-watch(selectedSpecColorOptn, (val) => {
-  if (!val) return
-  prefStore.spectrogramColor = val.value as SpectrogramColor
-})
-
-const themeModeOptns = [
-  { label: 'System', value: 'system' },
-  { label: 'Light', value: 'light' },
-  { label: 'Dark', value: 'dark' },
-]
-const selectedThemeModeOptn = shallowRef(
-  themeModeOptns.find((opt) => opt.value === prefStore.themeMode) ?? themeModeOptns[0],
-)
-watch(selectedThemeModeOptn, (val) => {
-  if (!val) return
-  prefStore.themeMode = val.value as PreferenceSchema['themeMode']
-})
-
-const themeAccentOptns = THEME_ACCENTS.map((accent) => ({
-  accent,
-  label: THEME_ACCENT_LABELS[accent],
-}))
-function selectAccent(accent: ThemeAccent) {
-  prefStore.themeAccent = accent
-}
 </script>
 
 <template>
@@ -212,44 +166,14 @@ function selectAccent(accent: ThemeAccent) {
     </div>
 
     <div v-else-if="prefTab === 'appearance'" class="pref-grid">
-      <PrefItem label="Theme" desc="Follow the system, or force light/dark mode">
-        <Select
-          v-model="selectedThemeModeOptn"
-          :options="themeModeOptns"
-          optionLabel="label"
-          size="small"
-        />
-      </PrefItem>
-      <PrefItem label="Accent color" desc="Pick a basic accent color theme for the app">
-        <div class="theme-accent-swatches">
-          <button
-            v-for="optn in themeAccentOptns"
-            :key="optn.accent"
-            class="theme-accent-swatch"
-            :class="[
-              `theme-swatch-${optn.accent}`,
-              { selected: prefStore.themeAccent === optn.accent },
-            ]"
-            :title="optn.label"
-            :aria-label="optn.label"
-            @click="selectAccent(optn.accent)"
-          ></button>
-        </div>
-      </PrefItem>
+      <AppearancePref class="pref-wide" />
+      <div class="pref-wide pref-subhead">{{ tt.appearance.spectrogram() }}</div>
       <PrefItem :label="tt.items.spectrogramStyle()" :desc="tt.items.spectrogramStyleDesc()">
         <Select
           v-model="prefStore.spectrogramStyle"
           :options="specStyleOptns"
           optionLabel="label"
           optionValue="value"
-          size="small"
-        />
-      </PrefItem>
-      <PrefItem :label="tt.items.spectrogramColor()" :desc="tt.items.spectrogramColorDesc()">
-        <Select
-          v-model="selectedSpecColorOptn"
-          :options="specColorOptns"
-          optionLabel="label"
           size="small"
         />
       </PrefItem>
@@ -337,24 +261,7 @@ function selectAccent(accent: ThemeAccent) {
     </div>
 
     <div v-else class="pref-grid">
-      <PrefItem :label="tt.items.aboutApp(displayName)" :desc="tt.items.aboutAppDesc()" wide>
-        <Button
-          size="small"
-          severity="secondary"
-          :label="tt.items.aboutAppAction()"
-          icon="mdi mdi-information-outline"
-          @click="runtimeStore.dialogShown.about = !runtimeStore.dialogShown.about"
-        />
-      </PrefItem>
-      <PrefItem :label="tt.items.githubRepo()" :desc="tt.items.githubRepoDesc()" wide>
-        <Button
-          size="small"
-          severity="secondary"
-          :label="tt.items.githubRepoAction()"
-          icon="pi pi-github"
-          @click="openGithubRepo()"
-        />
-      </PrefItem>
+      <AboutPref class="pref-wide" />
     </div>
   </div>
 </template>
@@ -424,6 +331,14 @@ function selectAccent(accent: ThemeAccent) {
 }
 .refresh-tip {
   font-size: 0.9rem;
+}
+.pref-subhead {
+  margin: 0.5rem 0 0 0.1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--p-text-muted-color);
 }
 .theme-accent-swatches {
   display: flex;

@@ -94,7 +94,24 @@ export function useSpectrogramTiles({ ctx, audioBuffer, enabled }: UseSpectrogra
       })
     }
 
-    visibleTiles.value = newVisibleTiles
+    // Scrolling within the same tiles changes nothing here (the strip moves by transform),
+    // so the list is only replaced when a tile appears, goes or changes
+    const old = visibleTiles.value
+    const same =
+      old.length === newVisibleTiles.length &&
+      old.every((t, k) => {
+        const n = newVisibleTiles[k]!
+        return (
+          t.id === n.id &&
+          t.left === n.left &&
+          t.width === n.width &&
+          t.height === n.height &&
+          t.canvasHeight === n.canvasHeight &&
+          t.canvasWidth === n.canvasWidth &&
+          t.bitmap === n.bitmap
+        )
+      })
+    if (!same) visibleTiles.value = newVisibleTiles
   }
 
   watch(

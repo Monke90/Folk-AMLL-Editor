@@ -68,6 +68,17 @@ const mixRgb = (a: Rgb, b: Rgb, t: number): Rgb => [
 ]
 const css = (c: Rgb) => `rgb(${c[0]},${c[1]},${c[2]})`
 
+// Theme colors, read once per theme change: reading them on every frame made the browser
+// recalculate the page's styles twice a frame while scrolling
+let colors: { accent: Rgb; ground: Rgb } | null = null
+function themeColors(canvas: HTMLCanvasElement) {
+  colors ??= {
+    accent: readColor(canvas, 'var(--p-primary-color)'),
+    ground: readColor(canvas, 'var(--global-background)'),
+  }
+  return colors
+}
+
 let frame = 0
 function scheduleDraw() {
   if (frame) return
@@ -81,19 +92,22 @@ function draw() {
   const buffer = audioEngine.audioBuffer
   if (!canvas || width.value === 0 || height.value === 0) return
   const dpr = devicePixelRatio
-  canvas.width = Math.round(width.value * dpr)
-  canvas.height = Math.round(height.value * dpr)
+  // Resizing a canvas clears and reallocates it, so only when its size really changed
+  const w = Math.round(width.value * dpr)
+  const h = Math.round(height.value * dpr)
+  if (canvas.width !== w) canvas.width = w
+  if (canvas.height !== h) canvas.height = h
   const g = canvas.getContext('2d')
   if (!g) return
-  g.scale(dpr, dpr)
+  g.setTransform(dpr, 0, 0, dpr, 0, 0)
   g.clearRect(0, 0, width.value, height.value)
   if (!buffer) return
 
-  const accent = readColor(canvas, 'var(--p-primary-color)')
-  const ground = readColor(canvas, 'var(--global-background)')
-  // Loud bars are the most saturated, quiet ones fade toward the background
-  const shade = (base: Rgb, level: number) =>
-    mixRgb(base, ground, level > 0.7 ? 1 : level > 0.45 ? 0.55 : 0.22)
+  const { accent, ground } = themeColors(canvas)
+  // Loud bars are the most saturated, quiet ones fade toward the background. Bars of each
+  // shade are collected into one path and filled together.
+  const shades = [0.22, 0.55, 1].map((t) => css(mixRgb(accent, ground, t)))
+  const paths = shades.map(() => new Path2D())
 
   const { peaks, max } = getEnvelope(buffer)
   const zoom = ctx.zoom.value
@@ -113,27 +127,27 @@ function draw() {
     let peak = 0
     for (let i = from; i < to; i++) if (peaks[i]! > peak) peak = peaks[i]!
     const level = Math.min(1, Math.sqrt(peak / max) * gain)
-    const h = Math.max(2, level * baseline * 0.96)
-    g.fillStyle = css(shade(accent, level))
-    g.fillRect(k * BAR_PX - scroll, baseline - h, BAR_PX - GAP_PX, h)
+    const barH = Math.max(2, level * baseline * 0.96)
+    const shade = level > 0.7 ? 2 : level > 0.45 ? 1 : 0
+    paths[shade]!.rect(k * BAR_PX - scroll, baseline - barH, BAR_PX - GAP_PX, barH)
   }
+  paths.forEach((path, i) => {
+    g.fillStyle = shades[i]!
+    g.fill(path)
+  })
 }
 
 onMounted(() => nextTick(scheduleDraw))
 onUnmounted(() => cancelAnimationFrame(frame))
 watch(
-  [
-    ctx.scrollLeft,
-    ctx.zoom,
-    ctx.gain,
-    width,
-    height,
-    () => audioEngine.audioBuffer,
-    () => prefStore.themeAccent,
-    isDark,
-  ],
+  [ctx.scrollLeft, ctx.zoom, ctx.gain, width, height, () => audioEngine.audioBuffer],
   scheduleDraw,
 )
+watch([() => prefStore.themeAccent, isDark], () => {
+  colors = null
+  // The new colors are only in the page once the theme change has been drawn
+  requestAnimationFrame(scheduleDraw)
+})
 </script>
 
 <style lang="scss">
