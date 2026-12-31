@@ -111,6 +111,12 @@ jobs:
           for ($i = 0; $i -lt 6; $i++) { Start-Sleep -Milliseconds 350; Shot "4-installing-$i" }
           Start-Sleep 6; Shot '5-finish'
           Stop-Process $p -Force -ErrorAction SilentlyContinue
+      - name: TEMP share the screenshots on a draft release
+        if: ${{ matrix.os == 'windows-latest' && !startsWith(github.ref, 'refs/tags/v') }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create installer-screenshots-test --draft --title "Installer screenshots (temporary)" --notes "Temporary, will be deleted." installer-shots/*.png
       - uses: actions/upload-artifact@v4
         if: ${{ matrix.os == 'windows-latest' && !startsWith(github.ref, 'refs/tags/v') }}
         with:
