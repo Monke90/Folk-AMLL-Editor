@@ -6,7 +6,7 @@
 // Same libraries as ttml-tool
 const WANAKANA_URL = 'https://cdn.jsdelivr.net/npm/wanakana@5.3.1/+esm'
 const PINYIN_PRO_URL = 'https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/+esm'
-const HANGUL_ROMANIZE_URL = 'https://cdn.jsdelivr.net/npm/hangul-romanize@1.0.0/+esm'
+const HANGUL_ROMANIZE_URL = 'https://cdn.jsdelivr.net/npm/hangul-romanize@0.3.2/+esm'
 
 interface PinyinOptions {
   nonZh?: 'spaced' | 'consecutive' | 'removed'
