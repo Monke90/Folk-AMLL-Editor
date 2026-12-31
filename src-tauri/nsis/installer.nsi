@@ -137,7 +137,7 @@ Var VersionCompareResult
 !include "shortcuts.nsh"
 
 Name "${PRODUCTNAME}"
-BrandingText "${COPYRIGHT}"
+BrandingText " " ; Folk: no text by the line above the buttons (was "${COPYRIGHT}")
 OutFile "${OUTFILE}"
 
 ; We don't actually use this value as default install path,
@@ -204,6 +204,11 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 !endif
 
 ; Installer header image
+; Folk: the header picture (the logo) goes at the top right
+!ifdef MUI_HEADERIMAGE
+  !define MUI_HEADERIMAGE_RIGHT
+!endif
+
 !if "${HEADERIMAGE}" != ""
   !define MUI_HEADERIMAGE_BITMAP "${HEADERIMAGE}"
 !endif
@@ -230,11 +235,11 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 !define MUI_CUSTOMFUNCTION_GUIINIT FolkGuiInit
 Function FolkGuiInit
   SetCtlColors $HWNDPARENT 000000 FFFFFF
-  ; The line of text at the bottom left, and the copy of it Windows draws as a shadow
+  ; Hide the text by the line above the buttons, and the copy of it drawn as a shadow
   GetDlgItem $0 $HWNDPARENT 1028
-  SetCtlColors $0 8A8A8A FFFFFF
+  ShowWindow $0 ${SW_HIDE}
   GetDlgItem $0 $HWNDPARENT 1256
-  SetCtlColors $0 FFFFFF FFFFFF
+  ShowWindow $0 ${SW_HIDE}
 FunctionEnd
 
 ; Folk: gives a page and its labels, checkboxes and group boxes a white background
