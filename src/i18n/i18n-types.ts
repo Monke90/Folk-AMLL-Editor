@@ -29,12 +29,24 @@ type RootTranslation = {
 				 * 粘​贴
 				 */
 				paste: string
+				/**
+				 * 添​加​书​签
+				 */
+				bookmark: string
+				/**
+				 * 移​除​书​签
+				 */
+				removeBookmark: string
 			}
 			blank: {
 				/**
 				 * 插​入​行
 				 */
 				insertLine: string
+				/**
+				 * 全​选​所​有​行
+				 */
+				selectAll: string
 			}
 			betweenLines: {
 				/**
@@ -71,6 +83,42 @@ type RootTranslation = {
 				 * 删​除​行
 				 */
 				deleteLine: string
+				/**
+				 * 复​制​为​文​本
+				 */
+				copyText: string
+				/**
+				 * 播​放​此​行
+				 */
+				playLine: string
+				/**
+				 * 播​放​这​些​行
+				 */
+				playLines: string
+				/**
+				 * 从​此​处​播​放
+				 */
+				playFromHere: string
+				/**
+				 * 行​类​型
+				 */
+				lineType: string
+				/**
+				 * 打​轴​时​忽​略
+				 */
+				ignoreInTiming: string
+				/**
+				 * 结​束​时​间​接​到​下​一​行
+				 */
+				endToNext: string
+				/**
+				 * 上​移
+				 */
+				moveUp: string
+				/**
+				 * 下​移
+				 */
+				moveDown: string
 			}
 			syllable: {
 				/**
@@ -89,6 +137,22 @@ type RootTranslation = {
 				 * 删​除​音​节
 				 */
 				deleteSyl: string
+				/**
+				 * 播​放​此​音​节
+				 */
+				play: string
+				/**
+				 * 与​下​一​个​合​并
+				 */
+				mergeNext: string
+				/**
+				 * 合​并​音​节
+				 */
+				mergeSyls: string
+				/**
+				 * 选​中​整​行
+				 */
+				selectLine: string
 			}
 		}
 		timingHelper: {
@@ -5641,12 +5705,24 @@ export type TranslationFunctions = {
 				 * 粘贴
 				 */
 				paste: () => LocalizedString
+				/**
+				 * 添加书签
+				 */
+				bookmark: () => LocalizedString
+				/**
+				 * 移除书签
+				 */
+				removeBookmark: () => LocalizedString
 			}
 			blank: {
 				/**
 				 * 插入行
 				 */
 				insertLine: () => LocalizedString
+				/**
+				 * 全选所有行
+				 */
+				selectAll: () => LocalizedString
 			}
 			betweenLines: {
 				/**
@@ -5683,6 +5759,42 @@ export type TranslationFunctions = {
 				 * 删除行
 				 */
 				deleteLine: () => LocalizedString
+				/**
+				 * 复制为文本
+				 */
+				copyText: () => LocalizedString
+				/**
+				 * 播放此行
+				 */
+				playLine: () => LocalizedString
+				/**
+				 * 播放这些行
+				 */
+				playLines: () => LocalizedString
+				/**
+				 * 从此处播放
+				 */
+				playFromHere: () => LocalizedString
+				/**
+				 * 行类型
+				 */
+				lineType: () => LocalizedString
+				/**
+				 * 打轴时忽略
+				 */
+				ignoreInTiming: () => LocalizedString
+				/**
+				 * 结束时间接到下一行
+				 */
+				endToNext: () => LocalizedString
+				/**
+				 * 上移
+				 */
+				moveUp: () => LocalizedString
+				/**
+				 * 下移
+				 */
+				moveDown: () => LocalizedString
 			}
 			syllable: {
 				/**
@@ -5701,6 +5813,22 @@ export type TranslationFunctions = {
 				 * 删除音节
 				 */
 				deleteSyl: () => LocalizedString
+				/**
+				 * 播放此音节
+				 */
+				play: () => LocalizedString
+				/**
+				 * 与下一个合并
+				 */
+				mergeNext: () => LocalizedString
+				/**
+				 * 合并音节
+				 */
+				mergeSyls: () => LocalizedString
+				/**
+				 * 选中整行
+				 */
+				selectLine: () => LocalizedString
 			}
 		}
 		timingHelper: {
