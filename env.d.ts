@@ -13,6 +13,8 @@ declare const __AMLL_VUE_VERSION__: string
 interface ImportMetaEnv {
   /** Contact email sent to lrc.red with each request, as its API rules ask */
   readonly VITE_LRCRED_CONTACT?: string
+  /** Discord application client ID, for signing in to sync the TTML checklist */
+  readonly VITE_DISCORD_CLIENT_ID?: string
 }
 
 interface NavigatorUAData {

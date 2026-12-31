@@ -107,6 +107,7 @@
     </div>
 
     <div class="tb-side tb-right" :data-tauri-drag-region="isDesktopApp || undefined">
+      <AccountButton />
       <div class="tb-timer" v-tooltip="tt.timerTip()">
         <TitlebarIcon name="clock" />
         <span>{{ elapsed }}</span>
@@ -135,6 +136,7 @@ import { tipHotkey } from '@utils/generateTooltip'
 
 import { SidebarKey } from '@ui/sidebar'
 
+import AccountButton from './AccountButton.vue'
 import TitlebarIcon, { type TitlebarIconName } from './TitlebarIcon.vue'
 import ViewSwitcher from './ViewSwitcher.vue'
 import WindowControls from './WindowControls.vue'
@@ -382,6 +384,11 @@ const toolsMenuItems = computed<MenuItem[]>(() => [
     label: tm.spotMatch(),
     icon: 'mdi mdi-spotify',
     command: toggleDialog('spotMatch'),
+  },
+  {
+    label: tm.checklist(),
+    icon: 'mdi mdi-playlist-check',
+    command: toggleDialog('checklist'),
   },
   {
     label: tm.latencyTest(),
@@ -778,21 +785,30 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
     animation: tb-spin 1s linear infinite;
   }
 
-  // Narrow windows: the file name shortens to make room, then the switcher drops its labels
+  // Narrow windows: the file name shortens to make room, then the switcher drops its labels,
+  // then the file name and issue counts go (the account button drops its badge at 1000px)
   @media screen and (max-width: 1000px) {
     grid-template-columns: minmax(0, 1fr) auto auto;
   }
-  @media screen and (max-width: 720px) {
-    gap: 0.6rem;
-    padding-inline: 0.6rem;
+  @media screen and (max-width: 900px) {
+    .view-switcher .p-togglebutton-content > span {
+      display: none;
+    }
+    // Beats the switcher's own padding rule
+    .view-switcher.view-switcher.p-selectbutton {
+      --p-togglebutton-content-padding: 0 0.75rem;
+    }
+  }
+  @media screen and (max-width: 800px) {
     .filename-section,
     .tb-issues,
     .tb-sep {
       display: none;
     }
-    .view-switcher .p-togglebutton-content > span {
-      display: none;
-    }
+  }
+  @media screen and (max-width: 720px) {
+    gap: 0.6rem;
+    padding-inline: 0.6rem;
     @media (max-width: 600px) {
       .tb-open-main > span {
         display: none;
@@ -800,10 +816,6 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
       .tb-open .tb-open-main {
         padding: 0 0.7rem;
       }
-    }
-    // Beats the switcher's own padding rule
-    .view-switcher.view-switcher.p-selectbutton {
-      --p-togglebutton-content-padding: 0 0.75rem;
     }
   }
 }

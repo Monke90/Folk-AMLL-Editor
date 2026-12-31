@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Folk AMLL Editor: Discord sign-in</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: system-ui, sans-serif;
+        background: #10121a;
+        color: #e6e8ef;
+        text-align: center;
+      }
+      p {
+        opacity: 0.75;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="title">Signed in</h1>
+      <p id="text">You can close this window and go back to the editor.</p>
+    </main>
+    <script>
+      // Hands Discord's answer back to the editor window (see src/core/account/discord.ts).
+      // The token arrives in the URL fragment, which never reaches any server.
+      ;(function () {
+        var params = new URLSearchParams(location.hash.slice(1) || location.search.slice(1))
+        var result = {
+          state: params.get('state') || '',
+          access_token: params.get('access_token') || '',
+          expires_in: params.get('expires_in') || '',
+          error: params.get('error') || '',
+        }
+        history.replaceState(null, '', location.pathname)
+        try {
+          new BroadcastChannel('folk-discord-auth').postMessage(result)
+        } catch (e) {}
+        if (!result.access_token) {
+          document.getElementById('title').textContent =
+            result.error === 'access_denied' ? 'Sign-in cancelled' : 'Sign-in did not work'
+        }
+        setTimeout(function () {
+          window.close()
+        }, 600)
+      })()
+    </script>
+  </body>
+</html>

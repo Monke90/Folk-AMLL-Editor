@@ -4,6 +4,7 @@ import type { ValueOf } from '@utils/types'
 
 import AboutDialog from './dialogComponents/AboutDialog.vue'
 import BatchTimeShiftDialog from './dialogComponents/BatchTimeShiftDialog.vue'
+import ChecklistDialog from './dialogComponents/ChecklistDialog.vue'
 import CommentDialog from './dialogComponents/CommentDialog.vue'
 import CompatibilityDialog from './dialogComponents/CompatibilityDialog.vue'
 import FetchSongwritersDialog from './dialogComponents/FetchSongwritersDialog.vue'
@@ -36,6 +37,7 @@ export const DialogKey = {
   StartGuide: 'startGuide',
   SpotMatch: 'spotMatch',
   Translate: 'translate',
+  Checklist: 'checklist',
 } as const
 export type DialogKey = ValueOf<typeof DialogKey>
 
@@ -61,4 +63,5 @@ export const dialogRegs: DialogReg[] = [
   { key: DialogKey.StartGuide, component: StartGuideDialog },
   { key: DialogKey.SpotMatch, component: SpotMatchDialog },
   { key: DialogKey.Translate, component: TranslateDialog },
+  { key: DialogKey.Checklist, component: ChecklistDialog },
 ]

@@ -717,6 +717,10 @@ type RootTranslation = {
 			 * 键​盘​快​捷​键
 			 */
 			shortcuts: string
+			/**
+			 * T​T​M​L​ ​清​单
+			 */
+			checklist: string
 		}
 	}
 	ribbon: {
@@ -5165,6 +5169,213 @@ type RootTranslation = {
 		 */
 		clearKey: string
 	}
+	account: {
+		/**
+		 * 账​户​：​{​n​a​m​e​}
+		 * @param {string} name
+		 */
+		accountOf: RequiredParams<'name'>
+		/**
+		 * 登​录​以​同​步​清​单
+		 */
+		signedOutLabel: string
+		/**
+		 * 清​单​上​还​有​ ​{​n​}​ ​首​歌
+		 * @param {number} n
+		 */
+		openCount: RequiredParams<'n'>
+		/**
+		 * 随​处​使​用​你​的​清​单
+		 */
+		pitchTitle: string
+		/**
+		 * 用​ ​D​i​s​c​o​r​d​ ​登​录​后​，​你​的​ ​T​T​M​L​ ​清​单​会​同​步​到​每​个​浏​览​器​和​设​备​。
+		 */
+		pitchText: string
+		/**
+		 * 使​用​ ​D​i​s​c​o​r​d​ ​登​录
+		 */
+		signIn: string
+		/**
+		 * 等​待​ ​D​i​s​c​o​r​d​…
+		 */
+		waiting: string
+		/**
+		 * 取​消
+		 */
+		cancel: string
+		/**
+		 * 退​出​登​录
+		 */
+		signOut: string
+		/**
+		 * 立​即​同​步
+		 */
+		syncNow: string
+		/**
+		 * T​T​M​L​ ​清​单
+		 */
+		openChecklist: string
+		/**
+		 * 此​版​本​的​ ​F​o​l​k​ ​尚​未​设​置​ ​D​i​s​c​o​r​d​ ​登​录​。​清​单​仍​可​使​用​，​保​存​在​此​浏​览​器​中​。
+		 */
+		notSetUp: string
+		/**
+		 * 请​在​网​站​上​登​录​以​同​步​。​在​桌​面​应​用​中​，​清​单​保​存​在​这​台​电​脑​上​。
+		 */
+		desktopNote: string
+		/**
+		 * F​o​l​k​ ​只​能​看​到​你​的​ ​D​i​s​c​o​r​d​ ​名​称​和​头​像​，​并​且​只​保​存​你​的​清​单​。
+		 */
+		privacy: string
+		sync: {
+			/**
+			 * 未​同​步
+			 */
+			off: string
+			/**
+			 * 正​在​同​步​…
+			 */
+			syncing: string
+			/**
+			 * 已​同​步
+			 */
+			synced: string
+			/**
+			 * 同​步​失​败​。​更​改​已​保​存​在​此​处​，​稍​后​会​再​发​送​。
+			 */
+			error: string
+			/**
+			 * 此​版​本​的​ ​F​o​l​k​ ​尚​未​设​置​同​步​存​储
+			 */
+			notConfigured: string
+		}
+		errors: {
+			/**
+			 * 登​录​窗​口​被​拦​截​。​请​允​许​此​网​站​的​弹​出​窗​口​后​重​试​。
+			 */
+			popupBlocked: string
+			/**
+			 * 已​取​消​登​录​。
+			 */
+			cancelled: string
+			/**
+			 * D​i​s​c​o​r​d​ ​登​录​失​败​，​请​重​试​。
+			 */
+			failed: string
+			/**
+			 * D​i​s​c​o​r​d​ ​登​录​已​过​期​。​请​重​新​登​录​以​继​续​同​步​。
+			 */
+			expired: string
+		}
+	}
+	checklist: {
+		/**
+		 * T​T​M​L​ ​清​单
+		 */
+		title: string
+		/**
+		 * 待​做​ ​{​o​p​e​n​}​ ​·​ ​已​完​成​ ​{​d​o​n​e​}
+		 * @param {number} done
+		 * @param {number} open
+		 */
+		summary: RequiredParams<'done' | 'open'>
+		/**
+		 * 保​存​在​此​浏​览​器​中
+		 */
+		localOnly: string
+		/**
+		 * 保​存​在​此​浏​览​器​中​。​使​用​ ​D​i​s​c​o​r​d​ ​登​录​即​可​同​步​。
+		 */
+		localOnlySignIn: string
+		/**
+		 * 歌​曲​名​ ​*
+		 */
+		songPlaceholder: string
+		/**
+		 * 艺​术​家
+		 */
+		artistPlaceholder: string
+		/**
+		 * 备​注​（​可​选​）
+		 */
+		notesPlaceholder: string
+		/**
+		 * 使​用​当​前​项​目​的​歌​曲
+		 */
+		fromProject: string
+		/**
+		 * 添​加​歌​曲
+		 */
+		add: string
+		/**
+		 * 保​存
+		 */
+		save: string
+		/**
+		 * 取​消
+		 */
+		cancel: string
+		/**
+		 * 搜​索​清​单
+		 */
+		search: string
+		/**
+		 * 还​没​有​歌​曲
+		 */
+		emptyTitle: string
+		/**
+		 * 添​加​你​打​算​制​作​ ​T​T​M​L​ ​的​歌​曲​，​完​成​后​勾​选​。
+		 */
+		emptyText: string
+		/**
+		 * 待​做​歌​曲
+		 */
+		openList: string
+		/**
+		 * 没​有​符​合​搜​索​的​歌​曲​。
+		 */
+		noMatch: string
+		/**
+		 * 已​完​成​（​{​n​}​）
+		 * @param {number} n
+		 */
+		completed: RequiredParams<'n'>
+		/**
+		 * 标​记​为​完​成
+		 */
+		markDone: string
+		/**
+		 * 标​记​为​未​完​成
+		 */
+		reopen: string
+		/**
+		 * 编​辑
+		 */
+		edit: string
+		/**
+		 * 删​除
+		 */
+		'delete': string
+		/**
+		 * 已​删​除​“​{​s​o​n​g​}​”
+		 * @param {string} song
+		 */
+		removed: RequiredParams<'song'>
+		/**
+		 * 撤​销
+		 */
+		undo: string
+		/**
+		 * 今​天
+		 */
+		today: string
+		/**
+		 * {​n​}​ ​天​前
+		 * @param {number} n
+		 */
+		daysAgo: RequiredParams<'n'>
+	}
 }
 
 export type TranslationFunctions = {
@@ -5862,6 +6073,10 @@ export type TranslationFunctions = {
 			 * 键盘快捷键
 			 */
 			shortcuts: () => LocalizedString
+			/**
+			 * TTML 清单
+			 */
+			checklist: () => LocalizedString
 		}
 	}
 	ribbon: {
@@ -10242,6 +10457,206 @@ export type TranslationFunctions = {
 		 * 移除密钥
 		 */
 		clearKey: () => LocalizedString
+	}
+	account: {
+		/**
+		 * 账户：{name}
+		 */
+		accountOf: (arg: { name: string }) => LocalizedString
+		/**
+		 * 登录以同步清单
+		 */
+		signedOutLabel: () => LocalizedString
+		/**
+		 * 清单上还有 {n} 首歌
+		 */
+		openCount: (arg: { n: number }) => LocalizedString
+		/**
+		 * 随处使用你的清单
+		 */
+		pitchTitle: () => LocalizedString
+		/**
+		 * 用 Discord 登录后，你的 TTML 清单会同步到每个浏览器和设备。
+		 */
+		pitchText: () => LocalizedString
+		/**
+		 * 使用 Discord 登录
+		 */
+		signIn: () => LocalizedString
+		/**
+		 * 等待 Discord…
+		 */
+		waiting: () => LocalizedString
+		/**
+		 * 取消
+		 */
+		cancel: () => LocalizedString
+		/**
+		 * 退出登录
+		 */
+		signOut: () => LocalizedString
+		/**
+		 * 立即同步
+		 */
+		syncNow: () => LocalizedString
+		/**
+		 * TTML 清单
+		 */
+		openChecklist: () => LocalizedString
+		/**
+		 * 此版本的 Folk 尚未设置 Discord 登录。清单仍可使用，保存在此浏览器中。
+		 */
+		notSetUp: () => LocalizedString
+		/**
+		 * 请在网站上登录以同步。在桌面应用中，清单保存在这台电脑上。
+		 */
+		desktopNote: () => LocalizedString
+		/**
+		 * Folk 只能看到你的 Discord 名称和头像，并且只保存你的清单。
+		 */
+		privacy: () => LocalizedString
+		sync: {
+			/**
+			 * 未同步
+			 */
+			off: () => LocalizedString
+			/**
+			 * 正在同步…
+			 */
+			syncing: () => LocalizedString
+			/**
+			 * 已同步
+			 */
+			synced: () => LocalizedString
+			/**
+			 * 同步失败。更改已保存在此处，稍后会再发送。
+			 */
+			error: () => LocalizedString
+			/**
+			 * 此版本的 Folk 尚未设置同步存储
+			 */
+			notConfigured: () => LocalizedString
+		}
+		errors: {
+			/**
+			 * 登录窗口被拦截。请允许此网站的弹出窗口后重试。
+			 */
+			popupBlocked: () => LocalizedString
+			/**
+			 * 已取消登录。
+			 */
+			cancelled: () => LocalizedString
+			/**
+			 * Discord 登录失败，请重试。
+			 */
+			failed: () => LocalizedString
+			/**
+			 * Discord 登录已过期。请重新登录以继续同步。
+			 */
+			expired: () => LocalizedString
+		}
+	}
+	checklist: {
+		/**
+		 * TTML 清单
+		 */
+		title: () => LocalizedString
+		/**
+		 * 待做 {open} · 已完成 {done}
+		 */
+		summary: (arg: { done: number, open: number }) => LocalizedString
+		/**
+		 * 保存在此浏览器中
+		 */
+		localOnly: () => LocalizedString
+		/**
+		 * 保存在此浏览器中。使用 Discord 登录即可同步。
+		 */
+		localOnlySignIn: () => LocalizedString
+		/**
+		 * 歌曲名 *
+		 */
+		songPlaceholder: () => LocalizedString
+		/**
+		 * 艺术家
+		 */
+		artistPlaceholder: () => LocalizedString
+		/**
+		 * 备注（可选）
+		 */
+		notesPlaceholder: () => LocalizedString
+		/**
+		 * 使用当前项目的歌曲
+		 */
+		fromProject: () => LocalizedString
+		/**
+		 * 添加歌曲
+		 */
+		add: () => LocalizedString
+		/**
+		 * 保存
+		 */
+		save: () => LocalizedString
+		/**
+		 * 取消
+		 */
+		cancel: () => LocalizedString
+		/**
+		 * 搜索清单
+		 */
+		search: () => LocalizedString
+		/**
+		 * 还没有歌曲
+		 */
+		emptyTitle: () => LocalizedString
+		/**
+		 * 添加你打算制作 TTML 的歌曲，完成后勾选。
+		 */
+		emptyText: () => LocalizedString
+		/**
+		 * 待做歌曲
+		 */
+		openList: () => LocalizedString
+		/**
+		 * 没有符合搜索的歌曲。
+		 */
+		noMatch: () => LocalizedString
+		/**
+		 * 已完成（{n}）
+		 */
+		completed: (arg: { n: number }) => LocalizedString
+		/**
+		 * 标记为完成
+		 */
+		markDone: () => LocalizedString
+		/**
+		 * 标记为未完成
+		 */
+		reopen: () => LocalizedString
+		/**
+		 * 编辑
+		 */
+		edit: () => LocalizedString
+		/**
+		 * 删除
+		 */
+		'delete': () => LocalizedString
+		/**
+		 * 已删除“{song}”
+		 */
+		removed: (arg: { song: string }) => LocalizedString
+		/**
+		 * 撤销
+		 */
+		undo: () => LocalizedString
+		/**
+		 * 今天
+		 */
+		today: () => LocalizedString
+		/**
+		 * {n} 天前
+		 */
+		daysAgo: (arg: { n: number }) => LocalizedString
 	}
 }
 
