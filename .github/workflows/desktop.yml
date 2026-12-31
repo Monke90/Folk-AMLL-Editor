@@ -111,6 +111,18 @@ jobs:
           Start-Sleep 8; Shot '4-installed'
           Next; Start-Sleep 2; Shot '5-finish'
           Stop-Process $p -Force -ErrorAction SilentlyContinue
+      # Then open the installed app with remote debugging and check what its page sees
+      - name: Desktop smoke test
+        if: ${{ matrix.os == 'windows-latest' && !startsWith(github.ref, 'refs/tags/v') }}
+        shell: pwsh
+        run: |
+          npm install --no-save --prefix "$env:RUNNER_TEMP\smoke" playwright-core@1 | Out-Null
+          $env:NODE_PATH = "$env:RUNNER_TEMP\smoke\node_modules"
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222'
+          $app = Start-Process "$env:LOCALAPPDATA\Folk AMLL Editor\folk-amll-editor.exe" -PassThru
+          Start-Sleep 12
+          node scripts/desktop-smoke.cjs
+          Stop-Process $app -Force -ErrorAction SilentlyContinue
       - uses: actions/upload-artifact@v4
         if: ${{ matrix.os == 'windows-latest' && !startsWith(github.ref, 'refs/tags/v') }}
         with:
