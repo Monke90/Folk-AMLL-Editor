@@ -1,4 +1,14 @@
 <template>
+  <div
+    v-if="backdropImage"
+    class="app-backdrop"
+    aria-hidden="true"
+    :style="{
+      backgroundImage: `url(${backdropImage})`,
+      opacity: prefStore.appBackdropStrength / 100,
+      filter: prefStore.appBackdropBlur ? `blur(${prefStore.appBackdropBlur}px)` : undefined,
+    }"
+  ></div>
   <FontLoader />
   <DiscordPresence v-if="isDesktopApp" />
   <Titlebar />
@@ -32,6 +42,7 @@ import { onMounted, onUnmounted, watch } from 'vue'
 
 import { fileState } from '@core/file'
 import { applyAppTheme } from '@core/theme'
+import { backdropImage } from '@core/theme/backdrop'
 import { View } from '@core/types'
 
 import { editHistory } from '@states/services/history'
@@ -243,6 +254,16 @@ window.addEventListener('load', () => {
 <style lang="scss">
 :root {
   font-size: 14px;
+}
+// Behind everything; panels keep their own backgrounds, so the picture shows around them
+.app-backdrop {
+  position: fixed;
+  inset: -40px;
+  z-index: -1;
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
+  transition: opacity 0.2s;
 }
 body {
   position: fixed;

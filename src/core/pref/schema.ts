@@ -76,7 +76,14 @@ export interface PreferenceSchema {
   amllBgFps: number
   // Theme
   themeMode: 'system' | 'light' | 'dark'
-  themeAccent: ThemeAccent
+  /** A built-in accent, or 'custom' for themeCustomAccent */
+  themeAccent: ThemeAccent | 'custom'
+  /** The custom accent color, as #rrggbb */
+  themeCustomAccent: string
+  /** How strongly the background image shows, 0-100 */
+  appBackdropStrength: number
+  /** Blur on the background image, in px */
+  appBackdropBlur: number
   // Spell check
   spellCheckEnabled: boolean
   /** CORS proxy for SpotMatch, with the page address added at the end; empty for the default */
@@ -146,6 +153,9 @@ export const getDefaultPref = (): PreferenceSchema => ({
   amllBgFps: 30,
   themeMode: 'system',
   themeAccent: 'amber',
+  themeCustomAccent: '#e0884a',
+  appBackdropStrength: 30,
+  appBackdropBlur: 0,
   spellCheckEnabled: false,
   spotMatchProxy: '',
   lintEnabled: true,
