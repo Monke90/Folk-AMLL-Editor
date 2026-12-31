@@ -34,43 +34,50 @@
       <div class="cline-content">
         <slot></slot>
       </div>
-      <div class="cline-secondary" ref="secondaryInputShellEl" v-if="showSecondary">
-        <template v-for="f in orderedFields" :key="f.key">
-          <FloatLabel variant="on">
-            <InputGroup>
-              <InputText
-                fluid
-                :class="{ 'roman-text': f.key === 'roman' }"
-                v-model.lazy="props.line[f.model]"
-                @focus="handleFocus"
-                @mousedown.stop
-                @click.stop
-                @dragstart.stop
-                :data-line-field-key="f.key"
-                :name="`line-${f.model}/${props.line.id}`"
-              />
-              <template v-if="f.key === 'roman' && prefStore.sylRomanEnabled">
-                <InputGroupAddon>
-                  <Button
-                    icon="mdi mdi-format-align-top"
-                    severity="secondary"
-                    @click="handleRomanApply"
-                    v-tooltip="tt.applyRomanToSyl()"
-                  />
-                </InputGroupAddon>
-                <InputGroupAddon>
-                  <Button
-                    icon="mdi mdi-format-align-bottom"
-                    severity="secondary"
-                    @click="handleRomanGenerate"
-                    v-tooltip="tt.generateRomanFromSyl()"
-                  />
-                </InputGroupAddon>
-              </template>
-            </InputGroup>
-            <label>{{ f.label }}</label>
-          </FloatLabel>
-        </template>
+      <!-- Translation and romanization read as lines of text under the words, like the
+           lyrics will show them. They are still plain inputs: click one to type in it. -->
+      <div class="cline-subs" ref="secondaryInputShellEl" v-if="visibleFields.length">
+        <div
+          v-for="f in visibleFields"
+          :key="f.key"
+          class="cline-sub"
+          :class="[`cline-sub-${f.key}`, { empty: !props.line[f.model] }]"
+        >
+          <span class="cline-sub-icon mdi" :class="f.icon" :data-tip="f.label"></span>
+          <input
+            type="text"
+            class="cline-sub-input"
+            :class="{ 'roman-text': f.key === 'roman' }"
+            :value="props.line[f.model]"
+            :placeholder="f.placeholder"
+            spellcheck="false"
+            autocomplete="off"
+            @change="commitField(f.model, $event)"
+            @keydown="handleSubKeydown(f.model, $event)"
+            @focus="handleFocus"
+            @mousedown.stop
+            @click.stop
+            @dragstart.stop
+            :data-line-field-key="f.key"
+            :name="`line-${f.model}/${props.line.id}`"
+          />
+          <template v-if="f.key === 'roman' && prefStore.sylRomanEnabled && isSelected">
+            <button
+              type="button"
+              class="cline-sub-btn mdi mdi-format-align-top"
+              :data-tip="tt.applyRomanToSyl()"
+              @mousedown.stop
+              @click.stop="handleRomanApply"
+            ></button>
+            <button
+              type="button"
+              class="cline-sub-btn mdi mdi-format-align-bottom"
+              :data-tip="tt.generateRomanFromSyl()"
+              @mousedown.stop
+              @click.stop="handleRomanGenerate"
+            ></button>
+          </template>
+        </div>
       </div>
     </div>
     <!-- Plain buttons with PrimeVue's classes: a Button component per row was slow to build -->
@@ -133,9 +140,6 @@ import { sortIndex } from '@utils/sortLineSyls'
 import type { TimeoutHandle } from '@utils/types'
 
 import { tipLines } from '@ui/components/fastTip'
-
-import InputText from '@ui/components/InputText.vue'
-import { Button, FloatLabel, InputGroup, InputGroupAddon } from 'primevue'
 
 const tt = t.editor.line
 
@@ -237,11 +241,15 @@ const secondaryFields = [
   {
     key: 'translation',
     label: tt.fields.trans(),
+    placeholder: tt.fields.transPlaceholder(),
+    icon: 'mdi-translate',
     model: 'translation',
   },
   {
     key: 'roman',
     label: tt.fields.roman(),
+    placeholder: tt.fields.romanPlaceholder(),
+    icon: 'mdi-alphabet-latin',
     model: 'romanization',
   },
 ] as const
@@ -250,8 +258,30 @@ const orderedFields = computed(() =>
 )
 
 const secondaryInputShellEl = useTemplateRef('secondaryInputShellEl')
-// The translation and romanization boxes only show on the selected line
-const showSecondary = computed(() => !prefStore.hideTranslateRoman && isSelected.value)
+// A line shows the translation and romanization it has. When it is the only selected line it
+// also shows empty ones, ready to type in (not on select-all, which would add two rows to
+// every line)
+const visibleFields = computed(() => {
+  if (prefStore.hideTranslateRoman) return []
+  const selected = isSelected.value && runtimeStore.selectedLines.size === 1
+  return orderedFields.value.filter((f) => selected || props.line[f.model])
+})
+function commitField(model: 'translation' | 'romanization', e: Event) {
+  const value = (e.target as HTMLInputElement).value
+  if (props.line[model] !== value) props.line[model] = value
+}
+function handleSubKeydown(model: 'translation' | 'romanization', e: KeyboardEvent) {
+  const input = e.target as HTMLInputElement
+  if (e.key === 'Enter') {
+    e.preventDefault()
+    input.blur()
+  } else if (e.key === 'Escape') {
+    // Put back what the line has and leave the field
+    input.value = props.line[model]
+    input.blur()
+  } else return
+  e.stopPropagation()
+}
 // A focused box is about to be removed: blur it first so a pending lazy edit is committed
 watch(
   isSelected,
@@ -287,11 +317,11 @@ async function handleSecondaryInputFocus(fieldKey: string, position?: number) {
 const elementTimeouts = new WeakMap<HTMLElement, TimeoutHandle>()
 async function handleSecondaryInputHighlight(fieldKey: string) {
   await nextTick()
-  document.querySelectorAll('.p-inputtext[data-highlight]').forEach((el) => {
+  document.querySelectorAll('[data-line-field-key][data-highlight]').forEach((el) => {
     delete (el as HTMLInputElement).dataset.highlight
   })
   const inputEl = secondaryInputShellEl.value?.querySelector(
-    `.p-inputtext[data-line-field-key="${fieldKey}"]`,
+    `input[data-line-field-key="${fieldKey}"]`,
   ) as HTMLInputElement | null
   if (!inputEl) return
   delete inputEl.dataset.highlight
@@ -466,14 +496,77 @@ function handleRomanGenerate() {
   }
 }
 
-.cline-secondary {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 0.5rem 0.5rem 0.6rem;
-  gap: 0.5rem;
-  align-items: stretch;
-  .p-floatlabel {
-    display: flex;
+.cline-subs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0 0.5rem 0.45rem calc(var(--c-syl-gap) + 0.1rem);
+  margin-top: -0.2rem;
+}
+.cline-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 1.75rem;
+  border-radius: 0.5rem;
+  padding: 0 0.35rem;
+  transition: background-color 0.12s;
+  &:hover {
+    background: color-mix(in srgb, var(--p-content-border-color), transparent 55%);
+  }
+  &:focus-within {
+    background: color-mix(in srgb, var(--p-primary-color), transparent 90%);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-primary-color), transparent 55%);
+  }
+}
+.cline-sub-icon {
+  flex: none;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--p-text-muted-color);
+  opacity: 0.75;
+  .cline-sub-roman & {
+    color: var(--roman-a);
+    opacity: 1;
+  }
+}
+.cline-sub-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.2rem 0;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--p-text-muted-color);
+  &::placeholder {
+    color: var(--p-inputtext-placeholder-color);
+    font-style: italic;
+    opacity: 0.8;
+  }
+  .cline-sub-translation & {
+    font-style: italic;
+  }
+  --hlt-animation-bg: color-mix(in srgb, var(--p-primary-color), transparent 50%);
+  --hlt-animation-color: var(--p-primary-color);
+  &[data-highlight] {
+    animation: inputHighlight 2s;
+  }
+}
+.cline-sub-btn {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: none;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--p-text-muted-color);
+  cursor: pointer;
+  font-size: 0.95rem;
+  &:hover {
+    background: color-mix(in srgb, var(--p-content-border-color), transparent 30%);
+    color: var(--p-text-color);
   }
 }
 .cline-content {

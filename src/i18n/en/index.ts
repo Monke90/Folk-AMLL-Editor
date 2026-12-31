@@ -89,6 +89,8 @@ const en = {
       fields: {
         trans: 'Line translation',
         roman: 'Line romanization',
+        transPlaceholder: 'Add a translation',
+        romanPlaceholder: 'Add a romanization',
       },
     },
     syllable: {

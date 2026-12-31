@@ -86,6 +86,8 @@ const zhHans = {
       fields: {
         trans: '行翻译',
         roman: '行音译',
+        transPlaceholder: '添加翻译',
+        romanPlaceholder: '添加音译',
       },
     },
     syllable: {

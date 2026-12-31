@@ -211,6 +211,14 @@ type RootTranslation = {
 				 * 行​音​译
 				 */
 				roman: string
+				/**
+				 * 添​加​翻​译
+				 */
+				transPlaceholder: string
+				/**
+				 * 添​加​音​译
+				 */
+				romanPlaceholder: string
 			}
 		}
 		syllable: {
@@ -5576,6 +5584,14 @@ export type TranslationFunctions = {
 				 * 行音译
 				 */
 				roman: () => LocalizedString
+				/**
+				 * 添加翻译
+				 */
+				transPlaceholder: () => LocalizedString
+				/**
+				 * 添加音译
+				 */
+				romanPlaceholder: () => LocalizedString
 			}
 		}
 		syllable: {
