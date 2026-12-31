@@ -396,6 +396,11 @@ const helpMenuItems = computed<MenuItem[]>(() => [
     icon: 'mdi mdi-map-marker-path',
     command: toggleDialog('startGuide'),
   },
+  {
+    label: tm.shortcuts(),
+    icon: 'mdi mdi-keyboard-outline',
+    command: toggleDialog('keyBinding'),
+  },
   { separator: true },
   {
     label: tm.github(),

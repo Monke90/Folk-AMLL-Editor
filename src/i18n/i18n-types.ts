@@ -713,6 +713,10 @@ type RootTranslation = {
 			 * 翻​译​歌​词​.​.​.
 			 */
 			translate: string
+			/**
+			 * 键​盘​快​捷​键
+			 */
+			shortcuts: string
 		}
 	}
 	ribbon: {
@@ -1522,15 +1526,15 @@ type RootTranslation = {
 				 */
 				askPermissionOnOpenDesc: string
 				/**
-				 * 按​键​绑​定
+				 * 键​盘​快​捷​键
 				 */
 				keyBinding: string
 				/**
-				 * 打​开​快​捷​键​设​置​窗​口
+				 * 在​键​盘​上​查​看​并​更​改​所​有​快​捷​键
 				 */
 				keyBindingDesc: string
 				/**
-				 * 设​置
+				 * 打​开
 				 */
 				keyBindingAction: string
 				/**
@@ -2789,12 +2793,146 @@ type RootTranslation = {
 			 * 减​小​音​量
 			 */
 			volumeDown: string
+			/**
+			 * 复​制
+			 */
+			copy: string
+			/**
+			 * 剪​切
+			 */
+			cut: string
+			/**
+			 * 粘​贴
+			 */
+			paste: string
 		}
 		keyNames: {
 			/**
 			 * 空​格
 			 */
 			space: string
+		}
+		keyboard: {
+			/**
+			 * 键​盘​快​捷​键
+			 */
+			title: string
+			/**
+			 * 键​盘
+			 */
+			viewKeyboard: string
+			/**
+			 * 列​表
+			 */
+			viewList: string
+			/**
+			 * 搜​索​快​捷​键​或​按​键
+			 */
+			search: string
+			/**
+			 * 修​饰​键
+			 */
+			layer: string
+			/**
+			 * 键​盘​布​局
+			 */
+			layout: string
+			/**
+			 * 自​动
+			 */
+			layoutAuto: string
+			/**
+			 * 自​动​（​{​l​a​y​o​u​t​}​）
+			 * @param {string} layout
+			 */
+			layoutAutoDetected: RequiredParams<'layout'>
+			/**
+			 * 全​部​重​置
+			 */
+			resetAll: string
+			/**
+			 * 再​次​点​击​以​全​部​重​置
+			 */
+			resetConfirm: string
+			/**
+			 * {​c​o​u​n​t​}​ ​个​快​捷​键​匹​配
+			 * @param {number} count
+			 */
+			results: RequiredParams<'count'>
+			/**
+			 * 没​有​匹​配​的​快​捷​键
+			 */
+			noResults: string
+			/**
+			 * 空​闲
+			 */
+			free: string
+			/**
+			 * 点​击​按​键​或​输​入​快​捷​键​，​查​看​它​的​功​能
+			 */
+			pickKey: string
+			/**
+			 * 输​入​任​意​快​捷​键​即​可​找​到​它​。​点​击​或​按​住​ ​C​t​r​l​、​A​l​t​ ​或​ ​S​h​i​f​t​ ​查​看​它​们​对​应​的​快​捷​键​。
+			 */
+			hint: string
+			/**
+			 * {​k​e​y​}​ ​键
+			 * @param {string} key
+			 */
+			details: RequiredParams<'key'>
+			/**
+			 * 关​闭
+			 */
+			close: string
+			/**
+			 * 内​置
+			 */
+			builtIn: string
+			/**
+			 * 更​改​“​{​c​o​m​m​a​n​d​}​”​的​按​键
+			 * @param {string} command
+			 */
+			editKeys: RequiredParams<'command'>
+			/**
+			 * 更​改​按​键
+			 */
+			editKeysShort: string
+			/**
+			 * 从​“​{​c​o​m​m​a​n​d​}​”​移​除​此​按​键
+			 * @param {string} command
+			 */
+			remove: RequiredParams<'command'>
+			/**
+			 * 从​此​键​移​除
+			 */
+			removeShort: string
+			/**
+			 * 两​个​命​令​共​用​此​按​键​，​只​有​“​{​c​o​m​m​a​n​d​}​”​会​执​行​。
+			 * @param {string} command
+			 */
+			conflict: RequiredParams<'command'>
+			/**
+			 * 与​其​他​命​令​共​用​按​键
+			 */
+			conflictShort: string
+			/**
+			 * 分​配​命​令​…
+			 */
+			assign: string
+			/**
+			 * 为​ ​{​k​e​y​s​}​ ​分​配​命​令
+			 * @param {string} keys
+			 */
+			assignFor: RequiredParams<'keys'>
+			/**
+			 * 点​击​或​按​住​ ​{​k​e​y​}​ ​查​看​ ​{​k​e​y​}​ ​快​捷​键
+			 * @param {string} key
+			 */
+			modifierTip: RequiredParams<'key' | 'key'>
+			/**
+			 * 此​键​不​能​设​置​快​捷​键
+			 */
+			unbindable: string
 		}
 	}
 	syllabify: {
@@ -5660,6 +5798,10 @@ export type TranslationFunctions = {
 			 * 翻译歌词...
 			 */
 			translate: () => LocalizedString
+			/**
+			 * 键盘快捷键
+			 */
+			shortcuts: () => LocalizedString
 		}
 	}
 	ribbon: {
@@ -6458,15 +6600,15 @@ export type TranslationFunctions = {
 				 */
 				askPermissionOnOpenDesc: () => LocalizedString
 				/**
-				 * 按键绑定
+				 * 键盘快捷键
 				 */
 				keyBinding: () => LocalizedString
 				/**
-				 * 打开快捷键设置窗口
+				 * 在键盘上查看并更改所有快捷键
 				 */
 				keyBindingDesc: () => LocalizedString
 				/**
-				 * 设置
+				 * 打开
 				 */
 				keyBindingAction: () => LocalizedString
 				/**
@@ -7721,12 +7863,138 @@ export type TranslationFunctions = {
 			 * 减小音量
 			 */
 			volumeDown: () => LocalizedString
+			/**
+			 * 复制
+			 */
+			copy: () => LocalizedString
+			/**
+			 * 剪切
+			 */
+			cut: () => LocalizedString
+			/**
+			 * 粘贴
+			 */
+			paste: () => LocalizedString
 		}
 		keyNames: {
 			/**
 			 * 空格
 			 */
 			space: () => LocalizedString
+		}
+		keyboard: {
+			/**
+			 * 键盘快捷键
+			 */
+			title: () => LocalizedString
+			/**
+			 * 键盘
+			 */
+			viewKeyboard: () => LocalizedString
+			/**
+			 * 列表
+			 */
+			viewList: () => LocalizedString
+			/**
+			 * 搜索快捷键或按键
+			 */
+			search: () => LocalizedString
+			/**
+			 * 修饰键
+			 */
+			layer: () => LocalizedString
+			/**
+			 * 键盘布局
+			 */
+			layout: () => LocalizedString
+			/**
+			 * 自动
+			 */
+			layoutAuto: () => LocalizedString
+			/**
+			 * 自动（{layout}）
+			 */
+			layoutAutoDetected: (arg: { layout: string }) => LocalizedString
+			/**
+			 * 全部重置
+			 */
+			resetAll: () => LocalizedString
+			/**
+			 * 再次点击以全部重置
+			 */
+			resetConfirm: () => LocalizedString
+			/**
+			 * {count} 个快捷键匹配
+			 */
+			results: (arg: { count: number }) => LocalizedString
+			/**
+			 * 没有匹配的快捷键
+			 */
+			noResults: () => LocalizedString
+			/**
+			 * 空闲
+			 */
+			free: () => LocalizedString
+			/**
+			 * 点击按键或输入快捷键，查看它的功能
+			 */
+			pickKey: () => LocalizedString
+			/**
+			 * 输入任意快捷键即可找到它。点击或按住 Ctrl、Alt 或 Shift 查看它们对应的快捷键。
+			 */
+			hint: () => LocalizedString
+			/**
+			 * {key} 键
+			 */
+			details: (arg: { key: string }) => LocalizedString
+			/**
+			 * 关闭
+			 */
+			close: () => LocalizedString
+			/**
+			 * 内置
+			 */
+			builtIn: () => LocalizedString
+			/**
+			 * 更改“{command}”的按键
+			 */
+			editKeys: (arg: { command: string }) => LocalizedString
+			/**
+			 * 更改按键
+			 */
+			editKeysShort: () => LocalizedString
+			/**
+			 * 从“{command}”移除此按键
+			 */
+			remove: (arg: { command: string }) => LocalizedString
+			/**
+			 * 从此键移除
+			 */
+			removeShort: () => LocalizedString
+			/**
+			 * 两个命令共用此按键，只有“{command}”会执行。
+			 */
+			conflict: (arg: { command: string }) => LocalizedString
+			/**
+			 * 与其他命令共用按键
+			 */
+			conflictShort: () => LocalizedString
+			/**
+			 * 分配命令…
+			 */
+			assign: () => LocalizedString
+			/**
+			 * 为 {keys} 分配命令
+			 */
+			assignFor: (arg: { keys: string }) => LocalizedString
+			/**
+			 * 点击或按住 {key} 查看 {key} 快捷键
+			 */
+			modifierTip: (arg: { key: string }) => LocalizedString
+			/**
+			 * 此键不能设置快捷键
+			 */
+			unbindable: () => LocalizedString
 		}
 	}
 	syllabify: {
