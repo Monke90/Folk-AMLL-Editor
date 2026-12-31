@@ -271,22 +271,24 @@ const en = {
       ko: 'Korean (Revised Romanization)',
       romanize: 'Romanize',
       romanizeDesc:
-        'Fill in romanization for the selected lines or syllables. Genius is checked first, then Google and the built-in converters.',
+        "Fill in romanization for the selected lines or syllables, written like Genius's romanized lyrics. With a Genius token, a matching Genius page is used first.",
       enabled: 'Enabled',
       enabledDesc: "Show each syllable's romanization under it.",
       aboutTitle: 'About romanization',
       aboutHow:
-        'Lines are looked up on Genius first (needs your Genius token from Import Lyrics, and a song title in Metadata). If there is no page that matches line for line, Google transliteration is used, then the built-in converters.',
+        'Romanization is worked out on this device: Japanese kanji are read in context with a dictionary (downloaded once, about 12 MB), Korean follows how the words are pronounced (좋아 → joa), and Chinese uses pinyin in context. With your Genius token (from Import Lyrics) and a song title, a Genius page that matches line for line is used instead. Cantonese uses Google.',
       aboutCanDo:
-        '✓ Can do: Japanese romaji, Mandarin pinyin, Cantonese jyutping and Korean romanization, including kanji. Genius pages also cover other scripts.',
+        '✓ Can do: Japanese (Genius style, e.g. Kimi no namae o yonde ita), Korean, Mandarin, Cantonese, Cyrillic and Greek. English words in a line are left alone.',
       aboutCannotDo:
-        "✗ Can't do: guarantee rare kanji or names are right. The fallback is CJK only, so expect small mistakes.",
+        "✗ Can't do: guarantee rare kanji, names or stylized readings are right. Check it against the song before you submit.",
       noSelection: 'Select lines or syllables first',
       done: 'Romanization filled in',
       nothingToRomanize: 'Nothing to romanize in the selection',
       failed: 'Could not romanize',
       sourceGenius: 'Genius',
-      sourceFallback: 'Fallback',
+      sourceFallback: 'This device',
+      ru: 'Cyrillic (Russian, Ukrainian…)',
+      el: 'Greek',
     },
     view: {
       groupLabel: 'View',

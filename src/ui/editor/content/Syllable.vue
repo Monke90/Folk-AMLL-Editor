@@ -59,7 +59,7 @@
       </div>
       <InputText
         ref="romanInputComponent"
-        class="csyl-roman-input"
+        class="csyl-roman-input roman-text"
         size="small"
         v-model="romanModel"
         @keydown="handleRomanKeydown"
@@ -436,7 +436,7 @@ onUnmounted(() => {
 .csyl-input.csyl-input,
 .csyl-roman-input.csyl-roman-input {
   padding-inline: 0;
-  background: transparent;
+  background-color: transparent;
   transition: none;
   border-top-left-radius: 0;
   border-top-right-radius: 0;

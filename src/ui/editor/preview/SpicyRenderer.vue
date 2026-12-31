@@ -36,6 +36,7 @@
               'sp-rtl': line.isRtl,
               'sp-backgroundLine': line.isBackground,
               'sp-duet': line.isDuet,
+              'roman-ink': line.isRomanized,
             }"
             :dir="line.isRtl ? 'rtl' : undefined"
             @click="seekTo(line)"

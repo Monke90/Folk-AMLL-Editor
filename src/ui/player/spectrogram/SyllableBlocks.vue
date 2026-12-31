@@ -56,7 +56,7 @@
             @keydown.enter.prevent.stop="auditionWord(entry, part.segment)"
           >
             <template v-if="part.hasRoman">
-              <span class="syl-word-roman">{{ part.segment.romanization }}</span>
+              <span class="syl-word-roman roman-text">{{ part.segment.romanization }}</span>
               <span class="syl-word-origin">{{ part.segment.text }}</span>
             </template>
             <template v-else>{{ part.segment.text }}</template>

@@ -1,7 +1,10 @@
 <template>
   <div
     class="amll-preview"
-    :class="[`bg-${pref.amllBackground}`, { light: onPageBackground && !isDark }]"
+    :class="[
+      `bg-${pref.amllBackground}`,
+      { light: onPageBackground && !isDark, 'roman-on': pref.amllShowRomanization },
+    ]"
     :style="{
       '--amll-scale': pref.amllFontScale / 100,
       '--amll-weight': pref.amllFontWeight,
@@ -169,6 +172,15 @@ onUnmounted(() => {
         mix-blend-mode: normal;
       }
     }
+  }
+  // Romanization in its colour: the readings under each word, and the line's romanization
+  // (AMLL puts it after the translation)
+  &.light {
+    --roman-ink: var(--roman-a);
+  }
+  [class*='_romanWord_'],
+  &.roman-on [class^='_lyricSubLine']:last-child {
+    color: var(--roman-ink);
   }
   > .amll-lyric-player {
     position: relative;

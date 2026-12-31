@@ -9,6 +9,7 @@ const PINYIN_PRO_URL = 'https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/+esm'
 const HANGUL_ROMANIZE_URL = 'https://cdn.jsdelivr.net/npm/hangul-romanize@1.0.0/+esm'
 
 interface PinyinOptions {
+  nonZh?: 'spaced' | 'consecutive' | 'removed'
   toneType?: 'symbol' | 'none'
   type?: 'array'
   traditional?: boolean
@@ -35,7 +36,7 @@ const loadToRomaji = () =>
     const mod = await import(/* @vite-ignore */ WANAKANA_URL)
     return mod.toRomaji ?? mod.default.toRomaji
   })
-const loadPinyin = () =>
+export const loadPinyin = () =>
   loadLib('pinyin', async () => {
     const mod = await import(/* @vite-ignore */ PINYIN_PRO_URL)
     return mod.pinyin ?? mod.default.pinyin
@@ -47,7 +48,7 @@ const loadHangul = () =>
     return (text: string) => Romanize.from(text)
   })
 
-export type PhoneticLanguage = 'ja' | 'zh' | 'ko' | 'yue' | 'auto'
+export type PhoneticLanguage = 'ja' | 'zh' | 'ko' | 'yue' | 'ru' | 'el' | 'auto'
 
 const GOOGLE_TIMEOUT_MS = 3000
 const MAX_CONCURRENT_GOOGLE_REQUESTS = 4

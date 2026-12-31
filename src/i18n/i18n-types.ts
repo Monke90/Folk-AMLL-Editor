@@ -836,7 +836,7 @@ type RootTranslation = {
 			 */
 			romanize: string
 			/**
-			 * 为​所​选​行​或​音​节​填​入​音​译​。​优​先​使​用​ ​G​e​n​i​u​s​，​其​次​是​ ​G​o​o​g​l​e​ ​和​内​置​转​换​器​。
+			 * 为​选​中​的​行​或​音​节​填​写​罗​马​音​，​写​法​与​ ​G​e​n​i​u​s​ ​的​罗​马​音​歌​词​一​致​。​若​有​ ​G​e​n​i​u​s​ ​令​牌​，​会​优​先​使​用​匹​配​的​ ​G​e​n​i​u​s​ ​页​面​。
 			 */
 			romanizeDesc: string
 			/**
@@ -852,15 +852,15 @@ type RootTranslation = {
 			 */
 			aboutTitle: string
 			/**
-			 * 优​先​在​ ​G​e​n​i​u​s​ ​查​找​（​需​要​在​导​入​歌​词​中​填​入​ ​G​e​n​i​u​s​ ​令​牌​，​并​在​元​数​据​中​填​写​歌​名​）​。​若​没​有​逐​行​匹​配​的​页​面​，​则​使​用​ ​G​o​o​g​l​e​ ​音​译​，​再​使​用​内​置​转​换​器​。
+			 * 罗​马​音​在​本​机​生​成​：​日​语​汉​字​结​合​上​下​文​用​词​典​读​出​（​首​次​下​载​约​ ​1​2​ ​M​B​）​，​韩​语​按​实​际​发​音​书​写​（​좋​아​ ​→​ ​j​o​a​）​，​中​文​按​上​下​文​给​出​拼​音​。​若​有​ ​G​e​n​i​u​s​ ​令​牌​（​在​导​入​歌​词​中​设​置​）​和​歌​曲​标​题​，​且​ ​G​e​n​i​u​s​ ​页​面​逐​行​匹​配​，​则​改​用​该​页​面​。​粤​语​使​用​ ​G​o​o​g​l​e​。
 			 */
 			aboutHow: string
 			/**
-			 * ✓​ ​可​以​：​日​语​罗​马​字​、​普​通​话​拼​音​、​粤​语​粤​拼​和​韩​语​罗​马​字​，​包​括​汉​字​。​G​e​n​i​u​s​ ​页​面​还​涵​盖​其​他​文​字​。
+			 * ✓​ ​可​以​：​日​语​（​G​e​n​i​u​s​ ​风​格​，​如​ ​K​i​m​i​ ​n​o​ ​n​a​m​a​e​ ​o​ ​y​o​n​d​e​ ​i​t​a​）​、​韩​语​、​普​通​话​、​粤​语​、​西​里​尔​字​母​和​希​腊​语​。​行​内​的​英​文​单​词​保​持​原​样​。
 			 */
 			aboutCanDo: string
 			/**
-			 * ✗​ ​不​能​：​保​证​生​僻​汉​字​或​人​名​正​确​。​备​用​方​案​仅​支​持​中​日​韩​文​字​，​可​能​有​少​量​错​误​。
+			 * ✗​ ​不​能​：​保​证​生​僻​汉​字​、​人​名​或​特​殊​读​法​正​确​。​提​交​前​请​对​照​歌​曲​检​查​。
 			 */
 			aboutCannotDo: string
 			/**
@@ -884,9 +884,17 @@ type RootTranslation = {
 			 */
 			sourceGenius: string
 			/**
-			 * 备​用
+			 * 本​机
 			 */
 			sourceFallback: string
+			/**
+			 * 西​里​尔​字​母​（​俄​语​、​乌​克​兰​语​…​）
+			 */
+			ru: string
+			/**
+			 * 希​腊​语
+			 */
+			el: string
 		}
 		view: {
 			/**
@@ -5453,7 +5461,7 @@ export type TranslationFunctions = {
 			 */
 			romanize: () => LocalizedString
 			/**
-			 * 为所选行或音节填入音译。优先使用 Genius，其次是 Google 和内置转换器。
+			 * 为选中的行或音节填写罗马音，写法与 Genius 的罗马音歌词一致。若有 Genius 令牌，会优先使用匹配的 Genius 页面。
 			 */
 			romanizeDesc: () => LocalizedString
 			/**
@@ -5469,15 +5477,15 @@ export type TranslationFunctions = {
 			 */
 			aboutTitle: () => LocalizedString
 			/**
-			 * 优先在 Genius 查找（需要在导入歌词中填入 Genius 令牌，并在元数据中填写歌名）。若没有逐行匹配的页面，则使用 Google 音译，再使用内置转换器。
+			 * 罗马音在本机生成：日语汉字结合上下文用词典读出（首次下载约 12 MB），韩语按实际发音书写（좋아 → joa），中文按上下文给出拼音。若有 Genius 令牌（在导入歌词中设置）和歌曲标题，且 Genius 页面逐行匹配，则改用该页面。粤语使用 Google。
 			 */
 			aboutHow: () => LocalizedString
 			/**
-			 * ✓ 可以：日语罗马字、普通话拼音、粤语粤拼和韩语罗马字，包括汉字。Genius 页面还涵盖其他文字。
+			 * ✓ 可以：日语（Genius 风格，如 Kimi no namae o yonde ita）、韩语、普通话、粤语、西里尔字母和希腊语。行内的英文单词保持原样。
 			 */
 			aboutCanDo: () => LocalizedString
 			/**
-			 * ✗ 不能：保证生僻汉字或人名正确。备用方案仅支持中日韩文字，可能有少量错误。
+			 * ✗ 不能：保证生僻汉字、人名或特殊读法正确。提交前请对照歌曲检查。
 			 */
 			aboutCannotDo: () => LocalizedString
 			/**
@@ -5501,9 +5509,17 @@ export type TranslationFunctions = {
 			 */
 			sourceGenius: () => LocalizedString
 			/**
-			 * 备用
+			 * 本机
 			 */
 			sourceFallback: () => LocalizedString
+			/**
+			 * 西里尔字母（俄语、乌克兰语…）
+			 */
+			ru: () => LocalizedString
+			/**
+			 * 希腊语
+			 */
+			el: () => LocalizedString
 		}
 		view: {
 			/**
