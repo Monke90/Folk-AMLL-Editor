@@ -1,7 +1,8 @@
-import { toRaw, watch } from 'vue'
+import { watch } from 'vue'
 
 import type { Persist } from '@core/types'
 
+import { lyricsVersion, startLyricsVersion } from '@states/services/lyricsVersion'
 import { useCoreStore } from '@states/stores'
 
 /**
@@ -98,14 +99,13 @@ async function take() {
 }
 
 function start() {
-  const coreStore = useCoreStore()
+  startLyricsVersion()
   watch(
-    () => [toRaw(coreStore.lyricLines), coreStore.lyricLines.length, coreStore.metadata],
+    () => lyricsVersion.value,
     () => {
       dirty = true
       if (Date.now() - lastAt >= INTERVAL_MS) void take()
     },
-    { deep: true },
   )
   setInterval(() => dirty && void take(), INTERVAL_MS)
   document.addEventListener('visibilitychange', () => {

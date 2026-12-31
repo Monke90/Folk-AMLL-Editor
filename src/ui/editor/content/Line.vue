@@ -24,7 +24,7 @@
         <div
           class="cline-index"
           @dblclick="props.line.ignoreInTiming = !props.line.ignoreInTiming"
-          v-tooltip="tipMultiLine(tt.index(), tt.indexDbClickToToogleIgnore())"
+          :data-tip="tipLines(tt.index(), tt.indexDbClickToToogleIgnore())"
         >
           {{ props.index + 1 }}
         </div>
@@ -73,43 +73,47 @@
         </template>
       </div>
     </div>
+    <!-- Plain buttons with PrimeVue's classes: a Button component per row was slow to build -->
     <div class="cline-tools">
-      <Button
+      <button
         v-if="lineComments.length"
-        class="cline-tag cline-comment active"
-        severity="info"
-        variant="text"
-        icon="mdi mdi-comment-text-outline"
+        type="button"
+        class="p-button p-component p-button-icon-only p-button-info p-button-text cline-tag cline-comment active"
         @click.stop="openComments"
-        v-tooltip="commentTip"
-      />
-      <Button
-        class="cline-tag cline-bookmark"
-        :severity="props.line.bookmarked ? 'warn' : 'secondary'"
-        variant="text"
-        :icon="`mdi mdi-bookmark${props.line.bookmarked ? '' : '-outline'}`"
-        :class="{ active: props.line.bookmarked }"
+        :data-tip="commentTip"
+      >
+        <span class="p-button-icon mdi mdi-comment-text-outline"></span>
+      </button>
+      <button
+        type="button"
+        class="p-button p-component p-button-icon-only p-button-text cline-tag cline-bookmark"
+        :class="props.line.bookmarked ? 'p-button-warn active' : 'p-button-secondary'"
         @click.stop="props.line.bookmarked = !props.line.bookmarked"
-        v-tooltip="tt.bookmark()"
-      />
-      <Button
-        class="cline-tag cline-tag-duet"
-        :severity="props.line.duet ? undefined : 'secondary'"
-        variant="text"
-        icon="mdi mdi-align-horizontal-right"
-        :class="{ active: props.line.duet }"
+        :data-tip="tt.bookmark()"
+      >
+        <span
+          class="p-button-icon mdi"
+          :class="props.line.bookmarked ? 'mdi-bookmark' : 'mdi-bookmark-outline'"
+        ></span>
+      </button>
+      <button
+        type="button"
+        class="p-button p-component p-button-icon-only p-button-text cline-tag cline-tag-duet"
+        :class="props.line.duet ? 'active' : 'p-button-secondary'"
         @click.stop="props.line.duet = !props.line.duet"
-        v-tooltip="tt.duet()"
-      />
-      <Button
-        class="cline-tag cline-tag-background"
-        :severity="props.line.background ? undefined : 'secondary'"
-        variant="text"
-        icon="mdi mdi-focus-field"
-        :class="{ active: props.line.background }"
+        :data-tip="tt.duet()"
+      >
+        <span class="p-button-icon mdi mdi-align-horizontal-right"></span>
+      </button>
+      <button
+        type="button"
+        class="p-button p-component p-button-icon-only p-button-text cline-tag cline-tag-background"
+        :class="props.line.background ? 'active' : 'p-button-secondary'"
         @click.stop="props.line.background = !props.line.background"
-        v-tooltip="tt.background()"
-      />
+        :data-tip="tt.background()"
+      >
+        <span class="p-button-icon mdi mdi-focus-field"></span>
+      </button>
     </div>
   </div>
 </template>
@@ -125,9 +129,10 @@ import { useCoreStore, usePrefStore, useRuntimeStore, useStaticStore } from '@st
 import type { LineComponentActions } from '@states/stores/static'
 
 import { forceOutsideBlur } from '@utils/forceOutsideBlur'
-import { tipMultiLine } from '@utils/generateTooltip'
 import { sortIndex } from '@utils/sortLineSyls'
 import type { TimeoutHandle } from '@utils/types'
+
+import { tipLines } from '@ui/components/fastTip'
 
 import InputText from '@ui/components/InputText.vue'
 import { Button, FloatLabel, InputGroup, InputGroupAddon } from 'primevue'
@@ -146,7 +151,7 @@ const isSelected = computed(() => runtimeStore.selectedLines.has(props.line))
 
 const lineComments = computed(() => commentsOfLine(props.line))
 const commentTip = computed(() =>
-  tipMultiLine(...lineComments.value.map((c) => (c.target ? `${c.target}: ${c.text}` : c.text))),
+  tipLines(...lineComments.value.map((c) => (c.target ? `${c.target}: ${c.text}` : c.text))),
 )
 function openComments() {
   runtimeStore.selectLine(props.line)

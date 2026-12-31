@@ -52,6 +52,7 @@ import { computed, onMounted, onUnmounted, ref, shallowRef, useTemplateRef, watc
 import { audioEngine } from '@core/audio'
 import { convertToAMLL } from '@core/convert/amll'
 
+import { lyricsVersion } from '@states/services/lyricsVersion'
 import { collectPersist } from '@states/services/port'
 import { useCoreStore, usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 
@@ -92,7 +93,7 @@ function build(): AmllLine[] {
 }
 const lines = shallowRef<AmllLine[]>(build())
 const rebuild = debounce(() => (lines.value = build()), 80)
-watch(() => coreStore.lyricLines, rebuild, { deep: true })
+watch(() => lyricsVersion.value, rebuild)
 watch(() => [pref.amllShowTranslation, pref.amllShowRomanization], rebuild)
 onUnmounted(() => rebuild.cancel())
 

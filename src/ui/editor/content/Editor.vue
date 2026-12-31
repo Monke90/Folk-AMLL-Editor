@@ -6,12 +6,17 @@
     @contextmenu="handleBlankContext"
     data-escape-auto-blur
     spellcheck="false"
-    :class="{ 'syl-roman-enabled': prefStore.sylRomanEnabled }"
+    @dragleave="handleDragLeave"
+    @drop="handleDrop"
+    :class="{
+      'syl-roman-enabled': prefStore.sylRomanEnabled,
+      'dragging-syl': runtimeStore.isDraggingSyl,
+    }"
   >
     <VList
       :data="coreStore.lyricLines"
       class="editor-scroller"
-      :buffer-size="1500"
+      :buffer-size="600"
       #default="{ item: line, index: lineIndex }"
       ref="vscroll"
     >
@@ -22,7 +27,7 @@
           @contextmenu="handleLineInsertContext"
         />
         <Line :line="line" :index="lineIndex" @contextmenu="handleLineContext">
-          <WordInsertIndicator :index="0" :parent="line" />
+          <div class="winsert-indicator beginning" :data-line="lineIndex" data-gap="0"></div>
           <template v-for="(syllable, sylIndex) in (<LyricLine>line).syllables" :key="syllable.id">
             <Syllable
               :syllable="syllable"
@@ -31,15 +36,16 @@
               :line-index="lineIndex"
               @contextmenu="handleWordContext"
             />
-            <WordInsertIndicator :index="sylIndex + 1" :parent="line" />
+            <div class="winsert-indicator" :data-line="lineIndex" :data-gap="sylIndex + 1"></div>
           </template>
-          <Button
-            class="add-syl-button"
-            icon="mdi mdi-plus"
-            severity="secondary"
+          <button
+            type="button"
+            class="p-button p-component p-button-icon-only p-button-secondary add-syl-button"
             @click="appendWord(line)"
-            v-tooltip="tt.line.addSyllable()"
-          />
+            :data-tip="tt.line.addSyllable()"
+          >
+            <span class="p-button-icon mdi mdi-plus"></span>
+          </button>
         </Line>
         <LineInsertIndicator :index="lineIndex + 1" @contextmenu="handleLineInsertContext" />
       </div>
@@ -84,10 +90,9 @@ import DragGhost from './DragGhost.vue'
 import Line from './Line.vue'
 import LineInsertIndicator from './LineInsertIndicator.vue'
 import Syllable from './Syllable.vue'
-import WordInsertIndicator from './SyllableInsertIndicator.vue'
 import TieredMenuItem from '@ui/components/TieredMenuItem.vue'
 import EmptyLyrics from '@ui/editor/EmptyLyrics.vue'
-import { Button, ContextMenu } from 'primevue'
+import { ContextMenu } from 'primevue'
 import type { MenuItem } from 'primevue/menuitem'
 
 import { toogleAttr } from '../shared'
@@ -99,6 +104,7 @@ import {
   execPaste,
   useContentCtxItems,
 } from './context'
+import { dropSyllables } from './syllableDrop'
 
 const tt = t.editor
 
@@ -121,7 +127,30 @@ function handleMouseDown(e: MouseEvent) {
   staticStore.lastTouchedLine = staticStore.lastTouchedSyl = null
   runtimeStore.clearSelection()
 }
+// Drop targets between syllables
+const gapOf = (e: DragEvent) =>
+  (e.target as Element | null)?.closest?.('.winsert-indicator') as HTMLElement | null
+function handleDragLeave(e: DragEvent) {
+  const gap = gapOf(e)
+  if (!gap) return
+  gap.classList.remove('dragover')
+  runtimeStore.canDrop = false
+}
+function handleDrop(e: DragEvent) {
+  const gap = gapOf(e)
+  if (!gap || !runtimeStore.isDraggingSyl) return
+  gap.classList.remove('dragover')
+  runtimeStore.canDrop = false
+  const line = coreStore.lyricLines[Number(gap.dataset.line)]
+  if (line) dropSyllables(line, Number(gap.dataset.gap), e.ctrlKey || e.metaKey)
+}
 function handleDragOver(e: DragEvent) {
+  const gap = gapOf(e)
+  if (gap && runtimeStore.isDraggingSyl) {
+    e.preventDefault()
+    gap.classList.add('dragover')
+    runtimeStore.canDrop = true
+  }
   if (!runtimeStore.isDragging) return
   if (!e.dataTransfer) return
   if (e.ctrlKey || e.metaKey) {
@@ -213,6 +242,50 @@ onUnmounted(() => {
 </script>
 
 <style lang="scss">
+.winsert-indicator {
+  box-sizing: content-box;
+  width: 0;
+  position: relative;
+  --extra-width: 0.85rem;
+  margin: -0.2rem 0;
+  margin-left: calc(var(--c-syl-gap) / -2 - var(--extra-width));
+  margin-right: calc(var(--c-syl-gap) / 2 - var(--extra-width));
+  padding: 0.1rem calc(var(--extra-width));
+  z-index: 1;
+  pointer-events: none;
+  .editor.content.dragging-syl & {
+    pointer-events: auto;
+  }
+  &.dragover {
+    &::after {
+      visibility: visible;
+    }
+  }
+  &::after {
+    visibility: hidden;
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 0;
+    margin: 0.2rem auto;
+    box-shadow: 0 0 0 0.08rem var(--p-primary-color);
+    .winsert-indicator.beginning & {
+      box-shadow: none;
+      width: 0.3rem;
+    }
+  }
+  &.beginning {
+    margin: -0.1rem -0.5rem;
+    padding: 0.1rem 0.5rem 0.1rem 0;
+    width: var(--c-syl-gap);
+    &::after {
+      transform: translateX(-0.2rem);
+    }
+  }
+}
 .editor.content {
   --csyl-height: calc(var(--csyl-head-height) + var(--csyl-body-height));
   --csyl-head-height: 1.8rem;

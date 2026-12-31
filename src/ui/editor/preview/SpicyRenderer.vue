@@ -102,6 +102,7 @@ import { joinSplitWordsInLines } from '@core/spicy/joinSplit'
 import { Spring } from '@core/spicy/math'
 import { type SpicyLine, buildSpicyLines, groupSpicyTokens, keyFor } from '@core/spicy/model'
 
+import { lyricsVersion } from '@states/services/lyricsVersion'
 import { useCoreStore, usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 
 import { tryRaf } from '@utils/tryRaf'
@@ -174,7 +175,7 @@ function rebuild() {
 // Rebuilding on every keystroke or drag step is wasteful, so quick changes are applied once
 const rebuildSoon = debounce(rebuild, 80)
 rebuild()
-watch(() => coreStore.lyricLines, rebuildSoon, { deep: true })
+watch(() => lyricsVersion.value, rebuildSoon)
 watch(
   () => [
     prefStore.spicySimpleLyrics,

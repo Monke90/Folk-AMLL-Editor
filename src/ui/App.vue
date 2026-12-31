@@ -21,6 +21,8 @@
   <LintHoverCard />
   <Toast />
   <ConfirmDialog />
+  <!-- Keeps PrimeVue's text box styles loaded: editor rows use plain inputs with its classes -->
+  <InputText class="style-preload" aria-hidden="true" tabindex="-1" style="display: none" />
 </template>
 
 <script setup lang="ts">
@@ -55,7 +57,14 @@ import ReviewView from './review/ReviewView.vue'
 import Ribbon from './ribbon/Ribbon.vue'
 import Sidebar from './sidebar/Sidebar.vue'
 import Titlebar from './titlebar/Titlebar.vue'
-import { ConfirmDialog, Toast, type ToastMessageOptions, useConfirm, useToast } from 'primevue'
+import {
+  ConfirmDialog,
+  InputText,
+  Toast,
+  type ToastMessageOptions,
+  useConfirm,
+  useToast,
+} from 'primevue'
 
 import {
   emitGlobalKeyboard,
@@ -63,9 +72,11 @@ import {
   parseKeyEvent,
   shouldEscapeInInput,
 } from '../core/hotkey'
+import { startFastTips } from './components/fastTip'
 
 editHistory.init()
 lintService.start()
+startFastTips()
 snapshotService.start()
 editHistory.markSaved() // Empty state is considered saved
 applyAppTheme()

@@ -1,8 +1,9 @@
-import { cloneDeep } from 'lodash-es'
+import { cloneDeep, isEqual } from 'lodash-es'
 import { computed, reactive, ref, toRaw, watch } from 'vue'
 
 import type { LyricLine, LyricSyllable, RuntimeSnapShot, Snapshot } from '@core/types'
 
+import { lyricsVersion, startLyricsVersion } from '@states/services/lyricsVersion'
 import { useCoreStore, usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 
 import { tryRaf } from '@utils/tryRaf'
@@ -84,15 +85,14 @@ function init() {
     console.warn('editHistory is already initialized')
     return
   }
-  const coreStore = useCoreStore()
   const runtimeStore = useRuntimeStore()
+  startLyricsVersion()
   const coreStoreWatcher = watch(
-    [() => coreStore.lyricLines, () => coreStore.metadata],
+    () => lyricsVersion.value,
     () => {
       if (stopRecording) return
       scheduleSnapshot()
     },
-    { deep: true },
   )
   const runtimeStoreWatcher = watch(
     [
@@ -149,6 +149,37 @@ function take() {
   while (snapshotList.size > (usePrefStore().maxUndoSteps || 100)) snapshotList.delete(state.tail++)
 }
 
+/**
+ * Puts the snapshot's lines back, keeping the line objects that did not change: replacing
+ * every line made the editor rebuild every row, though an undo usually changes one line.
+ */
+function restoreLines(lines: LyricLine[]) {
+  const coreStore = useCoreStore()
+  const current = toRaw(coreStore.lyricLines)
+  const byId = new Map(current.map((line) => [line.id, line]))
+  const next = lines.map((line) => {
+    const same = byId.get(line.id)
+    return same && isEqual(same, line) ? same : line
+  })
+  if (next.length === current.length) {
+    // Same number of lines: only swap the ones that differ
+    next.forEach((line, i) => {
+      if (current[i] !== line) coreStore.lyricLines[i] = line
+    })
+    return
+  }
+  // Lines added or removed: keep the unchanged start and end, replace the middle
+  let start = 0
+  while (start < next.length && start < current.length && next[start] === current[start]) start++
+  let endNext = next.length
+  let endCur = current.length
+  while (endNext > start && endCur > start && next[endNext - 1] === current[endCur - 1]) {
+    endNext--
+    endCur--
+  }
+  coreStore.lyricLines.splice(start, endCur - start, ...next.slice(start, endNext))
+}
+
 function wayback(snapshot: Readonly<Snapshot>, isRedo = false) {
   forceCheckInited()
   snapshot = cloneDeep(snapshot)
@@ -163,8 +194,9 @@ function wayback(snapshot: Readonly<Snapshot>, isRedo = false) {
   stopRecording = true
   const runtimeStore = useRuntimeStore()
   const coreStore = useCoreStore()
-  coreStore.metadata = reactive(snapshotCore.metadata)
-  coreStore.lyricLines.splice(0, coreStore.lyricLines.length, ...snapshotCore.lyricLines)
+  if (!isEqual(toRaw(coreStore.metadata), snapshotCore.metadata))
+    coreStore.metadata = reactive(snapshotCore.metadata)
+  restoreLines(snapshotCore.lyricLines)
   runtimeStore.currentView = snapshotRuntime.currentView
   const selectedLines: LyricLine[] = []
   const selectedWords: LyricSyllable[] = []

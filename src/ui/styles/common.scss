@@ -239,3 +239,26 @@ hr {
   transform: scale(1.25);
   transform-origin: 50% 40%;
 }
+
+// The shared tooltip for list rows (see fastTip.ts); the inner box is styled above
+.fast-tip {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+  &.below {
+    transform: translateY(-3px);
+  }
+  &.shown {
+    opacity: 1;
+    transform: none;
+  }
+  .v-popper__inner {
+    white-space: normal;
+    word-break: break-word;
+  }
+}
