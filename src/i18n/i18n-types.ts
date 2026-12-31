@@ -2759,6 +2759,26 @@ type RootTranslation = {
 				 */
 				description: string
 			}
+			jaSounds: {
+				/**
+				 * 日​语​（​按​音​节​）
+				 */
+				name: string
+				/**
+				 * 用​词​典​读​出​整​行​，​并​按​发​音​拆​分​每​个​词​，​与​ ​S​p​i​c​y​ ​T​T​M​L​ ​工​具​一​致​：​k​o​o​|​h​i​i​、​i​s​|​s​h​o​，​像​ ​k​a​i​ ​这​样​的​音​保​持​为​一​个​部​分​。​词​典​只​需​下​载​一​次​（​约​ ​1​2​ ​M​B​）​。
+				 */
+				description: string
+			}
+			jaWords: {
+				/**
+				 * 日​语​（​按​词​）
+				 */
+				name: string
+				/**
+				 * 用​词​典​将​整​行​拆​分​为​词​和​助​词​（​君​|​の​|​名​前​|​を​|​呼​ん​で​|​い​た​）​，​用​于​逐​词​对​轴​。
+				 */
+				description: string
+			}
 		}
 	}
 	components: {
@@ -7366,6 +7386,26 @@ export type TranslationFunctions = {
 				name: () => LocalizedString
 				/**
 				 * 不进行音节划分，将每行的所有文本合并为一个音节。自定义规则不产生作用。适用于制作逐行歌词。
+				 */
+				description: () => LocalizedString
+			}
+			jaSounds: {
+				/**
+				 * 日语（按音节）
+				 */
+				name: () => LocalizedString
+				/**
+				 * 用词典读出整行，并按发音拆分每个词，与 Spicy TTML 工具一致：koo|hii、is|sho，像 kai 这样的音保持为一个部分。词典只需下载一次（约 12 MB）。
+				 */
+				description: () => LocalizedString
+			}
+			jaWords: {
+				/**
+				 * 日语（按词）
+				 */
+				name: () => LocalizedString
+				/**
+				 * 用词典将整行拆分为词和助词（君|の|名前|を|呼んで|いた），用于逐词对轴。
 				 */
 				description: () => LocalizedString
 			}

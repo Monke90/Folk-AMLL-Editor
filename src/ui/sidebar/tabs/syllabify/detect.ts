@@ -11,7 +11,7 @@ export function detectSyllabifyEngine(text: string): EngineKey | undefined {
   if (!t) return undefined
   const count = (re: RegExp) => t.match(re)?.length ?? 0
 
-  if (count(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu)) return 'jaBasic'
+  if (count(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu)) return 'jaSounds'
   if (count(/\p{Script=Cyrillic}/gu) > 3) return 'syllabify'
   if (count(/\p{Script=Han}/gu) > 3 || count(/\p{Script=Hangul}/gu) > 3) return 'basic'
 

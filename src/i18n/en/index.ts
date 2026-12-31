@@ -912,6 +912,16 @@ const en = {
         description:
           'Does not perform syllable splitting. All text in a line is merged into a single syllable. Custom rules have no effect. Suitable for creating line-by-line lyrics.',
       },
+      jaSounds: {
+        name: 'Japanese by sound',
+        description:
+          'Reads the line with a dictionary and splits each word by sound, like the Spicy TTML tool: koo|hii, is|sho, and sounds like kai kept in one part. The dictionary downloads once (about 12 MB).',
+      },
+      jaWords: {
+        name: 'Japanese by word',
+        description:
+          'Splits the line into words and particles with a dictionary (君|の|名前|を|呼んで|いた), for syncing word by word.',
+      },
     },
   },
   components: {

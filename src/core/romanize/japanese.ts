@@ -254,3 +254,38 @@ export async function romanizeJapanese(capsules: string[]): Promise<JapaneseRoma
     line: line.charAt(0).toUpperCase() + line.slice(1),
   }
 }
+
+export interface JapaneseWord {
+  /** The word as written */
+  text: string
+  /** Each character and the kana it is read as ('' when it has no sound of its own) */
+  chars: { char: string; kana: string }[]
+  /** Spaces, punctuation and Latin words: not read as Japanese */
+  plain: boolean
+}
+
+/** Splits a line into words (particles and words, as Genius spaces them), with their readings */
+export async function analyzeJapanese(text: string): Promise<JapaneseWord[] | null> {
+  const tokenizer = await loadJapaneseTokenizer()
+  if (!tokenizer) return null
+  const words: JapaneseWord[] = []
+  let prevToken: IpadicFeatures | undefined
+  for (const t of tokenizer.tokenize(text)) {
+    const chars = [...t.surface_form]
+    const japanese = chars.some((c) => isKana(c) || /\p{Script=Han}|々/u.test(c))
+    const readings = japanese
+      ? readCharacters(tokenizer, { ...t, pos: t.pos === '助詞' ? '' : t.pos })
+      : []
+    const entry = chars.map((char, i) => {
+      const r = readings[i]
+      return { char, kana: r && 'kana' in r ? r.kana : isKana(char) ? toKatakana(char) : '' }
+    })
+    const last = words.at(-1)
+    if (japanese && last && !last.plain && prevToken && joinsPrevious(t, prevToken)) {
+      last.text += t.surface_form
+      last.chars.push(...entry)
+    } else words.push({ text: t.surface_form, chars: entry, plain: !japanese })
+    prevToken = /^\s+$/.test(t.surface_form) ? undefined : t
+  }
+  return words
+}

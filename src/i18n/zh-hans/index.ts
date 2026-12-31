@@ -883,6 +883,15 @@ const zhHans = {
         description:
           '不进行音节划分，将每行的所有文本合并为一个音节。自定义规则不产生作用。适用于制作逐行歌词。',
       },
+      jaSounds: {
+        name: '日语（按音节）',
+        description:
+          '用词典读出整行，并按发音拆分每个词，与 Spicy TTML 工具一致：koo|hii、is|sho，像 kai 这样的音保持为一个部分。词典只需下载一次（约 12 MB）。',
+      },
+      jaWords: {
+        name: '日语（按词）',
+        description: '用词典将整行拆分为词和助词（君|の|名前|を|呼んで|いた），用于逐词对轴。',
+      },
     },
   },
   components: {

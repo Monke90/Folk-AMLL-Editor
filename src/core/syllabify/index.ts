@@ -7,6 +7,7 @@ import { t } from '@i18n'
 import { basicSplit } from './engines/basic'
 // import { compromiseSplit } from './engines/compromise'
 import { japaneseSplit } from './engines/japanese'
+import { japaneseSoundSplit, japaneseWordSplit } from './engines/japaneseDict'
 import { noneSplit } from './engines/none'
 import { prosoticSplit } from './engines/prosotic'
 import { silabasSplit } from './engines/silabas'
@@ -21,6 +22,14 @@ const rawEngines = [
   {
     key: 'basic',
     processor: basicSplit,
+  },
+  {
+    key: 'jaSounds',
+    processor: japaneseSoundSplit,
+  },
+  {
+    key: 'jaWords',
+    processor: japaneseWordSplit,
   },
   {
     key: 'jaBasic',
