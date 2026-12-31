@@ -1,6 +1,7 @@
 // Romanizes one lyric line, given as its syllables: a reading for each syllable and the line
 // written out, with the best method for its script. Everything but Cantonese works on this device.
 import { hasCyrillic, hasGreek, romanizeCyrillic, romanizeGreek } from './alphabets'
+import { normalizeCjk } from './cjkNormalize'
 import { romanizeJapanese } from './japanese'
 import { hasHangul, romanizeKoreanChars } from './korean'
 import { type PhoneticLanguage, getPhonetic, getPhoneticSyllables, loadPinyin } from './phonetic'
@@ -59,6 +60,7 @@ export async function romanizeLine(
   language: PhoneticLanguage,
   songLanguage: Exclude<PhoneticLanguage, 'auto'> | null = null,
 ): Promise<LineRomanization | null> {
+  capsules = capsules.map(normalizeCjk)
   const text = capsules.join('')
   const lang = language === 'auto' ? lineLanguage(text, songLanguage) : language
   if (!lang) return null
