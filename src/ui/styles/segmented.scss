@@ -1,0 +1,109 @@
+// Segmented controls: one rounded track with the choices inside it; the chosen one gets a soft
+// accent tint and outline. The same look as the Edit / Time / Preview switcher in the top bar.
+// Used by every SelectButton and by .seg-group (a row of plain toggle buttons).
+
+@mixin seg-track {
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  padding: 3px;
+  gap: 0;
+  border-radius: 11px;
+  background: var(--p-content-background);
+  border: 1px solid var(--p-content-border-color);
+}
+@mixin seg-checked {
+  background: color-mix(in srgb, var(--p-primary-color) 14%, var(--p-content-background));
+  color: var(--p-text-color);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--p-primary-color) 45%, var(--p-content-border-color));
+  .mdi,
+  .p-togglebutton-icon,
+  svg {
+    color: var(--p-primary-color);
+  }
+}
+// Thin dividers between neighbours that are both unchosen
+@mixin seg-divider($item, $checked) {
+  #{$item} {
+    position: relative;
+  }
+  #{$item}:not(#{$checked}) + #{$item}:not(#{$checked})::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.42rem;
+    bottom: 0.42rem;
+    width: 1px;
+    background: color-mix(in srgb, var(--p-text-color) 14%, transparent);
+  }
+}
+
+.p-selectbutton:not(.view-switcher) {
+  @include seg-track;
+  --p-togglebutton-border-radius: 8px;
+  --p-togglebutton-checked-border-color: transparent;
+  --p-togglebutton-checked-background: transparent;
+  --p-togglebutton-content-checked-background: transparent;
+  --p-togglebutton-content-checked-shadow: none;
+  --p-togglebutton-hover-background: color-mix(in srgb, var(--p-text-color) 6%, transparent);
+  .p-togglebutton {
+    border: none !important;
+    border-radius: 8px !important;
+    background: transparent;
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s,
+      color 0.15s;
+    &.p-togglebutton-checked {
+      @include seg-checked;
+    }
+  }
+  .p-togglebutton-content {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  @include seg-divider('.p-togglebutton', '.p-togglebutton-checked');
+}
+
+.seg-group {
+  @include seg-track;
+  .seg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--seg-btn-w, auto);
+    padding: 0 0.6rem;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--p-text-muted-color);
+    font: inherit;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s,
+      color 0.15s;
+    &:not(:disabled):hover {
+      color: var(--p-text-color);
+      background: color-mix(in srgb, var(--p-text-color) 6%, transparent);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--p-primary-color);
+      outline-offset: -2px;
+    }
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    &[aria-pressed='true'] {
+      @include seg-checked;
+    }
+    &[style*='--seg-btn-w'],
+    .player-views & {
+      padding: 0;
+    }
+  }
+  @include seg-divider('.seg-btn', "[aria-pressed='true']");
+}

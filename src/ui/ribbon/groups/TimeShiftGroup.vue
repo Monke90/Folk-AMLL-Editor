@@ -1,5 +1,5 @@
 <template>
-  <RibbonGroup :label="tt.groupLabel()">
+  <RibbonGroup :label="tt.groupLabel()" icon="mdi mdi-timer-outline">
     <Button
       icon="mdi mdi-timer-music-outline"
       :label="tt.delayTest()"

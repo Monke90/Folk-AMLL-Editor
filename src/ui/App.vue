@@ -13,19 +13,27 @@
   <DiscordPresence v-if="isDesktopApp" />
   <Titlebar />
   <ReviewView v-if="reviewService.open.value" />
-  <Ribbon v-else-if="!runtimeStore.isPreviewView" />
-  <main v-if="!reviewService.open.value">
-    <KeepAlive>
-      <Sidebar v-if="!runtimeStore.isPreviewView && runtimeStore.sidebarShown" />
-    </KeepAlive>
-    <div class="editor-shell">
-      <ContentEditor v-if="runtimeStore.isContentView" />
-      <TimingEditor v-else-if="runtimeStore.isTimingView" />
-      <Preview v-else-if="runtimeStore.isPreviewView" />
+  <div v-else class="workspace">
+    <div class="workspace-main">
+      <Ribbon v-if="!runtimeStore.isPreviewView" />
+      <main>
+        <KeepAlive>
+          <Sidebar v-if="!runtimeStore.isPreviewView && runtimeStore.sidebarShown" />
+        </KeepAlive>
+        <div class="editor-shell">
+          <ContentEditor v-if="runtimeStore.isContentView" />
+          <TimingEditor v-else-if="runtimeStore.isTimingView" />
+          <Preview v-else-if="runtimeStore.isPreviewView" />
+        </div>
+      </main>
     </div>
-    <PreviewDock v-if="prefStore.previewDock && !runtimeStore.isPreviewView" />
-    <GeniusPanel v-else-if="prefStore.geniusPanel && !runtimeStore.isPreviewView" />
-  </main>
+    <!-- Right column: runs from under the top bar to the player, beside the ribbon. The Time
+         view's Now timing panel is moved in here too. Empty, it takes no room. -->
+    <div id="right-rail" class="right-rail">
+      <PreviewDock v-if="prefStore.previewDock && !runtimeStore.isPreviewView" />
+      <GeniusPanel v-else-if="prefStore.geniusPanel && !runtimeStore.isPreviewView" />
+    </div>
+  </div>
   <Player />
   <DialogIndex />
   <LintHoverCard />
@@ -283,11 +291,33 @@ body {
   display: flex;
   flex-direction: column;
 }
+.workspace {
+  height: 0;
+  flex: 1;
+  display: flex;
+}
+.workspace-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
 main {
   height: 0;
   flex: 1;
   display: flex;
   animation: main-in 0.5s;
+}
+.right-rail {
+  display: flex;
+  flex-shrink: 0;
+  animation: main-in 0.5s;
+  > * {
+    margin: 0 0.5rem 0.5rem 0 !important;
+  }
+  .timing-helper {
+    order: -1;
+  }
 }
 @keyframes main-in {
   0%,

@@ -1,5 +1,5 @@
 <template>
-  <RibbonGroup :label="tt.groupLabel()">
+  <RibbonGroup :label="tt.groupLabel()" icon="mdi mdi-progress-check">
     <div class="progress-tracker" :class="{ complete: percent === 100 && stats.lines.total }">
       <div class="progress-head">
         <span class="progress-percent">

@@ -1,5 +1,5 @@
 <template>
-  <RibbonGroup :label="tt.groupLabel()">
+  <RibbonGroup :label="tt.groupLabel()" icon="mdi mdi-tag-outline">
     <div class="hflex" style="align-items: center; gap: 1rem">
       <div class="kvgrid">
         <Checkbox

@@ -136,10 +136,32 @@
 }
 .ribbon-group-label-text {
   color: var(--p-text-muted-color);
-  font-size: 0.62rem;
-  font-weight: 600;
+  font-size: 0.64rem;
+  font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+// Buttons inside groups: soft chips with the accent on hover, like the top bar's buttons
+.ribbon-group-content .p-button:not(.p-button-icon-only) {
+  border-radius: 8px;
+  justify-content: flex-start;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+  &:not(:disabled):hover {
+    box-shadow: inset 0 0 0 1px
+      color-mix(in srgb, var(--p-primary-color) 45%, var(--p-content-border-color));
+    .p-button-icon {
+      color: var(--p-primary-color);
+    }
+  }
+}
+.ribbon-group {
+  transition: border-color 0.2s;
+  &:hover {
+    border-color: color-mix(in srgb, var(--p-text-color) 18%, var(--p-content-border-color));
+  }
 }
 .ribbon-group-label-button {
   --p-button-text-secondary-color: var(--p-text-muted-color);
