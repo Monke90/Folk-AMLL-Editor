@@ -7,6 +7,7 @@
       :aria-label="entry.completed ? tt.reopen() : tt.markDone()"
       @update:modelValue="emit('toggle')"
     />
+    <img v-if="entry.cover" :src="entry.cover" alt="" class="cl-cover" loading="lazy" />
     <label class="cl-text" :for="`cl-${entry.id}`">
       <span class="cl-title">
         <span class="cl-song">{{ entry.song }}</span>
@@ -16,6 +17,15 @@
     </label>
     <span class="cl-date" :title="new Date(entry.createdAt).toLocaleString()">{{ added }}</span>
     <div class="cl-actions">
+      <a
+        v-if="entry.spotifyId"
+        :href="`https://open.spotify.com/track/${entry.spotifyId}`"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cl-spotify mdi mdi-spotify"
+        :aria-label="tt.openSpotify()"
+        :data-tip="tt.openSpotify()"
+      ></a>
       <Button
         icon="mdi mdi-pencil-outline"
         variant="text"
@@ -62,6 +72,31 @@ const added = computed(() => {
 </script>
 
 <style lang="scss" scoped>
+.cl-cover {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: none;
+  border-radius: 0.35rem;
+  object-fit: cover;
+  .done & {
+    opacity: 0.55;
+    filter: grayscale(0.6);
+  }
+}
+.cl-spotify {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--p-text-muted-color);
+  font-size: 1.1rem;
+  text-decoration: none;
+  &:hover {
+    color: #1db954;
+    background: var(--p-content-hover-background);
+  }
+}
 .cl-row {
   display: flex;
   align-items: center;

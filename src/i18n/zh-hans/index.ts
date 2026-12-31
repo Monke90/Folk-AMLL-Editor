@@ -1658,6 +1658,15 @@ const zhHans = {
     undo: '撤销',
     today: '今天',
     daysAgo: '{n:number} 天前',
+    addBy: '添加方式',
+    bySpotify: '通过 Spotify 链接',
+    byHand: '手动输入',
+    linkPlaceholder: '粘贴 Spotify 歌曲链接',
+    clearLink: '清除',
+    notATrack: '这不是歌曲链接，请粘贴单曲链接。',
+    badLink: '这看起来不是 Spotify 歌曲链接。',
+    lookupFailed: '无法从 Spotify 加载这首歌。请重试或手动输入。',
+    openSpotify: '在 Spotify 中打开',
   },
 } satisfies BaseTranslation
 

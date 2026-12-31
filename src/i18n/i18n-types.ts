@@ -5383,6 +5383,42 @@ type RootTranslation = {
 		 * @param {number} n
 		 */
 		daysAgo: RequiredParams<'n'>
+		/**
+		 * 添​加​方​式
+		 */
+		addBy: string
+		/**
+		 * 通​过​ ​S​p​o​t​i​f​y​ ​链​接
+		 */
+		bySpotify: string
+		/**
+		 * 手​动​输​入
+		 */
+		byHand: string
+		/**
+		 * 粘​贴​ ​S​p​o​t​i​f​y​ ​歌​曲​链​接
+		 */
+		linkPlaceholder: string
+		/**
+		 * 清​除
+		 */
+		clearLink: string
+		/**
+		 * 这​不​是​歌​曲​链​接​，​请​粘​贴​单​曲​链​接​。
+		 */
+		notATrack: string
+		/**
+		 * 这​看​起​来​不​是​ ​S​p​o​t​i​f​y​ ​歌​曲​链​接​。
+		 */
+		badLink: string
+		/**
+		 * 无​法​从​ ​S​p​o​t​i​f​y​ ​加​载​这​首​歌​。​请​重​试​或​手​动​输​入​。
+		 */
+		lookupFailed: string
+		/**
+		 * 在​ ​S​p​o​t​i​f​y​ ​中​打​开
+		 */
+		openSpotify: string
 	}
 }
 
@@ -10673,6 +10709,42 @@ export type TranslationFunctions = {
 		 * {n} 天前
 		 */
 		daysAgo: (arg: { n: number }) => LocalizedString
+		/**
+		 * 添加方式
+		 */
+		addBy: () => LocalizedString
+		/**
+		 * 通过 Spotify 链接
+		 */
+		bySpotify: () => LocalizedString
+		/**
+		 * 手动输入
+		 */
+		byHand: () => LocalizedString
+		/**
+		 * 粘贴 Spotify 歌曲链接
+		 */
+		linkPlaceholder: () => LocalizedString
+		/**
+		 * 清除
+		 */
+		clearLink: () => LocalizedString
+		/**
+		 * 这不是歌曲链接，请粘贴单曲链接。
+		 */
+		notATrack: () => LocalizedString
+		/**
+		 * 这看起来不是 Spotify 歌曲链接。
+		 */
+		badLink: () => LocalizedString
+		/**
+		 * 无法从 Spotify 加载这首歌。请重试或手动输入。
+		 */
+		lookupFailed: () => LocalizedString
+		/**
+		 * 在 Spotify 中打开
+		 */
+		openSpotify: () => LocalizedString
 	}
 }
 

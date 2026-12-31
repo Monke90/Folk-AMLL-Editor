@@ -1708,6 +1708,15 @@ const en = {
     undo: 'Undo',
     today: 'Today',
     daysAgo: '{n}d ago',
+    addBy: 'How to add a song',
+    bySpotify: 'From a Spotify link',
+    byHand: 'Type it in',
+    linkPlaceholder: 'Paste a Spotify track link',
+    clearLink: 'Clear',
+    notATrack: 'That link is not a song. Paste a link to a track.',
+    badLink: 'That does not look like a Spotify track link.',
+    lookupFailed: 'Could not load that song from Spotify. Try again, or type it in.',
+    openSpotify: 'Open in Spotify',
   },
 } as const satisfies Translations
 

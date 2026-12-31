@@ -8,6 +8,10 @@ export interface ChecklistEntry {
   song: string
   artist: string
   notes: string
+  /** Album cover, when the song was added from a Spotify link */
+  cover?: string
+  /** Spotify track ID, when the song was added from a Spotify link */
+  spotifyId?: string
   completed: boolean
   createdAt: number
   /** Last change, in ms; the newer copy wins when two devices are merged */
@@ -16,7 +20,8 @@ export interface ChecklistEntry {
   deleted?: boolean
 }
 
-export type ChecklistInput = Pick<ChecklistEntry, 'song' | 'artist' | 'notes'>
+export type ChecklistInput = Pick<ChecklistEntry, 'song' | 'artist' | 'notes'> &
+  Partial<Pick<ChecklistEntry, 'cover' | 'spotifyId'>>
 
 export const CHECKLIST_LIMITS = { entries: 2000, song: 200, artist: 200, notes: 2000 } as const
 
@@ -24,6 +29,17 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0)
+/** Only an https image address, so a synced list cannot point the page anywhere else */
+const coverOf = (v: unknown) =>
+  typeof v === 'string' && /^https:\/\/[^\s"'<>]{1,300}$/.test(v) ? v : undefined
+const spotifyIdOf = (v: unknown) =>
+  typeof v === 'string' && /^[A-Za-z0-9]{22}$/.test(v) ? v : undefined
+/** The optional Spotify fields, left out of the entry when empty */
+const spotifyFields = (input: { cover?: unknown; spotifyId?: unknown }) => {
+  const cover = coverOf(input.cover)
+  const spotifyId = spotifyIdOf(input.spotifyId)
+  return { ...(cover ? { cover } : {}), ...(spotifyId ? { spotifyId } : {}) }
+}
 
 /** Reads a stored or downloaded list, dropping anything malformed. Order: open first, then newest. */
 export function normalizeChecklist(value: unknown): ChecklistEntry[] {
@@ -44,6 +60,7 @@ export function normalizeChecklist(value: unknown): ChecklistEntry[] {
       song,
       artist: str(item.artist, CHECKLIST_LIMITS.artist),
       notes: str(item.notes, CHECKLIST_LIMITS.notes),
+      ...(deleted ? {} : spotifyFields(item)),
       completed: item.completed === true,
       createdAt,
       updatedAt: num(item.updatedAt) || createdAt,
@@ -72,6 +89,7 @@ export function addEntry(entries: ChecklistEntry[], input: ChecklistInput, now =
     song: song.slice(0, CHECKLIST_LIMITS.song),
     artist: input.artist.trim().slice(0, CHECKLIST_LIMITS.artist),
     notes: input.notes.trim().slice(0, CHECKLIST_LIMITS.notes),
+    ...spotifyFields(input),
     completed: false,
     createdAt: now,
     updatedAt: now,
@@ -86,9 +104,14 @@ function change(
   now = Date.now(),
 ) {
   return sortChecklist(
-    entries.map((e) =>
-      e.id === id ? { ...e, ...patch, updatedAt: Math.max(now, e.updatedAt + 1) } : e,
-    ),
+    entries.map((e) => {
+      if (e.id !== id) return e
+      const next = { ...e, ...patch, updatedAt: Math.max(now, e.updatedAt + 1) }
+      // A field set to undefined is removed, so it is not stored or synced
+      for (const key of Object.keys(next) as (keyof ChecklistEntry)[])
+        if (next[key] === undefined) delete next[key]
+      return next
+    }),
   )
 }
 
@@ -106,6 +129,9 @@ export const updateEntry = (
           song: input.song.trim().slice(0, CHECKLIST_LIMITS.song),
           artist: input.artist.trim().slice(0, CHECKLIST_LIMITS.artist),
           notes: input.notes.trim().slice(0, CHECKLIST_LIMITS.notes),
+          cover: undefined,
+          spotifyId: undefined,
+          ...spotifyFields(input),
         },
         now,
       )
@@ -126,7 +152,12 @@ export const deleteEntry = (
   now?: number,
 ) =>
   keepMarker
-    ? change(entries, id, { deleted: true, song: '', artist: '', notes: '' }, now)
+    ? change(
+        entries,
+        id,
+        { deleted: true, song: '', artist: '', notes: '', cover: undefined, spotifyId: undefined },
+        now,
+      )
     : entries.filter((e) => e.id !== id)
 
 /** Merges two copies of the list: for each entry the newer change wins, deletions included */
