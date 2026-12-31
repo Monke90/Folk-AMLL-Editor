@@ -40,6 +40,28 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
 
+      # A tag like v1.2.0 becomes the app's version (tauri.conf.json reads it from package.json),
+      # which is what installed apps compare against when they look for updates
+      - name: Use the tag as the version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: npm pkg set version="${GITHUB_REF_NAME#v}"
+
+      # Updates must be signed, or installed apps refuse them. A release needs the key; a manual
+      # test build without it just leaves out the update files.
+      - name: Check the update signing key
+        shell: bash
+        env:
+          KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          if [ -n "$KEY" ]; then exit 0; fi
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "::error::Add the TAURI_SIGNING_PRIVATE_KEY secret (Settings > Secrets and variables > Actions) so updates can be signed."
+            exit 1
+          fi
+          echo "::warning::No TAURI_SIGNING_PRIVATE_KEY secret, so this test build has no update files."
+          echo 'NO_UPDATER=--config {"bundle":{"createUpdaterArtifacts":false}}' >> "$GITHUB_ENV"
+
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.os == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
@@ -50,12 +72,50 @@ jobs:
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
-          tauriScript: npx --yes @tauri-apps/cli@2
+          # Pinned: src-tauri/nsis/installer.nsi is a copy of this version's installer template
+          tauriScript: npx --yes @tauri-apps/cli@2.13.1
           tagName: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
           releaseName: ${{ startsWith(github.ref, 'refs/tags/v') && format('Folk AMLL Editor {0}', github.ref_name) || '' }}
+          releaseBody: 'Download the installer for your system below. After installing, Folk AMLL Editor updates itself: it tells you when a new version is ready.'
           releaseDraft: true
-          args: ${{ matrix.args }}
+          # latest.json: what installed apps read to find this version once the release is published
+          includeUpdaterJson: true
+          args: ${{ matrix.args }} ${{ env.NO_UPDATER }}
+
+      # Manual runs on Windows: run the installer and screenshot each page, to check its look
+      - name: Screenshot the installer
+        if: ${{ matrix.os == 'windows-latest' && !startsWith(github.ref, 'refs/tags/v') }}
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          New-Item -ItemType Directory installer-shots | Out-Null
+          function Shot($name) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save("installer-shots/$name.png")
+            $g.Dispose(); $bmp.Dispose()
+          }
+          $exe = Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          $p = Start-Process $exe.FullName -PassThru
+          $ws = New-Object -ComObject WScript.Shell
+          function Next() { $ws.AppActivate($p.Id) | Out-Null; Start-Sleep -Milliseconds 300; $ws.SendKeys('{ENTER}') }
+          Start-Sleep 8; $ws.AppActivate($p.Id) | Out-Null; Start-Sleep 1; Shot '1-welcome'
+          Next; Start-Sleep 2; Shot '2-folder'
+          Next; Start-Sleep 2; Shot '3-start-menu'
+          Next
+          for ($i = 0; $i -lt 6; $i++) { Start-Sleep -Milliseconds 350; Shot "4-installing-$i" }
+          Start-Sleep 6; Shot '5-finish'
+          Stop-Process $p -Force -ErrorAction SilentlyContinue
+      - uses: actions/upload-artifact@v4
+        if: ${{ matrix.os == 'windows-latest' && !startsWith(github.ref, 'refs/tags/v') }}
+        with:
+          name: installer-screenshots
+          path: installer-shots
 
       # Manual runs (no tag) don't create a release, so keep the installers as artifacts
       - uses: actions/upload-artifact@v4
@@ -64,7 +124,6 @@ jobs:
           name: folk-amll-editor-${{ matrix.os }}
           path: |
             src-tauri/target/**/release/bundle/**/*.exe
-            src-tauri/target/**/release/bundle/**/*.msi
             src-tauri/target/**/release/bundle/**/*.dmg
             src-tauri/target/**/release/bundle/**/*.deb
             src-tauri/target/**/release/bundle/**/*.rpm

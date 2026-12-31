@@ -2187,6 +2187,14 @@ type RootTranslation = {
 				 * @param {unknown} n
 				 */
 				changes: RequiredParams<'n'>
+				/**
+				 * 更​新​并​重​启
+				 */
+				updateRestart: string
+				/**
+				 * 无​法​安​装​更​新
+				 */
+				updateFailed: string
 			}
 		}
 	}
@@ -5687,6 +5695,38 @@ type RootTranslation = {
 		 */
 		openSpotify: string
 	}
+	updater: {
+		/**
+		 * 新​版​本​ ​{​v​}​ ​已​就​绪
+		 * @param {unknown} v
+		 */
+		ready: RequiredParams<'v'>
+		/**
+		 * 立​即​更​新​，​完​成​后​应​用​会​重​新​启​动​。
+		 */
+		readyDesc: string
+		/**
+		 * 稍​后
+		 */
+		later: string
+		/**
+		 * 更​新​并​重​启
+		 */
+		install: string
+		/**
+		 * 正​在​下​载​…​ ​{​p​}​%
+		 * @param {unknown} p
+		 */
+		downloading: RequiredParams<'p'>
+		/**
+		 * 正​在​下​载​…
+		 */
+		downloadingUnknown: string
+		/**
+		 * 正​在​安​装​…
+		 */
+		installing: string
+	}
 }
 
 export type TranslationFunctions = {
@@ -7839,6 +7879,14 @@ export type TranslationFunctions = {
 				 * 自此版本以来有 {n} 项新更改
 				 */
 				changes: (arg: { n: unknown }) => LocalizedString
+				/**
+				 * 更新并重启
+				 */
+				updateRestart: () => LocalizedString
+				/**
+				 * 无法安装更新
+				 */
+				updateFailed: () => LocalizedString
 			}
 		}
 	}
@@ -11276,6 +11324,36 @@ export type TranslationFunctions = {
 		 * 在 Spotify 中打开
 		 */
 		openSpotify: () => LocalizedString
+	}
+	updater: {
+		/**
+		 * 新版本 {v} 已就绪
+		 */
+		ready: (arg: { v: unknown }) => LocalizedString
+		/**
+		 * 立即更新，完成后应用会重新启动。
+		 */
+		readyDesc: () => LocalizedString
+		/**
+		 * 稍后
+		 */
+		later: () => LocalizedString
+		/**
+		 * 更新并重启
+		 */
+		install: () => LocalizedString
+		/**
+		 * 正在下载… {p}%
+		 */
+		downloading: (arg: { p: unknown }) => LocalizedString
+		/**
+		 * 正在下载…
+		 */
+		downloadingUnknown: () => LocalizedString
+		/**
+		 * 正在安装…
+		 */
+		installing: () => LocalizedString
 	}
 }
 

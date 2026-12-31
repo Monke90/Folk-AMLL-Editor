@@ -48,6 +48,9 @@ const OPEN_EXTERNAL_LINKS: &str = r#"
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        // Updates: checked and installed from the page (src/core/updater), then restarted
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
         .manage(discord::DiscordState::default())
         .invoke_handler(tauri::generate_handler![
             discord::set_discord_activity,

@@ -33,6 +33,8 @@
     "@mdi/font": "^7.4.47",
     "@primeuix/themes": "^1.2.5",
     "@sglkc/kuromoji": "1.1.0",
+    "@tauri-apps/plugin-process": "^2.4.0",
+    "@tauri-apps/plugin-updater": "^2.14.1",
     "@vueuse/core": "^14.2.1",
     "codemirror": "^6.0.2",
     "compromise": "^14.15.0",

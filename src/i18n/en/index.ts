@@ -655,6 +655,8 @@ const en = {
         copied: 'Copied',
         availableBuild: 'A newer version is available',
         changes: '{n} new changes since this version',
+        updateRestart: 'Update and restart',
+        updateFailed: 'The update could not be installed',
       },
     },
   },
@@ -1786,6 +1788,15 @@ const en = {
     badLink: 'That does not look like a Spotify track link.',
     lookupFailed: 'Could not load that song from Spotify. Try again, or type it in.',
     openSpotify: 'Open in Spotify',
+  },
+  updater: {
+    ready: 'Version {v} is ready',
+    readyDesc: 'Update now; the app restarts when it is done.',
+    later: 'Later',
+    install: 'Update and restart',
+    downloading: 'Downloading… {p}%',
+    downloadingUnknown: 'Downloading…',
+    installing: 'Installing…',
   },
 } as const satisfies Translations
 
