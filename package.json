@@ -23,6 +23,7 @@
     "i18n": "typesafe-i18n"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@applemusic-like-lyrics/core": "^0.2.0",
     "@applemusic-like-lyrics/vue": "^0.2.0",
     "@codemirror/commands": "^6.10.3",

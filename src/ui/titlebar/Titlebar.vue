@@ -366,6 +366,11 @@ const toolsMenuItems = computed<MenuItem[]>(() => [
   },
   { separator: true },
   {
+    label: tm.translate(),
+    icon: 'mdi mdi-translate',
+    command: toggleDialog('translate'),
+  },
+  {
     label: t.genius.toggle(),
     icon: 'mdi mdi-text-box-search-outline',
     command: () => {

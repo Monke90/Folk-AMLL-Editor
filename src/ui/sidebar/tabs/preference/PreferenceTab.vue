@@ -14,6 +14,7 @@ import LintRulesPref from './LintRulesPref.vue'
 import PrefItem from './PrefItem.vue'
 import PrefNumberItem from './PrefNumberItem.vue'
 import PrefSwitchItem from './PrefSwitchItem.vue'
+import TranslateKeysPref from './TranslateKeysPref.vue'
 import AnimatedFold from '@ui/components/AnimatedFold.vue'
 import PreviewOptions from '@ui/editor/preview/PreviewOptions.vue'
 import { Button, InputText, Select } from 'primevue'
@@ -289,6 +290,7 @@ function selectAccent(accent: ThemeAccent) {
           fluid
         />
       </PrefItem>
+      <TranslateKeysPref />
     </div>
 
     <div v-else class="pref-grid">

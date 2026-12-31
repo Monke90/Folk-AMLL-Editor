@@ -709,6 +709,10 @@ type RootTranslation = {
 			 * S​p​o​t​M​a​t​c​h​.​.​.
 			 */
 			spotMatch: string
+			/**
+			 * 翻​译​歌​词​.​.​.
+			 */
+			translate: string
 		}
 	}
 	ribbon: {
@@ -4665,6 +4669,178 @@ type RootTranslation = {
 		 */
 		toggle: string
 	}
+	translate: {
+		/**
+		 * 翻​译​歌​词
+		 */
+		header: string
+		/**
+		 * 源​语​言
+		 */
+		from: string
+		/**
+		 * 目​标​语​言
+		 */
+		to: string
+		/**
+		 * 交​换​语​言
+		 */
+		swap: string
+		/**
+		 * 自​动​检​测
+		 */
+		detect: string
+		/**
+		 * 翻​译​服​务
+		 */
+		provider: string
+		/**
+		 * 歌​词​行
+		 */
+		lines: string
+		/**
+		 * 免​费
+		 */
+		free: string
+		/**
+		 * A​I​ ​·​ ​自​备​密​钥
+		 */
+		aiTag: string
+		/**
+		 * 自​备​密​钥
+		 */
+		keyNeeded: string
+		/**
+		 * 密​钥​可​选
+		 */
+		keyOptional: string
+		/**
+		 * A​P​I​ ​密​钥
+		 */
+		keyLabel: string
+		/**
+		 * A​P​I​ ​密​钥​（​可​选​）
+		 */
+		keyLabelOptional: string
+		/**
+		 * 获​取​密​钥
+		 */
+		getKey: string
+		/**
+		 * 粘​贴​你​的​密​钥
+		 */
+		keyPlaceholder: string
+		options: {
+			/**
+			 * 模​型
+			 */
+			model: string
+			/**
+			 * 区​域
+			 */
+			region: string
+			/**
+			 * 服​务​器
+			 */
+			server: string
+		}
+		scope: {
+			/**
+			 * 全​部
+			 */
+			all: string
+			/**
+			 * 所​选
+			 */
+			selected: string
+			/**
+			 * 未​翻​译
+			 */
+			empty: string
+		}
+		privacy: {
+			/**
+			 * 无​需​密​钥​。​歌​词​会​发​送​到​ ​G​o​o​g​l​e​ ​翻​译​的​免​费​服​务​，​必​要​时​经​由​ ​F​o​l​k​ ​的​代​理​。
+			 */
+			google: string
+			/**
+			 * 密​钥​只​保​存​在​此​浏​览​器​中​。​D​e​e​p​L​ ​不​接​受​浏​览​器​直​接​请​求​，​因​此​会​经​过​ ​F​o​l​k​ ​的​代​理​转​发​，​代​理​不​保​存​任​何​内​容​。
+			 */
+			deepl: string
+			/**
+			 * 歌​词​会​发​送​到​你​选​择​的​ ​L​i​b​r​e​T​r​a​n​s​l​a​t​e​ ​服​务​器​；​密​钥​（​如​有​）​只​保​存​在​此​浏​览​器​中​。
+			 */
+			libre: string
+			/**
+			 * 密​钥​只​保​存​在​此​浏​览​器​中​，​并​直​接​发​送​给​ ​{​0​}​，​费​用​由​你​的​账​户​承​担​。
+			 * @param {string} 0
+			 */
+			direct: RequiredParams<'0'>
+		}
+		/**
+		 * {​0​}​ ​行​待​翻​译
+		 * @param {number} 0
+		 */
+		lineCount: RequiredParams<'0'>
+		/**
+		 * 翻​译
+		 */
+		translate: string
+		/**
+		 * 重​新​翻​译
+		 */
+		again: string
+		/**
+		 * 停​止
+		 */
+		stop: string
+		/**
+		 * 无​法​连​接​ ​{​0​}​。​请​检​查​网​络​、​地​址​或​密​钥​。
+		 * @param {string} 0
+		 */
+		networkError: RequiredParams<'0'>
+		/**
+		 * 已​选​ ​{​0​}​ ​/​ ​{​1​}​ ​行
+		 * @param {number} 0
+		 * @param {number} 1
+		 */
+		review: RequiredParams<'0' | '1'>
+		/**
+		 * 将​替​换​ ​{​0​}​ ​条​已​有​翻​译
+		 * @param {number} 0
+		 */
+		replaces: RequiredParams<'0'>
+		/**
+		 * 当​前​：
+		 */
+		now: string
+		/**
+		 * 放​弃
+		 */
+		discard: string
+		/**
+		 * 应​用​ ​{​0​}​ ​条​翻​译
+		 * @param {number} 0
+		 */
+		apply: RequiredParams<'0'>
+		/**
+		 * 已​添​加​ ​{​0​}​ ​条​翻​译​，​可​按​ ​C​t​r​l​+​Z​ ​撤​销​。
+		 * @param {number} 0
+		 */
+		applied: RequiredParams<'0'>
+		/**
+		 * 翻​译​密​钥
+		 */
+		servicesTitle: string
+		/**
+		 * 翻​译​工​具​（​工​具​ ​→​ ​翻​译​歌​词​）​使​用​的​密​钥​。​只​保​存​在​此​浏​览​器​中​，​并​只​发​送​给​对​应​的​服​务​。
+		 */
+		servicesDesc: string
+		/**
+		 * 移​除​密​钥
+		 */
+		clearKey: string
+	}
 }
 
 export type TranslationFunctions = {
@@ -5354,6 +5530,10 @@ export type TranslationFunctions = {
 			 * SpotMatch...
 			 */
 			spotMatch: () => LocalizedString
+			/**
+			 * 翻译歌词...
+			 */
+			translate: () => LocalizedString
 		}
 	}
 	ribbon: {
@@ -9260,6 +9440,170 @@ export type TranslationFunctions = {
 		 * 与 Genius 对比
 		 */
 		toggle: () => LocalizedString
+	}
+	translate: {
+		/**
+		 * 翻译歌词
+		 */
+		header: () => LocalizedString
+		/**
+		 * 源语言
+		 */
+		from: () => LocalizedString
+		/**
+		 * 目标语言
+		 */
+		to: () => LocalizedString
+		/**
+		 * 交换语言
+		 */
+		swap: () => LocalizedString
+		/**
+		 * 自动检测
+		 */
+		detect: () => LocalizedString
+		/**
+		 * 翻译服务
+		 */
+		provider: () => LocalizedString
+		/**
+		 * 歌词行
+		 */
+		lines: () => LocalizedString
+		/**
+		 * 免费
+		 */
+		free: () => LocalizedString
+		/**
+		 * AI · 自备密钥
+		 */
+		aiTag: () => LocalizedString
+		/**
+		 * 自备密钥
+		 */
+		keyNeeded: () => LocalizedString
+		/**
+		 * 密钥可选
+		 */
+		keyOptional: () => LocalizedString
+		/**
+		 * API 密钥
+		 */
+		keyLabel: () => LocalizedString
+		/**
+		 * API 密钥（可选）
+		 */
+		keyLabelOptional: () => LocalizedString
+		/**
+		 * 获取密钥
+		 */
+		getKey: () => LocalizedString
+		/**
+		 * 粘贴你的密钥
+		 */
+		keyPlaceholder: () => LocalizedString
+		options: {
+			/**
+			 * 模型
+			 */
+			model: () => LocalizedString
+			/**
+			 * 区域
+			 */
+			region: () => LocalizedString
+			/**
+			 * 服务器
+			 */
+			server: () => LocalizedString
+		}
+		scope: {
+			/**
+			 * 全部
+			 */
+			all: () => LocalizedString
+			/**
+			 * 所选
+			 */
+			selected: () => LocalizedString
+			/**
+			 * 未翻译
+			 */
+			empty: () => LocalizedString
+		}
+		privacy: {
+			/**
+			 * 无需密钥。歌词会发送到 Google 翻译的免费服务，必要时经由 Folk 的代理。
+			 */
+			google: () => LocalizedString
+			/**
+			 * 密钥只保存在此浏览器中。DeepL 不接受浏览器直接请求，因此会经过 Folk 的代理转发，代理不保存任何内容。
+			 */
+			deepl: () => LocalizedString
+			/**
+			 * 歌词会发送到你选择的 LibreTranslate 服务器；密钥（如有）只保存在此浏览器中。
+			 */
+			libre: () => LocalizedString
+			/**
+			 * 密钥只保存在此浏览器中，并直接发送给 {0}，费用由你的账户承担。
+			 */
+			direct: (arg0: string) => LocalizedString
+		}
+		/**
+		 * {0} 行待翻译
+		 */
+		lineCount: (arg0: number) => LocalizedString
+		/**
+		 * 翻译
+		 */
+		translate: () => LocalizedString
+		/**
+		 * 重新翻译
+		 */
+		again: () => LocalizedString
+		/**
+		 * 停止
+		 */
+		stop: () => LocalizedString
+		/**
+		 * 无法连接 {0}。请检查网络、地址或密钥。
+		 */
+		networkError: (arg0: string) => LocalizedString
+		/**
+		 * 已选 {0} / {1} 行
+		 */
+		review: (arg0: number, arg1: number) => LocalizedString
+		/**
+		 * 将替换 {0} 条已有翻译
+		 */
+		replaces: (arg0: number) => LocalizedString
+		/**
+		 * 当前：
+		 */
+		now: () => LocalizedString
+		/**
+		 * 放弃
+		 */
+		discard: () => LocalizedString
+		/**
+		 * 应用 {0} 条翻译
+		 */
+		apply: (arg0: number) => LocalizedString
+		/**
+		 * 已添加 {0} 条翻译，可按 Ctrl+Z 撤销。
+		 */
+		applied: (arg0: number) => LocalizedString
+		/**
+		 * 翻译密钥
+		 */
+		servicesTitle: () => LocalizedString
+		/**
+		 * 翻译工具（工具 → 翻译歌词）使用的密钥。只保存在此浏览器中，并只发送给对应的服务。
+		 */
+		servicesDesc: () => LocalizedString
+		/**
+		 * 移除密钥
+		 */
+		clearKey: () => LocalizedString
 	}
 }
 

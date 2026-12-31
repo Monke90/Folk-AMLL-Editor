@@ -17,6 +17,7 @@ import LintDialog from './dialogComponents/LintDialog.vue'
 import SpotMatchDialog from './dialogComponents/SpotMatchDialog.vue'
 import StartGuideDialog from './dialogComponents/StartGuideDialog.vue'
 import TimeStretchDialog from './dialogComponents/TimeStretchDialog.vue'
+import TranslateDialog from './dialogComponents/TranslateDialog.vue'
 
 export const DialogKey = {
   BatchTimeShift: 'batchTimeShift',
@@ -34,6 +35,7 @@ export const DialogKey = {
   LatencyTest: 'latencyTest',
   StartGuide: 'startGuide',
   SpotMatch: 'spotMatch',
+  Translate: 'translate',
 } as const
 export type DialogKey = ValueOf<typeof DialogKey>
 
@@ -58,4 +60,5 @@ export const dialogRegs: DialogReg[] = [
   { key: DialogKey.LatencyTest, component: LatencyTestDialog },
   { key: DialogKey.StartGuide, component: StartGuideDialog },
   { key: DialogKey.SpotMatch, component: SpotMatchDialog },
+  { key: DialogKey.Translate, component: TranslateDialog },
 ]
