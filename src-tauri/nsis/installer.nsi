@@ -235,15 +235,25 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 !define MUI_CUSTOMFUNCTION_GUIINIT FolkGuiInit
 Function FolkGuiInit
   SetCtlColors $HWNDPARENT 000000 FFFFFF
-  ; Hide the text by the line above the buttons, and the copy of it drawn as a shadow
+  Call FolkHideBranding
+FunctionEnd
+
+; Folk: hides the text by the line above the buttons and the copy of it drawn as a shadow.
+; Windows shows it again on some pages, so it is white as well as hidden.
+Function FolkHideBranding
+  Push $0
   GetDlgItem $0 $HWNDPARENT 1028
+  SetCtlColors $0 FFFFFF FFFFFF
   ShowWindow $0 ${SW_HIDE}
   GetDlgItem $0 $HWNDPARENT 1256
+  SetCtlColors $0 FFFFFF FFFFFF
   ShowWindow $0 ${SW_HIDE}
+  Pop $0
 FunctionEnd
 
 ; Folk: gives a page and its labels, checkboxes and group boxes a white background
 Function FolkWhitePage
+  Call FolkHideBranding
   Push $0
   Push $1
   Push $2

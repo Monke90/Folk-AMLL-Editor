@@ -106,17 +106,19 @@ jobs:
           function Next() { $ws.AppActivate($p.Id) | Out-Null; Start-Sleep -Milliseconds 300; $ws.SendKeys('{ENTER}') }
           Start-Sleep 8; $ws.AppActivate($p.Id) | Out-Null; Start-Sleep 1; Shot '1-welcome'
           Next; Start-Sleep 2; Shot '2-folder'
-          Next; Start-Sleep 2; Shot '3-start-menu'
           Next
-          for ($i = 0; $i -lt 6; $i++) { Start-Sleep -Milliseconds 350; Shot "4-installing-$i" }
-          Start-Sleep 6; Shot '5-finish'
+          for ($i = 0; $i -lt 4; $i++) { Start-Sleep -Milliseconds 300; Shot "3-installing-$i" }
+          Start-Sleep 8; Shot '4-installed'
+          Next; Start-Sleep 2; Shot '5-finish'
           Stop-Process $p -Force -ErrorAction SilentlyContinue
       - name: TEMP share the screenshots on a draft release
         if: ${{ matrix.os == 'windows-latest' && !startsWith(github.ref, 'refs/tags/v') }}
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create installer-screenshots-test --draft --title "Installer screenshots (temporary)" --notes "Temporary, will be deleted." installer-shots/*.png
+        run: |
+          gh api "repos/${{ github.repository }}/releases" --jq '.[] | select(.draft and .name == "Installer screenshots (temporary)") | .id' | while read id; do gh api -X DELETE "repos/${{ github.repository }}/releases/$id"; done
+          gh release create installer-screenshots-test --draft --title "Installer screenshots (temporary)" --notes "Temporary, will be deleted." installer-shots/*.png
       - uses: actions/upload-artifact@v4
         if: ${{ matrix.os == 'windows-latest' && !startsWith(github.ref, 'refs/tags/v') }}
         with:
