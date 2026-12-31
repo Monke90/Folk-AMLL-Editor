@@ -17,7 +17,7 @@
         <img
           v-if="track.cover && !brokenCovers.has(track.cover)"
           :src="coverUrl(track.cover)"
-          :crossorigin="props.credit ? 'anonymous' : undefined"
+          crossorigin="anonymous"
           referrerpolicy="no-referrer"
           loading="lazy"
           alt=""
