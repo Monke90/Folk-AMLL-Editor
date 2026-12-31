@@ -1,7 +1,10 @@
 <template>
   <div
     class="spectrogram-playhead"
-    :style="{ left: `${playheadLeft}px`, height: `${ctx.displayHeight.value}px` }"
+    :style="{
+      transform: `translate3d(${playheadLeft}px, 0, 0)`,
+      height: `${ctx.displayHeight.value}px`,
+    }"
   ></div>
 </template>
 
@@ -22,6 +25,8 @@ const playheadLeft = computed(
 .spectrogram-playhead {
   position: absolute;
   top: 0;
+  left: 0;
+  will-change: transform;
   width: 0;
   pointer-events: none;
   z-index: 3;
