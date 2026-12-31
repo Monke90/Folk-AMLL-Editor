@@ -33,8 +33,9 @@
       <Button
         v-if="update.state === 'available'"
         size="small"
-        :label="isDesktopApp ? ta.download() : ta.reload()"
-        :icon="isDesktopApp ? 'mdi mdi-download' : 'mdi mdi-refresh'"
+        :label="isDesktopApp ? ta.updateRestart() : ta.reload()"
+        :icon="isDesktopApp ? 'mdi mdi-restart' : 'mdi mdi-refresh'"
+        :loading="desktopWorking"
         @click="applyUpdate"
       />
       <Button
@@ -106,7 +107,9 @@
 
 <script setup lang="ts">
 import { t } from '@i18n'
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
+
+import { appUpdate, checkAppUpdate, installAppUpdate } from '@core/updater'
 
 import { usePrefStore, useRuntimeStore } from '@states/stores'
 
@@ -159,6 +162,13 @@ const newer = (a: string, b: string) => {
 
 async function checkForUpdates() {
   update.state = 'checking'
+  if (isDesktopApp) {
+    // The desktop app asks Tauri's updater, which can also install what it finds
+    const found = await checkAppUpdate()
+    update.latest = appUpdate.version
+    update.state = found ? 'available' : appUpdate.state === 'error' ? 'error' : 'latest'
+    return
+  }
   try {
     const api = `https://api.github.com/repos/${repoPath}`
     const rel = await fetch(`${api}/releases/latest`)
@@ -192,9 +202,22 @@ async function checkForUpdates() {
   }
 }
 function applyUpdate() {
-  if (isDesktopApp) window.open(update.url || `${repoUrl}/releases`, '_blank')
+  if (isDesktopApp) installAppUpdate()
   else location.reload()
 }
+const desktopWorking = computed(() => ['downloading', 'installing'].includes(appUpdate.state))
+// The startup check or the update prompt may find (or fail) an update while this tab is open
+watch(
+  () => appUpdate.state,
+  (s) => {
+    if (!isDesktopApp) return
+    if (s === 'available') {
+      update.latest = appUpdate.version
+      update.state = 'available'
+    } else if (s === 'error' && update.state === 'available') update.state = 'error'
+  },
+  { immediate: true },
+)
 const updateIcon = computed(
   () =>
     ({
@@ -217,9 +240,17 @@ const updateTitle = computed(() =>
         : ta.updates(),
 )
 const updateSub = computed(() =>
-  update.state === 'available' && !update.latest
-    ? ta.changes({ n: update.aheadBy })
-    : ta.current({ v: appVersion }),
+  isDesktopApp && appUpdate.state === 'downloading'
+    ? appUpdate.total
+      ? t.updater.downloading({
+          p: Math.min(100, Math.round((appUpdate.downloaded / appUpdate.total) * 100)),
+        })
+      : t.updater.downloadingUnknown()
+    : isDesktopApp && appUpdate.state === 'installing'
+      ? t.updater.installing()
+      : update.state === 'available' && !update.latest
+        ? ta.changes({ n: update.aheadBy })
+        : ta.current({ v: appVersion }),
 )
 
 // ---- Debug info ----

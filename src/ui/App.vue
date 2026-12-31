@@ -11,6 +11,7 @@
   ></div>
   <FontLoader />
   <DiscordPresence v-if="isDesktopApp" />
+  <UpdatePrompt v-if="isDesktopApp" />
   <Titlebar />
   <ReviewView v-if="reviewService.open.value" />
   <div v-else class="workspace">
@@ -52,6 +53,7 @@ import { fileState } from '@core/file'
 import { applyAppTheme } from '@core/theme'
 import { backdropImage } from '@core/theme/backdrop'
 import { View } from '@core/types'
+import { startUpdateChecks } from '@core/updater'
 
 import { editHistory } from '@states/services/history'
 import { lintService } from '@states/services/lint'
@@ -63,6 +65,7 @@ import { hasOverlayScrollbar } from '@utils/checkOverlayScrollbar'
 import { isInputEl } from '@utils/isInputEl'
 
 import DiscordPresence from './DiscordPresence.vue'
+import UpdatePrompt from './UpdatePrompt.vue'
 import FontLoader from './components/FontLoader.vue'
 import DialogIndex from './dialogs/DialogIndex.vue'
 import ContentEditor from './editor/content/Editor.vue'
@@ -210,6 +213,7 @@ const handleRootKeydown = (e: KeyboardEvent) => {
   }
 }
 
+onMounted(startUpdateChecks)
 onMounted(() => {
   window.addEventListener('keydown', handleRootKeydown)
 })

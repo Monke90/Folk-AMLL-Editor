@@ -638,6 +638,8 @@ const zhHans = {
         copied: '已复制',
         availableBuild: '有新版本可用',
         changes: '自此版本以来有 {n} 项新更改',
+        updateRestart: '更新并重启',
+        updateFailed: '无法安装更新',
       },
     },
   },
@@ -1736,6 +1738,15 @@ const zhHans = {
     badLink: '这看起来不是 Spotify 歌曲链接。',
     lookupFailed: '无法从 Spotify 加载这首歌。请重试或手动输入。',
     openSpotify: '在 Spotify 中打开',
+  },
+  updater: {
+    ready: '新版本 {v} 已就绪',
+    readyDesc: '立即更新，完成后应用会重新启动。',
+    later: '稍后',
+    install: '更新并重启',
+    downloading: '正在下载… {p}%',
+    downloadingUnknown: '正在下载…',
+    installing: '正在安装…',
   },
 } satisfies BaseTranslation
 
