@@ -76,20 +76,29 @@
       </div>
 
       <div class="tb-issues">
-        <span
+        <button
           class="tb-issue warning"
           v-tooltip="tt.issues.warnings(runtimeStore.lintCounts.warning)"
+          @click="openLint('warning')"
         >
           <TitlebarIcon name="warning" />{{ runtimeStore.lintCounts.warning }}
-        </span>
+        </button>
         <span class="tb-issue-dot" aria-hidden="true"></span>
-        <span class="tb-issue error" v-tooltip="tt.issues.errors(runtimeStore.lintCounts.error)">
+        <button
+          class="tb-issue error"
+          v-tooltip="tt.issues.errors(runtimeStore.lintCounts.error)"
+          @click="openLint('error')"
+        >
           <TitlebarIcon name="error" />{{ runtimeStore.lintCounts.error }}
-        </span>
+        </button>
         <span class="tb-issue-dot" aria-hidden="true"></span>
-        <span class="tb-issue info" v-tooltip="tt.issues.info(runtimeStore.lintCounts.info)">
+        <button
+          class="tb-issue info"
+          v-tooltip="tt.issues.info(runtimeStore.lintCounts.info)"
+          @click="openLint('info')"
+        >
           <TitlebarIcon name="info" />{{ runtimeStore.lintCounts.info }}
-        </span>
+        </button>
       </div>
     </div>
 
@@ -98,6 +107,7 @@
     </div>
 
     <div class="tb-side tb-right" :data-tauri-drag-region="isDesktopApp || undefined">
+      <AccountButton />
       <div class="tb-timer" v-tooltip="tt.timerTip()">
         <TitlebarIcon name="clock" />
         <span>{{ elapsed }}</span>
@@ -114,26 +124,29 @@ import { computed, nextTick, reactive, ref, useTemplateRef } from 'vue'
 
 import { compatibilityMap } from '@core/compat'
 import { fileState as FS } from '@core/file'
-import { getHotkeyStr, useGlobalKeyboard } from '@core/hotkey'
+import { emitGlobalKeyboard, getHotkeyStr, useGlobalKeyboard } from '@core/hotkey'
 
+import { editActions } from '@states/services/editActions'
 import { editHistory } from '@states/services/history'
-import { useRuntimeStore } from '@states/stores'
+import { lintService } from '@states/services/lint'
+import { reviewService } from '@states/services/review'
+import { usePrefStore, useRuntimeStore } from '@states/stores'
 
 import { tipHotkey } from '@utils/generateTooltip'
 
 import { SidebarKey } from '@ui/sidebar'
 
+import AccountButton from './AccountButton.vue'
 import TitlebarIcon, { type TitlebarIconName } from './TitlebarIcon.vue'
 import ViewSwitcher from './ViewSwitcher.vue'
 import WindowControls from './WindowControls.vue'
 import TieredMenuItem from '@ui/components/TieredMenuItem.vue'
-import { TieredMenu } from 'primevue'
+import { TieredMenu, useToast } from 'primevue'
 import type { MenuItem } from 'primevue/menuitem'
 
 import { useTitlebarFileLogics } from './fileLogics'
 
 const tt = t.titlebar
-const tr = t.ribbon
 
 // True inside the Tauri desktop app, which has no native title bar and needs its own window buttons
 const isDesktopApp = '__TAURI_INTERNALS__' in window
@@ -172,7 +185,6 @@ const {
   handleExportToClipboard,
   handleImportFromClipboard,
   openMenuItems,
-  saveMenuItems,
 } = useTitlebarFileLogics({
   openWorking,
   saveWorking,
@@ -189,6 +201,50 @@ function toggleMenu(key: MenuKey, event: Event) {
 
 const toggleDialog = (key: keyof typeof runtimeStore.dialogShown) => () =>
   (runtimeStore.dialogShown[key] = !runtimeStore.dialogShown[key])
+const openLint = (kind: 'error' | 'warning' | 'info') => {
+  lintService.filter.value = kind
+  runtimeStore.dialogShown.lint = true
+}
+
+const tm = tt.menu
+const prefStore = usePrefStore()
+const toast = useToast()
+const hasSelectedWords = computed(() => runtimeStore.selectedSyllables.size > 0)
+
+function syncLineTimes() {
+  const changed = editActions.syncLineTimestamps()
+  toast.add({
+    severity: 'success',
+    summary: tm.syncLineTimesDone(),
+    detail: tm.syncLineTimesDetail(changed),
+    life: 3000,
+  })
+}
+function autoDuet() {
+  const plan = editActions.planAutoDuet()
+  if (plan.singers.length < 2) {
+    toast.add({
+      severity: 'info',
+      summary: tm.autoDuetNone(),
+      detail: tm.autoDuetNoneDetail(),
+      life: 6000,
+    })
+    return
+  }
+  editActions.applyAutoDuet(plan, true)
+  toast.add({
+    severity: 'success',
+    summary: tm.autoDuetDone(),
+    detail: tm.autoDuetDetail(
+      plan.singers[0]!,
+      plan.duetLines.length,
+      plan.singers.slice(1).join(', '),
+      plan.headers.length,
+    ),
+    life: 6000,
+  })
+}
+const openUrl = (url: string) => () => window.open(url, '_blank', 'noopener')
 
 const editMenuItems = computed<MenuItem[]>(() => [
   {
@@ -207,64 +263,175 @@ const editMenuItems = computed<MenuItem[]>(() => [
   },
   { separator: true },
   {
-    label: tr.content.findReplace(),
-    icon: 'mdi mdi-find-replace',
-    command: toggleDialog('findReplace'),
+    label: tm.find(),
+    icon: 'mdi mdi-magnify',
+    command: () => emitGlobalKeyboard('find'),
     tip: getHotkeyStr('find'),
   },
   {
-    label: tt.renameFile(),
-    icon: 'mdi mdi-rename-outline',
-    command: startRename,
+    label: tm.replace(),
+    icon: 'mdi mdi-find-replace',
+    command: () => emitGlobalKeyboard('replace'),
+    tip: getHotkeyStr('replace'),
   },
   { separator: true },
   {
-    label: tt.save(),
-    icon: `mdi ${saveWorking.value ? 'mdi-refresh' : 'mdi-content-save-outline'}`,
-    command: handleSaveClick,
-    disabled: saveWorking.value,
-    tip: getHotkeyStr('save'),
+    label: tm.selectAllLines(),
+    icon: 'mdi mdi-select-all',
+    command: editActions.selectAllLines,
+    tip: getHotkeyStr('selectAllLines'),
   },
-  ...saveMenuItems.value,
+  {
+    label: tm.deselectAll(),
+    icon: 'mdi mdi-select-off',
+    command: editActions.deselectAll,
+    disabled: !runtimeStore.selectedLines.size && !hasSelectedWords.value,
+  },
+  {
+    label: tm.invertSelection(),
+    icon: 'mdi mdi-select-inverse',
+    command: editActions.invertLineSelection,
+  },
+  {
+    label: tm.selectMatching(),
+    icon: 'mdi mdi-select-search',
+    command: editActions.selectMatchingWords,
+    disabled: !hasSelectedWords.value,
+  },
+  {
+    label: tm.deleteWords(),
+    icon: 'mdi mdi-delete-outline',
+    command: editActions.deleteSelectedWords,
+    disabled: !hasSelectedWords.value,
+    tip: getHotkeyStr('delete'),
+  },
+  { separator: true },
+  {
+    label: tm.timeShift(),
+    icon: 'mdi mdi-timeline-clock-outline',
+    command: toggleDialog('batchTimeShift'),
+    tip: getHotkeyStr('batchTimeShift'),
+  },
+  {
+    label: tm.timeStretch(),
+    icon: 'mdi mdi-arrow-expand-horizontal',
+    command: toggleDialog('timeStretch'),
+  },
+  { separator: true },
+  {
+    label: tm.editMetadata(),
+    icon: 'mdi mdi-tag-multiple-outline',
+    command: () => runtimeStore.toogleSidebar(SidebarKey.Metadata),
+    tip: getHotkeyStr('metadata'),
+  },
 ])
 
 const toolsMenuItems = computed<MenuItem[]>(() => [
   {
-    label: tr.content.batchSyllabify(),
+    label: tm.autoSegment(),
     icon: 'mdi mdi-format-letter-spacing',
     command: () => runtimeStore.toogleSidebar(SidebarKey.SplitText),
     tip: getHotkeyStr('batchSplitText'),
   },
   {
-    label: tr.content.metadata(),
-    icon: 'mdi mdi-tag-multiple-outline',
-    command: () => runtimeStore.toogleSidebar(SidebarKey.Metadata),
-    tip: getHotkeyStr('metadata'),
+    label: tm.syncLineTimes(),
+    icon: 'mdi mdi-format-align-justify',
+    command: syncLineTimes,
   },
   {
-    label: tr.timeShift.batchTimeShift(),
+    label: tm.autoDuet(),
+    icon: 'mdi mdi-account-multiple-outline',
+    command: autoDuet,
+  },
+  { separator: true },
+  {
+    label: tm.timeShift(),
     icon: 'mdi mdi-timeline-clock-outline',
     command: toggleDialog('batchTimeShift'),
     tip: getHotkeyStr('batchTimeShift'),
+  },
+  {
+    label: tm.timeStretch(),
+    icon: 'mdi mdi-arrow-expand-horizontal',
+    command: toggleDialog('timeStretch'),
+  },
+  { separator: true },
+  {
+    label: tm.reviewTTML(),
+    icon: 'mdi mdi-clipboard-check-outline',
+    command: () => reviewService.enter(),
+  },
+  {
+    label: tm.spellCheck(),
+    icon: `mdi ${prefStore.spellCheckEnabled ? 'mdi-checkbox-marked-outline' : 'mdi-checkbox-blank-outline'}`,
+    command: () => (prefStore.spellCheckEnabled = !prefStore.spellCheckEnabled),
+  },
+  { separator: true },
+  {
+    label: tm.translate(),
+    icon: 'mdi mdi-translate',
+    command: toggleDialog('translate'),
+  },
+  {
+    label: t.genius.toggle(),
+    icon: 'mdi mdi-text-box-search-outline',
+    command: () => {
+      prefStore.previewDock = false
+      prefStore.geniusPanel = !prefStore.geniusPanel
+    },
+  },
+  {
+    label: tm.spotMatch(),
+    icon: 'mdi mdi-spotify',
+    command: toggleDialog('spotMatch'),
+  },
+  {
+    label: tm.checklist(),
+    icon: 'mdi mdi-playlist-check',
+    command: toggleDialog('checklist'),
+  },
+  {
+    label: tm.latencyTest(),
+    icon: 'mdi mdi-timer-music-outline',
+    command: toggleDialog('latencyTest'),
   },
 ])
 
 const helpMenuItems = computed<MenuItem[]>(() => [
   {
-    label: tt.keyboardShortcuts(),
+    label: tm.startGuide(),
+    icon: 'mdi mdi-map-marker-path',
+    command: toggleDialog('startGuide'),
+  },
+  {
+    label: tm.shortcuts(),
     icon: 'mdi mdi-keyboard-outline',
     command: toggleDialog('keyBinding'),
   },
-  {
-    label: tt.compatibility(),
-    icon: 'mdi mdi-monitor',
-    command: toggleDialog('compatibility'),
-  },
   { separator: true },
   {
-    label: tt.about(),
-    icon: 'mdi mdi-information-outline',
-    command: toggleDialog('about'),
+    label: tm.github(),
+    icon: 'mdi mdi-github',
+    command: openUrl(__REPO_URL__),
+  },
+  {
+    label: tm.spicyGuides(),
+    icon: 'mdi mdi-book-open-variant-outline',
+    command: openUrl('https://guides.spicylyrics.org/s/guides'),
+  },
+  ...(isDesktopApp
+    ? []
+    : [
+        {
+          label: tm.downloadApp(),
+          icon: 'mdi mdi-download-outline',
+          command: openUrl(`${__REPO_URL__}/releases/latest`),
+        },
+      ]),
+  {
+    label: tm.changelog(),
+    icon: 'mdi mdi-update',
+    command: openUrl(`${__REPO_URL__}/releases`),
   },
 ])
 
@@ -309,6 +476,8 @@ const elapsed = computed(() => {
 })
 
 useGlobalKeyboard('preferences', () => runtimeStore.toogleSidebar(SidebarKey.Preference))
+useGlobalKeyboard('batchSplitText', () => runtimeStore.toogleSidebar(SidebarKey.SplitText))
+useGlobalKeyboard('metadata', () => runtimeStore.toogleSidebar(SidebarKey.Metadata))
 useGlobalKeyboard('save', handleSaveClick)
 if (compatibilityMap.fileSystem) useGlobalKeyboard('saveAs', handleSaveAsClick)
 useGlobalKeyboard('open', handleOpenClick)
@@ -340,8 +509,10 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
   grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
   align-items: center;
   gap: 1rem;
-  margin: 0;
-  padding: 0.5rem 1rem;
+  // #app pads its top edge too; cancel that here so the space above the controls matches the
+  // space below them
+  margin: -0.5rem 0 0;
+  padding: 0.3rem 1rem;
   border-bottom: 1px solid var(--p-content-border-color);
   white-space: pre;
   color: var(--p-text-color);
@@ -555,9 +726,19 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     .tb-issue {
+      all: unset;
       display: flex;
       align-items: center;
       gap: 0.3rem;
+      padding: 0.15rem 0.2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      &:hover {
+        background: color-mix(in srgb, currentColor 12%, transparent);
+      }
+      &:focus-visible {
+        outline: 2px solid currentColor;
+      }
       .tb-icon {
         width: 1.05rem;
         height: 1.05rem;
@@ -604,21 +785,30 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
     animation: tb-spin 1s linear infinite;
   }
 
-  // Narrow windows: the file name shortens to make room, then the switcher drops its labels
+  // Narrow windows: the file name shortens to make room, then the switcher drops its labels,
+  // then the file name and issue counts go (the account button drops its badge at 1000px)
   @media screen and (max-width: 1000px) {
     grid-template-columns: minmax(0, 1fr) auto auto;
   }
-  @media screen and (max-width: 720px) {
-    gap: 0.6rem;
-    padding-inline: 0.6rem;
+  @media screen and (max-width: 900px) {
+    .view-switcher .p-togglebutton-content > span {
+      display: none;
+    }
+    // Beats the switcher's own padding rule
+    .view-switcher.view-switcher.p-selectbutton {
+      --p-togglebutton-content-padding: 0 0.75rem;
+    }
+  }
+  @media screen and (max-width: 800px) {
     .filename-section,
     .tb-issues,
     .tb-sep {
       display: none;
     }
-    .view-switcher .p-togglebutton-content > span {
-      display: none;
-    }
+  }
+  @media screen and (max-width: 720px) {
+    gap: 0.6rem;
+    padding-inline: 0.6rem;
     @media (max-width: 600px) {
       .tb-open-main > span {
         display: none;
@@ -626,10 +816,6 @@ useGlobalKeyboard('importFromClipboard', handleImportFromClipboard)
       .tb-open .tb-open-main {
         padding: 0 0.7rem;
       }
-    }
-    // Beats the switcher's own padding rule
-    .view-switcher.view-switcher.p-selectbutton {
-      --p-togglebutton-content-padding: 0 0.75rem;
     }
   }
 }

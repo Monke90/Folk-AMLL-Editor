@@ -17,6 +17,7 @@
         <img
           v-if="track.cover && !brokenCovers.has(track.cover)"
           :src="coverUrl(track.cover)"
+          crossorigin="anonymous"
           referrerpolicy="no-referrer"
           loading="lazy"
           alt=""
@@ -30,11 +31,18 @@
           {{ track.artist || tt.online.unknownArtist() }}
           <template v-if="track.album"> · {{ track.album }}</template>
         </span>
-        <span class="badges" v-if="matches(track) || track.note === 'synced'">
+        <span class="badges" v-if="matches(track) || track.note === 'synced' || track.sync">
           <span class="badge match" v-if="matches(track)">{{ tt.online.matchesAudio() }}</span>
           <span class="badge" v-if="track.note === 'synced'">{{
             tt.online.syncedAvailable()
           }}</span>
+          <span v-if="track.sync" class="badge" :class="`sync-${track.sync}`">
+            <i :class="SYNC_ICONS[track.sync]" aria-hidden="true" />
+            {{ tt.online.sync[track.sync]() }}
+          </span>
+          <span v-if="track.aiSynced" class="badge ai" :title="tt.online.aiSyncedTip()">
+            <i class="mdi mdi-robot-outline" aria-hidden="true" /> {{ tt.online.aiSynced() }}
+          </span>
         </span>
       </span>
       <span class="duration" v-if="track.duration !== undefined && Number.isFinite(track.duration)">
@@ -43,6 +51,10 @@
       <i v-if="loadingId === track.id" class="pi pi-spin pi-spinner" />
     </button>
   </div>
+  <p v-if="credit && (results.length || searching)" class="credit">
+    {{ tt.online.lyricsFrom() }}
+    <a :href="credit.url" target="_blank" rel="noopener noreferrer">{{ credit.name }}</a>
+  </p>
 </template>
 
 <script setup lang="ts">
@@ -64,7 +76,15 @@ const props = defineProps<{
   loadingId: ImportTrack['id'] | null
   /** Whether covers go through the image proxy (Genius art is hotlink-protected) */
   proxyCovers?: boolean
+  /** A source that asks to be credited wherever its lyrics are shown */
+  credit?: { name: string; url: string }
 }>()
+
+const SYNC_ICONS = {
+  word: 'mdi mdi-text-recognition',
+  line: 'mdi mdi-format-align-left',
+  none: 'mdi mdi-text',
+} as const
 const emit = defineEmits<{ pick: [track: ImportTrack] }>()
 
 const brokenCovers = reactive(new Set<string>())
@@ -172,6 +192,27 @@ function coverUrl(url: string) {
     background: color-mix(in srgb, var(--p-green-500), transparent 80%);
     color: var(--p-green-500);
   }
+  &.sync-word {
+    background: color-mix(in srgb, var(--p-primary-color), transparent 80%);
+    color: var(--p-primary-color);
+  }
+  &.sync-line {
+    background: color-mix(in srgb, var(--p-sky-500), transparent 82%);
+    color: var(--p-sky-500);
+  }
+  &.sync-none {
+    opacity: 0.75;
+  }
+  &.ai {
+    background: color-mix(in srgb, var(--p-orange-500), transparent 80%);
+    color: var(--p-orange-500);
+  }
+}
+.credit {
+  margin: 0.3rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.75;
+  text-align: right;
 }
 .duration {
   flex-shrink: 0;

@@ -146,8 +146,10 @@
 }
 
 // ---- Player ----
+// The app frame already pads the bottom edge, so the player only adds space above itself:
+// the gaps above and below match
 .player.player {
-  margin: 0.5rem 1rem 1rem;
+  margin: 0.5rem 1rem 0;
   border-radius: 12px;
   border: 1px solid var(--p-content-border-color);
   background: var(--p-content-background);
@@ -288,4 +290,34 @@
   min-width: var(--p-toggleswitch-width);
   width: var(--p-toggleswitch-width);
   height: var(--p-toggleswitch-height);
+}
+
+// Romanization is always drawn in colour, from the theme's accent, so it can't be mistaken for
+// the translation when both are shown. The colours run across a whole line (fixed to the window),
+// so a line's syllables read as one sweep.
+:root {
+  --roman-a: oklch(from var(--p-primary-color) 0.76 0.15 calc(h - 40));
+  --roman-b: oklch(from var(--p-primary-color) 0.76 0.15 calc(h + 60));
+  // Solid colour for the lyric previews, which sit on dark backgrounds
+  --roman-ink: oklch(from var(--p-primary-color) 0.85 0.13 calc(h + 25));
+}
+:root:not(.app-dark) {
+  --roman-a: oklch(from var(--p-primary-color) 0.54 0.17 calc(h - 40));
+  --roman-b: oklch(from var(--p-primary-color) 0.54 0.17 calc(h + 60));
+}
+.roman-text.roman-text {
+  background-image: linear-gradient(90deg, var(--roman-a), var(--roman-b));
+  background-attachment: fixed;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--roman-a);
+}
+.roman-text.roman-text::placeholder {
+  -webkit-text-fill-color: var(--p-inputtext-placeholder-color);
+}
+// Lines the previews show in their romanization
+.roman-ink {
+  --sp-ink: var(--roman-ink);
 }

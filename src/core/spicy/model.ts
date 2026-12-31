@@ -38,6 +38,8 @@ export interface SpicyLine {
   isDuet: boolean
   isDotLine?: boolean
   translation?: string
+  /** Shown in its romanization: drawn in the romanization colour */
+  isRomanized?: boolean
   words: SpicyToken[]
 }
 
@@ -158,12 +160,33 @@ function makeToken(
   }
 }
 
+/**
+ * Where the words of a romanized line end: scripts like Japanese have no spaces, so the breaks
+ * come from the line's romanization ("Kimi no namae o..."), lining each syllable's reading up
+ * against it. Empty when they don't line up.
+ */
+function romanizedWordBreaks(line: LyricLine): Set<LyricSyllable> {
+  const breaks = new Set<LyricSyllable>()
+  const text = line.romanization.toLowerCase()
+  let at = 0
+  for (const syllable of line.syllables) {
+    const reading = syllable.romanization.trim().toLowerCase()
+    if (!reading) continue
+    const found = text.indexOf(reading, at)
+    if (found < 0 || found - at > 3) return new Set()
+    at = found + reading.length
+    if (/^[^\p{L}\p{N}]*\s/u.test(text.slice(at))) breaks.add(syllable)
+  }
+  return breaks
+}
+
 /** Whitespace-only syllables are word breaks, not words. */
 function makeTokens(
   syllables: LyricSyllable[],
   simple: boolean,
   romanized: boolean,
   background: boolean,
+  romanBreaks: Set<LyricSyllable> = new Set(),
 ): SpicyToken[] {
   const tokens: SpicyToken[] = []
   for (const syllable of syllables) {
@@ -177,6 +200,8 @@ function makeTokens(
     const token = makeToken(syllable, simple, romanized, background)
     if (token.text.length === 0) continue
     if (/[\s,]$/u.test(syllable.text)) token.spaceAfter = true
+    if (romanized && romanBreaks.has(syllable) && syllable.romanization.trim())
+      token.spaceAfter = true
     tokens.push(token)
   }
   return tokens
@@ -238,7 +263,13 @@ export function buildSpicyLines(source: LyricLine[], options: SpicyBuildOptions)
   for (const line of source) {
     if (!validLine(line.startTime, line.endTime)) continue
     const background = line.background && !!lead
-    const words = makeTokens(line.syllables, simple, romanized, background)
+    const words = makeTokens(
+      line.syllables,
+      simple,
+      romanized,
+      background,
+      romanized ? romanizedWordBreaks(line) : undefined,
+    )
     const lineSynced = forceLineSynced || line.syllables.length === 0
     if (words.length === 0 && !lineSynced) continue
     const converted: SpicyLine = {
@@ -251,6 +282,11 @@ export function buildSpicyLines(source: LyricLine[], options: SpicyBuildOptions)
       isBackground: background,
       isDuet: background && lead ? lead.isDuet : line.duet,
       translation: line.translation || undefined,
+      isRomanized:
+        romanized &&
+        (lineSynced
+          ? !!line.romanization.trim()
+          : line.syllables.some((s) => s.romanization.trim())),
       words,
     }
     if (background && lead) {

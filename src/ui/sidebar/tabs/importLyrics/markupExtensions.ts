@@ -1,13 +1,7 @@
 // CodeMirror extensions that draw the import text's markup as it is edited.
 // Derived from spicylyrics/ttml-tool (src/components/LyricMarkupEditor/extensions.ts),
 // licensed under AGPL-3.0. https://github.com/spicylyrics/ttml-tool
-import {
-  defaultKeymap,
-  history,
-  historyKeymap,
-  insertNewline,
-  redo,
-} from '@codemirror/commands'
+import { defaultKeymap, history, historyKeymap, insertNewline, redo } from '@codemirror/commands'
 import { type EditorState, Facet, RangeSetBuilder, StateField } from '@codemirror/state'
 import {
   type Command,

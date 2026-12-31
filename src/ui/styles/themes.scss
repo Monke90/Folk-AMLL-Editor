@@ -50,3 +50,27 @@
     box-shadow: 0 0 0 2px var(--p-content-background), 0 0 0 4px var(--swatch-color, currentColor);
   }
 }
+
+// Linter colours, shared by the title bar counts, the issue list and the word hints
+:root {
+  --lint-error: light-dark(var(--p-red-600), var(--p-red-400));
+  --lint-warning: light-dark(var(--p-amber-600), var(--p-amber-400));
+  --lint-info: light-dark(var(--p-blue-600), var(--p-blue-400));
+}
+
+.lint-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  &.error {
+    background: var(--lint-error);
+  }
+  &.warning {
+    background: var(--lint-warning);
+  }
+  &.info {
+    background: var(--lint-info);
+  }
+}

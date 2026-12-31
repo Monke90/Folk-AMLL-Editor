@@ -54,10 +54,31 @@
           />
         </div>
         <Button
+          icon="mdi mdi-dock-right"
+          :severity="prefStore.previewDock ? 'primary' : 'secondary'"
+          :variant="prefStore.previewDock ? undefined : 'outlined'"
+          class="player-icon-btn"
+          :disabled="runtimeStore.isPreviewView"
+          :aria-label="t.editor.preview.options.openDock()"
+          v-tooltip="t.editor.preview.options.openDock()"
+          @click="toggleRightPanel('previewDock')"
+        />
+        <Button
+          icon="mdi mdi-text-box-search-outline"
+          :severity="prefStore.geniusPanel ? 'primary' : 'secondary'"
+          :variant="prefStore.geniusPanel ? undefined : 'outlined'"
+          class="player-icon-btn"
+          :disabled="runtimeStore.isPreviewView"
+          :aria-label="t.genius.toggle()"
+          v-tooltip="t.genius.toggle()"
+          @click="toggleRightPanel('geniusPanel')"
+        />
+        <Button
           icon="mdi mdi-chart-box-outline"
           :severity="showSpectrogram ? 'primary' : 'secondary'"
           :variant="showSpectrogram ? undefined : 'outlined'"
           class="player-icon-btn"
+          :aria-label="showSpectrogram ? tt.hideSpectrogram() : tt.showSpectrogram()"
           @click="showSpectrogram = !showSpectrogram"
           v-tooltip="
             !compatibilityMap.sharedArrayBuffer
@@ -90,7 +111,7 @@ import {
   spectrogramViewport,
 } from '@core/spectrogram/viewport'
 
-import { usePrefStore } from '@states/stores'
+import { usePrefStore, useRuntimeStore } from '@states/stores'
 
 import { tipHotkey, tipMultiLine } from '@utils/generateTooltip'
 
@@ -166,6 +187,14 @@ useGlobalKeyboard('volumeUp', () => {
 })
 
 const prefStore = usePrefStore()
+const runtimeStore = useRuntimeStore()
+/** The docked preview and the Genius panel share the right side, one at a time */
+function toggleRightPanel(key: 'previewDock' | 'geniusPanel') {
+  const open = !prefStore[key]
+  prefStore.previewDock = false
+  prefStore.geniusPanel = false
+  prefStore[key] = open
+}
 const optimizedStep = computed(
   () => (prefStore.audioSeekingStepMs || 5000) * audioEngine.playbackRateRef.value,
 )
@@ -242,7 +271,7 @@ const zoomPercent = computed({
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 0.6rem 1rem;
+    padding: 0.3rem 0.8rem;
   }
   .player-icon-btn.player-icon-btn {
     flex-shrink: 0;

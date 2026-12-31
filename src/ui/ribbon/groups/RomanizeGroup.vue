@@ -74,6 +74,8 @@ const languageOptions = computed(() => [
   { label: tt.zh(), value: 'zh' },
   { label: tt.yue(), value: 'yue' },
   { label: tt.ko(), value: 'ko' },
+  { label: tt.ru(), value: 'ru' },
+  { label: tt.el(), value: 'el' },
 ])
 const aboutPopover = useTemplateRef('aboutPopover')
 

@@ -115,7 +115,12 @@ function stringifyAttr(persist: Persist, attr: 'translation' | 'romanization'): 
   if (lines.length === 0) return null
   return [header, ...lines].join('\n')
 }
-function stringifyLQE(persist: Persist): string {
+function stringifyLQE(source: Persist): string {
+  // Align times on a copy: exporting must not change the lines in the editor.
+  const persist: Persist = {
+    ...source,
+    lines: source.lines.map((l) => ({ ...l, syllables: l.syllables.map((s) => ({ ...s })) })),
+  }
   persist.lines.forEach((l) => alignLineTime(l))
   const header = '[Lyricify Quick Export]\n[version:1.0]'
   const lyric = `[lyrics: format@Lyricify Syllable]\n${lysReg.stringifier(persist)}`

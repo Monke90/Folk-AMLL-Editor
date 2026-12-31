@@ -68,5 +68,13 @@ export function applyTrackMetadata(metadata: MetadataMap, track: ImportTrack): M
   fillIfEmpty('musicName', track.name)
   fillIfEmpty('artists', track.artist)
   fillIfEmpty('album', track.album)
+  for (const [key, values] of Object.entries(track.extraMetadata ?? {})) {
+    const existing = next[key]
+    const cleaned = values.map((v) => v.trim()).filter(Boolean)
+    if (!cleaned.length) continue
+    if (key === 'artists' && existing?.length === 1 && existing[0] === track.artist.trim())
+      next[key] = cleaned // the main artist alone was filled just above: add the featured ones
+    else if (!existing || existing.every((item) => !item.trim())) next[key] = cleaned
+  }
   return next
 }

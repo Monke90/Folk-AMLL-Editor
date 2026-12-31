@@ -5,7 +5,7 @@
       :label="tt.delayTest()"
       size="small"
       severity="secondary"
-      disabled
+      @click="runtimeStore.dialogShown.latencyTest = true"
     />
     <div class="hflex" style="align-items: center; gap: 0.5rem">
       <span>{{ tt.delay() }}</span>

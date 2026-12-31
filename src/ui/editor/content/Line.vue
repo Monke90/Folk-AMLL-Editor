@@ -40,6 +40,7 @@
             <InputGroup>
               <InputText
                 fluid
+                :class="{ 'roman-text': f.key === 'roman' }"
                 v-model.lazy="props.line[f.model]"
                 @focus="handleFocus"
                 @mousedown.stop

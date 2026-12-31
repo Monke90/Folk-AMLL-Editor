@@ -17,6 +17,7 @@ export type TileEntry = {
   height: number
   gain: number
   paletteId: string
+  scaleKey: string
 }
 
 class SpectrogramWorkerClient {
@@ -140,7 +141,8 @@ export function useSpectrogramWorker(
     if (!client) return
 
     const cacheKey = `tile-${params.tileIndex}`
-    const requestFingerprint = `${params.tileIndex}-w${params.tileWidthPx}-h${params.height}-g${params.gain}-p${params.paletteId}`
+    const scaleKey = `${params.frequencyScale}-${params.maxFreq}`
+    const requestFingerprint = `${params.tileIndex}-w${params.tileWidthPx}-h${params.height}-g${params.gain}-p${params.paletteId}-s${scaleKey}`
 
     const cacheEntry = tileCache.get(cacheKey)
 
@@ -149,7 +151,8 @@ export function useSpectrogramWorker(
       cacheEntry.width < params.tileWidthPx ||
       cacheEntry.height !== params.height ||
       cacheEntry.gain !== params.gain ||
-      cacheEntry.paletteId !== params.paletteId
+      cacheEntry.paletteId !== params.paletteId ||
+      cacheEntry.scaleKey !== scaleKey
 
     if (isStale && !activeRequests.has(requestFingerprint)) {
       activeRequests.add(requestFingerprint)
@@ -163,6 +166,7 @@ export function useSpectrogramWorker(
           height: params.height,
           gain: params.gain,
           paletteId: params.paletteId,
+          scaleKey,
         })
 
         lastTileTimestamp.value = Date.now()

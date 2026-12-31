@@ -4,13 +4,21 @@ import type { ValueOf } from '@utils/types'
 
 import AboutDialog from './dialogComponents/AboutDialog.vue'
 import BatchTimeShiftDialog from './dialogComponents/BatchTimeShiftDialog.vue'
+import ChecklistDialog from './dialogComponents/ChecklistDialog.vue'
 import CommentDialog from './dialogComponents/CommentDialog.vue'
 import CompatibilityDialog from './dialogComponents/CompatibilityDialog.vue'
 import FetchSongwritersDialog from './dialogComponents/FetchSongwritersDialog.vue'
 import FindReplaceDialog from './dialogComponents/FindReplaceDialog.vue'
 import FromOtherFormatModal from './dialogComponents/FromOtherFormatModal.vue'
 import FromTextModal from './dialogComponents/FromTextModal.vue'
+import HistoryDialog from './dialogComponents/HistoryDialog.vue'
 import KeyBindingDialog from './dialogComponents/KeyBindingDialog.vue'
+import LatencyTestDialog from './dialogComponents/LatencyTestDialog.vue'
+import LintDialog from './dialogComponents/LintDialog.vue'
+import SpotMatchDialog from './dialogComponents/SpotMatchDialog.vue'
+import StartGuideDialog from './dialogComponents/StartGuideDialog.vue'
+import TimeStretchDialog from './dialogComponents/TimeStretchDialog.vue'
+import TranslateDialog from './dialogComponents/TranslateDialog.vue'
 
 export const DialogKey = {
   BatchTimeShift: 'batchTimeShift',
@@ -22,6 +30,14 @@ export const DialogKey = {
   FetchSongwriters: 'fetchSongwriters',
   Compatibility: 'compatibility',
   Comment: 'comment',
+  Lint: 'lint',
+  TimeStretch: 'timeStretch',
+  History: 'history',
+  LatencyTest: 'latencyTest',
+  StartGuide: 'startGuide',
+  SpotMatch: 'spotMatch',
+  Translate: 'translate',
+  Checklist: 'checklist',
 } as const
 export type DialogKey = ValueOf<typeof DialogKey>
 
@@ -40,4 +56,12 @@ export const dialogRegs: DialogReg[] = [
   { key: DialogKey.FetchSongwriters, component: FetchSongwritersDialog },
   { key: DialogKey.Compatibility, component: CompatibilityDialog },
   { key: DialogKey.Comment, component: CommentDialog },
+  { key: DialogKey.Lint, component: LintDialog },
+  { key: DialogKey.TimeStretch, component: TimeStretchDialog },
+  { key: DialogKey.History, component: HistoryDialog },
+  { key: DialogKey.LatencyTest, component: LatencyTestDialog },
+  { key: DialogKey.StartGuide, component: StartGuideDialog },
+  { key: DialogKey.SpotMatch, component: SpotMatchDialog },
+  { key: DialogKey.Translate, component: TranslateDialog },
+  { key: DialogKey.Checklist, component: ChecklistDialog },
 ]

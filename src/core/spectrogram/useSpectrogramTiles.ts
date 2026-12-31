@@ -1,6 +1,9 @@
 import { type Ref, shallowRef, watch } from 'vue'
 
+import { FREQUENCY_SCALE_CODES, TOP_FREQUENCY_LIMITS } from '@core/spectrogram/frequencyScale'
 import { useSpectrogramWorker } from '@core/spectrogram/useSpectrogramWorker'
+
+import { usePrefStore } from '@states/stores'
 
 import type { SpectrogramContext } from './SpectrogramContext'
 
@@ -31,6 +34,7 @@ export function useSpectrogramTiles({ ctx, audioBuffer, enabled }: UseSpectrogra
   )
 
   const visibleTiles = shallowRef<VisibleTile[]>([])
+  const prefStore = usePrefStore()
 
   const updateVisibleTiles = () => {
     if (enabled && !enabled.value) {
@@ -73,6 +77,8 @@ export function useSpectrogramTiles({ ctx, audioBuffer, enabled }: UseSpectrogra
         height: renderH,
         tileWidthPx: targetLodWidth,
         paletteId: currentPaletteId,
+        frequencyScale: FREQUENCY_SCALE_CODES[prefStore.spectrogramFrequencyScale],
+        maxFreq: TOP_FREQUENCY_LIMITS[prefStore.spectrogramTopFrequency],
       })
 
       const cacheEntry = tileCache.get(cacheId)
@@ -101,6 +107,8 @@ export function useSpectrogramTiles({ ctx, audioBuffer, enabled }: UseSpectrogra
       ctx.paletteId,
       ctx.displayHeight,
       ctx.renderHeight,
+      () => prefStore.spectrogramFrequencyScale,
+      () => prefStore.spectrogramTopFrequency,
       lastTileTimestamp,
       audioBuffer,
       ...(enabled ? [enabled] : []),

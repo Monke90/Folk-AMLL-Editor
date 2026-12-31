@@ -50,7 +50,7 @@ ctx.onmessage = async (event) => {
         return
       }
 
-      const { startTime, endTime, gain, tileWidthPx, height } = params
+      const { startTime, endTime, gain, tileWidthPx, height, frequencyScale, maxFreq } = params
 
       const startSample = Math.floor(startTime * audioSampleRate)
       const endSample = Math.ceil(endTime * audioSampleRate)
@@ -79,6 +79,8 @@ ctx.onmessage = async (event) => {
           tileWidthPx,
           height,
           gain,
+          frequencyScale,
+          maxFreq,
         )
 
         const pixelData = generate_spectrogram_image(audioSlice, currentPalette, config)

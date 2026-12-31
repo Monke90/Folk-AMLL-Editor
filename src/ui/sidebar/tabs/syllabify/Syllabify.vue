@@ -1,121 +1,232 @@
 <template>
-  <div class="splittext-panel">
-    <div class="group">
-      <IftaLabel>
-        <Select
-          v-model="selectedEngine"
-          input-id="splitEngine"
-          :options="displayEngines"
-          optionGroupLabel="label"
-          optionGroupChildren="items"
-          optionLabel="name"
-          :placeholder="tt.enginePlaceholder()"
-          scrollHeight="20rem"
-          checkmark
-          fluid
-        >
-          <template #optiongroup="slotProps">
-            <div
-              class="splittext-select-group-label"
-              :class="{ hidden: slotProps.option.hideLabel }"
-            >
-              <div>{{ slotProps.option.label }}</div>
-            </div>
-          </template>
-        </Select>
+  <div class="syl-panel">
+    <section class="syl-card">
+      <div class="syl-card-head">
         <label for="splitEngine">{{ tt.engine() }}</label>
-      </IftaLabel>
-      <div
-        class="description"
-        v-if="selectedEngine?.description"
-        :class="{ collapsed: descriptionCollapsed }"
-      >
-        <span class="description-text">{{ selectedEngine.description }}</span>
-        <span class="description-button" @click="descriptionCollapsed = !descriptionCollapsed">
-          {{ descriptionCollapsed ? tt.expandDesc() : tt.collapseDesc() }}
+        <button
+          v-if="detected && detected.key !== selectedEngine?.key"
+          class="syl-detected"
+          v-tooltip.bottom="tt.detectedTip()"
+          @click="selectedEngine = detected"
+        >
+          <i class="mdi mdi-auto-fix" /> {{ tt.useDetected(detected.name) }}
+        </button>
+        <span v-else-if="detected" class="syl-detected matched">
+          <i class="mdi mdi-check" /> {{ tt.detected() }}
         </span>
       </div>
-    </div>
-    <div class="group" style="height: 0; flex: 1">
-      <div class="subtitle">
-        <div class="subtitle-text">{{ tt.customRules() }}</div>
-        <div class="kvgrid" style="width: fit-content">
-          <Checkbox v-model="caseSensitive" binary input-id="caseSensitive" size="small" />
-          <label for="caseSensitive">{{ tt.caseSensitive() }}</label>
+      <Select
+        v-model="selectedEngine"
+        input-id="splitEngine"
+        :options="displayEngines"
+        optionGroupLabel="label"
+        optionGroupChildren="items"
+        optionLabel="name"
+        :placeholder="tt.enginePlaceholder()"
+        scrollHeight="20rem"
+        size="small"
+        checkmark
+        fluid
+      >
+        <template #optiongroup="slotProps">
+          <div class="splittext-select-group-label" :class="{ hidden: slotProps.option.hideLabel }">
+            <div>{{ slotProps.option.label }}</div>
+          </div>
+        </template>
+      </Select>
+      <p v-if="selectedEngine?.description" class="syl-desc">{{ selectedEngine.description }}</p>
+
+      <div class="syl-try">
+        <InputText v-model="tryText" :placeholder="tt.tryPlaceholder()" size="small" fluid />
+        <div v-if="tryText.trim()" class="syl-try-result" aria-live="polite">
+          <template v-if="tryResult.length">
+            <span
+              v-for="(part, i) in tryResult"
+              :key="i"
+              :class="part.trim() ? 'syl-piece' : 'syl-gap'"
+              >{{ part.trim() }}</span
+            >
+          </template>
+          <span v-else class="syl-muted">…</span>
         </div>
       </div>
+    </section>
+
+    <section class="syl-card syl-rules-card">
+      <div class="syl-tabs" role="tablist">
+        <button
+          v-for="tab in ruleTabs"
+          :key="tab.key"
+          role="tab"
+          :aria-selected="ruleTab === tab.key"
+          :class="{ active: ruleTab === tab.key }"
+          @click="ruleTab = tab.key"
+        >
+          {{ tab.label }}
+          <span v-if="tab.count" class="syl-count">{{ tab.count }}</span>
+        </button>
+        <label v-if="ruleTab === 'rules'" class="syl-case">
+          <Checkbox v-model="caseSensitive" binary input-id="caseSensitive" size="small" />
+          {{ tt.caseSensitive() }}
+        </label>
+      </div>
+
       <div
-        class="rewrite-field"
+        v-if="ruleTab === 'rules'"
+        class="syl-list"
         @dragenter="handleDragEnter"
         @dragleave="handleDragLeave"
         @dragover="handleDragOver"
         @drop="handleDrop"
       >
-        <div class="rewrite-field-inner">
-          <div v-for="(item, index) in customRewrites" class="rewrite-item">
-            <InputText
-              :placeholder="tt.originalTextPlaceholder()"
-              type="text"
-              v-model.lazy.trim="item.target"
-              fluid
+        <p v-if="!rules.length" class="syl-empty">{{ tt.rulesEmpty() }}</p>
+        <div v-for="(item, index) in rules" :key="index" class="syl-rule">
+          <InputText
+            :placeholder="tt.originalTextPlaceholder()"
+            type="text"
+            v-model.lazy.trim="item.target"
+            size="small"
+          />
+          <i class="mdi mdi-arrow-right syl-muted"></i>
+          <div class="syl-rule-split">
+            <SplitTextRewriteEditor
+              v-if="item.target"
+              :original="item.target"
+              v-model="item.indices"
             />
-            <i class="mdi mdi-arrow-right"></i>
-            <SplitTextRewriteEditor :original="item.target" v-model="item.indices" />
-            <Button
-              icon="mdi mdi-close"
-              variant="text"
-              severity="secondary"
-              size="small"
-              @click="customRewrites.splice(index, 1)"
-            />
+            <span v-if="item.target && !item.indices.length" class="syl-whole">
+              {{ tt.keptWhole() }}
+            </span>
           </div>
+          <Button
+            icon="mdi mdi-close"
+            variant="text"
+            severity="secondary"
+            size="small"
+            :aria-label="tt.removeRule()"
+            @click="rules.splice(index, 1)"
+          />
+        </div>
+        <div class="syl-list-actions">
           <Button
             :label="tt.addRule()"
             icon="mdi mdi-plus"
-            @click="customRewrites.push({ target: '', indices: [] })"
             variant="text"
             severity="secondary"
-            fluid
+            size="small"
+            @click="rules.push({ target: '', indices: [] })"
+          />
+          <Button
+            v-if="rules.length"
+            :label="tt.clearRules()"
+            icon="mdi mdi-delete-outline"
+            variant="text"
+            severity="danger"
+            size="small"
+            @click="rules.splice(0)"
           />
         </div>
+        <p class="syl-hint">{{ tt.rulesHint() }}</p>
       </div>
-    </div>
-    <div class="action">
-      <div class="warn">{{ tt.sylDataLossWarn() }}</div>
-      <Button
-        :label="tt.applyToSelectedLines()"
-        icon="mdi mdi-chevron-right"
+
+      <div v-else class="syl-list">
+        <p v-if="!learned.length" class="syl-empty">{{ tt.learnedEmpty() }}</p>
+        <div v-for="w in learned" :key="w.key" class="syl-learned">
+          <span class="syl-learned-word">
+            <span v-for="(part, i) in w.parts" :key="i" class="syl-piece">{{ part }}</span>
+          </span>
+          <span class="syl-muted syl-learned-meta">
+            {{ w.unsplit ? tt.unsplitCount(w.unsplit) : tt.allSplit() }}
+          </span>
+          <Button
+            v-if="w.unsplit"
+            v-tooltip.left="tt.applyLearnedTip()"
+            :aria-label="tt.applyLearnedTip()"
+            icon="mdi mdi-check-all"
+            variant="text"
+            size="small"
+            @click="applyLearned([w])"
+          />
+          <Button
+            v-tooltip.left="w.inRules ? tt.inRules() : tt.addToRules()"
+            :aria-label="tt.addToRules()"
+            :icon="w.inRules ? 'mdi mdi-bookmark-check' : 'mdi mdi-bookmark-plus-outline'"
+            variant="text"
+            size="small"
+            :disabled="w.inRules"
+            @click="addLearnedToRules([w])"
+          />
+        </div>
+        <div v-if="learned.length" class="syl-list-actions">
+          <Button
+            :label="tt.applyAllLearned(learnedUnsplit)"
+            icon="mdi mdi-check-all"
+            variant="text"
+            size="small"
+            :disabled="!learnedUnsplit"
+            @click="applyLearned(learned)"
+          />
+          <Button
+            :label="tt.saveAllLearned()"
+            icon="mdi mdi-bookmark-multiple-outline"
+            variant="text"
+            severity="secondary"
+            size="small"
+            :disabled="learned.every((w) => w.inRules)"
+            @click="addLearnedToRules(learned)"
+          />
+        </div>
+        <p class="syl-hint">{{ tt.learnedHint() }}</p>
+      </div>
+    </section>
+
+    <section class="syl-card syl-action">
+      <SelectButton
+        v-model="scope"
+        :options="scopeOptions"
+        option-label="label"
+        option-value="value"
+        :allow-empty="false"
+        size="small"
         fluid
-        severity="secondary"
-        :disabled="working || !selectedEngine || runtimeStore.selectedLines.size === 0"
-        :loading="lastFired === 'selected' && working"
-        @click="applyToSelectedLines"
       />
+      <div v-if="scope === 'range'" class="syl-range">
+        {{ tt.fromLine() }}
+        <InputNumber
+          v-model="rangeFrom"
+          :min="1"
+          :max="coreStore.lyricLines.length || 1"
+          size="small"
+          input-class="syl-range-input"
+        />
+        {{ tt.toLine() }}
+        <InputNumber
+          v-model="rangeTo"
+          :min="1"
+          :max="coreStore.lyricLines.length || 1"
+          size="small"
+          input-class="syl-range-input"
+        />
+      </div>
       <Button
-        :label="tt.applyToLinesAndAfter()"
-        icon="mdi mdi-chevron-double-right"
+        :label="targetLines.length ? tt.splitLines(targetLines.length) : tt.nothingToSplit()"
+        icon="mdi mdi-content-cut"
         fluid
-        severity="secondary"
-        :disabled="working || !selectedEngine || runtimeStore.selectedLines.size === 0"
-        :loading="lastFired === 'selectedAndAfter' && working"
-        @click="applyToSelectedLinesAndAfter"
+        :disabled="working || !selectedEngine || !targetLines.length"
+        :loading="working"
+        @click="applyToLines(targetLines)"
       />
-      <Button
-        :label="tt.applyToAll()"
-        icon="mdi mdi-chevron-double-right"
-        fluid
-        severity="secondary"
-        :disabled="working || !selectedEngine"
-        :loading="lastFired === 'all' && working"
-        @click="applyToAllLines"
-      />
-    </div>
+      <div class="syl-warn">
+        <i class="mdi mdi-information-outline" /> {{ tt.sylDataLossWarn() }}
+      </div>
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
 import { t } from '@i18n'
-import { reactive, ref } from 'vue'
+import { useLocalStorage, watchDebounced } from '@vueuse/core'
+import { computed, ref, shallowRef, watch } from 'vue'
 
 import engines, { type Syllabify as SL } from '@core/syllabify'
 import type { LyricLine } from '@core/types'
@@ -124,52 +235,146 @@ import { useCoreStore, useRuntimeStore } from '@states/stores'
 
 import SplitTextRewriteEditor from './SyllabifyRewriteEditor.vue'
 import InputText from '@ui/components/InputText.vue'
-import { Button, Checkbox, IftaLabel, Select } from 'primevue'
+import { Button, Checkbox, InputNumber, Select, SelectButton } from 'primevue'
+
+import { detectSyllabifyEngine } from './detect'
+import { type LearnedSplit, findLearnedSplits, splitEdges } from './learned'
 
 const tt = t.sidebar.syllabify
-
-const displayEngines: { label: string; hideLabel?: boolean; items: SL.Engine[] }[] = [
-  {
-    label: tt.recommended(),
-    hideLabel: true,
-    items: engines.filter((e) => !e.notRecommend),
-  },
-  {
-    label: tt.notRecommended(),
-    items: engines.filter((e) => e.notRecommend),
-  },
-]
-
-const selectedEngine = ref<SL.Engine | null>(engines[0] || null)
-const customRewrites = reactive<SL.Rewrite[]>([])
-const caseSensitive = ref(false)
-const working = ref(false)
-const descriptionCollapsed = ref(true)
 const runtimeStore = useRuntimeStore()
 const coreStore = useCoreStore()
 
-const lastFired = ref<'selected' | 'selectedAndAfter' | 'all' | undefined>(undefined)
-function applyToSelectedLines() {
-  lastFired.value = 'selected'
-  return applyToLines([...runtimeStore.selectedLines])
-}
-function applyToSelectedLinesAndAfter() {
-  lastFired.value = 'selectedAndAfter'
-  let startApplying = false
-  const lines: LyricLine[] = []
-  for (const line of coreStore.lyricLines) {
-    if (startApplying) lines.push(line)
-    else if (runtimeStore.selectedLines.has(line)) {
-      startApplying = true
-      lines.push(line)
-    }
+const displayEngines: { label: string; hideLabel?: boolean; items: SL.EngineWithKey[] }[] = [
+  { label: tt.recommended(), hideLabel: true, items: engines.filter((e) => !e.notRecommend) },
+  { label: tt.notRecommended(), items: engines.filter((e) => e.notRecommend) },
+]
+
+// The engine is picked from the lyrics' script and language, like bob's TTML-Editor;
+// a choice made here is remembered
+const savedEngineKey = useLocalStorage<string | null>('folk-syllabify-engine', null)
+const lyricsText = computed(() =>
+  coreStore.lyricLines.map((l) => l.syllables.map((s) => s.text).join('')).join('\n'),
+)
+const detected = computed(() => {
+  const key = detectSyllabifyEngine(lyricsText.value)
+  return key ? (engines.find((e) => e.key === key) ?? null) : null
+})
+const selectedEngine = ref<SL.EngineWithKey | null>(
+  engines.find((e) => e.key === savedEngineKey.value) ?? detected.value ?? engines[0] ?? null,
+)
+watch(selectedEngine, (e) => (savedEngineKey.value = e?.key ?? null))
+
+const rules = useLocalStorage<SL.Rewrite[]>('folk-syllabify-rules', [])
+const caseSensitive = useLocalStorage('folk-syllabify-case-sensitive', false)
+const activeRules = () => rules.value.filter(({ target }) => target.trim())
+
+// Live test of the engine and rules on any text
+const tryText = ref('')
+const tryResult = shallowRef<string[]>([])
+watchDebounced(
+  [tryText, selectedEngine, rules, caseSensitive],
+  async () => {
+    const text = tryText.value.trim()
+    if (!text || !selectedEngine.value) return (tryResult.value = [])
+    const [result] = await selectedEngine.value.processor(
+      [text],
+      activeRules(),
+      caseSensitive.value,
+    )
+    tryResult.value = (result ?? []).map((s) => (typeof s === 'string' ? s : s.text))
+  },
+  { debounce: 200, deep: true },
+)
+
+// Words this song already splits, to reuse elsewhere in it or keep as rules
+const learned = computed<(LearnedSplit & { inRules: boolean })[]>(() => {
+  const ruleKeys = new Set(
+    rules.value.map((r) => (caseSensitive.value ? r.target : r.target.toLowerCase())),
+  )
+  return findLearnedSplits(coreStore.lyricLines).map((w) => ({
+    ...w,
+    inRules: ruleKeys.has(caseSensitive.value ? w.word : w.key),
+  }))
+})
+const learnedUnsplit = computed(() => learned.value.reduce((n, w) => n + w.unsplit, 0))
+function addLearnedToRules(words: LearnedSplit[]) {
+  for (const w of words) {
+    const i = rules.value.findIndex((r) => r.target.toLowerCase() === w.key)
+    const rule = { target: w.word, indices: w.indices }
+    if (i >= 0) rules.value[i] = rule
+    else rules.value.push(rule)
   }
-  return applyToLines(lines)
 }
-function applyToAllLines() {
-  lastFired.value = 'all'
-  return applyToLines(coreStore.lyricLines)
+function applyLearned(words: LearnedSplit[]) {
+  const byKey = new Map(words.map((w) => [w.key, w]))
+  for (const line of coreStore.lyricLines) {
+    line.syllables = line.syllables.flatMap((syl) => {
+      const { lead, core, trail } = splitEdges(syl.text)
+      const w = byKey.get(core.toLowerCase())
+      if (!w || !core) return [syl]
+      const parts = w.indices.map((end, i) => core.slice(w.indices[i - 1] ?? 0, end))
+      parts.push(core.slice(w.indices.at(-1)))
+      // Share the syllable's time between the new pieces by their length
+      const timed = syl.startTime !== 0 || syl.endTime !== 0
+      const span = syl.endTime - syl.startTime
+      let pos = 0
+      return parts.map((text, i) => {
+        const startTime = syl.startTime + Math.round((span * pos) / core.length)
+        pos += text.length
+        const endTime = syl.startTime + Math.round((span * pos) / core.length)
+        return coreStore.newSyllable({
+          ...syl,
+          text: (i === 0 ? lead : '') + text + (i === parts.length - 1 ? trail : ''),
+          startTime: timed ? startTime : 0,
+          endTime: timed ? endTime : 0,
+        })
+      })
+    })
+  }
 }
+
+const ruleTab = useLocalStorage<'rules' | 'learned'>('folk-syllabify-rule-tab', 'rules')
+const ruleTabs = computed(() => [
+  { key: 'rules' as const, label: tt.myRules(), count: activeRules().length },
+  { key: 'learned' as const, label: tt.fromSong(), count: learned.value.length },
+])
+
+type Scope = 'selected' | 'after' | 'all' | 'range'
+const scope = useLocalStorage<Scope>('folk-syllabify-scope', 'all')
+const scopeOptions = computed(() => [
+  { value: 'selected', label: tt.scopeSelected() },
+  { value: 'after', label: tt.scopeAfter() },
+  { value: 'all', label: tt.scopeAll() },
+  { value: 'range', label: tt.scopeRange() },
+])
+const rangeFrom = ref(1)
+const rangeTo = ref(Math.max(1, coreStore.lyricLines.length))
+watch(
+  () => coreStore.lyricLines.length,
+  (n, old) => {
+    if (rangeTo.value === old || rangeTo.value > n) rangeTo.value = Math.max(1, n)
+  },
+)
+const targetLines = computed<LyricLine[]>(() => {
+  const lines = coreStore.lyricLines
+  switch (scope.value) {
+    case 'selected':
+      return lines.filter((l) => runtimeStore.selectedLines.has(l))
+    case 'after': {
+      const first = lines.findIndex((l) => runtimeStore.selectedLines.has(l))
+      return first < 0 ? [] : lines.slice(first)
+    }
+    case 'range': {
+      const a = Math.min(rangeFrom.value ?? 1, rangeTo.value ?? 1)
+      const b = Math.max(rangeFrom.value ?? 1, rangeTo.value ?? 1)
+      return lines.slice(a - 1, b)
+    }
+    default:
+      return lines
+  }
+})
+
+const working = ref(false)
 async function applyToLines(lines: LyricLine[]) {
   if (!selectedEngine.value) return
   runtimeStore.clearSylSelection()
@@ -177,7 +382,7 @@ async function applyToLines(lines: LyricLine[]) {
   working.value = true
   const results = await processor(
     lines.map((line) => line.syllables.map((s) => s.text).join('')),
-    customRewrites.filter(({ target }) => target.trim()),
+    activeRules(),
     caseSensitive.value,
   )
 
@@ -304,7 +509,7 @@ function handleDrop() {
     continuity = false
   }
 
-  customRewrites.push(
+  rules.value.push(
     ...syls
       .map((s) => s.trim())
       .filter((s) => s.length)
@@ -317,95 +522,197 @@ function handleDrop() {
 </script>
 
 <style lang="scss">
-.splittext-panel {
+.syl-panel {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  .subtitle {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
+  gap: 0.6rem;
+}
+.syl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--p-content-border-color);
+  background: color-mix(in srgb, var(--p-text-color) 2.5%, transparent);
+}
+.syl-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--p-text-muted-color);
+}
+.syl-detected {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--p-primary-color);
+  cursor: pointer;
+  &.matched {
+    color: var(--p-text-muted-color);
+    cursor: default;
   }
-  .subtitle-text {
-    font-size: 1.1rem;
-    font-weight: bold;
+  &:not(.matched):hover {
+    text-decoration: underline;
   }
-  .description {
-    font-size: 0.9rem;
-    opacity: 0.8;
-    &.collapsed {
-      display: flex;
-      .description-text {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-    }
+  &:focus-visible {
+    outline: 2px solid var(--p-primary-color);
   }
-  .description-text {
-    margin-inline-end: 0.5rem;
-  }
-  .description-button {
-    display: inline-block;
-    cursor: pointer;
-    color: var(--p-primary-color);
-    &:hover {
-      color: color-mix(in srgb, var(--p-primary-color) 80%, white 30%);
-    }
-    &:active {
-      opacity: 0.5;
-    }
-    flex-shrink: 0;
-  }
-  .group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-  .action {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .warn {
-    color: var(--p-button-text-warn-color);
-    font-size: 0.9rem;
-  }
-  .rewrite-field {
-    height: 0;
-    flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 0.3rem;
-    border: 1px solid var(--p-inputtext-border-color);
-    background: var(--p-inputtext-background);
-    border-radius: 0.5rem;
-  }
-  .rewrite-field-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-  }
-  .rewrite-item {
-    display: grid;
-    grid-template-columns: 2fr auto 3fr auto;
+}
+.syl-desc {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--p-text-muted-color);
+}
+.syl-try-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-top: 0.4rem;
+}
+.syl-piece {
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  white-space: pre;
+  background: color-mix(in srgb, var(--p-primary-color) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-primary-color) 30%, transparent);
+}
+.syl-gap {
+  width: 0.35rem;
+}
+.syl-rules-card {
+  flex: 1;
+  min-height: 12rem;
+}
+.syl-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  button {
+    all: unset;
+    display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.3rem 0 0.3rem 0.3rem;
-    transition: background-color 0.2s;
-    border-radius: var(--p-button-border-radius);
-    &:hover,
-    &:has(input:focus) {
-      background-color: var(--p-button-secondary-background);
+    gap: 0.35rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    color: var(--p-text-muted-color);
+    cursor: pointer;
+    &:hover {
+      color: var(--p-text-color);
+    }
+    &.active {
+      color: var(--p-primary-color);
+      background: color-mix(in srgb, var(--p-primary-color) 13%, transparent);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--p-primary-color);
     }
   }
 }
-.splittext-select-group-label {
-  margin: -0.3rem -0.2rem;
-  font-weight: normal;
+.syl-count {
+  min-width: 1.1rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  text-align: center;
+  background: color-mix(in srgb, var(--p-text-color) 10%, transparent);
+}
+.syl-case {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--p-text-muted-color);
+  cursor: pointer;
+}
+.syl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.syl-rule {
+  display: grid;
+  grid-template-columns: minmax(6rem, 9rem) auto 1fr auto;
+  align-items: center;
+  gap: 0.4rem;
+}
+.syl-rule-split {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  .split-text-out-editor {
+    font-size: 1.05rem;
+  }
+}
+.syl-whole {
+  font-size: 0.72rem;
+  color: var(--p-text-muted-color);
+}
+.syl-learned {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.syl-learned-word {
+  display: flex;
+  gap: 0.15rem;
+  flex-wrap: wrap;
+}
+.syl-learned-meta {
+  margin-left: auto;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.syl-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+.syl-empty,
+.syl-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--p-text-muted-color);
+}
+.syl-empty {
+  padding: 0.4rem 0;
+}
+.syl-muted {
+  color: var(--p-text-muted-color);
+}
+.syl-range {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   font-size: 0.85rem;
 }
-.p-select-list-container .p-select-option-group:has(.splittext-select-group-label.hidden) {
+.syl-range-input {
+  width: 4.5rem;
+}
+.syl-warn {
+  display: flex;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--p-text-muted-color);
+}
+.splittext-select-group-label.hidden {
   display: none;
 }
 </style>

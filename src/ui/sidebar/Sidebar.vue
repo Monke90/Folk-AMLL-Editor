@@ -1,5 +1,5 @@
 <template>
-  <aside class="sidebar" :style="{ width: prefStore.sidebarWidth + 'px' }">
+  <aside class="sidebar" :class="{ wide: currentSidebarTab?.key === SidebarKey.Preference }">
     <div
       v-if="currentSidebarTab && runtimeStore.openedSidebars.length === 1"
       class="sidebar-title single"
@@ -42,40 +42,22 @@
     <KeepAlive>
       <component class="sidebar-inner" :is="currentSidebarTab?.component" />
     </KeepAlive>
-    <div class="sidebar-resizer" @mousedown="handleResizeStart"></div>
   </aside>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { usePrefStore, useRuntimeStore } from '@states/stores'
+import { useRuntimeStore } from '@states/stores'
 
 import { Button, Tab, TabList, Tabs } from 'primevue'
 
-import { sidebarRegs } from '.'
+import { SidebarKey, sidebarRegs } from '.'
 
 const runtimeStore = useRuntimeStore()
-const prefStore = usePrefStore()
 
 const openedSidebarTabs = computed(() => runtimeStore.openedSidebars.map((key) => sidebarRegs[key]))
 const currentSidebarTab = computed(() => openedSidebarTabs.value[runtimeStore.currentSidebarIndex])
-
-const MIN_SIDEBAR_WIDTH = 200
-function handleResizeStart(e: MouseEvent) {
-  const startX = e.clientX
-  const startWidth = prefStore.sidebarWidth
-  function handleMouseMove(e: MouseEvent) {
-    const deltaX = e.clientX - startX
-    prefStore.sidebarWidth = Math.max(MIN_SIDEBAR_WIDTH, startWidth + deltaX)
-  }
-  function handleMouseUp() {
-    window.removeEventListener('mousemove', handleMouseMove)
-    window.removeEventListener('mouseup', handleMouseUp)
-  }
-  window.addEventListener('mousemove', handleMouseMove)
-  window.addEventListener('mouseup', handleMouseUp)
-}
 </script>
 
 <style lang="scss">
@@ -94,7 +76,19 @@ function handleResizeStart(e: MouseEvent) {
     transform: translateX(5rem);
   }
 }
+// One fixed width, wide enough for every tab, capped on small screens so the editor keeps
+// room. It cannot be dragged. Settings gets more room, for two columns of settings.
 .sidebar {
+  width: 460px;
+  max-width: 45vw;
+  transition:
+    width 0.25s var(--global-ease),
+    max-width 0.25s var(--global-ease);
+  &.wide {
+    width: 660px;
+    max-width: 58vw;
+  }
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   border-right: 1px solid var(--p-content-border-color);
@@ -219,28 +213,5 @@ function handleResizeStart(e: MouseEvent) {
   overflow-x: hidden;
   overflow-y: auto;
   padding: 0.8rem 0.8rem 0.3rem 1rem;
-}
-.sidebar-resizer {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: -0.15rem;
-  width: 0.3rem;
-  background-color: var(--p-primary-color);
-  z-index: 3;
-  opacity: 0;
-  transition: opacity 0.1s;
-  &:hover {
-    opacity: 0.7;
-    transition-delay: 0.3s;
-  }
-  &:active {
-    opacity: 0.7;
-    transition: opacity 0.1s;
-  }
-  &,
-  :root:has(&:active) {
-    cursor: ew-resize;
-  }
 }
 </style>

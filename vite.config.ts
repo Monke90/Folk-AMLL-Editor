@@ -7,6 +7,7 @@ import { simpleGit } from 'simple-git'
 import { defineConfig } from 'vite'
 
 import packageJSON from './package.json'
+import { apiDevPlugin } from './pipelines/apiDev/plugin'
 import { coiPlugin } from './pipelines/coi/plugin'
 import { faviconPlugin } from './pipelines/favicon/plugin'
 import { viteStaticCopyPyodide } from './pipelines/pyodide/plugin'
@@ -51,6 +52,7 @@ export default defineConfig(({ mode }) => ({
     manifestPlugin(),
     faviconPlugin(),
     coiPlugin(),
+    apiDevPlugin(),
     viteStaticCopyPyodide(mode === 'development'),
     vue(),
     visualizer({
@@ -88,6 +90,8 @@ export default defineConfig(({ mode }) => ({
           if (m.startsWith('@vue') || m.startsWith('pinia') || m.startsWith('@vueuse')) return 'vue'
           if (m.startsWith('codemirror') || m.startsWith('@codemirror')) return 'codemirror'
           if (m.startsWith('compromise') || m.startsWith('syllabify')) return 'nlp'
+          // Left to its own async chunk: only fetched when someone translates with Claude
+          if (m.startsWith('@anthropic-ai')) return
           if (
             m.startsWith('@applemusic-like-lyrics') ||
             m.startsWith('@pixi') ||

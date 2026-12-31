@@ -217,8 +217,8 @@
   --line-shadow-alpha: 0;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.85) var(--line-gradient-position),
-    rgba(255, 255, 255, 0.35) calc(var(--line-gradient-position) + 20%)
+    rgb(from var(--sp-ink, #fff) r g b / 0.85) var(--line-gradient-position),
+    rgb(from var(--sp-ink, #fff) r g b / 0.35) calc(var(--line-gradient-position) + 20%)
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -232,8 +232,8 @@
   --line-gradient-position: 100%;
   background-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 1) var(--line-gradient-position),
-    rgba(255, 255, 255, 0.3) calc(var(--line-gradient-position) + 50%)
+    rgb(from var(--sp-ink, #fff) r g b / 1) var(--line-gradient-position),
+    rgb(from var(--sp-ink, #fff) r g b / 0.3) calc(var(--line-gradient-position) + 50%)
   );
   text-shadow: none;
 }
@@ -256,8 +256,8 @@
 .sp-rtl .sp-letter {
   background-image: linear-gradient(
     -90deg,
-    rgba(255, 255, 255, 0.85) var(--gradient-position),
-    rgba(255, 255, 255, 0.5) calc(var(--gradient-position) + 20%)
+    rgb(from var(--sp-ink, #fff) r g b / 0.85) var(--gradient-position),
+    rgb(from var(--sp-ink, #fff) r g b / 0.5) calc(var(--gradient-position) + 20%)
   );
 }
 .sp-hasDuetLines .sp-line:not(.sp-dotLine, .sp-duet) {
@@ -339,8 +339,8 @@
   white-space: pre-wrap;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.85) var(--gradient-position),
-    rgba(255, 255, 255, 0.5) calc(var(--gradient-position) + 20%)
+    rgb(from var(--sp-ink, #fff) r g b / 0.85) var(--gradient-position),
+    rgb(from var(--sp-ink, #fff) r g b / 0.5) calc(var(--gradient-position) + 20%)
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -383,16 +383,16 @@
 .sp-letter[dir='rtl'] {
   background-image: linear-gradient(
     -90deg,
-    rgba(255, 255, 255, 0.85) var(--gradient-position),
-    rgba(255, 255, 255, 0.5) calc(var(--gradient-position) + 20%)
+    rgb(from var(--sp-ink, #fff) r g b / 0.85) var(--gradient-position),
+    rgb(from var(--sp-ink, #fff) r g b / 0.5) calc(var(--gradient-position) + 20%)
   );
 }
 .sp-backgroundLine .sp-word,
 .sp-backgroundLine .sp-letter {
   background-image: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.6) var(--gradient-position),
-    rgba(255, 255, 255, 0.3) calc(var(--gradient-position) + 20%)
+    rgb(from var(--sp-ink, #fff) r g b / 0.6) var(--gradient-position),
+    rgb(from var(--sp-ink, #fff) r g b / 0.3) calc(var(--gradient-position) + 20%)
   );
 }
 .sp-letterGroup {
@@ -453,8 +453,8 @@
   --gradient-position: var(--spicy-slm-gradient-position) !important;
   background-image: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 1) var(--gradient-position),
-    rgba(255, 255, 255, 0.3) calc(var(--gradient-position) + 50%)
+    rgb(from var(--sp-ink, #fff) r g b / 1) var(--gradient-position),
+    rgb(from var(--sp-ink, #fff) r g b / 0.3) calc(var(--gradient-position) + 50%)
   );
 }
 .sp-simple .sp-dot {

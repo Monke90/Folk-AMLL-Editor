@@ -56,8 +56,8 @@
 import { t } from '@i18n'
 import { ref } from 'vue'
 
-import { geniusAccessToken } from '@core/lyricsImport/storage'
 import { GENIUS_API_CLIENTS_URL, GENIUS_TOKEN_GUIDE_URL } from '@core/lyricsImport/sources'
+import { geniusAccessToken } from '@core/lyricsImport/storage'
 import type { OnlineSourceId } from '@core/lyricsImport/types'
 
 import { Button, InputText } from 'primevue'

@@ -1,9 +1,11 @@
 import type { ImportTrack, OnlineSourceId } from '../types'
 import { searchGenius } from './genius'
 import { searchLrcLib } from './lrclib'
+import { searchLrcRed } from './lrcred'
 import { searchLyrically } from './lyrically'
 
 export { ImportHttpError } from './http'
+export { LRCRED_URL, lrcRedDetails } from './lrcred'
 export {
   GENIUS_API_CLIENTS_URL,
   GENIUS_TOKEN_GUIDE_URL,
@@ -24,5 +26,7 @@ export function searchTracks(
       return searchLrcLib(query)
     case 'lyrically':
       return searchLyrically(query)
+    case 'lrcred':
+      return searchLrcRed(query)
   }
 }

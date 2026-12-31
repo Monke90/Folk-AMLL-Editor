@@ -2,9 +2,8 @@
   <nav>
     <Card class="ribbon" id="ribbon" @wheel="handleWheel">
       <template #content>
-        <ContentProcessGroup />
+        <ProgressGroup />
         <LineAttrGroup />
-        <SylAttrGroup />
         <TimeShiftGroup />
         <MarkGroup />
         <RomanizeGroup v-if="runtimeStore.isContentView" />
@@ -20,11 +19,10 @@ import { onMounted, ref } from 'vue'
 
 import { useRuntimeStore } from '@states/stores'
 
-import ContentProcessGroup from './groups/ContentGroup.vue'
 import LineAttrGroup from './groups/LineAttrGroup.vue'
 import MarkGroup from './groups/MarkGroup.vue'
+import ProgressGroup from './groups/ProgressGroup.vue'
 import RomanizeGroup from './groups/RomanizeGroup.vue'
-import SylAttrGroup from './groups/SyllableAttrGroup.vue'
 // import PerformanceGroup from './groups/PerformanceGroup.vue'
 import TimeShiftGroup from './groups/TimeShiftGroup.vue'
 import ViewGroup from './groups/ViewGroup.vue'

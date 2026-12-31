@@ -1,324 +1,376 @@
 <template>
-  <div class="metadata-panel" ref="panelEl">
-    <IftaLabel>
-      <Select
-        v-model="currentTemplate"
-        :options="metadataTemplates"
-        :placeholder="tt.templatePlaceholder()"
-        optionLabel="name"
-        fluid
-        checkmark
-        showClear
-        id="metadataTemplate"
-      />
-      <label for="metadataTemplate">{{ tt.templateLabel() }}</label>
-    </IftaLabel>
-    <div class="top-buttons">
-      <Button
-        v-if="currentTemplate"
-        :label="tt.addAllPresets()"
-        icon="mdi mdi-format-list-group-plus"
-        fluid
-        severity="secondary"
-        @click="handleAddAllFields"
-        style="flex: 2"
-      />
-      <Button
-        :label="tt.clear()"
-        icon="mdi mdi-notification-clear-all"
-        fluid
-        severity="secondary"
-        @click="handleClearAllFields"
-        style="flex: 1"
-        :disabled="internalMetadataList.length === 0"
-      />
-    </div>
-    <Divider v-if="currentTemplate" />
-    <div class="metadata-field-list">
-      <div class="metadata-field" v-for="(field, index) in internalMetadataList">
-        <div class="keylabel"><i class="mdi mdi-information-outline"></i></div>
-        <div class="keycontent">
-          <AutoComplete
-            v-if="currentTemplate"
-            class="meta-key-autocomplete"
-            :placeholder="tt.keyPlaceholder()"
-            v-model="field.key"
-            :suggestions="currentSuggestions"
-            fluid
-            :invalid="isKeyInvalid(field.key)"
-            @complete="search"
-            @blur="flushToStore"
-            dropdown
-          >
-            <template #option="{ option }">
-              <div class="meta-key-autocomplete-item">
-                <span class="meta-key-autocomplete-key">{{ option }}</span>
-                <span class="meta-key-autocomplete-description">{{
-                  currentLabelMap.get(option)
-                }}</span>
-              </div>
-            </template>
-          </AutoComplete>
-          <InputText
-            v-else
-            class="meta-key-autocomplete"
-            :placeholder="tt.keyPlaceholder()"
-            v-model="field.key"
-            fluid
-            :invalid="isKeyInvalid(field.key)"
-            @blur="flushToStore"
-          />
-          <div class="key-hint" v-if="currentTemplate && currentLabelMap.has(field.key)">
-            {{ currentLabelMap.get(field.key) }}
-          </div>
-        </div>
-        <div class="valuelabel">
-          <Button
-            icon="mdi mdi-trash-can-outline"
-            variant="text"
-            size="small"
-            severity="danger"
-            @click="internalMetadataList.splice(index, 1)"
-          />
-        </div>
-        <div class="valuecontent">
-          <MultiInputText v-model="field.values" @update:modelValue="flushToStore" />
-        </div>
+  <div class="meta-panel">
+    <section class="meta-card">
+      <div class="meta-card-head">
+        <span>{{ tt.song() }}</span>
+        <Button
+          :label="tt.clear()"
+          icon="mdi mdi-notification-clear-all"
+          size="small"
+          text
+          severity="secondary"
+          :disabled="!Object.keys(coreStore.metadata).length"
+          @click="clearAll"
+        />
       </div>
-    </div>
-    <div class="add-field">
-      <Button
-        class="add-field-btn"
-        :label="tt.addField()"
-        icon="mdi mdi-plus"
-        severity="secondary"
-        fluid
-        @click="handleAddField"
-        style="flex: 1"
+      <label class="meta-field">
+        <span class="meta-label">{{ ta.musicName() }}</span>
+        <InputText
+          :model-value="first('musicName')"
+          size="small"
+          fluid
+          :placeholder="ta.musicName()"
+          @change="setFirst('musicName', ($event.target as HTMLInputElement).value)"
+        />
+      </label>
+      <div class="meta-field">
+        <span class="meta-label">{{ ta.artists() }}</span>
+        <MultiInputText
+          :model-value="values('artists')"
+          @update:model-value="set('artists', $event)"
+        />
+      </div>
+      <label class="meta-field">
+        <span class="meta-label">{{ ta.album() }}</span>
+        <InputText
+          :model-value="first('album')"
+          size="small"
+          fluid
+          :placeholder="ta.album()"
+          @change="setFirst('album', ($event.target as HTMLInputElement).value)"
+        />
+      </label>
+    </section>
+
+    <section class="meta-card">
+      <div class="meta-card-head">
+        <span>{{ ta.songwriters() }}</span>
+        <Button
+          :label="tt.fetchSongwriters()"
+          icon="mdi mdi-account-search-outline"
+          size="small"
+          text
+          @click="runtimeStore.dialogShown.fetchSongwriters = true"
+        />
+      </div>
+      <MultiInputText
+        :model-value="values('songwriters')"
+        @update:model-value="set('songwriters', $event)"
       />
-      <Button
-        :label="tt.fetchSongwriters()"
-        icon="mdi mdi-account-music-outline"
-        severity="secondary"
-        fluid
-        @click="runtimeStore.dialogShown.fetchSongwriters = true"
-        style="flex: 1.3"
-      />
-    </div>
+      <p class="meta-hint">{{ tt.chipsHint() }}</p>
+    </section>
+
+    <section class="meta-card">
+      <div class="meta-card-head">
+        <span>{{ tt.ids() }}</span>
+        <Button
+          :label="tt.findSpotifyIds()"
+          icon="mdi mdi-spotify"
+          size="small"
+          text
+          @click="runtimeStore.dialogShown.spotMatch = true"
+        />
+      </div>
+      <div v-for="f in shownIds" :key="f.key" class="meta-id">
+        <i :class="f.icon" class="meta-id-icon" v-tooltip.left="f.label" />
+        <div class="meta-id-main">
+          <span class="meta-label">{{ f.label }}</span>
+          <MultiInputText :model-value="values(f.key)" @update:model-value="set(f.key, $event)" />
+          <span v-if="badValues(f).length" class="meta-bad">
+            <i class="mdi mdi-alert-circle-outline" />
+            {{ badValues(f).join(', ') }}: {{ f.hint }}
+          </span>
+        </div>
+        <Button
+          v-if="f.url"
+          icon="mdi mdi-open-in-new"
+          size="small"
+          text
+          severity="secondary"
+          :disabled="!values(f.key)[0]"
+          :aria-label="tt.openLink()"
+          v-tooltip.left="tt.openLink()"
+          @click="open(f.url!(values(f.key)[0]!))"
+        />
+      </div>
+      <div v-if="hiddenIds.length" class="meta-id-add">
+        <button v-for="f in hiddenIds" :key="f.key" @click="addedIds.add(f.key)">
+          <i class="mdi mdi-plus" /><i :class="f.icon" /> {{ f.label }}
+        </button>
+      </div>
+    </section>
+
+    <section class="meta-card">
+      <div class="meta-card-head">
+        <span>{{ tt.otherFields() }}</span>
+        <span class="meta-muted">{{ otherKeys.length || '' }}</span>
+      </div>
+      <p v-if="!otherKeys.length" class="meta-hint">{{ tt.otherEmpty() }}</p>
+      <div v-for="key in otherKeys" :key="key" class="meta-other">
+        <div class="meta-other-key">
+          <InputText
+            :model-value="key"
+            size="small"
+            fluid
+            :invalid="!key.trim()"
+            :aria-label="tt.keyPlaceholder()"
+            @change="renameKey(key, ($event.target as HTMLInputElement).value)"
+          />
+          <span v-if="knownLabels.get(key)" class="meta-muted">{{ knownLabels.get(key) }}</span>
+        </div>
+        <MultiInputText :model-value="values(key)" @update:model-value="set(key, $event, true)" />
+        <Button
+          icon="mdi mdi-trash-can-outline"
+          size="small"
+          text
+          severity="danger"
+          :aria-label="tt.removeField()"
+          @click="removeKey(key)"
+        />
+      </div>
+      <div class="meta-add">
+        <AutoComplete
+          v-model="newKey"
+          :suggestions="keySuggestions"
+          :placeholder="tt.newFieldPlaceholder()"
+          size="small"
+          fluid
+          dropdown
+          @complete="searchKeys"
+          @keydown.enter="addKey"
+        >
+          <template #option="{ option }">
+            <div class="meta-key-option">
+              <span>{{ option }}</span>
+              <small>{{ knownLabels.get(option) }}</small>
+            </div>
+          </template>
+        </AutoComplete>
+        <Button
+          :label="tt.addField()"
+          icon="mdi mdi-plus"
+          size="small"
+          severity="secondary"
+          :disabled="!newKey.trim() || newKey.trim() in coreStore.metadata"
+          @click="addKey"
+        />
+      </div>
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
 import { t } from '@i18n'
-import stableStringify from 'json-stable-stringify'
-import { computed, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, reactive, ref, shallowRef } from 'vue'
 
 import { useCoreStore, useRuntimeStore } from '@states/stores'
 
 import MultiInputText from '@ui/components/MultiInputText.vue'
-import { AutoComplete, Button, Divider, IftaLabel, InputText, Select } from 'primevue'
+import { AutoComplete, Button, InputText } from 'primevue'
 
-import { type MetadataTemplate, amllMetaTemplate, lrcMetaTemplate } from './templates'
+import { type IdField, idFields, mainFieldKeys } from './fields'
+import { amllMetaTemplate, lrcMetaTemplate } from './templates'
 
 const tt = t.sidebar.metadata
-
-const metadataTemplates: Readonly<MetadataTemplate>[] = [amllMetaTemplate, lrcMetaTemplate]
-const currentTemplate = shallowRef<Readonly<MetadataTemplate> | undefined>(metadataTemplates[0])
-const currentLabelMap = computed(() => {
-  const labelMap: Map<string, string> = new Map()
-  currentTemplate.value?.fields.forEach((field) => {
-    labelMap.set(field.key, field.label)
-  })
-  return labelMap
-})
-const currentTemplateKeys = computed(() => {
-  return currentTemplate.value?.fields.map((field) => field.key) || []
-})
+const ta = tt.templates.amll
 const coreStore = useCoreStore()
 const runtimeStore = useRuntimeStore()
 
-type MetadataList = { key: string; values: string[] }[]
+const values = (key: string) => coreStore.metadata[key] ?? []
+const first = (key: string) => values(key)[0] ?? ''
+/** Writes a field; an emptied field is removed unless it was added by hand */
+function set(key: string, list: string[], keepEmpty = false) {
+  const clean = list.map((v) => v.trim()).filter(Boolean)
+  const next = { ...coreStore.metadata }
+  if (clean.length || keepEmpty) next[key] = clean
+  else delete next[key]
+  coreStore.metadata = next
+}
+const setFirst = (key: string, value: string) => set(key, [value, ...values(key).slice(1)])
 
-const getMetadataList = () => [
-  ...Object.entries(coreStore.metadata).map(([key, values]) => ({ key, values })),
-]
-const generateMetadataMap = (list: MetadataList) =>
-  Object.fromEntries(list.map(({ key, values }) => [key, values]))
-const isInnerOuterEqual = () =>
-  stableStringify(generateMetadataMap(internalMetadataList.value)) ===
-  stableStringify(coreStore.metadata)
+// Only IDs with a value are listed; the others are one click away
+const addedIds = reactive(new Set<string>())
+const shownIds = computed(() => idFields.filter((f) => values(f.key).length || addedIds.has(f.key)))
+const hiddenIds = computed(() => idFields.filter((f) => !shownIds.value.includes(f)))
 
-const internalMetadataList = ref<MetadataList>(getMetadataList())
-watch(
-  () => coreStore.metadata,
-  () => {
-    if (isInnerOuterEqual()) return
-    internalMetadataList.value = getMetadataList()
-  },
-  { deep: true },
+const badValues = (f: IdField) => (f.check ? values(f.key).filter((v) => !f.check!(v)) : [])
+const open = (url: string) => window.open(url, '_blank', 'noopener')
+
+const otherKeys = computed(() =>
+  Object.keys(coreStore.metadata).filter((k) => !mainFieldKeys.has(k)),
 )
-function flushToStore() {
-  if (isInnerOuterEqual()) return
-  console.log('Flushing metadata changes to store')
-  const newMetadataMap = generateMetadataMap(internalMetadataList.value)
-  coreStore.metadata = newMetadataMap
+const knownLabels = new Map<string, string>(
+  [...lrcMetaTemplate.fields, ...amllMetaTemplate.fields].map((f) => [f.key, f.label]),
+)
+const newKey = ref('')
+const keySuggestions = shallowRef<string[]>([])
+function searchKeys({ query }: { query: string }) {
+  const q = query.trim().toLowerCase()
+  const free = [...knownLabels.keys()].filter(
+    (k) => !mainFieldKeys.has(k) && !(k in coreStore.metadata),
+  )
+  keySuggestions.value = q ? free.filter((k) => k.toLowerCase().startsWith(q)) : free
 }
-
-function handleAddAllFields() {
-  if (!currentTemplate.value) return
-  currentTemplate.value.fields.forEach((field) => {
-    if (!internalMetadataList.value.find(({ key }) => key === field.key))
-      internalMetadataList.value.push({ key: field.key, values: [] })
-  })
-  flushToStore()
+function addKey() {
+  const key = newKey.value.trim()
+  if (!key || key in coreStore.metadata) return
+  set(key, [], true)
+  newKey.value = ''
 }
-function handleClearAllFields() {
-  internalMetadataList.value = []
-  flushToStore()
+function renameKey(from: string, to: string) {
+  to = to.trim()
+  if (!to || to === from || to in coreStore.metadata) return
+  // Keep the order of the fields
+  coreStore.metadata = Object.fromEntries(
+    Object.entries(coreStore.metadata).map(([k, v]) => [k === from ? to : k, v]),
+  )
 }
-const panelEl = useTemplateRef('panelEl')
-function handleAddField() {
-  const defaultName = 'unnamed_field'
-  let suffix = 1
-  while (internalMetadataList.value.find(({ key }) => key === `${defaultName}_${suffix}`)) suffix++
-  internalMetadataList.value.push({ key: `${defaultName}_${suffix}`, values: [] })
-  flushToStore()
-  requestAnimationFrame(() => {
-    if (panelEl.value) panelEl.value.scrollTop = panelEl.value.scrollHeight
-  })
+function removeKey(key: string) {
+  const next = { ...coreStore.metadata }
+  delete next[key]
+  coreStore.metadata = next
 }
-function isKeyInvalid(key: string) {
-  if (!key || key.trim().length === 0) return true
-  const occurrences = internalMetadataList.value.filter((field) => field.key === key).length
-  return occurrences > 1
-}
-
-onMounted(() => {
-  if (internalMetadataList.value.length === 0) return
-  let maxHitTemplate: Readonly<MetadataTemplate> | undefined = undefined
-  let maxHitCount = -1
-  for (const template of metadataTemplates) {
-    const hitCount = internalMetadataList.value
-      .map(({ key }): number => (template.fields.find((field) => field.key === key) ? 1 : 0))
-      .reduce((a, b) => a + b, 0)
-    if (hitCount > maxHitCount) {
-      maxHitCount = hitCount
-      maxHitTemplate = template
-    }
-  }
-  if (maxHitTemplate) currentTemplate.value = maxHitTemplate
-})
-
-const currentSuggestions = shallowRef<string[]>([])
-function search({ query }: { query: string }) {
-  query = query.trim().toLowerCase()
-  if (!query) {
-    currentSuggestions.value = [...currentTemplateKeys.value]
-    return
-  }
-  const suggestions = currentTemplateKeys.value.filter((key) => key.toLowerCase().startsWith(query))
-  if (suggestions.length) currentSuggestions.value = suggestions
-  else currentSuggestions.value = [...currentTemplateKeys.value]
+function clearAll() {
+  coreStore.metadata = {}
 }
 </script>
 
 <style lang="scss">
-.metadata-panel {
-  padding-bottom: 0 !important;
-  .top-buttons {
-    display: flex;
-    gap: 0.5rem;
-    position: sticky;
-    top: -0.8rem;
-    padding-top: 0.5rem;
-    z-index: 1;
-    background-color: var(--global-background);
-    padding-bottom: 0.5rem;
-  }
-  --p-divider-horizontal-margin: 0;
-  .add-field {
-    position: sticky;
-    bottom: 0;
-    z-index: 1;
-    background-color: var(--global-background);
-    padding-top: 0.5rem;
-    padding-bottom: 0.3rem;
-    display: flex;
-    gap: 0.5rem;
-  }
-}
-.metadata-field-list {
+.meta-panel {
   display: flex;
   flex-direction: column;
+  gap: 0.6rem;
 }
-.metadata-field-list:empty + .add-field {
-  padding-top: 0;
+.meta-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--p-content-border-color);
+  background: color-mix(in srgb, var(--p-text-color) 2.5%, transparent);
 }
-.metadata-field {
+.meta-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 1.8rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--p-text-muted-color);
+  .p-button {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+.meta-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.meta-label {
+  font-size: 0.8rem;
+  color: var(--p-text-muted-color);
+}
+.meta-hint {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--p-text-muted-color);
+}
+.meta-muted {
+  font-size: 0.75rem;
+  color: var(--p-text-muted-color);
+}
+.meta-id {
   display: grid;
-  justify-items: stretch;
-  align-items: stretch;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  gap: 0.25rem 0.3rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--p-divider-border-color);
-  .keylabel,
-  .valuelabel {
-    display: flex;
+  grid-template-columns: 1.5rem 1fr auto;
+  align-items: start;
+  gap: 0.4rem;
+  & + & {
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--p-content-border-color);
+  }
+}
+.meta-id-icon {
+  margin-top: 0.15rem;
+  font-size: 1.2rem;
+  color: var(--p-text-muted-color);
+}
+.meta-id-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.meta-id-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  button {
+    all: unset;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    color: var(--p-text-muted-color);
+    border: 1px dashed var(--p-content-border-color);
+    cursor: pointer;
+    &:hover {
+      color: var(--p-primary-color);
+      border-color: var(--p-primary-color);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--p-primary-color);
+    }
   }
-  .valuelabel {
-    align-items: flex-start;
-    margin-top: 0.3rem;
+}
+// Chip boxes the size of the small inputs around them
+.meta-panel .r-multiinputtext {
+  font-size: 0.875rem;
+  padding: 0.2rem 0.3rem;
+  min-height: 2rem;
+  box-sizing: border-box;
+  .r-multiinputtext-item {
+    height: 1.45rem;
+    padding: 0 0.4rem;
   }
-  --p-inputtext-padding-y: 0.4rem;
-  --p-inputtext-padding-x: 0.5rem;
-  .keycontent {
-    position: relative;
-  }
-  .key-hint {
-    position: absolute;
-    top: 0;
-    left: var(--p-inputtext-padding-x);
-    right: calc(var(--p-inputtext-padding-x) + var(--p-autocomplete-dropdown-width));
-    bottom: 0;
-    margin: auto 0;
-    height: fit-content;
-    pointer-events: none;
-    background-color: var(--p-form-field-background);
-    color: var(--p-button-secondary-color);
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-  }
-  .meta-key-autocomplete.p-focus + .key-hint,
-  .meta-key-autocomplete.p-autocomplete-open + .key-hint,
-  .meta-key-autocomplete:focus-within + .key-hint {
-    display: none !important;
-  }
-  .meta-key-autocomplete {
-    font-family: var(--font-monospace);
-  }
-  .p-autocomplete-input-chip {
+}
+.meta-bad {
+  display: flex;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--lint-error);
+}
+.meta-other {
+  display: grid;
+  grid-template-columns: minmax(6rem, 9rem) 1fr auto;
+  align-items: start;
+  gap: 0.4rem;
+}
+.meta-other-key {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.meta-add {
+  display: flex;
+  gap: 0.4rem;
+  .p-autocomplete {
     flex: 1;
   }
 }
-.meta-key-autocomplete {
-  &-item {
-    display: flex;
-    flex-direction: column;
+.meta-key-option {
+  display: flex;
+  flex-direction: column;
+  small {
+    color: var(--p-text-muted-color);
   }
-  &-key {
-    font-family: var(--font-monospace);
-  }
-  &-description {
-    font-size: 0.8rem;
-    opacity: 0.7;
-  }
-}
-.p-autocomplete-option:has(.meta-key-autocomplete-description) {
-  --p-autocomplete-option-padding: 0.3rem 0.5rem;
 }
 </style>

@@ -6,6 +6,10 @@ export interface TileGenerationParams {
   height: number
   tileWidthPx: number
   paletteId: string
+  /** 0 linear, 1 log, 2 mel */
+  frequencyScale: number
+  /** Top of the image in Hz */
+  maxFreq: number
 }
 
 export type WorkerRequest =

@@ -2,8 +2,9 @@
   <FontLoader />
   <DiscordPresence v-if="isDesktopApp" />
   <Titlebar />
-  <Ribbon v-if="!runtimeStore.isPreviewView" />
-  <main>
+  <ReviewView v-if="reviewService.open.value" />
+  <Ribbon v-else-if="!runtimeStore.isPreviewView" />
+  <main v-if="!reviewService.open.value">
     <KeepAlive>
       <Sidebar v-if="!runtimeStore.isPreviewView && runtimeStore.sidebarShown" />
     </KeepAlive>
@@ -12,9 +13,12 @@
       <TimingEditor v-else-if="runtimeStore.isTimingView" />
       <Preview v-else-if="runtimeStore.isPreviewView" />
     </div>
+    <PreviewDock v-if="prefStore.previewDock && !runtimeStore.isPreviewView" />
+    <GeniusPanel v-else-if="prefStore.geniusPanel && !runtimeStore.isPreviewView" />
   </main>
   <Player />
   <DialogIndex />
+  <LintHoverCard />
   <Toast />
   <ConfirmDialog />
 </template>
@@ -29,6 +33,9 @@ import { applyAppTheme } from '@core/theme'
 import { View } from '@core/types'
 
 import { editHistory } from '@states/services/history'
+import { lintService } from '@states/services/lint'
+import { reviewService } from '@states/services/review'
+import { snapshotService } from '@states/services/snapshots'
 import { useCoreStore, usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 
 import { hasOverlayScrollbar } from '@utils/checkOverlayScrollbar'
@@ -38,9 +45,13 @@ import DiscordPresence from './DiscordPresence.vue'
 import FontLoader from './components/FontLoader.vue'
 import DialogIndex from './dialogs/DialogIndex.vue'
 import ContentEditor from './editor/content/Editor.vue'
+import LintHoverCard from './editor/lint/LintHoverCard.vue'
 import Preview from './editor/preview/Preview.vue'
+import PreviewDock from './editor/preview/PreviewDock.vue'
 import TimingEditor from './editor/timing/Editor.vue'
+import GeniusPanel from './genius/GeniusPanel.vue'
 import Player from './player/Player.vue'
+import ReviewView from './review/ReviewView.vue'
 import Ribbon from './ribbon/Ribbon.vue'
 import Sidebar from './sidebar/Sidebar.vue'
 import Titlebar from './titlebar/Titlebar.vue'
@@ -54,6 +65,8 @@ import {
 } from '../core/hotkey'
 
 editHistory.init()
+lintService.start()
+snapshotService.start()
 editHistory.markSaved() // Empty state is considered saved
 applyAppTheme()
 

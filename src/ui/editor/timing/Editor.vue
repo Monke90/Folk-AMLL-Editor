@@ -25,15 +25,7 @@
       </div>
     </VList>
     <TimingHelper />
-    <EmptyTip
-      v-if="coreStore.lyricLines.length === 0"
-      :title="tt.emptyTip.title.noLines()"
-      :tip="
-        runtimeStore.isContentView
-          ? tt.emptyTip.detail.goLoadOrCreate()
-          : tt.emptyTip.detail.goLoadOrEdit()
-      "
-    />
+    <EmptyLyrics v-if="coreStore.lyricLines.length === 0" timing />
     <EmptyTip
       v-else-if="coreStore.lyricLines.every((line) => !line.syllables.some((s) => s.text.trim()))"
       :title="tt.emptyTip.title.allLinesEmpty()"
@@ -62,6 +54,7 @@ import Line from './Line.vue'
 import Syllable from './Syllable.vue'
 import TimingHelper from './TimingHelper.vue'
 import EmptyTip from '@ui/components/EmptyTip.vue'
+import EmptyLyrics from '@ui/editor/EmptyLyrics.vue'
 
 import { toogleAttr } from '../shared'
 

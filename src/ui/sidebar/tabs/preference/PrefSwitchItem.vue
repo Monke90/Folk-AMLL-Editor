@@ -12,7 +12,11 @@ import { ToggleSwitch } from 'primevue'
 
 const tt = t.sidebar.preference.items
 
-type BooleanKeys = PickTypeKeys<PreferenceSchema, boolean>
+// The preview's options have their own panel (PreviewOptions) and no entries here
+type BooleanKeys = Exclude<
+  PickTypeKeys<PreferenceSchema, boolean>,
+  `amll${string}` | `preview${string}` | `genius${string}`
+>
 
 const props = defineProps<{
   prefKey: BooleanKeys

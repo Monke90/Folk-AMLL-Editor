@@ -137,7 +137,11 @@ export function stringifyTTML(
     if (allowConsecutiveBackground) {
       if (lastGroup) lastGroup.backgrounds.push(line)
       else groupedLines.push({ backgrounds: [line] })
-    } else if (lastGroup?.main && !lastGroup.main.background && lastGroup.backgrounds.length === 0) {
+    } else if (
+      lastGroup?.main &&
+      !lastGroup.main.background &&
+      lastGroup.backgrounds.length === 0
+    ) {
       lastGroup.backgrounds.push(line)
     } else {
       // Not supported without the option: the extra background line is written as a main line
@@ -156,9 +160,7 @@ export function stringifyTTML(
       let endTime = 0
 
       const firstWordIndex = bgLine.syllables.findIndex((w) => w.text.trim().length > 0)
-      const lastWordIndex = bgLine.syllables
-        .map((w) => w.text.trim().length > 0)
-        .lastIndexOf(true)
+      const lastWordIndex = bgLine.syllables.map((w) => w.text.trim().length > 0).lastIndexOf(true)
 
       for (const [sylIndex, word] of bgLine.syllables.entries()) {
         if (word.text.trim().length === 0) {

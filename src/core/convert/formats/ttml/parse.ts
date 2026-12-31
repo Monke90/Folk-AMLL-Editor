@@ -206,7 +206,6 @@ export function parseTTML(ttmlText: string): Persist {
     if (!background) {
       const agentAttr = lineEl.getAttribute('ttm:agent')
       duet = agentAttr !== null && agentAttr !== mainAgentId
-      console.log(agentAttr, mainAgentId, duet)
     }
 
     const startTime = str2ms(lineEl.getAttribute('begin'))

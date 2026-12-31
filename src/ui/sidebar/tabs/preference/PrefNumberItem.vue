@@ -14,7 +14,11 @@ import { InputNumber } from 'primevue'
 
 const tt = t.sidebar.preference.items
 
-type NumberKeys = PickTypeKeys<PreferenceSchema, number>
+// The preview's options have their own panel (PreviewOptions) and no entries here
+type NumberKeys = Exclude<
+  PickTypeKeys<PreferenceSchema, number>,
+  `amll${string}` | `preview${string}` | `genius${string}`
+>
 
 const props = defineProps<{
   prefKey: NumberKeys
@@ -50,6 +54,7 @@ const desc = tt[`${props.prefKey}Desc`]()
       class="pref-number"
       fluid
       show-buttons
+      size="small"
       :input-id="props.prefKey"
     />
   </PrefItem>
@@ -57,6 +62,6 @@ const desc = tt[`${props.prefKey}Desc`]()
 
 <style lang="scss">
 .pref-number {
-  max-width: 8rem;
+  max-width: 6.5rem;
 }
 </style>

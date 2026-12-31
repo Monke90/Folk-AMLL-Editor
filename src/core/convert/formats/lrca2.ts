@@ -40,7 +40,7 @@ export function parseLRCa2(lrc: string): Persist {
   const lyricLines: LyricLine[] = []
   lines.forEach((lineStr) => {
     if (lineStr.startsWith('#') || lineStr.startsWith('{')) return
-    const tagMatch = lineStr.match(/^\[([a-z]):(.+)\]$/i)
+    const tagMatch = lineStr.match(/^\[([a-z]+):(.*)\]$/i)
     if (tagMatch) {
       const [, tag, value] = tagMatch
       const key = tagMetadataMap[tag!.toLowerCase()] ?? tag!
@@ -60,8 +60,11 @@ export function parseLRCa2(lrc: string): Persist {
     while (lineStr.length) {
       const timeStampMatch = lineStr.match(sylTimestampRegex)
       if (!timeStampMatch) {
-        const textMatch = lineStr.match(textRegex)![0]
-        lineItems.push(textMatch)
+        // A '<' that does not start a timestamp is plain text: take it with the
+        // text after it, so the loop always moves forward.
+        const textMatch = lineStr[0] + lineStr.slice(1).match(textRegex)![0]
+        if (typeof lineItems.at(-1) === 'string') lineItems[lineItems.length - 1] += textMatch
+        else lineItems.push(textMatch)
         lineStr = lineStr.slice(textMatch.length)
       } else {
         const [sylTimeStamp, sylTimeStr] = timeStampMatch

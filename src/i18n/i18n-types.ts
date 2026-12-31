@@ -93,15 +93,15 @@ type RootTranslation = {
 		}
 		timingHelper: {
 			/**
-			 * 当前音节
+			 * 当​前​音​节
 			 */
 			nowTiming: string
 			/**
-			 * 选择一个音节以在此查看其时间
+			 * 选​择​一​个​音​节​以​在​此​查​看​其​时​间
 			 */
 			nothingSelected: string
 			/**
-			 * 快捷键
+			 * 快​捷​键
 			 */
 			hotkeys: string
 		}
@@ -223,6 +223,146 @@ type RootTranslation = {
 			 */
 			endTime: string
 		}
+		preview: {
+			options: {
+				/**
+				 * 渲​染​器
+				 */
+				renderer: string
+				/**
+				 * 自​定​义​预​览
+				 */
+				customize: string
+				/**
+				 * 背​景
+				 */
+				background: string
+				/**
+				 * 当​前​行​位​置
+				 */
+				position: string
+				/**
+				 * 顶​部
+				 */
+				top: string
+				/**
+				 * 居​中
+				 */
+				center: string
+				/**
+				 * 底​部
+				 */
+				bottom: string
+				/**
+				 * 行​在​屏​幕​上​的​高​度
+				 */
+				height: string
+				/**
+				 * 文​字​大​小
+				 */
+				textSize: string
+				/**
+				 * 字​重
+				 */
+				weight: string
+				/**
+				 * 常​规
+				 */
+				regular: string
+				/**
+				 * 中​粗
+				 */
+				semibold: string
+				/**
+				 * 粗​体
+				 */
+				bold: string
+				/**
+				 * 逐​字​渐​变​宽​度
+				 */
+				glow: string
+				/**
+				 * 显​示​翻​译
+				 */
+				amllShowTranslation: string
+				/**
+				 * 显​示​音​译
+				 */
+				amllShowRomanization: string
+				/**
+				 * 弹​簧​动​画
+				 */
+				amllSpring: string
+				/**
+				 * 模​糊​其​他​行
+				 */
+				amllBlur: string
+				/**
+				 * 缩​小​其​他​行
+				 */
+				amllScale: string
+				/**
+				 * 隐​藏​已​唱​过​的​行
+				 */
+				amllHidePassed: string
+				/**
+				 * 网​格​渐​变
+				 */
+				bgMesh: string
+				/**
+				 * P​i​x​i
+				 */
+				bgPixi: string
+				/**
+				 * 纯​色
+				 */
+				bgColor: string
+				/**
+				 * 无
+				 */
+				bgNone: string
+				/**
+				 * 流​动​速​度
+				 */
+				flowSpeed: string
+				/**
+				 * 帧​率
+				 */
+				fps: string
+				/**
+				 * 封​面​图​片
+				 */
+				cover: string
+				/**
+				 * 选​择​.​.​.
+				 */
+				chooseCover: string
+				/**
+				 * 更​换​.​.​.
+				 */
+				changeCover: string
+				/**
+				 * 移​除​封​面
+				 */
+				removeCover: string
+				/**
+				 * 重​置​ ​A​M​L​L​ ​选​项
+				 */
+				reset: string
+				/**
+				 * 预​览
+				 */
+				dockTitle: string
+				/**
+				 * 关​闭​预​览​面​板
+				 */
+				closeDock: string
+				/**
+				 * 在​编​辑​器​旁​显​示​预​览
+				 */
+				openDock: string
+			}
+		}
 	}
 	titlebar: {
 		/**
@@ -247,7 +387,7 @@ type RootTranslation = {
 			 */
 			pasteTTML: string
 			/**
-			 * 导​入​歌​词...
+			 * 导​入​歌​词​.​.​.
 			 */
 			importLyrics: string
 			/**
@@ -268,11 +408,11 @@ type RootTranslation = {
 		 */
 		saveTip: string
 		/**
-		 * 文件名
+		 * 文​件​名
 		 */
 		rename: string
 		/**
-		 * 双击重命名。下次保存时会询问保存位置。
+		 * 双​击​重​命​名​。​下​次​保​存​时​会​询​问​保​存​位​置​。
 		 */
 		renameTip: string
 		saveMenu: {
@@ -391,6 +531,197 @@ type RootTranslation = {
 			 */
 			savedAt: RequiredParams<'0|time'>
 		}
+		menu: {
+			/**
+			 * 新​建​歌​词
+			 */
+			newLyrics: string
+			/**
+			 * 新​建​窗​口
+			 */
+			newWindow: string
+			/**
+			 * 打​开​歌​词​.​.​.
+			 */
+			openLyrics: string
+			/**
+			 * 从​剪​贴​板​打​开​ ​T​T​M​L
+			 */
+			openFromClipboard: string
+			/**
+			 * 保​存​歌​词
+			 */
+			saveLyrics: string
+			/**
+			 * 从​历​史​记​录​恢​复​.​.​.
+			 */
+			restoreHistory: string
+			/**
+			 * 将​ ​T​T​M​L​ ​保​存​到​剪​贴​板
+			 */
+			copyTTML: string
+			/**
+			 * 元​数​据​编​辑​器
+			 */
+			metadataEditor: string
+			/**
+			 * 导​入​歌​词
+			 */
+			importLyrics: string
+			/**
+			 * 粘​贴​或​搜​索​歌​词​.​.​.
+			 */
+			importSearch: string
+			/**
+			 * 从​纯​文​本​.​.​.
+			 */
+			importText: string
+			/**
+			 * 从​其​他​格​式​.​.​.
+			 */
+			importOther: string
+			/**
+			 * 导​出​歌​词
+			 */
+			exportLyrics: string
+			/**
+			 * T​T​M​L​ ​文​件
+			 */
+			exportTTML: string
+			/**
+			 * F​o​l​k​ ​项​目​文​件
+			 */
+			exportProject: string
+			/**
+			 * 查​找
+			 */
+			find: string
+			/**
+			 * 替​换
+			 */
+			replace: string
+			/**
+			 * 选​择​所​有​行
+			 */
+			selectAllLines: string
+			/**
+			 * 取​消​全​选
+			 */
+			deselectAll: string
+			/**
+			 * 反​选​行
+			 */
+			invertSelection: string
+			/**
+			 * 选​择​与​所​选​相​同​的​单​词
+			 */
+			selectMatching: string
+			/**
+			 * 删​除​所​选​单​词
+			 */
+			deleteWords: string
+			/**
+			 * 时​间​平​移​.​.​.
+			 */
+			timeShift: string
+			/**
+			 * 时​间​伸​缩​.​.​.
+			 */
+			timeStretch: string
+			/**
+			 * 编​辑​歌​词​元​数​据
+			 */
+			editMetadata: string
+			/**
+			 * 自​动​拆​分​.​.​.
+			 */
+			autoSegment: string
+			/**
+			 * 同​步​行​时​间​戳
+			 */
+			syncLineTimes: string
+			/**
+			 * 行​时​间​已​与​单​词​对​齐
+			 */
+			syncLineTimesDone: string
+			/**
+			 * 更​改​了​ ​{​0​}​ ​行
+			 * @param {unknown} 0
+			 */
+			syncLineTimesDetail: RequiredParams<'0'>
+			/**
+			 * 按​歌​手​自​动​对​唱
+			 */
+			autoDuet: string
+			/**
+			 * 未​找​到​歌​手
+			 */
+			autoDuetNone: string
+			/**
+			 * 自​动​对​唱​读​取​带​名​字​的​段​落​标​题​，​例​如​ ​[​V​e​r​s​e​ ​1​:​ ​名​字​]​ ​或​ ​[​C​h​o​r​u​s​:​ ​A​ ​&​ ​B​]​，​且​至​少​需​要​两​位​歌​手​。
+			 */
+			autoDuetNoneDetail: string
+			/**
+			 * 已​设​置​对​唱​行
+			 */
+			autoDuetDone: string
+			/**
+			 * {​0​}​ ​保​持​主​唱​一​侧​；​{​2​}​ ​的​ ​{​1​}​ ​行​设​为​对​唱​行​。​已​删​除​ ​{​3​}​ ​个​段​落​标​题​。​按​ ​C​t​r​l​+​Z​ ​撤​销​。
+			 * @param {unknown} 0
+			 * @param {unknown} 1
+			 * @param {unknown} 2
+			 * @param {unknown} 3
+			 */
+			autoDuetDetail: RequiredParams<'0' | '1' | '2' | '3'>
+			/**
+			 * 审​查​ ​T​T​M​L
+			 */
+			reviewTTML: string
+			/**
+			 * 语​法​和​拼​写​检​查
+			 */
+			spellCheck: string
+			/**
+			 * 音​频​与​输​入​延​迟​测​试​.​.​.
+			 */
+			latencyTest: string
+			/**
+			 * 入​门​指​南
+			 */
+			startGuide: string
+			/**
+			 * G​i​t​H​u​b
+			 */
+			github: string
+			/**
+			 * S​p​i​c​y​ ​L​y​r​i​c​s​ ​指​南
+			 */
+			spicyGuides: string
+			/**
+			 * 下​载​桌​面​应​用
+			 */
+			downloadApp: string
+			/**
+			 * 更​新​日​志
+			 */
+			changelog: string
+			/**
+			 * S​p​o​t​M​a​t​c​h​.​.​.
+			 */
+			spotMatch: string
+			/**
+			 * 翻​译​歌​词​.​.​.
+			 */
+			translate: string
+			/**
+			 * 键​盘​快​捷​键
+			 */
+			shortcuts: string
+			/**
+			 * T​T​M​L​ ​清​单
+			 */
+			checklist: string
+		}
 	}
 	ribbon: {
 		content: {
@@ -457,32 +788,6 @@ type RootTranslation = {
 			 */
 			duration: string
 		}
-		syllableAttr: {
-			/**
-			 * 音​节​属​性
-			 */
-			groupLabel: string
-			/**
-			 * 开​始​时​间
-			 */
-			startTime: string
-			/**
-			 * 结​束​时​间
-			 */
-			endTime: string
-			/**
-			 * 持​续​时​长
-			 */
-			duration: string
-			/**
-			 * 占​位​拍
-			 */
-			placeholdingBeat: string
-			/**
-			 * 应​用​到​所​有​相​同​音​节
-			 */
-			applyToAllSameSyls: string
-		}
 		timeShift: {
 			/**
 			 * 时​移
@@ -507,93 +812,101 @@ type RootTranslation = {
 		}
 		romanize: {
 			/**
-			 * 音译
+			 * 音​译
 			 */
 			groupLabel: string
 			/**
-			 * 音译语言
+			 * 音​译​语​言
 			 */
 			language: string
 			/**
-			 * 所选歌词的语言。大多数歌曲可使用自动检测。
+			 * 所​选​歌​词​的​语​言​。​大​多​数​歌​曲​可​使​用​自​动​检​测​。
 			 */
 			languageDesc: string
 			/**
-			 * 自动检测
+			 * 自​动​检​测
 			 */
 			autoDetect: string
 			/**
-			 * 日语（罗马字）
+			 * 日​语​（​罗​马​字​）
 			 */
 			ja: string
 			/**
-			 * 中文（拼音）
+			 * 中​文​（​拼​音​）
 			 */
 			zh: string
 			/**
-			 * 粤语（粤拼）
+			 * 粤​语​（​粤​拼​）
 			 */
 			yue: string
 			/**
-			 * 韩语（罗马字）
+			 * 韩​语​（​罗​马​字​）
 			 */
 			ko: string
 			/**
-			 * 音译
+			 * 音​译
 			 */
 			romanize: string
 			/**
-			 * 为所选行或音节填入音译。优先使用 Genius，其次是 Google 和内置转换器。
+			 * 为​选​中​的​行​或​音​节​填​写​罗​马​音​，​写​法​与​ ​G​e​n​i​u​s​ ​的​罗​马​音​歌​词​一​致​。​若​有​ ​G​e​n​i​u​s​ ​令​牌​，​会​优​先​使​用​匹​配​的​ ​G​e​n​i​u​s​ ​页​面​。
 			 */
 			romanizeDesc: string
 			/**
-			 * 启用
+			 * 启​用
 			 */
 			enabled: string
 			/**
-			 * 在每个音节下方显示其音译。
+			 * 在​每​个​音​节​下​方​显​示​其​音​译​。
 			 */
 			enabledDesc: string
 			/**
-			 * 关于音译
+			 * 关​于​音​译
 			 */
 			aboutTitle: string
 			/**
-			 * 优先在 Genius 查找（需要在导入歌词中填入 Genius 令牌，并在元数据中填写歌名）。若没有逐行匹配的页面，则使用 Google 音译，再使用内置转换器。
+			 * 罗​马​音​在​本​机​生​成​：​日​语​汉​字​结​合​上​下​文​用​词​典​读​出​（​首​次​下​载​约​ ​1​2​ ​M​B​）​，​韩​语​按​实​际​发​音​书​写​（​좋​아​ ​→​ ​j​o​a​）​，​中​文​按​上​下​文​给​出​拼​音​。​若​有​ ​G​e​n​i​u​s​ ​令​牌​（​在​导​入​歌​词​中​设​置​）​和​歌​曲​标​题​，​且​ ​G​e​n​i​u​s​ ​页​面​逐​行​匹​配​，​则​改​用​该​页​面​。​粤​语​使​用​ ​G​o​o​g​l​e​。
 			 */
 			aboutHow: string
 			/**
-			 * ✓ 可以：日语罗马字、普通话拼音、粤语粤拼和韩语罗马字，包括汉字。Genius 页面还涵盖其他文字。
+			 * ✓​ ​可​以​：​日​语​（​G​e​n​i​u​s​ ​风​格​，​如​ ​K​i​m​i​ ​n​o​ ​n​a​m​a​e​ ​o​ ​y​o​n​d​e​ ​i​t​a​）​、​韩​语​、​普​通​话​、​粤​语​、​西​里​尔​字​母​和​希​腊​语​。​行​内​的​英​文​单​词​保​持​原​样​。
 			 */
 			aboutCanDo: string
 			/**
-			 * ✗ 不能：保证生僻汉字或人名正确。备用方案仅支持中日韩文字，可能有少量错误。
+			 * ✗​ ​不​能​：​保​证​生​僻​汉​字​、​人​名​或​特​殊​读​法​正​确​。​提​交​前​请​对​照​歌​曲​检​查​。
 			 */
 			aboutCannotDo: string
 			/**
-			 * 请先选择行或音节
+			 * 请​先​选​择​行​或​音​节
 			 */
 			noSelection: string
 			/**
-			 * 已填入音译
+			 * 已​填​入​音​译
 			 */
 			done: string
 			/**
-			 * 所选内容无需音译
+			 * 所​选​内​容​无​需​音​译
 			 */
 			nothingToRomanize: string
 			/**
-			 * 音译失败
+			 * 音​译​失​败
 			 */
 			failed: string
 			/**
-			 * Genius
+			 * G​e​n​i​u​s
 			 */
 			sourceGenius: string
 			/**
-			 * 备用
+			 * 本​机
 			 */
 			sourceFallback: string
+			/**
+			 * 西​里​尔​字​母​（​俄​语​、​乌​克​兰​语​…​）
+			 */
+			ru: string
+			/**
+			 * 希​腊​语
+			 */
+			el: string
 		}
 		view: {
 			/**
@@ -639,31 +952,31 @@ type RootTranslation = {
 			 */
 			addComment: string
 			/**
-			 * 为所选行或音节添加备注。备注会保存在项目和 TTML 文件中，并在对应行显示备注图标。
+			 * 为​所​选​行​或​音​节​添​加​备​注​。​备​注​会​保​存​在​项​目​和​ ​T​T​M​L​ ​文​件​中​，​并​在​对​应​行​显​示​备​注​图​标​。
 			 */
 			commentDesc: string
 			/**
-			 * 备注
+			 * 备​注
 			 */
 			dialogHeader: string
 			/**
-			 * 所选行的备注
+			 * 所​选​行​的​备​注
 			 */
 			commentOnLines: string
 			/**
-			 * 所选音节的备注
+			 * 所​选​音​节​的​备​注
 			 */
 			commentOnSyllables: string
 			/**
-			 * 输入备注…
+			 * 输​入​备​注​…
 			 */
 			commentPlaceholder: string
 			/**
-			 * 保存
+			 * 保​存
 			 */
 			commentSave: string
 			/**
-			 * 移除
+			 * 移​除
 			 */
 			commentRemove: string
 			/**
@@ -693,6 +1006,48 @@ type RootTranslation = {
 			 */
 			frameRate: string
 		}
+		progress: {
+			/**
+			 * 进​度
+			 */
+			groupLabel: string
+			/**
+			 * 行
+			 */
+			lines: string
+			/**
+			 * 单​词
+			 */
+			words: string
+			/**
+			 * 还​没​有​歌​词​行
+			 */
+			noLines: string
+			/**
+			 * 全​部​已​打​轴
+			 */
+			allSynced: string
+			/**
+			 * 还​剩​ ​{​0​}​ ​行
+			 * @param {unknown} 0
+			 */
+			left: RequiredParams<'0'>
+			/**
+			 * 歌​曲​的​所​有​行​（​按​顺​序​）
+			 */
+			mapLabel: string
+			/**
+			 * 第​ ​{​0​}​ ​行
+			 * @param {unknown} 0
+			 */
+			cellLabel: RequiredParams<'0'>
+			/**
+			 * 第​ ​{​0​}​–​{​1​}​ ​行
+			 * @param {unknown} 0
+			 * @param {unknown} 1
+			 */
+			cellRange: RequiredParams<'0' | '1'>
+		}
 	}
 	sidebar: {
 		syllabify: {
@@ -717,18 +1072,6 @@ type RootTranslation = {
 			 */
 			notRecommended: string
 			/**
-			 * 展​开
-			 */
-			expandDesc: string
-			/**
-			 * 收​起
-			 */
-			collapseDesc: string
-			/**
-			 * 自​定​义​规​则
-			 */
-			customRules: string
-			/**
 			 * 区​分​大​小​写
 			 */
 			caseSensitive: string
@@ -741,35 +1084,131 @@ type RootTranslation = {
 			 */
 			addRule: string
 			/**
-			 * 现​有​音​节​属​性​将​丢​失​，​时​长​按​实​义​字​符​线​性​插​值
+			 * 单​词​的​时​间​会​按​字​母​数​分​配​给​新​的​音​节​。
 			 */
 			sylDataLossWarn: string
 			/**
-			 * 应​用​到​选​定​行
+			 * 与​歌​词​一​致
 			 */
-			applyToSelectedLines: string
+			detected: string
 			/**
-			 * 应​用​到​选​定​行​及​之​后
+			 * 使​用​ ​{​0​}​（​检​测​到​）
+			 * @param {unknown} 0
 			 */
-			applyToLinesAndAfter: string
+			useDetected: RequiredParams<'0'>
 			/**
-			 * 应​用​到​所​有​行
+			 * 根​据​歌​词​的​语​言​选​择
 			 */
-			applyToAll: string
+			detectedTip: string
+			/**
+			 * 试​一​试​：​输​入​单​词​或​一​行​.​.​.
+			 */
+			tryPlaceholder: string
+			/**
+			 * 我​的​规​则
+			 */
+			myRules: string
+			/**
+			 * 来​自​这​首​歌
+			 */
+			fromSong: string
+			/**
+			 * 还​没​有​规​则​。​规​则​会​固​定​某​个​单​词​在​所​有​地​方​的​拆​分​方​式​。​把​音​节​拖​到​这​里​，​或​添​加​一​条​。
+			 */
+			rulesEmpty: string
+			/**
+			 * 保​持​完​整
+			 */
+			keptWhole: string
+			/**
+			 * 移​除​规​则
+			 */
+			removeRule: string
+			/**
+			 * 全​部​清​除
+			 */
+			clearRules: string
+			/**
+			 * 在​字​母​之​间​点​击​来​设​置​切​分​位​置​。​没​有​切​分​的​规​则​会​让​单​词​保​持​完​整​。​规​则​会​被​保​存​。
+			 */
+			rulesHint: string
+			/**
+			 * 这​首​歌​里​还​没​有​被​拆​分​成​音​节​的​单​词​。
+			 */
+			learnedEmpty: string
+			/**
+			 * 另​有​ ​{​0​}​ ​处​未​拆​分
+			 * @param {unknown} 0
+			 */
+			unsplitCount: RequiredParams<'0'>
+			/**
+			 * 全​部​已​拆​分
+			 */
+			allSplit: string
+			/**
+			 * 在​仍​未​拆​分​的​地​方​用​同​样​方​式​拆​分
+			 */
+			applyLearnedTip: string
+			/**
+			 * 保​存​为​规​则
+			 */
+			addToRules: string
+			/**
+			 * 已​是​规​则
+			 */
+			inRules: string
+			/**
+			 * 拆​分​ ​{​0​}​ ​个​未​拆​分​的​单​词
+			 * @param {unknown} 0
+			 */
+			applyAllLearned: RequiredParams<'0'>
+			/**
+			 * 全​部​保​存​为​规​则
+			 */
+			saveAllLearned: string
+			/**
+			 * 你​在​这​首​歌​里​已​经​拆​分​过​的​单​词​。​可​以​在​仍​未​拆​分​的​地​方​用​同​样​方​式​拆​分​，​或​保​存​为​规​则​用​于​其​他​歌​曲​。
+			 */
+			learnedHint: string
+			/**
+			 * 选​中​的​行
+			 */
+			scopeSelected: string
+			/**
+			 * 从​选​中​处​起
+			 */
+			scopeAfter: string
+			/**
+			 * 所​有​行
+			 */
+			scopeAll: string
+			/**
+			 * 范​围
+			 */
+			scopeRange: string
+			/**
+			 * 行
+			 */
+			fromLine: string
+			/**
+			 * 至
+			 */
+			toLine: string
+			/**
+			 * 拆​分​ ​{​0​}​ ​行
+			 * @param {unknown} 0
+			 */
+			splitLines: RequiredParams<'0'>
+			/**
+			 * 没​有​要​拆​分​的​行
+			 */
+			nothingToSplit: string
 		}
 		metadata: {
 			/**
 			 * 元​数​据
 			 */
 			header: string
-			/**
-			 * 不​使​用​模​板
-			 */
-			templatePlaceholder: string
-			/**
-			 * 元​数​据​字​段​模​板
-			 */
-			templateLabel: string
 			templates: {
 				lrc: {
 					/**
@@ -865,10 +1304,6 @@ type RootTranslation = {
 				}
 			}
 			/**
-			 * 添​加​全​部​预​设
-			 */
-			addAllPresets: string
-			/**
 			 * 键​名
 			 */
 			keyPlaceholder: string
@@ -898,11 +1333,14 @@ type RootTranslation = {
 				 */
 				fetching: string
 				/**
-				 * Look up real (legal) names
+				 * 查​找​真​实​姓​名​（​本​名​）
 				 */
 				realNames: string
 				/**
-				 * Finding real name for {0} ({1}/{2})…
+				 * 正​在​查​找​ ​{​0​}​ ​的​真​实​姓​名​（​{​1​}​/​{​2​}​）​…
+				 * @param {unknown} 0
+				 * @param {unknown} 1
+				 * @param {unknown} 2
 				 */
 				findingRealName: RequiredParams<'0' | '1' | '2'>
 				/**
@@ -910,7 +1348,7 @@ type RootTranslation = {
 				 */
 				noneFound: string
 				/**
-				 * 已从 Genius 获取词曲作者
+				 * 已​从​ ​G​e​n​i​u​s​ ​获​取​词​曲​作​者
 				 */
 				fetched: string
 				/**
@@ -918,10 +1356,68 @@ type RootTranslation = {
 				 */
 				failed: string
 			}
+			/**
+			 * 歌​曲
+			 */
+			song: string
+			/**
+			 * 平​台​ ​I​D
+			 */
+			ids: string
+			/**
+			 * 查​找​更​多​ ​S​p​o​t​i​f​y​ ​I​D
+			 */
+			findSpotifyIds: string
+			/**
+			 * 打​开​链​接
+			 */
+			openLink: string
+			/**
+			 * 其​他​字​段
+			 */
+			otherFields: string
+			/**
+			 * 其​他​元​数​据​（​如​ ​L​R​C​ ​标​签​）​放​在​这​里​。
+			 */
+			otherEmpty: string
+			/**
+			 * 新​字​段​名
+			 */
+			newFieldPlaceholder: string
+			/**
+			 * 移​除​字​段
+			 */
+			removeField: string
+			/**
+			 * 每​个​名​字​后​按​回​车​或​逗​号​。​双​击​名​字​可​编​辑​。
+			 */
+			chipsHint: string
+			checks: {
+				/**
+				 * S​p​o​t​i​f​y​ ​曲​目​ ​I​D​ ​是​ ​2​2​ ​位​字​母​和​数​字
+				 */
+				spotify: string
+				/**
+				 * 应​只​包​含​数​字
+				 */
+				numeric: string
+				/**
+				 * 应​只​包​含​字​母​和​数​字
+				 */
+				alphanumeric: string
+				/**
+				 * I​S​R​C​ ​格​式​类​似​ ​U​S​R​C​1​7​6​0​7​8​3​9
+				 */
+				isrc: string
+				/**
+				 * 不​是​有​效​的​ ​G​i​t​H​u​b​ ​用​户​名
+				 */
+				github: string
+			}
 		}
 		preference: {
 			/**
-			 * 偏​好​设​置
+			 * 设​置
 			 */
 			header: string
 			/**
@@ -963,6 +1459,9 @@ type RootTranslation = {
 				 * 频​谱
 				 */
 				spectrogram: string
+				/**
+				 * 预​览
+				 */
 				preview: string
 				/**
 				 * 兼​容​性
@@ -1031,15 +1530,15 @@ type RootTranslation = {
 				 */
 				askPermissionOnOpenDesc: string
 				/**
-				 * 按​键​绑​定
+				 * 键​盘​快​捷​键
 				 */
 				keyBinding: string
 				/**
-				 * 打​开​快​捷​键​设​置​窗​口
+				 * 在​键​盘​上​查​看​并​更​改​所​有​快​捷​键
 				 */
 				keyBindingDesc: string
 				/**
-				 * 设​置
+				 * 打​开
 				 */
 				keyBindingAction: string
 				/**
@@ -1220,14 +1719,6 @@ type RootTranslation = {
 				 */
 				githubRepoAction: string
 				/**
-				 * 侧​边​栏​宽​度
-				 */
-				sidebarWidth: string
-				/**
-				 * 侧​边​栏​的​默​认​宽​度​ ​(​像​素​)
-				 */
-				sidebarWidthDesc: string
-				/**
 				 * 频​谱​图​高​度
 				 */
 				spectrogramHeight: string
@@ -1244,62 +1735,183 @@ type RootTranslation = {
 				 */
 				spectrogramColorDesc: string
 				/**
-				 * 显示样式
+				 * 显​示​样​式
 				 */
 				spectrogramStyle: string
 				/**
-				 * 条形图显示响度，频谱图显示频率
+				 * 条​形​图​显​示​响​度​，​频​谱​图​显​示​频​率
 				 */
 				spectrogramStyleDesc: string
 				/**
-				 * 突出人声
+				 * 显​示​音​节​块
 				 */
-				spectrogramDetectVocals: string
+				spectrogramShowSyllableBlocks: string
 				/**
-				 * 仅条形图样式：听起来像人声的部分保持彩色，其余变灰（估算结果）
+				 * 在​频​谱​图​上​叠​加​可​调​整​的​音​节​时​间​块
 				 */
-				spectrogramDetectVocalsDesc: string
+				spectrogramShowSyllableBlocksDesc: string
 				/**
-				 * 人声检测方式
+				 * 拼​写​检​查
 				 */
-				spectrogramVocalModel: string
+				spellCheckEnabled: string
 				/**
-				 * 估算法速度快且可离线使用；神经网络使用 Silero 模型（首次需联网），加载失败时自动回退到估算法
+				 * 使​用​浏​览​器​内​置​的​拼​写​检​查​标​出​可​能​拼​错​的​单​词
 				 */
-				spectrogramVocalModelDesc: string
-
-
-        
-        spectrogramShowSyllableBlocks: string
-
-
-        
-        spectrogramShowSyllableBlocksDesc: string
-
-
-        
-        spellCheckEnabled: string
-
-        
-
-        spellCheckEnabledDesc: string
-        spicySimpleLyrics: string
-        spicySimpleLyricsDesc: string
-        spicyForceLineSynced: string
-        spicyForceLineSyncedDesc: string
-        spicyJoinSplitWords: string
-        spicyJoinSplitWordsDesc: string
-        spicyShowTranslation: string
-        spicyShowTranslationDesc: string
-        spicyShowRomanization: string
-        spicyShowRomanizationDesc: string
-        spicyBackground: string
-        spicyBackgroundDesc: string
-        spicyShowFps: string
-        spicyShowFpsDesc: string
-        spicyBackgroundAnimated: string
-        spicyBackgroundColor: string
-        spicyBackgroundNone: string
+				spellCheckEnabledDesc: string
+				/**
+				 * 简​易​歌​词​模​式
+				 */
+				spicySimpleLyrics: string
+				/**
+				 * 更​平​静​的​效​果​：​单​词​没​有​弹​跳​和​发​光​，​只​有​平​滑​的​填​充
+				 */
+				spicySimpleLyricsDesc: string
+				/**
+				 * 强​制​逐​行​同​步
+				 */
+				spicyForceLineSynced: string
+				/**
+				 * 整​行​统​一​填​充​，​而​不​是​逐​词​填​充
+				 */
+				spicyForceLineSyncedDesc: string
+				/**
+				 * 合​并​拆​分​的​单​词
+				 */
+				spicyJoinSplitWords: string
+				/**
+				 * 把​被​拆​开​的​音​节​重​新​合​并​，​使​整​词​以​均​匀​的​速​度​填​充
+				 */
+				spicyJoinSplitWordsDesc: string
+				/**
+				 * 显​示​翻​译
+				 */
+				spicyShowTranslation: string
+				/**
+				 * 在​预​览​中​于​每​行​下​方​显​示​翻​译
+				 */
+				spicyShowTranslationDesc: string
+				/**
+				 * 显​示​音​译
+				 */
+				spicyShowRomanization: string
+				/**
+				 * 有​音​译​时​，​用​音​译​替​代​原​文​显​示
+				 */
+				spicyShowRomanizationDesc: string
+				/**
+				 * 预​览​背​景
+				 */
+				spicyBackground: string
+				/**
+				 * 动​态​光​晕​、​纯​强​调​色​，​或​无​背​景
+				 */
+				spicyBackgroundDesc: string
+				/**
+				 * 显​示​帧​率
+				 */
+				spicyShowFps: string
+				/**
+				 * 在​预​览​角​落​显​示​帧​率
+				 */
+				spicyShowFpsDesc: string
+				/**
+				 * 动​态
+				 */
+				spicyBackgroundAnimated: string
+				/**
+				 * 纯​色
+				 */
+				spicyBackgroundColor: string
+				/**
+				 * 无
+				 */
+				spicyBackgroundNone: string
+				/**
+				 * 检​查
+				 */
+				lintEnabled: string
+				/**
+				 * 编​辑​时​按​照​ ​S​p​i​c​y​ ​L​y​r​i​c​s​ ​指​南​检​查​歌​词
+				 */
+				lintEnabledDesc: string
+				/**
+				 * 单​词​提​示
+				 */
+				lintInlineHints: string
+				/**
+				 * 为​有​问​题​的​单​词​加​上​轮​廓​，​悬​停​时​显​示​说​明
+				 */
+				lintInlineHintsDesc: string
+				/**
+				 * S​p​o​t​M​a​t​c​h​ ​代​理
+				 */
+				spotMatchProxy: string
+				/**
+				 * S​p​o​t​i​f​y​ ​只​响​应​自​己​的​网​站​，​所​以​ ​S​p​o​t​M​a​t​c​h​ ​通​过​ ​C​O​R​S​ ​代​理​请​求​。​留​空​则​使​用​ ​c​o​r​s​p​r​o​x​y​.​i​o​，​或​填​写​你​自​己​的​代​理​，​以​地​址​所​在​位​置​结​尾​（​如​ ​h​t​t​p​s​:​/​/​p​r​o​x​y​.​e​x​a​m​p​l​e​/​?​u​r​l​=​）​。
+				 */
+				spotMatchProxyDesc: string
+				/**
+				 * 频​率​刻​度
+				 */
+				spectrogramScale: string
+				/**
+				 * 对​数​和​梅​尔​刻​度​比​线​性​刻​度​给​人​声​更​多​空​间
+				 */
+				spectrogramScaleDesc: string
+				/**
+				 * 频​率​范​围
+				 */
+				spectrogramTop: string
+				/**
+				 * 人​声​范​围​止​于​ ​8​ ​k​H​z​，​让​歌​声​占​满​高​度
+				 */
+				spectrogramTopDesc: string
+				/**
+				 * 跟​随​播​放​头
+				 */
+				spectrogramFollow: string
+				/**
+				 * 播​放​时​让​频​谱​图​随​之​滚​动
+				 */
+				spectrogramFollowDesc: string
+				/**
+				 * 重​叠​行​分​行​显​示
+				 */
+				spectrogramLanes: string
+				/**
+				 * 背​景​人​声​等​时​间​重​叠​的​行​各​占​一​行​字​块
+				 */
+				spectrogramLanesDesc: string
+			}
+			tabs: {
+				/**
+				 * 常​规
+				 */
+				general: string
+				/**
+				 * 外​观
+				 */
+				appearance: string
+				/**
+				 * 编​辑
+				 */
+				editing: string
+				/**
+				 * 预​览
+				 */
+				preview: string
+				/**
+				 * 检​查
+				 */
+				linter: string
+				/**
+				 * 服​务
+				 */
+				services: string
+				/**
+				 * 关​于
+				 */
+				about: string
 			}
 		}
 	}
@@ -1321,11 +1933,11 @@ type RootTranslation = {
 		 */
 		volume: string
 		/**
-		 * 速度
+		 * 速​度
 		 */
 		speed: string
 		/**
-		 * 缩放
+		 * 缩​放
 		 */
 		zoom: string
 		/**
@@ -1386,6 +1998,100 @@ type RootTranslation = {
 			 * 加​载​音​频​文​件​后​将​渲​染​频​谱​图
 			 */
 			detail: string
+		}
+		options: {
+			/**
+			 * 频​谱​图​选​项
+			 */
+			button: string
+			/**
+			 * 显​示
+			 */
+			style: string
+			/**
+			 * 条​形​显​示​响​度​；​频​率​显​示​音​高​内​容
+			 */
+			styleTip: string
+			/**
+			 * 条​形
+			 */
+			bars: string
+			/**
+			 * 频​率
+			 */
+			frequencies: string
+			/**
+			 * 频​率​刻​度
+			 */
+			scale: string
+			/**
+			 * 对​数​和​梅​尔​刻​度​给​人​声​更​多​高​度​；​线​性​刻​度​会​把​人​声​挤​在​底​部
+			 */
+			scaleTip: string
+			/**
+			 * 线​性
+			 */
+			linear: string
+			/**
+			 * 对​数
+			 */
+			log: string
+			/**
+			 * 梅​尔
+			 */
+			mel: string
+			/**
+			 * 频​率​范​围
+			 */
+			top: string
+			/**
+			 * 完​整​范​围​到​ ​2​0​ ​k​H​z​；​人​声​范​围​止​于​ ​8​ ​k​H​z​，​让​歌​声​占​满​高​度
+			 */
+			topTip: string
+			/**
+			 * 完​整
+			 */
+			full: string
+			/**
+			 * 人​声
+			 */
+			voice: string
+			/**
+			 * 跟​随​播​放
+			 */
+			follow: string
+			/**
+			 * 播​放​时​保​持​播​放​头​可​见​。​手​动​滚​动​会​让​它​暂​停​片​刻​。
+			 */
+			followTip: string
+			/**
+			 * 关​闭
+			 */
+			off: string
+			/**
+			 * 翻​页
+			 */
+			page: string
+			/**
+			 * 居​中
+			 */
+			centre: string
+			/**
+			 * 重​叠​的​行
+			 */
+			overlaps: string
+			/**
+			 * 时​间​上​重​叠​的​行​（​如​背​景​人​声​）​的​字​块​各​占​一​行
+			 */
+			overlapsTip: string
+			/**
+			 * 分​行
+			 */
+			ownRows: string
+			/**
+			 * 叠​放
+			 */
+			onTop: string
 		}
 	}
 	compat: {
@@ -2091,12 +2797,146 @@ type RootTranslation = {
 			 * 减​小​音​量
 			 */
 			volumeDown: string
+			/**
+			 * 复​制
+			 */
+			copy: string
+			/**
+			 * 剪​切
+			 */
+			cut: string
+			/**
+			 * 粘​贴
+			 */
+			paste: string
 		}
 		keyNames: {
 			/**
 			 * 空​格
 			 */
 			space: string
+		}
+		keyboard: {
+			/**
+			 * 键​盘​快​捷​键
+			 */
+			title: string
+			/**
+			 * 键​盘
+			 */
+			viewKeyboard: string
+			/**
+			 * 列​表
+			 */
+			viewList: string
+			/**
+			 * 搜​索​快​捷​键​或​按​键
+			 */
+			search: string
+			/**
+			 * 修​饰​键
+			 */
+			layer: string
+			/**
+			 * 键​盘​布​局
+			 */
+			layout: string
+			/**
+			 * 自​动
+			 */
+			layoutAuto: string
+			/**
+			 * 自​动​（​{​l​a​y​o​u​t​}​）
+			 * @param {string} layout
+			 */
+			layoutAutoDetected: RequiredParams<'layout'>
+			/**
+			 * 全​部​重​置
+			 */
+			resetAll: string
+			/**
+			 * 再​次​点​击​以​全​部​重​置
+			 */
+			resetConfirm: string
+			/**
+			 * {​c​o​u​n​t​}​ ​个​快​捷​键​匹​配
+			 * @param {number} count
+			 */
+			results: RequiredParams<'count'>
+			/**
+			 * 没​有​匹​配​的​快​捷​键
+			 */
+			noResults: string
+			/**
+			 * 空​闲
+			 */
+			free: string
+			/**
+			 * 点​击​按​键​或​输​入​快​捷​键​，​查​看​它​的​功​能
+			 */
+			pickKey: string
+			/**
+			 * 输​入​任​意​快​捷​键​即​可​找​到​它​。​点​击​或​按​住​ ​C​t​r​l​、​A​l​t​ ​或​ ​S​h​i​f​t​ ​查​看​它​们​对​应​的​快​捷​键​。
+			 */
+			hint: string
+			/**
+			 * {​k​e​y​}​ ​键
+			 * @param {string} key
+			 */
+			details: RequiredParams<'key'>
+			/**
+			 * 关​闭
+			 */
+			close: string
+			/**
+			 * 内​置
+			 */
+			builtIn: string
+			/**
+			 * 更​改​“​{​c​o​m​m​a​n​d​}​”​的​按​键
+			 * @param {string} command
+			 */
+			editKeys: RequiredParams<'command'>
+			/**
+			 * 更​改​按​键
+			 */
+			editKeysShort: string
+			/**
+			 * 从​“​{​c​o​m​m​a​n​d​}​”​移​除​此​按​键
+			 * @param {string} command
+			 */
+			remove: RequiredParams<'command'>
+			/**
+			 * 从​此​键​移​除
+			 */
+			removeShort: string
+			/**
+			 * 两​个​命​令​共​用​此​按​键​，​只​有​“​{​c​o​m​m​a​n​d​}​”​会​执​行​。
+			 * @param {string} command
+			 */
+			conflict: RequiredParams<'command'>
+			/**
+			 * 与​其​他​命​令​共​用​按​键
+			 */
+			conflictShort: string
+			/**
+			 * 分​配​命​令​…
+			 */
+			assign: string
+			/**
+			 * 为​ ​{​k​e​y​s​}​ ​分​配​命​令
+			 * @param {string} keys
+			 */
+			assignFor: RequiredParams<'keys'>
+			/**
+			 * 点​击​或​按​住​ ​{​k​e​y​}​ ​查​看​ ​{​k​e​y​}​ ​快​捷​键
+			 * @param {string} key
+			 */
+			modifierTip: RequiredParams<'key' | 'key'>
+			/**
+			 * 此​键​不​能​设​置​快​捷​键
+			 */
+			unbindable: string
 		}
 	}
 	syllabify: {
@@ -2191,6 +3031,26 @@ type RootTranslation = {
 				 */
 				description: string
 			}
+			jaSounds: {
+				/**
+				 * 日​语​（​按​音​节​）
+				 */
+				name: string
+				/**
+				 * 用​词​典​读​出​整​行​，​并​按​发​音​拆​分​每​个​词​，​与​ ​S​p​i​c​y​ ​T​T​M​L​ ​工​具​一​致​：​k​o​o​|​h​i​i​、​i​s​|​s​h​o​，​像​ ​k​a​i​ ​这​样​的​音​保​持​为​一​个​部​分​。​词​典​只​需​下​载​一​次​（​约​ ​1​2​ ​M​B​）​。
+				 */
+				description: string
+			}
+			jaWords: {
+				/**
+				 * 日​语​（​按​词​）
+				 */
+				name: string
+				/**
+				 * 用​词​典​将​整​行​拆​分​为​词​和​助​词​（​君​|​の​|​名​前​|​を​|​呼​ん​で​|​い​た​）​，​用​于​逐​词​对​轴​。
+				 */
+				description: string
+			}
 		}
 	}
 	components: {
@@ -2224,24 +3084,33 @@ type RootTranslation = {
 			 */
 			plainText: string
 			/**
-			 * Genius
+			 * G​e​n​i​u​s
 			 */
 			genius: string
 			/**
-			 * LRCLIB
+			 * L​R​C​L​I​B
 			 */
 			lrclib: string
+			/**
+			 * l​r​c​.​r​e​d
+			 */
+			lrcred: string
+			/**
+			 * L​y​r​i​c​a​l​l​y
+			 */
+			lyrically: string
 		}
 		/**
 		 * 歌​词​文​本
 		 */
 		textLabel: string
 		/**
-		 * 在​此​粘​贴​歌​词​，​每​行​一​句​。[Chorus] 这​类​标​题​行​需​单​独​占​一​行​，​导​入​时​会​被​移​除​。
+		 * 在​此​粘​贴​歌​词​，​每​行​一​句​。​[​C​h​o​r​u​s​]​ ​这​类​标​题​行​需​单​独​占​一​行​，​导​入​时​会​被​移​除​。
 		 */
 		textPlaceholder: string
 		/**
-		 * 共 {0} 行
+		 * 共​ ​{​0​}​ ​行
+		 * @param {unknown} 0
 		 */
 		lineCount: RequiredParams<'0'>
 		/**
@@ -2249,7 +3118,8 @@ type RootTranslation = {
 		 */
 		'import': string
 		/**
-		 * 已​导​入 {0} 行​歌​词
+		 * 已​导​入​ ​{​0​}​ ​行​歌​词
+		 * @param {unknown} 0
 		 */
 		imported: RequiredParams<'0'>
 		/**
@@ -2261,7 +3131,7 @@ type RootTranslation = {
 		 */
 		empty: string
 		/**
-		 * 从 Genius 获​取​词​曲​作​者
+		 * 从​ ​G​e​n​i​u​s​ ​获​取​词​曲​作​者
 		 */
 		songwriters: string
 		/**
@@ -2324,7 +3194,7 @@ type RootTranslation = {
 			 */
 			removeInlineBrackets: string
 			/**
-			 * 删​除​行​中​的 [注​释]，​标​题​行​会​保​留​。
+			 * 删​除​行​中​的​ ​[​注​释​]​，​标​题​行​会​保​留​。
 			 */
 			removeInlineBracketsHint: string
 			/**
@@ -2332,7 +3202,7 @@ type RootTranslation = {
 			 */
 			backgroundVocals: string
 			/**
-			 * 把 (人​声) 移​到​单​独​的​背​景​人​声​行​。
+			 * 把​ ​(​人​声​)​ ​移​到​单​独​的​背​景​人​声​行​。
 			 */
 			backgroundVocalsHint: string
 			/**
@@ -2356,7 +3226,7 @@ type RootTranslation = {
 			 */
 			splitHyphens: string
 			/**
-			 * 在​连​字​符​之​后​拆​分​，​如 mm-hmm。
+			 * 在​连​字​符​之​后​拆​分​，​如​ ​m​m​-​h​m​m​。
 			 */
 			splitHyphensHint: string
 			/**
@@ -2402,11 +3272,11 @@ type RootTranslation = {
 			 */
 			apostrophes: string
 			/**
-			 * 把 ’ ‘ ´ 等​类​似​符​号​换​成​普​通​撇​号​。
+			 * 把​ ​’​ ​‘​ ​´​ ​等​类​似​符​号​换​成​普​通​撇​号​。
 			 */
 			apostrophesHint: string
 			/**
-			 * 修​正​拉​丁​词​中​的​西​里​尔 Е/е
+			 * 修​正​拉​丁​词​中​的​西​里​尔​ ​Е​/​е
 			 */
 			cyrillicEs: string
 			/**
@@ -2429,15 +3299,15 @@ type RootTranslation = {
 				 */
 				lyric: string
 				/**
-				 * 歌​词 + 翻​译
+				 * 歌​词​ ​+​ ​翻​译
 				 */
 				lyricTrans: string
 				/**
-				 * 歌​词 + 音​译
+				 * 歌​词​ ​+​ ​音​译
 				 */
 				lyricRoman: string
 				/**
-				 * 歌​词 + 翻​译 + 音​译
+				 * 歌​词​ ​+​ ​翻​译​ ​+​ ​音​译
 				 */
 				lyricTransRoman: string
 			}
@@ -2498,7 +3368,7 @@ type RootTranslation = {
 			 */
 			split: string
 			/**
-			 * 按​住 Alt 点​击​字​母​之​间​可​拆​分​，​点​击​圆​点​可​合​并​。
+			 * 按​住​ ​A​l​t​ ​点​击​字​母​之​间​可​拆​分​，​点​击​圆​点​可​合​并​。
 			 */
 			hint: string
 			/**
@@ -2542,11 +3412,11 @@ type RootTranslation = {
 		}
 		online: {
 			/**
-			 * 连​接 Genius
+			 * 连​接​ ​G​e​n​i​u​s
 			 */
 			tokenTitle: string
 			/**
-			 * Genius 需​要​你​自​己​的 Client Access Token 才​能​搜​索​。​令​牌​只​保​存​在​此​浏​览​器​中​，​之​后​不​会​再​询​问​。
+			 * G​e​n​i​u​s​ ​需​要​你​自​己​的​ ​C​l​i​e​n​t​ ​A​c​c​e​s​s​ ​T​o​k​e​n​ ​才​能​搜​索​。​令​牌​只​保​存​在​此​浏​览​器​中​，​之​后​不​会​再​询​问​。
 			 */
 			tokenDesc: string
 			/**
@@ -2554,11 +3424,11 @@ type RootTranslation = {
 			 */
 			tokenGuide: string
 			/**
-			 * 打​开 Genius API Clients
+			 * 打​开​ ​G​e​n​i​u​s​ ​A​P​I​ ​C​l​i​e​n​t​s
 			 */
 			tokenCreate: string
 			/**
-			 * 粘​贴 Client Access Token
+			 * 粘​贴​ ​C​l​i​e​n​t​ ​A​c​c​e​s​s​ ​T​o​k​e​n
 			 */
 			tokenPlaceholder: string
 			/**
@@ -2570,7 +3440,7 @@ type RootTranslation = {
 			 */
 			tokenChange: string
 			/**
-			 * Genius 拒​绝​了​该​令​牌​，​请​检​查​后​重​新​输​入​。
+			 * G​e​n​i​u​s​ ​拒​绝​了​该​令​牌​，​请​检​查​后​重​新​输​入​。
 			 */
 			tokenRejected: string
 			/**
@@ -2582,7 +3452,7 @@ type RootTranslation = {
 			 */
 			search: string
 			/**
-			 * 正​在​搜​索…
+			 * 正​在​搜​索​…
 			 */
 			searching: string
 			/**
@@ -2626,13 +3496,67 @@ type RootTranslation = {
 			 */
 			backToText: string
 			/**
-			 * 歌​曲​信​息​来​自 {0}（{1}）
+			 * 歌​曲​信​息​来​自​ ​{​0​}​（​{​1​}​）
+			 * @param {unknown} 0
+			 * @param {unknown} 1
 			 */
 			usingTrack: RequiredParams<'0' | '1'>
 			/**
 			 * 不​使​用​这​些​信​息
 			 */
 			dropTrack: string
+			sync: {
+				/**
+				 * 逐​字​同​步
+				 */
+				word: string
+				/**
+				 * 逐​行​同​步
+				 */
+				line: string
+				/**
+				 * 纯​文​本
+				 */
+				none: string
+			}
+			/**
+			 * A​I​ ​同​步
+			 */
+			aiSynced: string
+			/**
+			 * 这​些​时​间​轴​由​ ​A​I​ ​生​成​。​发​布​前​请​对​照​歌​曲​检​查​。
+			 */
+			aiSyncedTip: string
+			/**
+			 * 歌​词​来​自
+			 */
+			lyricsFrom: string
+			/**
+			 * 这​首​歌​带​有​时​间​轴​。​可​以​连​同​时​间​轴​打​开​直​接​编​辑​，​也​可​以​只​取​文​本​自​行​打​轴​。
+			 */
+			syncedDesc: string
+			/**
+			 * 连​同​时​间​轴​打​开
+			 */
+			openWithTiming: string
+			/**
+			 * 只​用​文​本
+			 */
+			textOnly: string
+			/**
+			 * 返​回​结​果
+			 */
+			backToResults: string
+			/**
+			 * 在​ ​{​s​i​t​e​}​ ​上​查​看
+			 * @param {string} site
+			 */
+			viewOn: RequiredParams<'site'>
+			/**
+			 * 已​连​同​时​间​轴​打​开​“​{​n​a​m​e​}​”
+			 * @param {string} name
+			 */
+			openedTimed: RequiredParams<'name'>
 		}
 	}
 	importFromText: {
@@ -2866,6 +3790,1592 @@ type RootTranslation = {
 ​另​请​注​意​:​ ​D​e​v​T​o​o​l​s​、​插​件​、​用​户​脚​本​均​可​能​对​性​能​有​显​著​负​面​影​响​。
 	 */
 	consoleArt: string
+	lint: {
+		rules: {
+			wordUntimed: {
+				/**
+				 * 未​打​轴​的​单​词
+				 */
+				name: string
+				/**
+				 * 该​单​词​没​有​时​间
+				 */
+				message: string
+			}
+			linesUnsynced: {
+				/**
+				 * 未​打​轴​的​行
+				 */
+				name: string
+				/**
+				 * {​0​}​ ​行​尚​未​打​轴
+				 * @param {number} 0
+				 */
+				message: RequiredParams<'0'>
+			}
+			wordEndsBeforeStart: {
+				/**
+				 * 单​词​结​束​早​于​开​始
+				 */
+				name: string
+				/**
+				 * 该​单​词​的​结​束​时​间​早​于​开​始​时​间
+				 */
+				message: string
+				/**
+				 * 交​换​开​始​和​结​束
+				 */
+				fix: string
+			}
+			wordOutsideLine: {
+				/**
+				 * 单​词​超​出​所​在​行
+				 */
+				name: string
+				/**
+				 * 有​单​词​在​行​开​始​前​开​始​或​在​行​结​束​后​结​束
+				 */
+				message: string
+				/**
+				 * 让​行​贴​合​单​词
+				 */
+				fix: string
+			}
+			wordsOverlap: {
+				/**
+				 * 单​词​时​间​重​叠
+				 */
+				name: string
+				/**
+				 * 相​邻​单​词​的​时​间​重​叠
+				 */
+				message: string
+				/**
+				 * 在​下​一​个​单​词​开​始​处​结​束
+				 */
+				fix: string
+			}
+			tinyGap: {
+				/**
+				 * 单​词​几​乎​相​接
+				 */
+				name: string
+				/**
+				 * 单​词​几​乎​相​接​（​间​隔​ ​{​0​}​ ​毫​秒​）
+				 * @param {number} 0
+				 */
+				message: RequiredParams<'0'>
+				/**
+				 * 连​接
+				 */
+				fix: string
+			}
+			linesOutOfOrder: {
+				/**
+				 * 行​顺​序​错​乱
+				 */
+				name: string
+				/**
+				 * 该​行​早​于​上​一​行​开​始
+				 */
+				message: string
+			}
+			mixedTimingMode: {
+				/**
+				 * 混​用​打​轴​方​式
+				 */
+				name: string
+				/**
+				 * 逐​行​和​逐​字​打​轴​的​行​混​在​一​起​，​S​p​i​c​y​ ​L​y​r​i​c​s​ ​要​求​整​首​歌​使​用​同​一​种​方​式
+				 */
+				message: string
+			}
+			emptyLine: {
+				/**
+				 * 空​行
+				 */
+				name: string
+				/**
+				 * 空​行
+				 */
+				message: string
+				/**
+				 * 删​除​该​行
+				 */
+				fix: string
+			}
+			sectionHeader: {
+				/**
+				 * 段​落​标​题
+				 */
+				name: string
+				/**
+				 * [​C​h​o​r​u​s​]​ ​这​类​段​落​标​题​不​会​被​唱​出​，​请​删​除
+				 */
+				message: string
+			}
+			stageDirection: {
+				/**
+				 * 方​括​号​注​释
+				 */
+				name: string
+				/**
+				 * “​{​0​}​”​不​会​被​唱​出​，​请​删​除​方​括​号​注​释​和​占​位​符
+				 * @param {unknown} 0
+				 */
+				message: RequiredParams<'0'>
+				/**
+				 * 删​除
+				 */
+				fix: string
+			}
+			repeatMarker: {
+				/**
+				 * 重​复​标​记
+				 */
+				name: string
+				/**
+				 * 请​完​整​写​出​重​复​部​分​，​不​要​用​ ​x​2​ ​或​ ​“​r​e​p​e​a​t​”
+				 */
+				message: string
+			}
+			bgNotAfterMain: {
+				/**
+				 * 没​有​主​歌​词​的​背​景​行
+				 */
+				name: string
+				/**
+				 * 该​背​景​行​上​方​没​有​主​歌​词​行​，​导​出​时​会​变​成​主​歌​词​行
+				 */
+				message: string
+				/**
+				 * 改​为​主​歌​词​行
+				 */
+				fix: string
+			}
+			bgParentheses: {
+				/**
+				 * 背​景​人​声​带​括​号
+				 */
+				name: string
+				/**
+				 * 背​景​人​声​不​需​要​括​号
+				 */
+				message: string
+				/**
+				 * 删​除​括​号
+				 */
+				fix: string
+			}
+			capitalizeLineStart: {
+				/**
+				 * 行​首​小​写
+				 */
+				name: string
+				/**
+				 * 行​首​应​使​用​大​写​字​母
+				 */
+				message: string
+				/**
+				 * 改​为​大​写
+				 */
+				fix: string
+			}
+			capitalizeInParens: {
+				/**
+				 * 括​号​内​首​字​母​小​写
+				 */
+				name: string
+				/**
+				 * 括​号​内​的​第​一​个​单​词​应​首​字​母​大​写
+				 */
+				message: string
+			}
+			ellipsis: {
+				/**
+				 * 省​略​号
+				 */
+				name: string
+				/**
+				 * 不​要​用​ ​.​.​.​ ​或​ ​…​ ​表​示​停​顿​或​间​隔
+				 */
+				message: string
+				/**
+				 * 删​除
+				 */
+				fix: string
+			}
+			trailingPunctuation: {
+				/**
+				 * 行​尾​逗​号​或​句​号
+				 */
+				name: string
+				/**
+				 * 行​尾​不​应​有​逗​号​或​句​号
+				 */
+				message: string
+				/**
+				 * 删​除
+				 */
+				fix: string
+			}
+			stackedMarks: {
+				/**
+				 * 连​续​的​ ​!​ ​或​ ​?
+				 */
+				name: string
+				/**
+				 * 不​要​连​用​ ​!​!​ ​或​ ​?​!​ ​这​类​标​点
+				 */
+				message: string
+				/**
+				 * 只​保​留​一​个
+				 */
+				fix: string
+			}
+			curlyQuotes: {
+				/**
+				 * 弯​引​号
+				 */
+				name: string
+				/**
+				 * 请​使​用​直​引​号​和​直​撇​号
+				 */
+				message: string
+				/**
+				 * 改​为​直​引​号
+				 */
+				fix: string
+			}
+			hyphenNotEmDash: {
+				/**
+				 * 用​连​字​符​表​示​中​断
+				 */
+				name: string
+				/**
+				 * 被​打​断​的​词​请​使​用​破​折​号​（​—​）
+				 */
+				message: string
+				/**
+				 * 改​为​ ​—
+				 */
+				fix: string
+			}
+			markAfterEmDash: {
+				/**
+				 * 破​折​号​后​的​标​点
+				 */
+				name: string
+				/**
+				 * 破​折​号​后​不​要​紧​跟​标​点
+				 */
+				message: string
+				/**
+				 * 删​除
+				 */
+				fix: string
+			}
+			censorFormat: {
+				/**
+				 * 屏​蔽​词​格​式
+				 */
+				name: string
+				/**
+				 * 被​消​音​的​词​请​写​成​四​个​星​号​：​*​*​*​*
+				 */
+				message: string
+				/**
+				 * 改​为​ ​*​*​*​*
+				 */
+				fix: string
+			}
+			allCaps: {
+				/**
+				 * 整​行​大​写
+				 */
+				name: string
+				/**
+				 * 不​要​把​整​行​写​成​大​写
+				 */
+				message: string
+				/**
+				 * 改​为​正​常​大​小​写
+				 */
+				fix: string
+			}
+			elongatedWord: {
+				/**
+				 * 拉​长​的​拼​写
+				 */
+				name: string
+				/**
+				 * 不​要​为​长​音​添​加​字​母​，​长​度​由​时​间​体​现
+				 */
+				message: string
+			}
+			spelledNumber: {
+				/**
+				 * 数​字​写​法
+				 */
+				name: string
+				/**
+				 * 考​虑​把​数​字​写​成​单​词
+				 */
+				message: string
+			}
+			preferredSpelling: {
+				/**
+				 * 推​荐​拼​写
+				 */
+				name: string
+				/**
+				 * 请​用​“​{​u​s​e​}​”​代​替​“​{​f​o​u​n​d​}​”
+				 * @param {unknown} found
+				 * @param {unknown} use
+				 */
+				message: RequiredParams<'found' | 'use'>
+				/**
+				 * 改​为​“​{​0​}​”
+				 * @param {unknown} 0
+				 */
+				fix: RequiredParams<'0'>
+			}
+			ampersand: {
+				/**
+				 * &​ ​符​号
+				 */
+				name: string
+				/**
+				 * 请​把​ ​&​ ​写​成​ ​“​a​n​d​”
+				 */
+				message: string
+				/**
+				 * 改​为​ ​“​a​n​d​”
+				 */
+				fix: string
+			}
+			trademarkSymbol: {
+				/**
+				 * 商​标​符​号
+				 */
+				name: string
+				/**
+				 * 不​要​添​加​ ​™​、​®​ ​或​ ​©​ ​符​号
+				 */
+				message: string
+				/**
+				 * 删​除
+				 */
+				fix: string
+			}
+			extraSpace: {
+				/**
+				 * 多​余​空​格
+				 */
+				name: string
+				/**
+				 * 单​词​之​间​有​多​个​空​格
+				 */
+				message: string
+				/**
+				 * 删​除​多​余​空​格
+				 */
+				fix: string
+			}
+			noSongwriters: {
+				/**
+				 * 没​有​词​曲​作​者
+				 */
+				name: string
+				/**
+				 * 元​数​据​中​没​有​词​曲​作​者
+				 */
+				message: string
+				/**
+				 * 打​开​元​数​据
+				 */
+				fix: string
+			}
+			songwritersCombined: {
+				/**
+				 * 一​个​标​签​里​有​多​位​作​者
+				 */
+				name: string
+				/**
+				 * “​{​0​}​”​看​起​来​是​把​几​个​名​字​写​在​了​一​个​标​签​里
+				 * @param {unknown} 0
+				 */
+				message: RequiredParams<'0'>
+				/**
+				 * 拆​分​为​单​独​的​名​字
+				 */
+				fix: string
+			}
+		}
+		ui: {
+			/**
+			 * 检​查​结​果
+			 */
+			title: string
+			/**
+			 * 全​部
+			 */
+			all: string
+			/**
+			 * 修​复
+			 */
+			fix: string
+			/**
+			 * 本​次​会​话​中​忽​略
+			 */
+			ignore: string
+			/**
+			 * 跳​转​到​该​行
+			 */
+			jump: string
+			/**
+			 * 第​ ​{​0​}​ ​行
+			 * @param {number} 0
+			 */
+			line: RequiredParams<'0'>
+			/**
+			 * 文​件
+			 */
+			file: string
+			/**
+			 * 没​有​发​现​问​题
+			 */
+			noIssues: string
+			/**
+			 * 检​查​已​关​闭​，​可​在​设​置​中​开​启​。
+			 */
+			disabled: string
+			/**
+			 * 显​示​ ​{​0​}​ ​个​已​忽​略​的​问​题
+			 * @param {number} 0
+			 */
+			showIgnored: RequiredParams<'0'>
+			/**
+			 * 重​新​检​查
+			 */
+			refresh: string
+			/**
+			 * 关​闭
+			 */
+			close: string
+			severity: {
+				/**
+				 * 错​误
+				 */
+				error: string
+				/**
+				 * 警​告
+				 */
+				warning: string
+				/**
+				 * 提​示
+				 */
+				info: string
+			}
+			category: {
+				/**
+				 * 时​间
+				 */
+				timing: string
+				/**
+				 * 文​本
+				 */
+				text: string
+				/**
+				 * 结​构
+				 */
+				structure: string
+				/**
+				 * 元​数​据
+				 */
+				metadata: string
+			}
+			/**
+			 * 规​则
+			 */
+			rulesHeader: string
+			/**
+			 * 重​置​所​有​规​则
+			 */
+			resetRules: string
+			/**
+			 * 关​闭
+			 */
+			off: string
+		}
+	}
+	timeStretch: {
+		/**
+		 * 时​间​伸​缩
+		 */
+		header: string
+		/**
+		 * 按​百​分​比​整​体​加​快​或​放​慢​所​有​时​间​。​适​合​歌​词​随​播​放​越​来​越​不​同​步​的​情​况​，​例​如​换​了​另​一​个​版​本​的​音​频​之​后​。
+		 */
+		hint: string
+		/**
+		 * 伸​缩​比​例
+		 */
+		factor: string
+		/**
+		 * 或​者​根​据​两​个​歌​曲​时​长​计​算​（​旧​ ​→​ ​新​）​：
+		 */
+		orLengths: string
+		/**
+		 * 3​:​2​5​.​1​2​0
+		 */
+		from: string
+		/**
+		 * 3​:​2​7​.​0​0​0
+		 */
+		to: string
+		/**
+		 * 使​用
+		 */
+		useLengths: string
+		/**
+		 * 固​定​点
+		 */
+		anchor: string
+		/**
+		 * 歌​曲​开​头
+		 */
+		anchorStart: string
+		/**
+		 * 第​一​个​有​时​间​的​单​词
+		 */
+		anchorFirst: string
+		/**
+		 * 应​用​到​选​中​的​ ​{​0​}​ ​行
+		 * @param {unknown} 0
+		 */
+		applyToLines: RequiredParams<'0'>
+		/**
+		 * 应​用​到​所​有​行
+		 */
+		applyToAll: string
+	}
+	history: {
+		/**
+		 * 从​历​史​记​录​恢​复
+		 */
+		header: string
+		/**
+		 * 编​辑​时​，​F​o​l​k​ ​每​隔​几​分​钟​以​及​关​闭​标​签​页​时​，​会​在​此​浏​览​器​中​保​存​一​份​歌​词​副​本​。​最​多​保​留​最​近​ ​3​0​ ​份​。
+		 */
+		hint: string
+		/**
+		 * 还​没​有​副​本​。​开​始​编​辑​后​会​显​示​在​这​里​。
+		 */
+		empty: string
+		/**
+		 * {​0​}​ ​行​，​{​1​}​ ​个​单​词
+		 * @param {unknown} 0
+		 * @param {unknown} 1
+		 */
+		counts: RequiredParams<'0' | '1'>
+		/**
+		 * 恢​复
+		 */
+		restore: string
+		/**
+		 * 删​除​此​副​本
+		 */
+		'delete': string
+		/**
+		 * 立​即​保​存​副​本
+		 */
+		saveNow: string
+	}
+	latencyTest: {
+		/**
+		 * 延​迟​测​试
+		 */
+		header: string
+		/**
+		 * 点​击​“​开​始​”​，​然​后​在​每​次​滴​答​声​时​点​击​下​方​区​域​（​或​按​空​格​）​。​前​四​下​是​练​习​。​F​o​l​k​ ​会​测​量​你​的​点​击​晚​了​多​少​，​并​可​将​“​延​迟​”​设​置​为​该​值​，​让​你​标​记​的​单​词​与​音​乐​对​齐​。
+		 */
+		hint: string
+		/**
+		 * 点​击​“​开​始​”
+		 */
+		ready: string
+		/**
+		 * 跟​着​滴​答​声​点​击
+		 */
+		tapHere: string
+		/**
+		 * 开​始
+		 */
+		start: string
+		/**
+		 * 停​止
+		 */
+		stop: string
+		/**
+		 * 再​测​一​次
+		 */
+		again: string
+		/**
+		 * 使​用​此​延​迟
+		 */
+		apply: string
+		/**
+		 * {​0​}​ ​次​点​击
+		 * @param {unknown} 0
+		 */
+		taps: RequiredParams<'0'>
+		/**
+		 * ±​ ​{​0​}​ ​毫​秒
+		 * @param {unknown} 0
+		 */
+		spread: RequiredParams<'0'>
+		/**
+		 * 当​前​延​迟​：​{​0​}​ ​毫​秒
+		 * @param {unknown} 0
+		 */
+		current: RequiredParams<'0'>
+	}
+	startGuide: {
+		/**
+		 * 入​门​指​南
+		 */
+		header: string
+		/**
+		 * 第​ ​{​0​}​ ​步​，​共​ ​{​1​}​ ​步
+		 * @param {unknown} 0
+		 * @param {unknown} 1
+		 */
+		stepOf: RequiredParams<'0' | '1'>
+		/**
+		 * 上​一​步
+		 */
+		back: string
+		/**
+		 * 下​一​步
+		 */
+		next: string
+		/**
+		 * 完​成
+		 */
+		done: string
+		steps: {
+			load: {
+				/**
+				 * 载​入​歌​曲​和​歌​词
+				 */
+				title: string
+				/**
+				 * 把​音​频​文​件​拖​到​底​部​的​播​放​器​上​。​然​后​粘​贴​或​搜​索​歌​词​，​或​通​过​“​打​开​”​按​钮​打​开​ ​T​T​M​L​、​L​R​C​ ​等​歌​词​文​件​。
+				 */
+				text: string
+				/**
+				 * 导​入​歌​词
+				 */
+				action: string
+			}
+			split: {
+				/**
+				 * 把​行​拆​分​为​单​词
+				 */
+				title: string
+				/**
+				 * 每​一​行​需​要​先​拆​成​单​独​的​单​词​（​或​音​节​）​才​能​打​轴​。​“​拆​分​音​节​”​可​一​次​处​理​整​首​歌​。
+				 */
+				text: string
+				/**
+				 * 打​开​拆​分​音​节
+				 */
+				action: string
+			}
+			sync: {
+				/**
+				 * 为​单​词​打​轴
+				 */
+				title: string
+				/**
+				 * 切​换​到​“​打​轴​”​并​播​放​歌​曲​。​在​每​个​单​词​开​始​和​结​束​时​按​键​，​F​o​l​k​ ​会​自​动​跳​到​下​一​个​单​词​。
+				 */
+				text: string
+				/**
+				 * 播​放​ ​/​ ​暂​停
+				 */
+				play: string
+				/**
+				 * 单​词​开​始
+				 */
+				begin: string
+				/**
+				 * 下​一​个​单​词​开​始
+				 */
+				next: string
+				/**
+				 * 单​词​结​束
+				 */
+				end: string
+				/**
+				 * 前​往​打​轴
+				 */
+				action: string
+			}
+			check: {
+				/**
+				 * 检​查
+				 */
+				title: string
+				/**
+				 * 顶​栏​的​数​字​显​示​检​查​器​按​ ​S​p​i​c​y​ ​L​y​r​i​c​s​ ​指​南​发​现​的​问​题​。​有​问​题​的​单​词​会​被​描​边​，​悬​停​即​可​查​看​原​因​并​一​键​修​复​。
+				 */
+				text: string
+				/**
+				 * 查​看​问​题
+				 */
+				action: string
+			}
+			preview: {
+				/**
+				 * 查​看​预​览
+				 */
+				title: string
+				/**
+				 * “​预​览​”​会​按​听​众​看​到​的​样​子​播​放​歌​词​，​方​便​发​现​看​起​来​不​对​的​时​间​。
+				 */
+				text: string
+				/**
+				 * 打​开​预​览
+				 */
+				action: string
+			}
+			save: {
+				/**
+				 * 保​存​并​分​享
+				 */
+				title: string
+				/**
+				 * 在​“​打​开​”​菜​单​中​另​存​为​ ​T​T​M​L​，​或​把​ ​T​T​M​L​ ​复​制​到​剪​贴​板​。​F​o​l​k​ ​也​会​边​编​辑​边​保​存​副​本​：​“​打​开​ ​→​ ​从​历​史​记​录​恢​复​”​可​找​回​之​前​的​版​本​。
+				 */
+				text: string
+			}
+		}
+	}
+	emptyLyrics: {
+		/**
+		 * 没​有​歌​词​行
+		 */
+		title: string
+		/**
+		 * 通​过​右​键​菜​单​添​加​歌​词​行​，​或​打​开​、​导​入​已​有​的​歌​词​。
+		 */
+		text: string
+		/**
+		 * 还​没​有​可​以​打​轴​的​内​容​。​请​先​导​入​歌​词​，​或​在​“​编​辑​”​中​添​加​。
+		 */
+		textTiming: string
+		/**
+		 * 入​门​指​南
+		 */
+		startGuide: string
+		/**
+		 * 导​入​歌​词
+		 */
+		importLyrics: string
+		/**
+		 * 打​开​ ​T​T​M​L
+		 */
+		openTTML: string
+	}
+	spotMatch: {
+		/**
+		 * S​p​o​t​M​a​t​c​h
+		 */
+		header: string
+		/**
+		 * 查​找​同​一​录​音​的​其​他​ ​S​p​o​t​i​f​y​ ​I​D​（​如​单​曲​、​专​辑​和​合​辑​版​本​）​，​让​歌​词​在​所​有​版​本​上​显​示​。​只​查​询​曲​目​信​息​，​不​涉​及​音​频​。​基​于​ ​T​h​e​X​2​4​ ​的​ ​S​p​o​t​M​a​t​c​h​。
+		 */
+		hint: string
+		/**
+		 * S​p​o​t​i​f​y​ ​链​接​或​曲​目​ ​I​D
+		 */
+		placeholder: string
+		/**
+		 * 查​找​匹​配
+		 */
+		find: string
+		/**
+		 * 正​在​搜​索​.​.​.
+		 */
+		searching: string
+		/**
+		 * 搜​索​深​度
+		 */
+		depth: string
+		presets: {
+			/**
+			 * 快​速
+			 */
+			quick: string
+			/**
+			 * 均​衡
+			 */
+			balanced: string
+			/**
+			 * 深​入
+			 */
+			deep: string
+			/**
+			 * 全​面
+			 */
+			exhaustive: string
+		}
+		/**
+		 * 你​的​曲​目
+		 */
+		source: string
+		/**
+		 * 找​到​ ​{​0​}​ ​个​匹​配
+		 * @param {unknown} 0
+		 */
+		found: RequiredParams<'0'>
+		/**
+		 * 全​选
+		 */
+		selectAll: string
+		/**
+		 * 全​不​选
+		 */
+		selectNone: string
+		/**
+		 * 在​ ​S​p​o​t​i​f​y​ ​中​打​开
+		 */
+		openInSpotify: string
+		/**
+		 * 复​制​ ​I​D
+		 */
+		copyIds: string
+		/**
+		 * I​D​ ​已​复​制​，​可​直​接​用​于​ ​S​p​i​c​y​ ​L​y​r​i​c​s​ ​机​器​人
+		 */
+		copied: string
+		/**
+		 * 添​加​ ​{​0​}​ ​个​到​元​数​据
+		 * @param {unknown} 0
+		 */
+		addToMetadata: RequiredParams<'0'>
+		/**
+		 * 已​向​元​数​据​添​加​ ​{​0​}​ ​个​ ​S​p​o​t​i​f​y​ ​I​D
+		 * @param {unknown} 0
+		 */
+		added: RequiredParams<'0'>
+		/**
+		 * 最​低​匹​配
+		 */
+		minMatch: string
+		/**
+		 * 标​题​完​全​一​致
+		 */
+		exactTitle: string
+		/**
+		 * 包​含​原​始​ ​I​D
+		 */
+		includeOriginal: string
+		/**
+		 * 在​复​制​或​添​加​的​ ​I​D​ ​前​加​上​你​搜​索​的​原​始​ ​I​D
+		 */
+		includeOriginalTip: string
+		/**
+		 * 已​选​ ​{​0​}​ ​/​ ​{​1​}
+		 * @param {unknown} 0
+		 * @param {unknown} 1
+		 */
+		selectedOf: RequiredParams<'0' | '1'>
+	}
+	review: {
+		/**
+		 * T​T​M​L​ ​审​阅
+		 */
+		title: string
+		/**
+		 * 在​ ​T​T​M​L​ ​上​标​记​问​题​并​发​到​ ​D​i​s​c​o​r​d
+		 */
+		subtitle: string
+		/**
+		 * 当​前​项​目
+		 */
+		currentProject: string
+		/**
+		 * 打​开​ ​T​T​M​L​.​.​.
+		 */
+		openTtml: string
+		/**
+		 * 保​存
+		 */
+		save: string
+		/**
+		 * 已​保​存
+		 */
+		saved: string
+		/**
+		 * 复​制​为​ ​D​i​s​c​o​r​d​ ​格​式
+		 */
+		copyForDiscord: string
+		/**
+		 * 复​制​为​ ​S​p​i​c​y​ ​格​式
+		 */
+		copyForSpicy: string
+		/**
+		 * 下​载​ ​.​m​d​ ​文​件
+		 */
+		downloadMd: string
+		/**
+		 * 退​出​审​阅
+		 */
+		exit: string
+		/**
+		 * {​0​}​ ​个​标​记
+		 * @param {unknown} 0
+		 */
+		flagCount: RequiredParams<'0'>
+		/**
+		 * 还​没​有​标​记​。​点​击​单​词​或​作​者​来​标​记​。
+		 */
+		noFlags: string
+		/**
+		 * 缩​放
+		 */
+		zoom: string
+		/**
+		 * 放​大
+		 */
+		zoomIn: string
+		/**
+		 * 缩​小
+		 */
+		zoomOut: string
+		/**
+		 * 行​号
+		 */
+		lineNumbers: string
+		/**
+		 * 准​备​审​阅​ ​T​T​M​L
+		 */
+		emptyTitle: string
+		/**
+		 * 载​入​编​辑​器​中​的​歌​词​或​打​开​任​意​ ​T​T​M​L​ ​文​件​，​开​始​校​对​、​标​记​问​题​并​导​出​到​ ​D​i​s​c​o​r​d​。
+		 */
+		emptyBody: string
+		/**
+		 * 审​阅​当​前​项​目
+		 */
+		reviewProject: string
+		/**
+		 * 选​择​ ​T​T​M​L​ ​文​件
+		 */
+		chooseFile: string
+		/**
+		 * 当​前​项​目​没​有​歌​词​行​。
+		 */
+		projectEmpty: string
+		/**
+		 * 无​法​读​取​这​个​ ​T​T​M​L​ ​文​件​。
+		 */
+		openFailed: string
+		/**
+		 * 词​曲​作​者
+		 */
+		songwriters: string
+		/**
+		 * 未​列​出
+		 */
+		noWriters: string
+		/**
+		 * 点​击​标​记​这​位​作​者
+		 */
+		clickToFlagWriter: string
+		/**
+		 * 标​记​作​者​.​.​.
+		 */
+		flagWriter: string
+		/**
+		 * 从​这​里​播​放
+		 */
+		playFromHere: string
+		/**
+		 * —​ ​空​行​ ​—
+		 */
+		emptyLine: string
+		/**
+		 * 背​景
+		 */
+		bg: string
+		/**
+		 * 标​记​整​行
+		 */
+		flagLine: string
+		/**
+		 * 已​复​制​ ​{​0​}​ ​个​标​记
+		 * @param {unknown} 0
+		 */
+		copied: RequiredParams<'0'>
+		/**
+		 * 无​法​复​制​到​剪​贴​板​。
+		 */
+		copyFailed: string
+		/**
+		 * 已​保​存​的​审​阅
+		 */
+		savedHeading: string
+		/**
+		 * 还​没​有​保​存​的​审​阅​。
+		 */
+		noSaved: string
+		/**
+		 * 未​命​名
+		 */
+		untitled: string
+		/**
+		 * 删​除​已​保​存​的​审​阅
+		 */
+		deleteSaved: string
+		/**
+		 * 已​保​存​「​{​0​}​」​的​审​阅
+		 * @param {unknown} 0
+		 */
+		reviewSaved: RequiredParams<'0'>
+		/**
+		 * 编​辑
+		 */
+		edit: string
+		/**
+		 * 移​除
+		 */
+		remove: string
+		/**
+		 * 编​辑​标​记
+		 */
+		editFlag: string
+		/**
+		 * 新​标​记
+		 */
+		newFlag: string
+		/**
+		 * 词​曲​作​者
+		 */
+		songwriter: string
+		/**
+		 * 标​记​的​文​字
+		 */
+		flagged: string
+		/**
+		 * 问​题​类​型
+		 */
+		category: string
+		/**
+		 * 当​前​拆​分​（​音​节​之​间​用​ ​\​）
+		 */
+		splitAs: string
+		/**
+		 * 备​注
+		 */
+		note: string
+		/**
+		 * 移​除​标​记
+		 */
+		removeFlag: string
+		/**
+		 * 取​消
+		 */
+		cancel: string
+		/**
+		 * 保​存​标​记
+		 */
+		saveFlag: string
+	}
+	genius: {
+		/**
+		 * G​e​n​i​u​s
+		 */
+		title: string
+		/**
+		 * 关​闭​ ​G​e​n​i​u​s
+		 */
+		close: string
+		/**
+		 * 换​一​首​歌
+		 */
+		changeSong: string
+		/**
+		 * 歌​手​和​歌​名
+		 */
+		searchPlaceholder: string
+		/**
+		 * 正​在​使​用​你​的​ ​G​e​n​i​u​s​ ​访​问​令​牌​搜​索​。
+		 */
+		usingToken: string
+		/**
+		 * 移​除​令​牌
+		 */
+		forgetToken: string
+		/**
+		 * 添​加​ ​G​e​n​i​u​s​ ​访​问​令​牌​（​可​选​）
+		 */
+		addToken: string
+		/**
+		 * 客​户​端​访​问​令​牌
+		 */
+		tokenPlaceholder: string
+		/**
+		 * 保​存
+		 */
+		saveToken: string
+		/**
+		 * 如​何​获​取
+		 */
+		tokenGuide: string
+		/**
+		 * G​e​n​i​u​s​ ​拒​绝​了​搜​索​。​请​添​加​你​的​ ​G​e​n​i​u​s​ ​访​问​令​牌​后​重​试​。
+		 */
+		needToken: string
+		/**
+		 * G​e​n​i​u​s​ ​拒​绝​了​该​访​问​令​牌​。​请​检​查​，​或​移​除​令​牌​后​不​使​用​令​牌​搜​索​。
+		 */
+		badToken: string
+		/**
+		 * 无​法​连​接​ ​G​e​n​i​u​s​。​请​检​查​网​络​后​重​试​。
+		 */
+		unreachable: string
+		/**
+		 * 没​有​找​到​歌​曲​。​换​个​关​键​词​试​试​。
+		 */
+		noResults: string
+		/**
+		 * 在​ ​G​e​n​i​u​s​ ​打​开
+		 */
+		openOnGenius: string
+		/**
+		 * {​n​}​ ​行​相​同
+		 * @param {number} n
+		 */
+		matchCount: RequiredParams<'n'>
+		/**
+		 * {​n​}​ ​行​不​同
+		 * @param {number} n
+		 */
+		differCount: RequiredParams<'n'>
+		/**
+		 * {​n​}​ ​行​编​辑​器​中​没​有
+		 * @param {number} n
+		 */
+		missingCount: RequiredParams<'n'>
+		/**
+		 * 对​比
+		 */
+		compare: string
+		/**
+		 * 正​在​加​载​歌​词​.​.​.
+		 */
+		loading: string
+		/**
+		 * 重​试
+		 */
+		retry: string
+		/**
+		 * 编​辑​器​中​没​有​这​一​行
+		 */
+		missingTip: string
+		/**
+		 * 编​辑​器​：​{​t​e​x​t​}
+		 * @param {string} text
+		 */
+		differTip: RequiredParams<'text'>
+		/**
+		 * 与​ ​G​e​n​i​u​s​ ​对​比
+		 */
+		toggle: string
+	}
+	translate: {
+		/**
+		 * 翻​译​歌​词
+		 */
+		header: string
+		/**
+		 * 源​语​言
+		 */
+		from: string
+		/**
+		 * 目​标​语​言
+		 */
+		to: string
+		/**
+		 * 交​换​语​言
+		 */
+		swap: string
+		/**
+		 * 自​动​检​测
+		 */
+		detect: string
+		/**
+		 * 翻​译​服​务
+		 */
+		provider: string
+		/**
+		 * 歌​词​行
+		 */
+		lines: string
+		/**
+		 * 免​费
+		 */
+		free: string
+		/**
+		 * A​I​ ​·​ ​自​备​密​钥
+		 */
+		aiTag: string
+		/**
+		 * 自​备​密​钥
+		 */
+		keyNeeded: string
+		/**
+		 * 密​钥​可​选
+		 */
+		keyOptional: string
+		/**
+		 * A​P​I​ ​密​钥
+		 */
+		keyLabel: string
+		/**
+		 * A​P​I​ ​密​钥​（​可​选​）
+		 */
+		keyLabelOptional: string
+		/**
+		 * 获​取​密​钥
+		 */
+		getKey: string
+		/**
+		 * 粘​贴​你​的​密​钥
+		 */
+		keyPlaceholder: string
+		options: {
+			/**
+			 * 模​型
+			 */
+			model: string
+			/**
+			 * 区​域
+			 */
+			region: string
+			/**
+			 * 服​务​器
+			 */
+			server: string
+		}
+		scope: {
+			/**
+			 * 全​部
+			 */
+			all: string
+			/**
+			 * 所​选
+			 */
+			selected: string
+			/**
+			 * 未​翻​译
+			 */
+			empty: string
+		}
+		privacy: {
+			/**
+			 * 无​需​密​钥​。​歌​词​会​发​送​到​ ​G​o​o​g​l​e​ ​翻​译​的​免​费​服​务​，​必​要​时​经​由​ ​F​o​l​k​ ​的​代​理​。
+			 */
+			google: string
+			/**
+			 * 密​钥​只​保​存​在​此​浏​览​器​中​。​D​e​e​p​L​ ​不​接​受​浏​览​器​直​接​请​求​，​因​此​会​经​过​ ​F​o​l​k​ ​的​代​理​转​发​，​代​理​不​保​存​任​何​内​容​。
+			 */
+			deepl: string
+			/**
+			 * 歌​词​会​发​送​到​你​选​择​的​ ​L​i​b​r​e​T​r​a​n​s​l​a​t​e​ ​服​务​器​；​密​钥​（​如​有​）​只​保​存​在​此​浏​览​器​中​。
+			 */
+			libre: string
+			/**
+			 * 密​钥​只​保​存​在​此​浏​览​器​中​，​并​直​接​发​送​给​ ​{​0​}​，​费​用​由​你​的​账​户​承​担​。
+			 * @param {string} 0
+			 */
+			direct: RequiredParams<'0'>
+		}
+		/**
+		 * {​0​}​ ​行​待​翻​译
+		 * @param {number} 0
+		 */
+		lineCount: RequiredParams<'0'>
+		/**
+		 * 翻​译
+		 */
+		translate: string
+		/**
+		 * 重​新​翻​译
+		 */
+		again: string
+		/**
+		 * 停​止
+		 */
+		stop: string
+		/**
+		 * 无​法​连​接​ ​{​0​}​。​请​检​查​网​络​、​地​址​或​密​钥​。
+		 * @param {string} 0
+		 */
+		networkError: RequiredParams<'0'>
+		/**
+		 * 已​选​ ​{​0​}​ ​/​ ​{​1​}​ ​行
+		 * @param {number} 0
+		 * @param {number} 1
+		 */
+		review: RequiredParams<'0' | '1'>
+		/**
+		 * 将​替​换​ ​{​0​}​ ​条​已​有​翻​译
+		 * @param {number} 0
+		 */
+		replaces: RequiredParams<'0'>
+		/**
+		 * 当​前​：
+		 */
+		now: string
+		/**
+		 * 放​弃
+		 */
+		discard: string
+		/**
+		 * 应​用​ ​{​0​}​ ​条​翻​译
+		 * @param {number} 0
+		 */
+		apply: RequiredParams<'0'>
+		/**
+		 * 已​添​加​ ​{​0​}​ ​条​翻​译​，​可​按​ ​C​t​r​l​+​Z​ ​撤​销​。
+		 * @param {number} 0
+		 */
+		applied: RequiredParams<'0'>
+		/**
+		 * 翻​译​密​钥
+		 */
+		servicesTitle: string
+		/**
+		 * 翻​译​工​具​（​工​具​ ​→​ ​翻​译​歌​词​）​使​用​的​密​钥​。​只​保​存​在​此​浏​览​器​中​，​并​只​发​送​给​对​应​的​服​务​。
+		 */
+		servicesDesc: string
+		/**
+		 * 移​除​密​钥
+		 */
+		clearKey: string
+	}
+	account: {
+		/**
+		 * 账​户​：​{​n​a​m​e​}
+		 * @param {string} name
+		 */
+		accountOf: RequiredParams<'name'>
+		/**
+		 * 登​录​以​同​步​清​单
+		 */
+		signedOutLabel: string
+		/**
+		 * 清​单​上​还​有​ ​{​n​}​ ​首​歌
+		 * @param {number} n
+		 */
+		openCount: RequiredParams<'n'>
+		/**
+		 * 随​处​使​用​你​的​清​单
+		 */
+		pitchTitle: string
+		/**
+		 * 用​ ​D​i​s​c​o​r​d​ ​登​录​后​，​你​的​ ​T​T​M​L​ ​清​单​会​同​步​到​每​个​浏​览​器​和​设​备​。
+		 */
+		pitchText: string
+		/**
+		 * 使​用​ ​D​i​s​c​o​r​d​ ​登​录
+		 */
+		signIn: string
+		/**
+		 * 等​待​ ​D​i​s​c​o​r​d​…
+		 */
+		waiting: string
+		/**
+		 * 取​消
+		 */
+		cancel: string
+		/**
+		 * 退​出​登​录
+		 */
+		signOut: string
+		/**
+		 * 立​即​同​步
+		 */
+		syncNow: string
+		/**
+		 * T​T​M​L​ ​清​单
+		 */
+		openChecklist: string
+		/**
+		 * 此​版​本​的​ ​F​o​l​k​ ​尚​未​设​置​ ​D​i​s​c​o​r​d​ ​登​录​。​清​单​仍​可​使​用​，​保​存​在​此​浏​览​器​中​。
+		 */
+		notSetUp: string
+		/**
+		 * 请​在​网​站​上​登​录​以​同​步​。​在​桌​面​应​用​中​，​清​单​保​存​在​这​台​电​脑​上​。
+		 */
+		desktopNote: string
+		/**
+		 * F​o​l​k​ ​只​能​看​到​你​的​ ​D​i​s​c​o​r​d​ ​名​称​和​头​像​，​并​且​只​保​存​你​的​清​单​。
+		 */
+		privacy: string
+		sync: {
+			/**
+			 * 未​同​步
+			 */
+			off: string
+			/**
+			 * 正​在​同​步​…
+			 */
+			syncing: string
+			/**
+			 * 已​同​步
+			 */
+			synced: string
+			/**
+			 * 同​步​失​败​。​更​改​已​保​存​在​此​处​，​稍​后​会​再​发​送​。
+			 */
+			error: string
+			/**
+			 * 此​版​本​的​ ​F​o​l​k​ ​尚​未​设​置​同​步​存​储
+			 */
+			notConfigured: string
+		}
+		errors: {
+			/**
+			 * 登​录​窗​口​被​拦​截​。​请​允​许​此​网​站​的​弹​出​窗​口​后​重​试​。
+			 */
+			popupBlocked: string
+			/**
+			 * 已​取​消​登​录​。
+			 */
+			cancelled: string
+			/**
+			 * D​i​s​c​o​r​d​ ​登​录​失​败​，​请​重​试​。
+			 */
+			failed: string
+			/**
+			 * D​i​s​c​o​r​d​ ​登​录​已​过​期​。​请​重​新​登​录​以​继​续​同​步​。
+			 */
+			expired: string
+		}
+	}
+	checklist: {
+		/**
+		 * T​T​M​L​ ​清​单
+		 */
+		title: string
+		/**
+		 * 待​做​ ​{​o​p​e​n​}​ ​·​ ​已​完​成​ ​{​d​o​n​e​}
+		 * @param {number} done
+		 * @param {number} open
+		 */
+		summary: RequiredParams<'done' | 'open'>
+		/**
+		 * 保​存​在​此​浏​览​器​中
+		 */
+		localOnly: string
+		/**
+		 * 保​存​在​此​浏​览​器​中​。​使​用​ ​D​i​s​c​o​r​d​ ​登​录​即​可​同​步​。
+		 */
+		localOnlySignIn: string
+		/**
+		 * 歌​曲​名​ ​*
+		 */
+		songPlaceholder: string
+		/**
+		 * 艺​术​家
+		 */
+		artistPlaceholder: string
+		/**
+		 * 备​注​（​可​选​）
+		 */
+		notesPlaceholder: string
+		/**
+		 * 使​用​当​前​项​目​的​歌​曲
+		 */
+		fromProject: string
+		/**
+		 * 添​加​歌​曲
+		 */
+		add: string
+		/**
+		 * 保​存
+		 */
+		save: string
+		/**
+		 * 取​消
+		 */
+		cancel: string
+		/**
+		 * 搜​索​清​单
+		 */
+		search: string
+		/**
+		 * 还​没​有​歌​曲
+		 */
+		emptyTitle: string
+		/**
+		 * 添​加​你​打​算​制​作​ ​T​T​M​L​ ​的​歌​曲​，​完​成​后​勾​选​。
+		 */
+		emptyText: string
+		/**
+		 * 待​做​歌​曲
+		 */
+		openList: string
+		/**
+		 * 没​有​符​合​搜​索​的​歌​曲​。
+		 */
+		noMatch: string
+		/**
+		 * 已​完​成​（​{​n​}​）
+		 * @param {number} n
+		 */
+		completed: RequiredParams<'n'>
+		/**
+		 * 标​记​为​完​成
+		 */
+		markDone: string
+		/**
+		 * 标​记​为​未​完​成
+		 */
+		reopen: string
+		/**
+		 * 编​辑
+		 */
+		edit: string
+		/**
+		 * 删​除
+		 */
+		'delete': string
+		/**
+		 * 已​删​除​“​{​s​o​n​g​}​”
+		 * @param {string} song
+		 */
+		removed: RequiredParams<'song'>
+		/**
+		 * 撤​销
+		 */
+		undo: string
+		/**
+		 * 今​天
+		 */
+		today: string
+		/**
+		 * {​n​}​ ​天​前
+		 * @param {number} n
+		 */
+		daysAgo: RequiredParams<'n'>
+	}
 }
 
 export type TranslationFunctions = {
@@ -3078,6 +5588,146 @@ export type TranslationFunctions = {
 			 */
 			endTime: () => LocalizedString
 		}
+		preview: {
+			options: {
+				/**
+				 * 渲染器
+				 */
+				renderer: () => LocalizedString
+				/**
+				 * 自定义预览
+				 */
+				customize: () => LocalizedString
+				/**
+				 * 背景
+				 */
+				background: () => LocalizedString
+				/**
+				 * 当前行位置
+				 */
+				position: () => LocalizedString
+				/**
+				 * 顶部
+				 */
+				top: () => LocalizedString
+				/**
+				 * 居中
+				 */
+				center: () => LocalizedString
+				/**
+				 * 底部
+				 */
+				bottom: () => LocalizedString
+				/**
+				 * 行在屏幕上的高度
+				 */
+				height: () => LocalizedString
+				/**
+				 * 文字大小
+				 */
+				textSize: () => LocalizedString
+				/**
+				 * 字重
+				 */
+				weight: () => LocalizedString
+				/**
+				 * 常规
+				 */
+				regular: () => LocalizedString
+				/**
+				 * 中粗
+				 */
+				semibold: () => LocalizedString
+				/**
+				 * 粗体
+				 */
+				bold: () => LocalizedString
+				/**
+				 * 逐字渐变宽度
+				 */
+				glow: () => LocalizedString
+				/**
+				 * 显示翻译
+				 */
+				amllShowTranslation: () => LocalizedString
+				/**
+				 * 显示音译
+				 */
+				amllShowRomanization: () => LocalizedString
+				/**
+				 * 弹簧动画
+				 */
+				amllSpring: () => LocalizedString
+				/**
+				 * 模糊其他行
+				 */
+				amllBlur: () => LocalizedString
+				/**
+				 * 缩小其他行
+				 */
+				amllScale: () => LocalizedString
+				/**
+				 * 隐藏已唱过的行
+				 */
+				amllHidePassed: () => LocalizedString
+				/**
+				 * 网格渐变
+				 */
+				bgMesh: () => LocalizedString
+				/**
+				 * Pixi
+				 */
+				bgPixi: () => LocalizedString
+				/**
+				 * 纯色
+				 */
+				bgColor: () => LocalizedString
+				/**
+				 * 无
+				 */
+				bgNone: () => LocalizedString
+				/**
+				 * 流动速度
+				 */
+				flowSpeed: () => LocalizedString
+				/**
+				 * 帧率
+				 */
+				fps: () => LocalizedString
+				/**
+				 * 封面图片
+				 */
+				cover: () => LocalizedString
+				/**
+				 * 选择...
+				 */
+				chooseCover: () => LocalizedString
+				/**
+				 * 更换...
+				 */
+				changeCover: () => LocalizedString
+				/**
+				 * 移除封面
+				 */
+				removeCover: () => LocalizedString
+				/**
+				 * 重置 AMLL 选项
+				 */
+				reset: () => LocalizedString
+				/**
+				 * 预览
+				 */
+				dockTitle: () => LocalizedString
+				/**
+				 * 关闭预览面板
+				 */
+				closeDock: () => LocalizedString
+				/**
+				 * 在编辑器旁显示预览
+				 */
+				openDock: () => LocalizedString
+			}
+		}
 	}
 	titlebar: {
 		/**
@@ -3102,7 +5752,7 @@ export type TranslationFunctions = {
 			 */
 			pasteTTML: () => LocalizedString
 			/**
-			 * Import lyrics...
+			 * 导入歌词...
 			 */
 			importLyrics: () => LocalizedString
 			/**
@@ -3242,6 +5892,192 @@ export type TranslationFunctions = {
 			 */
 			savedAt: (arg0: Date) => LocalizedString
 		}
+		menu: {
+			/**
+			 * 新建歌词
+			 */
+			newLyrics: () => LocalizedString
+			/**
+			 * 新建窗口
+			 */
+			newWindow: () => LocalizedString
+			/**
+			 * 打开歌词...
+			 */
+			openLyrics: () => LocalizedString
+			/**
+			 * 从剪贴板打开 TTML
+			 */
+			openFromClipboard: () => LocalizedString
+			/**
+			 * 保存歌词
+			 */
+			saveLyrics: () => LocalizedString
+			/**
+			 * 从历史记录恢复...
+			 */
+			restoreHistory: () => LocalizedString
+			/**
+			 * 将 TTML 保存到剪贴板
+			 */
+			copyTTML: () => LocalizedString
+			/**
+			 * 元数据编辑器
+			 */
+			metadataEditor: () => LocalizedString
+			/**
+			 * 导入歌词
+			 */
+			importLyrics: () => LocalizedString
+			/**
+			 * 粘贴或搜索歌词...
+			 */
+			importSearch: () => LocalizedString
+			/**
+			 * 从纯文本...
+			 */
+			importText: () => LocalizedString
+			/**
+			 * 从其他格式...
+			 */
+			importOther: () => LocalizedString
+			/**
+			 * 导出歌词
+			 */
+			exportLyrics: () => LocalizedString
+			/**
+			 * TTML 文件
+			 */
+			exportTTML: () => LocalizedString
+			/**
+			 * Folk 项目文件
+			 */
+			exportProject: () => LocalizedString
+			/**
+			 * 查找
+			 */
+			find: () => LocalizedString
+			/**
+			 * 替换
+			 */
+			replace: () => LocalizedString
+			/**
+			 * 选择所有行
+			 */
+			selectAllLines: () => LocalizedString
+			/**
+			 * 取消全选
+			 */
+			deselectAll: () => LocalizedString
+			/**
+			 * 反选行
+			 */
+			invertSelection: () => LocalizedString
+			/**
+			 * 选择与所选相同的单词
+			 */
+			selectMatching: () => LocalizedString
+			/**
+			 * 删除所选单词
+			 */
+			deleteWords: () => LocalizedString
+			/**
+			 * 时间平移...
+			 */
+			timeShift: () => LocalizedString
+			/**
+			 * 时间伸缩...
+			 */
+			timeStretch: () => LocalizedString
+			/**
+			 * 编辑歌词元数据
+			 */
+			editMetadata: () => LocalizedString
+			/**
+			 * 自动拆分...
+			 */
+			autoSegment: () => LocalizedString
+			/**
+			 * 同步行时间戳
+			 */
+			syncLineTimes: () => LocalizedString
+			/**
+			 * 行时间已与单词对齐
+			 */
+			syncLineTimesDone: () => LocalizedString
+			/**
+			 * 更改了 {0} 行
+			 */
+			syncLineTimesDetail: (arg0: unknown) => LocalizedString
+			/**
+			 * 按歌手自动对唱
+			 */
+			autoDuet: () => LocalizedString
+			/**
+			 * 未找到歌手
+			 */
+			autoDuetNone: () => LocalizedString
+			/**
+			 * 自动对唱读取带名字的段落标题，例如 [Verse 1: 名字] 或 [Chorus: A & B]，且至少需要两位歌手。
+			 */
+			autoDuetNoneDetail: () => LocalizedString
+			/**
+			 * 已设置对唱行
+			 */
+			autoDuetDone: () => LocalizedString
+			/**
+			 * {0} 保持主唱一侧；{2} 的 {1} 行设为对唱行。已删除 {3} 个段落标题。按 Ctrl+Z 撤销。
+			 */
+			autoDuetDetail: (arg0: unknown, arg1: unknown, arg2: unknown, arg3: unknown) => LocalizedString
+			/**
+			 * 审查 TTML
+			 */
+			reviewTTML: () => LocalizedString
+			/**
+			 * 语法和拼写检查
+			 */
+			spellCheck: () => LocalizedString
+			/**
+			 * 音频与输入延迟测试...
+			 */
+			latencyTest: () => LocalizedString
+			/**
+			 * 入门指南
+			 */
+			startGuide: () => LocalizedString
+			/**
+			 * GitHub
+			 */
+			github: () => LocalizedString
+			/**
+			 * Spicy Lyrics 指南
+			 */
+			spicyGuides: () => LocalizedString
+			/**
+			 * 下载桌面应用
+			 */
+			downloadApp: () => LocalizedString
+			/**
+			 * 更新日志
+			 */
+			changelog: () => LocalizedString
+			/**
+			 * SpotMatch...
+			 */
+			spotMatch: () => LocalizedString
+			/**
+			 * 翻译歌词...
+			 */
+			translate: () => LocalizedString
+			/**
+			 * 键盘快捷键
+			 */
+			shortcuts: () => LocalizedString
+			/**
+			 * TTML 清单
+			 */
+			checklist: () => LocalizedString
+		}
 	}
 	ribbon: {
 		content: {
@@ -3308,32 +6144,6 @@ export type TranslationFunctions = {
 			 */
 			duration: () => LocalizedString
 		}
-		syllableAttr: {
-			/**
-			 * 音节属性
-			 */
-			groupLabel: () => LocalizedString
-			/**
-			 * 开始时间
-			 */
-			startTime: () => LocalizedString
-			/**
-			 * 结束时间
-			 */
-			endTime: () => LocalizedString
-			/**
-			 * 持续时长
-			 */
-			duration: () => LocalizedString
-			/**
-			 * 占位拍
-			 */
-			placeholdingBeat: () => LocalizedString
-			/**
-			 * 应用到所有相同音节
-			 */
-			applyToAllSameSyls: () => LocalizedString
-		}
 		timeShift: {
 			/**
 			 * 时移
@@ -3394,7 +6204,7 @@ export type TranslationFunctions = {
 			 */
 			romanize: () => LocalizedString
 			/**
-			 * 为所选行或音节填入音译。优先使用 Genius，其次是 Google 和内置转换器。
+			 * 为选中的行或音节填写罗马音，写法与 Genius 的罗马音歌词一致。若有 Genius 令牌，会优先使用匹配的 Genius 页面。
 			 */
 			romanizeDesc: () => LocalizedString
 			/**
@@ -3410,15 +6220,15 @@ export type TranslationFunctions = {
 			 */
 			aboutTitle: () => LocalizedString
 			/**
-			 * 优先在 Genius 查找（需要在导入歌词中填入 Genius 令牌，并在元数据中填写歌名）。若没有逐行匹配的页面，则使用 Google 音译，再使用内置转换器。
+			 * 罗马音在本机生成：日语汉字结合上下文用词典读出（首次下载约 12 MB），韩语按实际发音书写（좋아 → joa），中文按上下文给出拼音。若有 Genius 令牌（在导入歌词中设置）和歌曲标题，且 Genius 页面逐行匹配，则改用该页面。粤语使用 Google。
 			 */
 			aboutHow: () => LocalizedString
 			/**
-			 * ✓ 可以：日语罗马字、普通话拼音、粤语粤拼和韩语罗马字，包括汉字。Genius 页面还涵盖其他文字。
+			 * ✓ 可以：日语（Genius 风格，如 Kimi no namae o yonde ita）、韩语、普通话、粤语、西里尔字母和希腊语。行内的英文单词保持原样。
 			 */
 			aboutCanDo: () => LocalizedString
 			/**
-			 * ✗ 不能：保证生僻汉字或人名正确。备用方案仅支持中日韩文字，可能有少量错误。
+			 * ✗ 不能：保证生僻汉字、人名或特殊读法正确。提交前请对照歌曲检查。
 			 */
 			aboutCannotDo: () => LocalizedString
 			/**
@@ -3442,9 +6252,17 @@ export type TranslationFunctions = {
 			 */
 			sourceGenius: () => LocalizedString
 			/**
-			 * 备用
+			 * 本机
 			 */
 			sourceFallback: () => LocalizedString
+			/**
+			 * 西里尔字母（俄语、乌克兰语…）
+			 */
+			ru: () => LocalizedString
+			/**
+			 * 希腊语
+			 */
+			el: () => LocalizedString
 		}
 		view: {
 			/**
@@ -3544,6 +6362,44 @@ export type TranslationFunctions = {
 			 */
 			frameRate: () => LocalizedString
 		}
+		progress: {
+			/**
+			 * 进度
+			 */
+			groupLabel: () => LocalizedString
+			/**
+			 * 行
+			 */
+			lines: () => LocalizedString
+			/**
+			 * 单词
+			 */
+			words: () => LocalizedString
+			/**
+			 * 还没有歌词行
+			 */
+			noLines: () => LocalizedString
+			/**
+			 * 全部已打轴
+			 */
+			allSynced: () => LocalizedString
+			/**
+			 * 还剩 {0} 行
+			 */
+			left: (arg0: unknown) => LocalizedString
+			/**
+			 * 歌曲的所有行（按顺序）
+			 */
+			mapLabel: () => LocalizedString
+			/**
+			 * 第 {0} 行
+			 */
+			cellLabel: (arg0: unknown) => LocalizedString
+			/**
+			 * 第 {0}–{1} 行
+			 */
+			cellRange: (arg0: unknown, arg1: unknown) => LocalizedString
+		}
 	}
 	sidebar: {
 		syllabify: {
@@ -3568,18 +6424,6 @@ export type TranslationFunctions = {
 			 */
 			notRecommended: () => LocalizedString
 			/**
-			 * 展开
-			 */
-			expandDesc: () => LocalizedString
-			/**
-			 * 收起
-			 */
-			collapseDesc: () => LocalizedString
-			/**
-			 * 自定义规则
-			 */
-			customRules: () => LocalizedString
-			/**
 			 * 区分大小写
 			 */
 			caseSensitive: () => LocalizedString
@@ -3592,35 +6436,127 @@ export type TranslationFunctions = {
 			 */
 			addRule: () => LocalizedString
 			/**
-			 * 现有音节属性将丢失，时长按实义字符线性插值
+			 * 单词的时间会按字母数分配给新的音节。
 			 */
 			sylDataLossWarn: () => LocalizedString
 			/**
-			 * 应用到选定行
+			 * 与歌词一致
 			 */
-			applyToSelectedLines: () => LocalizedString
+			detected: () => LocalizedString
 			/**
-			 * 应用到选定行及之后
+			 * 使用 {0}（检测到）
 			 */
-			applyToLinesAndAfter: () => LocalizedString
+			useDetected: (arg0: unknown) => LocalizedString
 			/**
-			 * 应用到所有行
+			 * 根据歌词的语言选择
 			 */
-			applyToAll: () => LocalizedString
+			detectedTip: () => LocalizedString
+			/**
+			 * 试一试：输入单词或一行...
+			 */
+			tryPlaceholder: () => LocalizedString
+			/**
+			 * 我的规则
+			 */
+			myRules: () => LocalizedString
+			/**
+			 * 来自这首歌
+			 */
+			fromSong: () => LocalizedString
+			/**
+			 * 还没有规则。规则会固定某个单词在所有地方的拆分方式。把音节拖到这里，或添加一条。
+			 */
+			rulesEmpty: () => LocalizedString
+			/**
+			 * 保持完整
+			 */
+			keptWhole: () => LocalizedString
+			/**
+			 * 移除规则
+			 */
+			removeRule: () => LocalizedString
+			/**
+			 * 全部清除
+			 */
+			clearRules: () => LocalizedString
+			/**
+			 * 在字母之间点击来设置切分位置。没有切分的规则会让单词保持完整。规则会被保存。
+			 */
+			rulesHint: () => LocalizedString
+			/**
+			 * 这首歌里还没有被拆分成音节的单词。
+			 */
+			learnedEmpty: () => LocalizedString
+			/**
+			 * 另有 {0} 处未拆分
+			 */
+			unsplitCount: (arg0: unknown) => LocalizedString
+			/**
+			 * 全部已拆分
+			 */
+			allSplit: () => LocalizedString
+			/**
+			 * 在仍未拆分的地方用同样方式拆分
+			 */
+			applyLearnedTip: () => LocalizedString
+			/**
+			 * 保存为规则
+			 */
+			addToRules: () => LocalizedString
+			/**
+			 * 已是规则
+			 */
+			inRules: () => LocalizedString
+			/**
+			 * 拆分 {0} 个未拆分的单词
+			 */
+			applyAllLearned: (arg0: unknown) => LocalizedString
+			/**
+			 * 全部保存为规则
+			 */
+			saveAllLearned: () => LocalizedString
+			/**
+			 * 你在这首歌里已经拆分过的单词。可以在仍未拆分的地方用同样方式拆分，或保存为规则用于其他歌曲。
+			 */
+			learnedHint: () => LocalizedString
+			/**
+			 * 选中的行
+			 */
+			scopeSelected: () => LocalizedString
+			/**
+			 * 从选中处起
+			 */
+			scopeAfter: () => LocalizedString
+			/**
+			 * 所有行
+			 */
+			scopeAll: () => LocalizedString
+			/**
+			 * 范围
+			 */
+			scopeRange: () => LocalizedString
+			/**
+			 * 行
+			 */
+			fromLine: () => LocalizedString
+			/**
+			 * 至
+			 */
+			toLine: () => LocalizedString
+			/**
+			 * 拆分 {0} 行
+			 */
+			splitLines: (arg0: unknown) => LocalizedString
+			/**
+			 * 没有要拆分的行
+			 */
+			nothingToSplit: () => LocalizedString
 		}
 		metadata: {
 			/**
 			 * 元数据
 			 */
 			header: () => LocalizedString
-			/**
-			 * 不使用模板
-			 */
-			templatePlaceholder: () => LocalizedString
-			/**
-			 * 元数据字段模板
-			 */
-			templateLabel: () => LocalizedString
 			templates: {
 				lrc: {
 					/**
@@ -3710,15 +6646,11 @@ export type TranslationFunctions = {
 					 */
 					ttmlAuthorGithubLogin: () => LocalizedString
 					/**
-					 * Songwriters
+					 * 词曲作者
 					 */
 					songwriters: () => LocalizedString
 				}
 			}
-			/**
-			 * 添加全部预设
-			 */
-			addAllPresets: () => LocalizedString
 			/**
 			 * 键名
 			 */
@@ -3732,47 +6664,105 @@ export type TranslationFunctions = {
 			 */
 			addField: () => LocalizedString
 			/**
-			 * Fetch songwriters
+			 * 获取词曲作者
 			 */
 			fetchSongwriters: () => LocalizedString
 			songwriters: {
 				/**
-				 * Fetch songwriters from Genius
+				 * 从 Genius 获取词曲作者
 				 */
 				header: () => LocalizedString
 				/**
-				 * Pick the matching song
+				 * 选择匹配的歌曲
 				 */
 				pickSong: () => LocalizedString
 				/**
-				 * Fetching songwriters…
+				 * 正在获取词曲作者…
 				 */
 				fetching: () => LocalizedString
 				/**
-				 * Look up real (legal) names
+				 * 查找真实姓名（本名）
 				 */
 				realNames: () => LocalizedString
 				/**
-				 * Finding real name for {0} ({1}/{2})…
+				 * 正在查找 {0} 的真实姓名（{1}/{2}）…
 				 */
 				findingRealName: (arg0: unknown, arg1: unknown, arg2: unknown) => LocalizedString
 				/**
-				 * Genius has no songwriter credits for this song
+				 * Genius 上没有这首歌的词曲作者信息
 				 */
 				noneFound: () => LocalizedString
 				/**
-				 * Fetched songwriters from Genius
+				 * 已从 Genius 获取词曲作者
 				 */
 				fetched: () => LocalizedString
 				/**
-				 * Could not fetch songwriters
+				 * 获取词曲作者失败
 				 */
 				failed: () => LocalizedString
+			}
+			/**
+			 * 歌曲
+			 */
+			song: () => LocalizedString
+			/**
+			 * 平台 ID
+			 */
+			ids: () => LocalizedString
+			/**
+			 * 查找更多 Spotify ID
+			 */
+			findSpotifyIds: () => LocalizedString
+			/**
+			 * 打开链接
+			 */
+			openLink: () => LocalizedString
+			/**
+			 * 其他字段
+			 */
+			otherFields: () => LocalizedString
+			/**
+			 * 其他元数据（如 LRC 标签）放在这里。
+			 */
+			otherEmpty: () => LocalizedString
+			/**
+			 * 新字段名
+			 */
+			newFieldPlaceholder: () => LocalizedString
+			/**
+			 * 移除字段
+			 */
+			removeField: () => LocalizedString
+			/**
+			 * 每个名字后按回车或逗号。双击名字可编辑。
+			 */
+			chipsHint: () => LocalizedString
+			checks: {
+				/**
+				 * Spotify 曲目 ID 是 22 位字母和数字
+				 */
+				spotify: () => LocalizedString
+				/**
+				 * 应只包含数字
+				 */
+				numeric: () => LocalizedString
+				/**
+				 * 应只包含字母和数字
+				 */
+				alphanumeric: () => LocalizedString
+				/**
+				 * ISRC 格式类似 USRC17607839
+				 */
+				isrc: () => LocalizedString
+				/**
+				 * 不是有效的 GitHub 用户名
+				 */
+				github: () => LocalizedString
 			}
 		}
 		preference: {
 			/**
-			 * 偏好设置
+			 * 设置
 			 */
 			header: () => LocalizedString
 			/**
@@ -3814,6 +6804,9 @@ export type TranslationFunctions = {
 				 * 频谱
 				 */
 				spectrogram: () => LocalizedString
+				/**
+				 * 预览
+				 */
 				preview: () => LocalizedString
 				/**
 				 * 兼容性
@@ -3882,15 +6875,15 @@ export type TranslationFunctions = {
 				 */
 				askPermissionOnOpenDesc: () => LocalizedString
 				/**
-				 * 按键绑定
+				 * 键盘快捷键
 				 */
 				keyBinding: () => LocalizedString
 				/**
-				 * 打开快捷键设置窗口
+				 * 在键盘上查看并更改所有快捷键
 				 */
 				keyBindingDesc: () => LocalizedString
 				/**
-				 * 设置
+				 * 打开
 				 */
 				keyBindingAction: () => LocalizedString
 				/**
@@ -3934,35 +6927,35 @@ export type TranslationFunctions = {
 				 */
 				sylRomanEnabledDesc: () => LocalizedString
 				/**
-				 * 允​许​连​续​与​独​立​背​景​人​声
+				 * 允许连续与独立背景人声
 				 */
 				allowConsecutiveBackgroundLines: () => LocalizedString
 				/**
-				 * 将​连​续​的​背​景​人​声​一​起​导​出​，​并​保​留​独​立​的​背​景​人​声​以​兼​容​ ​S​p​i​c​y​ ​L​y​r​i​c​s​。​其​他​播​放​器​可​能​不​支​持​此​结​构​。
+				 * 将连续的背景人声一起导出，并保留独立的背景人声以兼容 Spicy Lyrics。其他播放器可能不支持此结构。
 				 */
 				allowConsecutiveBackgroundLinesDesc: () => LocalizedString
 				/**
-				 * D​i​s​c​o​r​d​ ​丰​富​状​态
+				 * Discord 丰富状态
 				 */
 				discordRichPresenceEnabled: () => LocalizedString
 				/**
-				 * 与​ ​D​i​s​c​o​r​d​ ​桌​面​应​用​分​享​项​目​与​播​放​状​态​。
+				 * 与 Discord 桌面应用分享项目与播放状态。
 				 */
 				discordRichPresenceEnabledDesc: () => LocalizedString
 				/**
-				 * D​i​s​c​o​r​d​ ​丰​富​状​态​仅​在​桌​面​应​用​中​可​用​。​下​载​ ​F​o​l​k​ ​A​M​L​L​ ​T​o​o​l​ ​桌​面​版​以​启​用​。
+				 * Discord 丰富状态仅在桌面应用中可用。下载 Folk AMLL Tool 桌面版以启用。
 				 */
 				discordRichPresenceWebHint: () => LocalizedString
 				/**
-				 * 下​载​桌​面​应​用
+				 * 下载桌面应用
 				 */
 				discordRichPresenceDownload: () => LocalizedString
 				/**
-				 * 高​性​能​模​式
+				 * 高性能模式
 				 */
 				highPerformanceMode: () => LocalizedString
 				/**
-				 * 让​ ​F​o​l​k​ ​A​M​L​L​ ​T​o​o​l​ ​使​用​更​多​电​脑​资​源​，​使​编​辑​器​更​流​畅​：​启​用​显​卡​加​速​，​并​避​免​窗​口​在​后​台​被​降​速​。​会​明​显​占​用​更​多​ ​C​P​U​、​G​P​U​ ​和​内​存​。​仅​限​桌​面​应​用​，​下​次​启​动​应​用​时​生​效​。
+				 * 让 Folk AMLL Tool 使用更多电脑资源，使编辑器更流畅：启用显卡加速，并避免窗口在后台被降速。会明显占用更多 CPU、GPU 和内存。仅限桌面应用，下次启动应用时生效。
 				 */
 				highPerformanceModeDesc: () => LocalizedString
 				/**
@@ -4070,14 +7063,6 @@ export type TranslationFunctions = {
 				 */
 				githubRepoAction: () => LocalizedString
 				/**
-				 * 侧边栏宽度
-				 */
-				sidebarWidth: () => LocalizedString
-				/**
-				 * 侧边栏的默认宽度 (像素)
-				 */
-				sidebarWidthDesc: () => LocalizedString
-				/**
 				 * 频谱图高度
 				 */
 				spectrogramHeight: () => LocalizedString
@@ -4102,54 +7087,175 @@ export type TranslationFunctions = {
 				 */
 				spectrogramStyleDesc: () => LocalizedString
 				/**
-				 * 突出人声
+				 * 显示音节块
 				 */
-				spectrogramDetectVocals: () => LocalizedString
+				spectrogramShowSyllableBlocks: () => LocalizedString
 				/**
-				 * 仅条形图样式：听起来像人声的部分保持彩色，其余变灰（估算结果）
+				 * 在频谱图上叠加可调整的音节时间块
 				 */
-				spectrogramDetectVocalsDesc: () => LocalizedString
+				spectrogramShowSyllableBlocksDesc: () => LocalizedString
 				/**
-				 * 人声检测方式
+				 * 拼写检查
 				 */
-				spectrogramVocalModel: () => LocalizedString
+				spellCheckEnabled: () => LocalizedString
 				/**
-				 * 估算法速度快且可离线使用；神经网络使用 Silero 模型（首次需联网），加载失败时自动回退到估算法
+				 * 使用浏览器内置的拼写检查标出可能拼错的单词
 				 */
-				spectrogramVocalModelDesc: () => LocalizedString
-
-
-
-        spectrogramShowSyllableBlocks: () => LocalizedString
-
-
-
-        spectrogramShowSyllableBlocksDesc: () => LocalizedString
-
-
-
-        spellCheckEnabled: () => LocalizedString
-
-
-
-        spellCheckEnabledDesc: () => LocalizedString
-        spicySimpleLyrics: () => LocalizedString
-        spicySimpleLyricsDesc: () => LocalizedString
-        spicyForceLineSynced: () => LocalizedString
-        spicyForceLineSyncedDesc: () => LocalizedString
-        spicyJoinSplitWords: () => LocalizedString
-        spicyJoinSplitWordsDesc: () => LocalizedString
-        spicyShowTranslation: () => LocalizedString
-        spicyShowTranslationDesc: () => LocalizedString
-        spicyShowRomanization: () => LocalizedString
-        spicyShowRomanizationDesc: () => LocalizedString
-        spicyBackground: () => LocalizedString
-        spicyBackgroundDesc: () => LocalizedString
-        spicyShowFps: () => LocalizedString
-        spicyShowFpsDesc: () => LocalizedString
-        spicyBackgroundAnimated: () => LocalizedString
-        spicyBackgroundColor: () => LocalizedString
-        spicyBackgroundNone: () => LocalizedString
+				spellCheckEnabledDesc: () => LocalizedString
+				/**
+				 * 简易歌词模式
+				 */
+				spicySimpleLyrics: () => LocalizedString
+				/**
+				 * 更平静的效果：单词没有弹跳和发光，只有平滑的填充
+				 */
+				spicySimpleLyricsDesc: () => LocalizedString
+				/**
+				 * 强制逐行同步
+				 */
+				spicyForceLineSynced: () => LocalizedString
+				/**
+				 * 整行统一填充，而不是逐词填充
+				 */
+				spicyForceLineSyncedDesc: () => LocalizedString
+				/**
+				 * 合并拆分的单词
+				 */
+				spicyJoinSplitWords: () => LocalizedString
+				/**
+				 * 把被拆开的音节重新合并，使整词以均匀的速度填充
+				 */
+				spicyJoinSplitWordsDesc: () => LocalizedString
+				/**
+				 * 显示翻译
+				 */
+				spicyShowTranslation: () => LocalizedString
+				/**
+				 * 在预览中于每行下方显示翻译
+				 */
+				spicyShowTranslationDesc: () => LocalizedString
+				/**
+				 * 显示音译
+				 */
+				spicyShowRomanization: () => LocalizedString
+				/**
+				 * 有音译时，用音译替代原文显示
+				 */
+				spicyShowRomanizationDesc: () => LocalizedString
+				/**
+				 * 预览背景
+				 */
+				spicyBackground: () => LocalizedString
+				/**
+				 * 动态光晕、纯强调色，或无背景
+				 */
+				spicyBackgroundDesc: () => LocalizedString
+				/**
+				 * 显示帧率
+				 */
+				spicyShowFps: () => LocalizedString
+				/**
+				 * 在预览角落显示帧率
+				 */
+				spicyShowFpsDesc: () => LocalizedString
+				/**
+				 * 动态
+				 */
+				spicyBackgroundAnimated: () => LocalizedString
+				/**
+				 * 纯色
+				 */
+				spicyBackgroundColor: () => LocalizedString
+				/**
+				 * 无
+				 */
+				spicyBackgroundNone: () => LocalizedString
+				/**
+				 * 检查
+				 */
+				lintEnabled: () => LocalizedString
+				/**
+				 * 编辑时按照 Spicy Lyrics 指南检查歌词
+				 */
+				lintEnabledDesc: () => LocalizedString
+				/**
+				 * 单词提示
+				 */
+				lintInlineHints: () => LocalizedString
+				/**
+				 * 为有问题的单词加上轮廓，悬停时显示说明
+				 */
+				lintInlineHintsDesc: () => LocalizedString
+				/**
+				 * SpotMatch 代理
+				 */
+				spotMatchProxy: () => LocalizedString
+				/**
+				 * Spotify 只响应自己的网站，所以 SpotMatch 通过 CORS 代理请求。留空则使用 corsproxy.io，或填写你自己的代理，以地址所在位置结尾（如 https://proxy.example/?url=）。
+				 */
+				spotMatchProxyDesc: () => LocalizedString
+				/**
+				 * 频率刻度
+				 */
+				spectrogramScale: () => LocalizedString
+				/**
+				 * 对数和梅尔刻度比线性刻度给人声更多空间
+				 */
+				spectrogramScaleDesc: () => LocalizedString
+				/**
+				 * 频率范围
+				 */
+				spectrogramTop: () => LocalizedString
+				/**
+				 * 人声范围止于 8 kHz，让歌声占满高度
+				 */
+				spectrogramTopDesc: () => LocalizedString
+				/**
+				 * 跟随播放头
+				 */
+				spectrogramFollow: () => LocalizedString
+				/**
+				 * 播放时让频谱图随之滚动
+				 */
+				spectrogramFollowDesc: () => LocalizedString
+				/**
+				 * 重叠行分行显示
+				 */
+				spectrogramLanes: () => LocalizedString
+				/**
+				 * 背景人声等时间重叠的行各占一行字块
+				 */
+				spectrogramLanesDesc: () => LocalizedString
+			}
+			tabs: {
+				/**
+				 * 常规
+				 */
+				general: () => LocalizedString
+				/**
+				 * 外观
+				 */
+				appearance: () => LocalizedString
+				/**
+				 * 编辑
+				 */
+				editing: () => LocalizedString
+				/**
+				 * 预览
+				 */
+				preview: () => LocalizedString
+				/**
+				 * 检查
+				 */
+				linter: () => LocalizedString
+				/**
+				 * 服务
+				 */
+				services: () => LocalizedString
+				/**
+				 * 关于
+				 */
+				about: () => LocalizedString
 			}
 		}
 	}
@@ -4235,6 +7341,100 @@ export type TranslationFunctions = {
 			 * 加载音频文件后将渲染频谱图
 			 */
 			detail: () => LocalizedString
+		}
+		options: {
+			/**
+			 * 频谱图选项
+			 */
+			button: () => LocalizedString
+			/**
+			 * 显示
+			 */
+			style: () => LocalizedString
+			/**
+			 * 条形显示响度；频率显示音高内容
+			 */
+			styleTip: () => LocalizedString
+			/**
+			 * 条形
+			 */
+			bars: () => LocalizedString
+			/**
+			 * 频率
+			 */
+			frequencies: () => LocalizedString
+			/**
+			 * 频率刻度
+			 */
+			scale: () => LocalizedString
+			/**
+			 * 对数和梅尔刻度给人声更多高度；线性刻度会把人声挤在底部
+			 */
+			scaleTip: () => LocalizedString
+			/**
+			 * 线性
+			 */
+			linear: () => LocalizedString
+			/**
+			 * 对数
+			 */
+			log: () => LocalizedString
+			/**
+			 * 梅尔
+			 */
+			mel: () => LocalizedString
+			/**
+			 * 频率范围
+			 */
+			top: () => LocalizedString
+			/**
+			 * 完整范围到 20 kHz；人声范围止于 8 kHz，让歌声占满高度
+			 */
+			topTip: () => LocalizedString
+			/**
+			 * 完整
+			 */
+			full: () => LocalizedString
+			/**
+			 * 人声
+			 */
+			voice: () => LocalizedString
+			/**
+			 * 跟随播放
+			 */
+			follow: () => LocalizedString
+			/**
+			 * 播放时保持播放头可见。手动滚动会让它暂停片刻。
+			 */
+			followTip: () => LocalizedString
+			/**
+			 * 关闭
+			 */
+			off: () => LocalizedString
+			/**
+			 * 翻页
+			 */
+			page: () => LocalizedString
+			/**
+			 * 居中
+			 */
+			centre: () => LocalizedString
+			/**
+			 * 重叠的行
+			 */
+			overlaps: () => LocalizedString
+			/**
+			 * 时间上重叠的行（如背景人声）的字块各占一行
+			 */
+			overlapsTip: () => LocalizedString
+			/**
+			 * 分行
+			 */
+			ownRows: () => LocalizedString
+			/**
+			 * 叠放
+			 */
+			onTop: () => LocalizedString
 		}
 	}
 	compat: {
@@ -4938,12 +8138,138 @@ export type TranslationFunctions = {
 			 * 减小音量
 			 */
 			volumeDown: () => LocalizedString
+			/**
+			 * 复制
+			 */
+			copy: () => LocalizedString
+			/**
+			 * 剪切
+			 */
+			cut: () => LocalizedString
+			/**
+			 * 粘贴
+			 */
+			paste: () => LocalizedString
 		}
 		keyNames: {
 			/**
 			 * 空格
 			 */
 			space: () => LocalizedString
+		}
+		keyboard: {
+			/**
+			 * 键盘快捷键
+			 */
+			title: () => LocalizedString
+			/**
+			 * 键盘
+			 */
+			viewKeyboard: () => LocalizedString
+			/**
+			 * 列表
+			 */
+			viewList: () => LocalizedString
+			/**
+			 * 搜索快捷键或按键
+			 */
+			search: () => LocalizedString
+			/**
+			 * 修饰键
+			 */
+			layer: () => LocalizedString
+			/**
+			 * 键盘布局
+			 */
+			layout: () => LocalizedString
+			/**
+			 * 自动
+			 */
+			layoutAuto: () => LocalizedString
+			/**
+			 * 自动（{layout}）
+			 */
+			layoutAutoDetected: (arg: { layout: string }) => LocalizedString
+			/**
+			 * 全部重置
+			 */
+			resetAll: () => LocalizedString
+			/**
+			 * 再次点击以全部重置
+			 */
+			resetConfirm: () => LocalizedString
+			/**
+			 * {count} 个快捷键匹配
+			 */
+			results: (arg: { count: number }) => LocalizedString
+			/**
+			 * 没有匹配的快捷键
+			 */
+			noResults: () => LocalizedString
+			/**
+			 * 空闲
+			 */
+			free: () => LocalizedString
+			/**
+			 * 点击按键或输入快捷键，查看它的功能
+			 */
+			pickKey: () => LocalizedString
+			/**
+			 * 输入任意快捷键即可找到它。点击或按住 Ctrl、Alt 或 Shift 查看它们对应的快捷键。
+			 */
+			hint: () => LocalizedString
+			/**
+			 * {key} 键
+			 */
+			details: (arg: { key: string }) => LocalizedString
+			/**
+			 * 关闭
+			 */
+			close: () => LocalizedString
+			/**
+			 * 内置
+			 */
+			builtIn: () => LocalizedString
+			/**
+			 * 更改“{command}”的按键
+			 */
+			editKeys: (arg: { command: string }) => LocalizedString
+			/**
+			 * 更改按键
+			 */
+			editKeysShort: () => LocalizedString
+			/**
+			 * 从“{command}”移除此按键
+			 */
+			remove: (arg: { command: string }) => LocalizedString
+			/**
+			 * 从此键移除
+			 */
+			removeShort: () => LocalizedString
+			/**
+			 * 两个命令共用此按键，只有“{command}”会执行。
+			 */
+			conflict: (arg: { command: string }) => LocalizedString
+			/**
+			 * 与其他命令共用按键
+			 */
+			conflictShort: () => LocalizedString
+			/**
+			 * 分配命令…
+			 */
+			assign: () => LocalizedString
+			/**
+			 * 为 {keys} 分配命令
+			 */
+			assignFor: (arg: { keys: string }) => LocalizedString
+			/**
+			 * 点击或按住 {key} 查看 {key} 快捷键
+			 */
+			modifierTip: (arg: { key: string }) => LocalizedString
+			/**
+			 * 此键不能设置快捷键
+			 */
+			unbindable: () => LocalizedString
 		}
 	}
 	syllabify: {
@@ -5038,6 +8364,26 @@ export type TranslationFunctions = {
 				 */
 				description: () => LocalizedString
 			}
+			jaSounds: {
+				/**
+				 * 日语（按音节）
+				 */
+				name: () => LocalizedString
+				/**
+				 * 用词典读出整行，并按发音拆分每个词，与 Spicy TTML 工具一致：koo|hii、is|sho，像 kai 这样的音保持为一个部分。词典只需下载一次（约 12 MB）。
+				 */
+				description: () => LocalizedString
+			}
+			jaWords: {
+				/**
+				 * 日语（按词）
+				 */
+				name: () => LocalizedString
+				/**
+				 * 用词典将整行拆分为词和助词（君|の|名前|を|呼んで|いた），用于逐词对轴。
+				 */
+				description: () => LocalizedString
+			}
 		}
 	}
 	components: {
@@ -5078,6 +8424,14 @@ export type TranslationFunctions = {
 			 * LRCLIB
 			 */
 			lrclib: () => LocalizedString
+			/**
+			 * lrc.red
+			 */
+			lrcred: () => LocalizedString
+			/**
+			 * Lyrically
+			 */
+			lyrically: () => LocalizedString
 		}
 		/**
 		 * 歌词文本
@@ -5480,6 +8834,56 @@ export type TranslationFunctions = {
 			 * 不使用这些信息
 			 */
 			dropTrack: () => LocalizedString
+			sync: {
+				/**
+				 * 逐字同步
+				 */
+				word: () => LocalizedString
+				/**
+				 * 逐行同步
+				 */
+				line: () => LocalizedString
+				/**
+				 * 纯文本
+				 */
+				none: () => LocalizedString
+			}
+			/**
+			 * AI 同步
+			 */
+			aiSynced: () => LocalizedString
+			/**
+			 * 这些时间轴由 AI 生成。发布前请对照歌曲检查。
+			 */
+			aiSyncedTip: () => LocalizedString
+			/**
+			 * 歌词来自
+			 */
+			lyricsFrom: () => LocalizedString
+			/**
+			 * 这首歌带有时间轴。可以连同时间轴打开直接编辑，也可以只取文本自行打轴。
+			 */
+			syncedDesc: () => LocalizedString
+			/**
+			 * 连同时间轴打开
+			 */
+			openWithTiming: () => LocalizedString
+			/**
+			 * 只用文本
+			 */
+			textOnly: () => LocalizedString
+			/**
+			 * 返回结果
+			 */
+			backToResults: () => LocalizedString
+			/**
+			 * 在 {site} 上查看
+			 */
+			viewOn: (arg: { site: string }) => LocalizedString
+			/**
+			 * 已连同时间轴打开“{name}”
+			 */
+			openedTimed: (arg: { name: string }) => LocalizedString
 		}
 	}
 	importFromText: {
@@ -5712,6 +9116,1548 @@ export type TranslationFunctions = {
 另请注意: DevTools、插件、用户脚本均可能对性能有显著负面影响。
 	 */
 	consoleArt: () => LocalizedString
+	lint: {
+		rules: {
+			wordUntimed: {
+				/**
+				 * 未打轴的单词
+				 */
+				name: () => LocalizedString
+				/**
+				 * 该单词没有时间
+				 */
+				message: () => LocalizedString
+			}
+			linesUnsynced: {
+				/**
+				 * 未打轴的行
+				 */
+				name: () => LocalizedString
+				/**
+				 * {0} 行尚未打轴
+				 */
+				message: (arg0: number) => LocalizedString
+			}
+			wordEndsBeforeStart: {
+				/**
+				 * 单词结束早于开始
+				 */
+				name: () => LocalizedString
+				/**
+				 * 该单词的结束时间早于开始时间
+				 */
+				message: () => LocalizedString
+				/**
+				 * 交换开始和结束
+				 */
+				fix: () => LocalizedString
+			}
+			wordOutsideLine: {
+				/**
+				 * 单词超出所在行
+				 */
+				name: () => LocalizedString
+				/**
+				 * 有单词在行开始前开始或在行结束后结束
+				 */
+				message: () => LocalizedString
+				/**
+				 * 让行贴合单词
+				 */
+				fix: () => LocalizedString
+			}
+			wordsOverlap: {
+				/**
+				 * 单词时间重叠
+				 */
+				name: () => LocalizedString
+				/**
+				 * 相邻单词的时间重叠
+				 */
+				message: () => LocalizedString
+				/**
+				 * 在下一个单词开始处结束
+				 */
+				fix: () => LocalizedString
+			}
+			tinyGap: {
+				/**
+				 * 单词几乎相接
+				 */
+				name: () => LocalizedString
+				/**
+				 * 单词几乎相接（间隔 {0} 毫秒）
+				 */
+				message: (arg0: number) => LocalizedString
+				/**
+				 * 连接
+				 */
+				fix: () => LocalizedString
+			}
+			linesOutOfOrder: {
+				/**
+				 * 行顺序错乱
+				 */
+				name: () => LocalizedString
+				/**
+				 * 该行早于上一行开始
+				 */
+				message: () => LocalizedString
+			}
+			mixedTimingMode: {
+				/**
+				 * 混用打轴方式
+				 */
+				name: () => LocalizedString
+				/**
+				 * 逐行和逐字打轴的行混在一起，Spicy Lyrics 要求整首歌使用同一种方式
+				 */
+				message: () => LocalizedString
+			}
+			emptyLine: {
+				/**
+				 * 空行
+				 */
+				name: () => LocalizedString
+				/**
+				 * 空行
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除该行
+				 */
+				fix: () => LocalizedString
+			}
+			sectionHeader: {
+				/**
+				 * 段落标题
+				 */
+				name: () => LocalizedString
+				/**
+				 * [Chorus] 这类段落标题不会被唱出，请删除
+				 */
+				message: () => LocalizedString
+			}
+			stageDirection: {
+				/**
+				 * 方括号注释
+				 */
+				name: () => LocalizedString
+				/**
+				 * “{0}”不会被唱出，请删除方括号注释和占位符
+				 */
+				message: (arg0: unknown) => LocalizedString
+				/**
+				 * 删除
+				 */
+				fix: () => LocalizedString
+			}
+			repeatMarker: {
+				/**
+				 * 重复标记
+				 */
+				name: () => LocalizedString
+				/**
+				 * 请完整写出重复部分，不要用 x2 或 “repeat”
+				 */
+				message: () => LocalizedString
+			}
+			bgNotAfterMain: {
+				/**
+				 * 没有主歌词的背景行
+				 */
+				name: () => LocalizedString
+				/**
+				 * 该背景行上方没有主歌词行，导出时会变成主歌词行
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为主歌词行
+				 */
+				fix: () => LocalizedString
+			}
+			bgParentheses: {
+				/**
+				 * 背景人声带括号
+				 */
+				name: () => LocalizedString
+				/**
+				 * 背景人声不需要括号
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除括号
+				 */
+				fix: () => LocalizedString
+			}
+			capitalizeLineStart: {
+				/**
+				 * 行首小写
+				 */
+				name: () => LocalizedString
+				/**
+				 * 行首应使用大写字母
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为大写
+				 */
+				fix: () => LocalizedString
+			}
+			capitalizeInParens: {
+				/**
+				 * 括号内首字母小写
+				 */
+				name: () => LocalizedString
+				/**
+				 * 括号内的第一个单词应首字母大写
+				 */
+				message: () => LocalizedString
+			}
+			ellipsis: {
+				/**
+				 * 省略号
+				 */
+				name: () => LocalizedString
+				/**
+				 * 不要用 ... 或 … 表示停顿或间隔
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除
+				 */
+				fix: () => LocalizedString
+			}
+			trailingPunctuation: {
+				/**
+				 * 行尾逗号或句号
+				 */
+				name: () => LocalizedString
+				/**
+				 * 行尾不应有逗号或句号
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除
+				 */
+				fix: () => LocalizedString
+			}
+			stackedMarks: {
+				/**
+				 * 连续的 ! 或 ?
+				 */
+				name: () => LocalizedString
+				/**
+				 * 不要连用 !! 或 ?! 这类标点
+				 */
+				message: () => LocalizedString
+				/**
+				 * 只保留一个
+				 */
+				fix: () => LocalizedString
+			}
+			curlyQuotes: {
+				/**
+				 * 弯引号
+				 */
+				name: () => LocalizedString
+				/**
+				 * 请使用直引号和直撇号
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为直引号
+				 */
+				fix: () => LocalizedString
+			}
+			hyphenNotEmDash: {
+				/**
+				 * 用连字符表示中断
+				 */
+				name: () => LocalizedString
+				/**
+				 * 被打断的词请使用破折号（—）
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为 —
+				 */
+				fix: () => LocalizedString
+			}
+			markAfterEmDash: {
+				/**
+				 * 破折号后的标点
+				 */
+				name: () => LocalizedString
+				/**
+				 * 破折号后不要紧跟标点
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除
+				 */
+				fix: () => LocalizedString
+			}
+			censorFormat: {
+				/**
+				 * 屏蔽词格式
+				 */
+				name: () => LocalizedString
+				/**
+				 * 被消音的词请写成四个星号：****
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为 ****
+				 */
+				fix: () => LocalizedString
+			}
+			allCaps: {
+				/**
+				 * 整行大写
+				 */
+				name: () => LocalizedString
+				/**
+				 * 不要把整行写成大写
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为正常大小写
+				 */
+				fix: () => LocalizedString
+			}
+			elongatedWord: {
+				/**
+				 * 拉长的拼写
+				 */
+				name: () => LocalizedString
+				/**
+				 * 不要为长音添加字母，长度由时间体现
+				 */
+				message: () => LocalizedString
+			}
+			spelledNumber: {
+				/**
+				 * 数字写法
+				 */
+				name: () => LocalizedString
+				/**
+				 * 考虑把数字写成单词
+				 */
+				message: () => LocalizedString
+			}
+			preferredSpelling: {
+				/**
+				 * 推荐拼写
+				 */
+				name: () => LocalizedString
+				/**
+				 * 请用“{use}”代替“{found}”
+				 */
+				message: (arg: { found: unknown, use: unknown }) => LocalizedString
+				/**
+				 * 改为“{0}”
+				 */
+				fix: (arg0: unknown) => LocalizedString
+			}
+			ampersand: {
+				/**
+				 * & 符号
+				 */
+				name: () => LocalizedString
+				/**
+				 * 请把 & 写成 “and”
+				 */
+				message: () => LocalizedString
+				/**
+				 * 改为 “and”
+				 */
+				fix: () => LocalizedString
+			}
+			trademarkSymbol: {
+				/**
+				 * 商标符号
+				 */
+				name: () => LocalizedString
+				/**
+				 * 不要添加 ™、® 或 © 符号
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除
+				 */
+				fix: () => LocalizedString
+			}
+			extraSpace: {
+				/**
+				 * 多余空格
+				 */
+				name: () => LocalizedString
+				/**
+				 * 单词之间有多个空格
+				 */
+				message: () => LocalizedString
+				/**
+				 * 删除多余空格
+				 */
+				fix: () => LocalizedString
+			}
+			noSongwriters: {
+				/**
+				 * 没有词曲作者
+				 */
+				name: () => LocalizedString
+				/**
+				 * 元数据中没有词曲作者
+				 */
+				message: () => LocalizedString
+				/**
+				 * 打开元数据
+				 */
+				fix: () => LocalizedString
+			}
+			songwritersCombined: {
+				/**
+				 * 一个标签里有多位作者
+				 */
+				name: () => LocalizedString
+				/**
+				 * “{0}”看起来是把几个名字写在了一个标签里
+				 */
+				message: (arg0: unknown) => LocalizedString
+				/**
+				 * 拆分为单独的名字
+				 */
+				fix: () => LocalizedString
+			}
+		}
+		ui: {
+			/**
+			 * 检查结果
+			 */
+			title: () => LocalizedString
+			/**
+			 * 全部
+			 */
+			all: () => LocalizedString
+			/**
+			 * 修复
+			 */
+			fix: () => LocalizedString
+			/**
+			 * 本次会话中忽略
+			 */
+			ignore: () => LocalizedString
+			/**
+			 * 跳转到该行
+			 */
+			jump: () => LocalizedString
+			/**
+			 * 第 {0} 行
+			 */
+			line: (arg0: number) => LocalizedString
+			/**
+			 * 文件
+			 */
+			file: () => LocalizedString
+			/**
+			 * 没有发现问题
+			 */
+			noIssues: () => LocalizedString
+			/**
+			 * 检查已关闭，可在设置中开启。
+			 */
+			disabled: () => LocalizedString
+			/**
+			 * 显示 {0} 个已忽略的问题
+			 */
+			showIgnored: (arg0: number) => LocalizedString
+			/**
+			 * 重新检查
+			 */
+			refresh: () => LocalizedString
+			/**
+			 * 关闭
+			 */
+			close: () => LocalizedString
+			severity: {
+				/**
+				 * 错误
+				 */
+				error: () => LocalizedString
+				/**
+				 * 警告
+				 */
+				warning: () => LocalizedString
+				/**
+				 * 提示
+				 */
+				info: () => LocalizedString
+			}
+			category: {
+				/**
+				 * 时间
+				 */
+				timing: () => LocalizedString
+				/**
+				 * 文本
+				 */
+				text: () => LocalizedString
+				/**
+				 * 结构
+				 */
+				structure: () => LocalizedString
+				/**
+				 * 元数据
+				 */
+				metadata: () => LocalizedString
+			}
+			/**
+			 * 规则
+			 */
+			rulesHeader: () => LocalizedString
+			/**
+			 * 重置所有规则
+			 */
+			resetRules: () => LocalizedString
+			/**
+			 * 关闭
+			 */
+			off: () => LocalizedString
+		}
+	}
+	timeStretch: {
+		/**
+		 * 时间伸缩
+		 */
+		header: () => LocalizedString
+		/**
+		 * 按百分比整体加快或放慢所有时间。适合歌词随播放越来越不同步的情况，例如换了另一个版本的音频之后。
+		 */
+		hint: () => LocalizedString
+		/**
+		 * 伸缩比例
+		 */
+		factor: () => LocalizedString
+		/**
+		 * 或者根据两个歌曲时长计算（旧 → 新）：
+		 */
+		orLengths: () => LocalizedString
+		/**
+		 * 3:25.120
+		 */
+		from: () => LocalizedString
+		/**
+		 * 3:27.000
+		 */
+		to: () => LocalizedString
+		/**
+		 * 使用
+		 */
+		useLengths: () => LocalizedString
+		/**
+		 * 固定点
+		 */
+		anchor: () => LocalizedString
+		/**
+		 * 歌曲开头
+		 */
+		anchorStart: () => LocalizedString
+		/**
+		 * 第一个有时间的单词
+		 */
+		anchorFirst: () => LocalizedString
+		/**
+		 * 应用到选中的 {0} 行
+		 */
+		applyToLines: (arg0: unknown) => LocalizedString
+		/**
+		 * 应用到所有行
+		 */
+		applyToAll: () => LocalizedString
+	}
+	history: {
+		/**
+		 * 从历史记录恢复
+		 */
+		header: () => LocalizedString
+		/**
+		 * 编辑时，Folk 每隔几分钟以及关闭标签页时，会在此浏览器中保存一份歌词副本。最多保留最近 30 份。
+		 */
+		hint: () => LocalizedString
+		/**
+		 * 还没有副本。开始编辑后会显示在这里。
+		 */
+		empty: () => LocalizedString
+		/**
+		 * {0} 行，{1} 个单词
+		 */
+		counts: (arg0: unknown, arg1: unknown) => LocalizedString
+		/**
+		 * 恢复
+		 */
+		restore: () => LocalizedString
+		/**
+		 * 删除此副本
+		 */
+		'delete': () => LocalizedString
+		/**
+		 * 立即保存副本
+		 */
+		saveNow: () => LocalizedString
+	}
+	latencyTest: {
+		/**
+		 * 延迟测试
+		 */
+		header: () => LocalizedString
+		/**
+		 * 点击“开始”，然后在每次滴答声时点击下方区域（或按空格）。前四下是练习。Folk 会测量你的点击晚了多少，并可将“延迟”设置为该值，让你标记的单词与音乐对齐。
+		 */
+		hint: () => LocalizedString
+		/**
+		 * 点击“开始”
+		 */
+		ready: () => LocalizedString
+		/**
+		 * 跟着滴答声点击
+		 */
+		tapHere: () => LocalizedString
+		/**
+		 * 开始
+		 */
+		start: () => LocalizedString
+		/**
+		 * 停止
+		 */
+		stop: () => LocalizedString
+		/**
+		 * 再测一次
+		 */
+		again: () => LocalizedString
+		/**
+		 * 使用此延迟
+		 */
+		apply: () => LocalizedString
+		/**
+		 * {0} 次点击
+		 */
+		taps: (arg0: unknown) => LocalizedString
+		/**
+		 * ± {0} 毫秒
+		 */
+		spread: (arg0: unknown) => LocalizedString
+		/**
+		 * 当前延迟：{0} 毫秒
+		 */
+		current: (arg0: unknown) => LocalizedString
+	}
+	startGuide: {
+		/**
+		 * 入门指南
+		 */
+		header: () => LocalizedString
+		/**
+		 * 第 {0} 步，共 {1} 步
+		 */
+		stepOf: (arg0: unknown, arg1: unknown) => LocalizedString
+		/**
+		 * 上一步
+		 */
+		back: () => LocalizedString
+		/**
+		 * 下一步
+		 */
+		next: () => LocalizedString
+		/**
+		 * 完成
+		 */
+		done: () => LocalizedString
+		steps: {
+			load: {
+				/**
+				 * 载入歌曲和歌词
+				 */
+				title: () => LocalizedString
+				/**
+				 * 把音频文件拖到底部的播放器上。然后粘贴或搜索歌词，或通过“打开”按钮打开 TTML、LRC 等歌词文件。
+				 */
+				text: () => LocalizedString
+				/**
+				 * 导入歌词
+				 */
+				action: () => LocalizedString
+			}
+			split: {
+				/**
+				 * 把行拆分为单词
+				 */
+				title: () => LocalizedString
+				/**
+				 * 每一行需要先拆成单独的单词（或音节）才能打轴。“拆分音节”可一次处理整首歌。
+				 */
+				text: () => LocalizedString
+				/**
+				 * 打开拆分音节
+				 */
+				action: () => LocalizedString
+			}
+			sync: {
+				/**
+				 * 为单词打轴
+				 */
+				title: () => LocalizedString
+				/**
+				 * 切换到“打轴”并播放歌曲。在每个单词开始和结束时按键，Folk 会自动跳到下一个单词。
+				 */
+				text: () => LocalizedString
+				/**
+				 * 播放 / 暂停
+				 */
+				play: () => LocalizedString
+				/**
+				 * 单词开始
+				 */
+				begin: () => LocalizedString
+				/**
+				 * 下一个单词开始
+				 */
+				next: () => LocalizedString
+				/**
+				 * 单词结束
+				 */
+				end: () => LocalizedString
+				/**
+				 * 前往打轴
+				 */
+				action: () => LocalizedString
+			}
+			check: {
+				/**
+				 * 检查
+				 */
+				title: () => LocalizedString
+				/**
+				 * 顶栏的数字显示检查器按 Spicy Lyrics 指南发现的问题。有问题的单词会被描边，悬停即可查看原因并一键修复。
+				 */
+				text: () => LocalizedString
+				/**
+				 * 查看问题
+				 */
+				action: () => LocalizedString
+			}
+			preview: {
+				/**
+				 * 查看预览
+				 */
+				title: () => LocalizedString
+				/**
+				 * “预览”会按听众看到的样子播放歌词，方便发现看起来不对的时间。
+				 */
+				text: () => LocalizedString
+				/**
+				 * 打开预览
+				 */
+				action: () => LocalizedString
+			}
+			save: {
+				/**
+				 * 保存并分享
+				 */
+				title: () => LocalizedString
+				/**
+				 * 在“打开”菜单中另存为 TTML，或把 TTML 复制到剪贴板。Folk 也会边编辑边保存副本：“打开 → 从历史记录恢复”可找回之前的版本。
+				 */
+				text: () => LocalizedString
+			}
+		}
+	}
+	emptyLyrics: {
+		/**
+		 * 没有歌词行
+		 */
+		title: () => LocalizedString
+		/**
+		 * 通过右键菜单添加歌词行，或打开、导入已有的歌词。
+		 */
+		text: () => LocalizedString
+		/**
+		 * 还没有可以打轴的内容。请先导入歌词，或在“编辑”中添加。
+		 */
+		textTiming: () => LocalizedString
+		/**
+		 * 入门指南
+		 */
+		startGuide: () => LocalizedString
+		/**
+		 * 导入歌词
+		 */
+		importLyrics: () => LocalizedString
+		/**
+		 * 打开 TTML
+		 */
+		openTTML: () => LocalizedString
+	}
+	spotMatch: {
+		/**
+		 * SpotMatch
+		 */
+		header: () => LocalizedString
+		/**
+		 * 查找同一录音的其他 Spotify ID（如单曲、专辑和合辑版本），让歌词在所有版本上显示。只查询曲目信息，不涉及音频。基于 TheX24 的 SpotMatch。
+		 */
+		hint: () => LocalizedString
+		/**
+		 * Spotify 链接或曲目 ID
+		 */
+		placeholder: () => LocalizedString
+		/**
+		 * 查找匹配
+		 */
+		find: () => LocalizedString
+		/**
+		 * 正在搜索...
+		 */
+		searching: () => LocalizedString
+		/**
+		 * 搜索深度
+		 */
+		depth: () => LocalizedString
+		presets: {
+			/**
+			 * 快速
+			 */
+			quick: () => LocalizedString
+			/**
+			 * 均衡
+			 */
+			balanced: () => LocalizedString
+			/**
+			 * 深入
+			 */
+			deep: () => LocalizedString
+			/**
+			 * 全面
+			 */
+			exhaustive: () => LocalizedString
+		}
+		/**
+		 * 你的曲目
+		 */
+		source: () => LocalizedString
+		/**
+		 * 找到 {0} 个匹配
+		 */
+		found: (arg0: unknown) => LocalizedString
+		/**
+		 * 全选
+		 */
+		selectAll: () => LocalizedString
+		/**
+		 * 全不选
+		 */
+		selectNone: () => LocalizedString
+		/**
+		 * 在 Spotify 中打开
+		 */
+		openInSpotify: () => LocalizedString
+		/**
+		 * 复制 ID
+		 */
+		copyIds: () => LocalizedString
+		/**
+		 * ID 已复制，可直接用于 Spicy Lyrics 机器人
+		 */
+		copied: () => LocalizedString
+		/**
+		 * 添加 {0} 个到元数据
+		 */
+		addToMetadata: (arg0: unknown) => LocalizedString
+		/**
+		 * 已向元数据添加 {0} 个 Spotify ID
+		 */
+		added: (arg0: unknown) => LocalizedString
+		/**
+		 * 最低匹配
+		 */
+		minMatch: () => LocalizedString
+		/**
+		 * 标题完全一致
+		 */
+		exactTitle: () => LocalizedString
+		/**
+		 * 包含原始 ID
+		 */
+		includeOriginal: () => LocalizedString
+		/**
+		 * 在复制或添加的 ID 前加上你搜索的原始 ID
+		 */
+		includeOriginalTip: () => LocalizedString
+		/**
+		 * 已选 {0} / {1}
+		 */
+		selectedOf: (arg0: unknown, arg1: unknown) => LocalizedString
+	}
+	review: {
+		/**
+		 * TTML 审阅
+		 */
+		title: () => LocalizedString
+		/**
+		 * 在 TTML 上标记问题并发到 Discord
+		 */
+		subtitle: () => LocalizedString
+		/**
+		 * 当前项目
+		 */
+		currentProject: () => LocalizedString
+		/**
+		 * 打开 TTML...
+		 */
+		openTtml: () => LocalizedString
+		/**
+		 * 保存
+		 */
+		save: () => LocalizedString
+		/**
+		 * 已保存
+		 */
+		saved: () => LocalizedString
+		/**
+		 * 复制为 Discord 格式
+		 */
+		copyForDiscord: () => LocalizedString
+		/**
+		 * 复制为 Spicy 格式
+		 */
+		copyForSpicy: () => LocalizedString
+		/**
+		 * 下载 .md 文件
+		 */
+		downloadMd: () => LocalizedString
+		/**
+		 * 退出审阅
+		 */
+		exit: () => LocalizedString
+		/**
+		 * {0} 个标记
+		 */
+		flagCount: (arg0: unknown) => LocalizedString
+		/**
+		 * 还没有标记。点击单词或作者来标记。
+		 */
+		noFlags: () => LocalizedString
+		/**
+		 * 缩放
+		 */
+		zoom: () => LocalizedString
+		/**
+		 * 放大
+		 */
+		zoomIn: () => LocalizedString
+		/**
+		 * 缩小
+		 */
+		zoomOut: () => LocalizedString
+		/**
+		 * 行号
+		 */
+		lineNumbers: () => LocalizedString
+		/**
+		 * 准备审阅 TTML
+		 */
+		emptyTitle: () => LocalizedString
+		/**
+		 * 载入编辑器中的歌词或打开任意 TTML 文件，开始校对、标记问题并导出到 Discord。
+		 */
+		emptyBody: () => LocalizedString
+		/**
+		 * 审阅当前项目
+		 */
+		reviewProject: () => LocalizedString
+		/**
+		 * 选择 TTML 文件
+		 */
+		chooseFile: () => LocalizedString
+		/**
+		 * 当前项目没有歌词行。
+		 */
+		projectEmpty: () => LocalizedString
+		/**
+		 * 无法读取这个 TTML 文件。
+		 */
+		openFailed: () => LocalizedString
+		/**
+		 * 词曲作者
+		 */
+		songwriters: () => LocalizedString
+		/**
+		 * 未列出
+		 */
+		noWriters: () => LocalizedString
+		/**
+		 * 点击标记这位作者
+		 */
+		clickToFlagWriter: () => LocalizedString
+		/**
+		 * 标记作者...
+		 */
+		flagWriter: () => LocalizedString
+		/**
+		 * 从这里播放
+		 */
+		playFromHere: () => LocalizedString
+		/**
+		 * — 空行 —
+		 */
+		emptyLine: () => LocalizedString
+		/**
+		 * 背景
+		 */
+		bg: () => LocalizedString
+		/**
+		 * 标记整行
+		 */
+		flagLine: () => LocalizedString
+		/**
+		 * 已复制 {0} 个标记
+		 */
+		copied: (arg0: unknown) => LocalizedString
+		/**
+		 * 无法复制到剪贴板。
+		 */
+		copyFailed: () => LocalizedString
+		/**
+		 * 已保存的审阅
+		 */
+		savedHeading: () => LocalizedString
+		/**
+		 * 还没有保存的审阅。
+		 */
+		noSaved: () => LocalizedString
+		/**
+		 * 未命名
+		 */
+		untitled: () => LocalizedString
+		/**
+		 * 删除已保存的审阅
+		 */
+		deleteSaved: () => LocalizedString
+		/**
+		 * 已保存「{0}」的审阅
+		 */
+		reviewSaved: (arg0: unknown) => LocalizedString
+		/**
+		 * 编辑
+		 */
+		edit: () => LocalizedString
+		/**
+		 * 移除
+		 */
+		remove: () => LocalizedString
+		/**
+		 * 编辑标记
+		 */
+		editFlag: () => LocalizedString
+		/**
+		 * 新标记
+		 */
+		newFlag: () => LocalizedString
+		/**
+		 * 词曲作者
+		 */
+		songwriter: () => LocalizedString
+		/**
+		 * 标记的文字
+		 */
+		flagged: () => LocalizedString
+		/**
+		 * 问题类型
+		 */
+		category: () => LocalizedString
+		/**
+		 * 当前拆分（音节之间用 \）
+		 */
+		splitAs: () => LocalizedString
+		/**
+		 * 备注
+		 */
+		note: () => LocalizedString
+		/**
+		 * 移除标记
+		 */
+		removeFlag: () => LocalizedString
+		/**
+		 * 取消
+		 */
+		cancel: () => LocalizedString
+		/**
+		 * 保存标记
+		 */
+		saveFlag: () => LocalizedString
+	}
+	genius: {
+		/**
+		 * Genius
+		 */
+		title: () => LocalizedString
+		/**
+		 * 关闭 Genius
+		 */
+		close: () => LocalizedString
+		/**
+		 * 换一首歌
+		 */
+		changeSong: () => LocalizedString
+		/**
+		 * 歌手和歌名
+		 */
+		searchPlaceholder: () => LocalizedString
+		/**
+		 * 正在使用你的 Genius 访问令牌搜索。
+		 */
+		usingToken: () => LocalizedString
+		/**
+		 * 移除令牌
+		 */
+		forgetToken: () => LocalizedString
+		/**
+		 * 添加 Genius 访问令牌（可选）
+		 */
+		addToken: () => LocalizedString
+		/**
+		 * 客户端访问令牌
+		 */
+		tokenPlaceholder: () => LocalizedString
+		/**
+		 * 保存
+		 */
+		saveToken: () => LocalizedString
+		/**
+		 * 如何获取
+		 */
+		tokenGuide: () => LocalizedString
+		/**
+		 * Genius 拒绝了搜索。请添加你的 Genius 访问令牌后重试。
+		 */
+		needToken: () => LocalizedString
+		/**
+		 * Genius 拒绝了该访问令牌。请检查，或移除令牌后不使用令牌搜索。
+		 */
+		badToken: () => LocalizedString
+		/**
+		 * 无法连接 Genius。请检查网络后重试。
+		 */
+		unreachable: () => LocalizedString
+		/**
+		 * 没有找到歌曲。换个关键词试试。
+		 */
+		noResults: () => LocalizedString
+		/**
+		 * 在 Genius 打开
+		 */
+		openOnGenius: () => LocalizedString
+		/**
+		 * {n} 行相同
+		 */
+		matchCount: (arg: { n: number }) => LocalizedString
+		/**
+		 * {n} 行不同
+		 */
+		differCount: (arg: { n: number }) => LocalizedString
+		/**
+		 * {n} 行编辑器中没有
+		 */
+		missingCount: (arg: { n: number }) => LocalizedString
+		/**
+		 * 对比
+		 */
+		compare: () => LocalizedString
+		/**
+		 * 正在加载歌词...
+		 */
+		loading: () => LocalizedString
+		/**
+		 * 重试
+		 */
+		retry: () => LocalizedString
+		/**
+		 * 编辑器中没有这一行
+		 */
+		missingTip: () => LocalizedString
+		/**
+		 * 编辑器：{text}
+		 */
+		differTip: (arg: { text: string }) => LocalizedString
+		/**
+		 * 与 Genius 对比
+		 */
+		toggle: () => LocalizedString
+	}
+	translate: {
+		/**
+		 * 翻译歌词
+		 */
+		header: () => LocalizedString
+		/**
+		 * 源语言
+		 */
+		from: () => LocalizedString
+		/**
+		 * 目标语言
+		 */
+		to: () => LocalizedString
+		/**
+		 * 交换语言
+		 */
+		swap: () => LocalizedString
+		/**
+		 * 自动检测
+		 */
+		detect: () => LocalizedString
+		/**
+		 * 翻译服务
+		 */
+		provider: () => LocalizedString
+		/**
+		 * 歌词行
+		 */
+		lines: () => LocalizedString
+		/**
+		 * 免费
+		 */
+		free: () => LocalizedString
+		/**
+		 * AI · 自备密钥
+		 */
+		aiTag: () => LocalizedString
+		/**
+		 * 自备密钥
+		 */
+		keyNeeded: () => LocalizedString
+		/**
+		 * 密钥可选
+		 */
+		keyOptional: () => LocalizedString
+		/**
+		 * API 密钥
+		 */
+		keyLabel: () => LocalizedString
+		/**
+		 * API 密钥（可选）
+		 */
+		keyLabelOptional: () => LocalizedString
+		/**
+		 * 获取密钥
+		 */
+		getKey: () => LocalizedString
+		/**
+		 * 粘贴你的密钥
+		 */
+		keyPlaceholder: () => LocalizedString
+		options: {
+			/**
+			 * 模型
+			 */
+			model: () => LocalizedString
+			/**
+			 * 区域
+			 */
+			region: () => LocalizedString
+			/**
+			 * 服务器
+			 */
+			server: () => LocalizedString
+		}
+		scope: {
+			/**
+			 * 全部
+			 */
+			all: () => LocalizedString
+			/**
+			 * 所选
+			 */
+			selected: () => LocalizedString
+			/**
+			 * 未翻译
+			 */
+			empty: () => LocalizedString
+		}
+		privacy: {
+			/**
+			 * 无需密钥。歌词会发送到 Google 翻译的免费服务，必要时经由 Folk 的代理。
+			 */
+			google: () => LocalizedString
+			/**
+			 * 密钥只保存在此浏览器中。DeepL 不接受浏览器直接请求，因此会经过 Folk 的代理转发，代理不保存任何内容。
+			 */
+			deepl: () => LocalizedString
+			/**
+			 * 歌词会发送到你选择的 LibreTranslate 服务器；密钥（如有）只保存在此浏览器中。
+			 */
+			libre: () => LocalizedString
+			/**
+			 * 密钥只保存在此浏览器中，并直接发送给 {0}，费用由你的账户承担。
+			 */
+			direct: (arg0: string) => LocalizedString
+		}
+		/**
+		 * {0} 行待翻译
+		 */
+		lineCount: (arg0: number) => LocalizedString
+		/**
+		 * 翻译
+		 */
+		translate: () => LocalizedString
+		/**
+		 * 重新翻译
+		 */
+		again: () => LocalizedString
+		/**
+		 * 停止
+		 */
+		stop: () => LocalizedString
+		/**
+		 * 无法连接 {0}。请检查网络、地址或密钥。
+		 */
+		networkError: (arg0: string) => LocalizedString
+		/**
+		 * 已选 {0} / {1} 行
+		 */
+		review: (arg0: number, arg1: number) => LocalizedString
+		/**
+		 * 将替换 {0} 条已有翻译
+		 */
+		replaces: (arg0: number) => LocalizedString
+		/**
+		 * 当前：
+		 */
+		now: () => LocalizedString
+		/**
+		 * 放弃
+		 */
+		discard: () => LocalizedString
+		/**
+		 * 应用 {0} 条翻译
+		 */
+		apply: (arg0: number) => LocalizedString
+		/**
+		 * 已添加 {0} 条翻译，可按 Ctrl+Z 撤销。
+		 */
+		applied: (arg0: number) => LocalizedString
+		/**
+		 * 翻译密钥
+		 */
+		servicesTitle: () => LocalizedString
+		/**
+		 * 翻译工具（工具 → 翻译歌词）使用的密钥。只保存在此浏览器中，并只发送给对应的服务。
+		 */
+		servicesDesc: () => LocalizedString
+		/**
+		 * 移除密钥
+		 */
+		clearKey: () => LocalizedString
+	}
+	account: {
+		/**
+		 * 账户：{name}
+		 */
+		accountOf: (arg: { name: string }) => LocalizedString
+		/**
+		 * 登录以同步清单
+		 */
+		signedOutLabel: () => LocalizedString
+		/**
+		 * 清单上还有 {n} 首歌
+		 */
+		openCount: (arg: { n: number }) => LocalizedString
+		/**
+		 * 随处使用你的清单
+		 */
+		pitchTitle: () => LocalizedString
+		/**
+		 * 用 Discord 登录后，你的 TTML 清单会同步到每个浏览器和设备。
+		 */
+		pitchText: () => LocalizedString
+		/**
+		 * 使用 Discord 登录
+		 */
+		signIn: () => LocalizedString
+		/**
+		 * 等待 Discord…
+		 */
+		waiting: () => LocalizedString
+		/**
+		 * 取消
+		 */
+		cancel: () => LocalizedString
+		/**
+		 * 退出登录
+		 */
+		signOut: () => LocalizedString
+		/**
+		 * 立即同步
+		 */
+		syncNow: () => LocalizedString
+		/**
+		 * TTML 清单
+		 */
+		openChecklist: () => LocalizedString
+		/**
+		 * 此版本的 Folk 尚未设置 Discord 登录。清单仍可使用，保存在此浏览器中。
+		 */
+		notSetUp: () => LocalizedString
+		/**
+		 * 请在网站上登录以同步。在桌面应用中，清单保存在这台电脑上。
+		 */
+		desktopNote: () => LocalizedString
+		/**
+		 * Folk 只能看到你的 Discord 名称和头像，并且只保存你的清单。
+		 */
+		privacy: () => LocalizedString
+		sync: {
+			/**
+			 * 未同步
+			 */
+			off: () => LocalizedString
+			/**
+			 * 正在同步…
+			 */
+			syncing: () => LocalizedString
+			/**
+			 * 已同步
+			 */
+			synced: () => LocalizedString
+			/**
+			 * 同步失败。更改已保存在此处，稍后会再发送。
+			 */
+			error: () => LocalizedString
+			/**
+			 * 此版本的 Folk 尚未设置同步存储
+			 */
+			notConfigured: () => LocalizedString
+		}
+		errors: {
+			/**
+			 * 登录窗口被拦截。请允许此网站的弹出窗口后重试。
+			 */
+			popupBlocked: () => LocalizedString
+			/**
+			 * 已取消登录。
+			 */
+			cancelled: () => LocalizedString
+			/**
+			 * Discord 登录失败，请重试。
+			 */
+			failed: () => LocalizedString
+			/**
+			 * Discord 登录已过期。请重新登录以继续同步。
+			 */
+			expired: () => LocalizedString
+		}
+	}
+	checklist: {
+		/**
+		 * TTML 清单
+		 */
+		title: () => LocalizedString
+		/**
+		 * 待做 {open} · 已完成 {done}
+		 */
+		summary: (arg: { done: number, open: number }) => LocalizedString
+		/**
+		 * 保存在此浏览器中
+		 */
+		localOnly: () => LocalizedString
+		/**
+		 * 保存在此浏览器中。使用 Discord 登录即可同步。
+		 */
+		localOnlySignIn: () => LocalizedString
+		/**
+		 * 歌曲名 *
+		 */
+		songPlaceholder: () => LocalizedString
+		/**
+		 * 艺术家
+		 */
+		artistPlaceholder: () => LocalizedString
+		/**
+		 * 备注（可选）
+		 */
+		notesPlaceholder: () => LocalizedString
+		/**
+		 * 使用当前项目的歌曲
+		 */
+		fromProject: () => LocalizedString
+		/**
+		 * 添加歌曲
+		 */
+		add: () => LocalizedString
+		/**
+		 * 保存
+		 */
+		save: () => LocalizedString
+		/**
+		 * 取消
+		 */
+		cancel: () => LocalizedString
+		/**
+		 * 搜索清单
+		 */
+		search: () => LocalizedString
+		/**
+		 * 还没有歌曲
+		 */
+		emptyTitle: () => LocalizedString
+		/**
+		 * 添加你打算制作 TTML 的歌曲，完成后勾选。
+		 */
+		emptyText: () => LocalizedString
+		/**
+		 * 待做歌曲
+		 */
+		openList: () => LocalizedString
+		/**
+		 * 没有符合搜索的歌曲。
+		 */
+		noMatch: () => LocalizedString
+		/**
+		 * 已完成（{n}）
+		 */
+		completed: (arg: { n: number }) => LocalizedString
+		/**
+		 * 标记为完成
+		 */
+		markDone: () => LocalizedString
+		/**
+		 * 标记为未完成
+		 */
+		reopen: () => LocalizedString
+		/**
+		 * 编辑
+		 */
+		edit: () => LocalizedString
+		/**
+		 * 删除
+		 */
+		'delete': () => LocalizedString
+		/**
+		 * 已删除“{song}”
+		 */
+		removed: (arg: { song: string }) => LocalizedString
+		/**
+		 * 撤销
+		 */
+		undo: () => LocalizedString
+		/**
+		 * 今天
+		 */
+		today: () => LocalizedString
+		/**
+		 * {n} 天前
+		 */
+		daysAgo: (arg: { n: number }) => LocalizedString
+	}
 }
 
 export type Formatters = {

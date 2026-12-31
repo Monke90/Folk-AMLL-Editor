@@ -19,7 +19,12 @@
           'touching-end': entry.touchingEnd,
           'bg-vocal': entry.line.background,
         }"
-        :style="{ left: `${entry.left}px`, width: `${entry.width}px` }"
+        :style="{
+          left: `${entry.left}px`,
+          width: `${entry.width}px`,
+          top: `${(entry.lane / lanes.count) * 100}%`,
+          height: `${100 / lanes.count}%`,
+        }"
         role="button"
         tabindex="0"
         aria-label="Lyric Line"
@@ -56,7 +61,7 @@
             @keydown.enter.prevent.stop="auditionWord(entry, part.segment)"
           >
             <template v-if="part.hasRoman">
-              <span class="syl-word-roman">{{ part.segment.romanization }}</span>
+              <span class="syl-word-roman roman-text">{{ part.segment.romanization }}</span>
               <span class="syl-word-origin">{{ part.segment.text }}</span>
             </template>
             <template v-else>{{ part.segment.text }}</template>
@@ -74,7 +79,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, ref, shallowRef, watch } from 'vue'
+import { computed, onDeactivated, onUnmounted, ref, shallowRef, watch } from 'vue'
 
 import { audioEngine } from '@core/audio'
 import { useSpectrogramContext } from '@core/spectrogram/SpectrogramContext'
@@ -136,6 +141,8 @@ interface LineEntry {
   width: number
   touchingStart: boolean
   touchingEnd: boolean
+  /** Row for lines that overlap others in time (0 = top) */
+  lane: number
   parts: Part[]
 }
 
@@ -145,6 +152,25 @@ const layerEl = ref<HTMLElement | null>(null)
 // only written back on mouse up, so this is not recomputed on every mouse move.
 const processedLines = computed(() => coreStore.lyricLines.map(processLine))
 const preview = shallowRef<ProcessedLine | null>(null)
+
+// Lines that overlap in time (background vocals, duets) each get their own row, so their
+// blocks don't sit on top of each other. A line takes the first row that is free when it
+// starts; lines that only touch share a row. Rows are worked out over the whole song so they
+// don't jump around while scrolling.
+const lanes = computed(() => {
+  const byId = new Map<string, number>()
+  if (!prefStore.spectrogramLanes) return { byId, count: 1 }
+  const ends: number[] = []
+  const order = [...processedLines.value].sort((a, b) => a.startTime - b.startTime)
+  for (const line of order) {
+    if (line.endTime <= line.startTime) continue
+    let lane = ends.findIndex((end) => end <= line.startTime)
+    if (lane === -1) lane = ends.push(0) - 1
+    ends[lane] = line.endTime
+    byId.set(line.id, lane)
+  }
+  return { byId, count: Math.max(1, ends.length) }
+})
 
 const selectedSylIds = computed(() => new Set([...runtimeStore.selectedSyllables].map((s) => s.id)))
 
@@ -222,6 +248,7 @@ function buildEntry(original: ProcessedLine, zoom: number): LineEntry | null {
     width,
     touchingStart,
     touchingEnd,
+    lane: lanes.value.byId.get(original.id) ?? 0,
     parts,
   }
 }
@@ -301,7 +328,10 @@ function beginDrag(operation: DragOperation) {
   // Line start/end handles snap to the playhead and to the edges of other lines
   if (operation.type === 'divider') {
     const line = processedLines.value.find((l) => l.id === operation.lineId)
-    if (line && (operation.segmentIndex === -1 || operation.segmentIndex === line.segments.length - 1)) {
+    if (
+      line &&
+      (operation.segmentIndex === -1 || operation.segmentIndex === line.segments.length - 1)
+    ) {
       snapTargetsMs = [
         audioEngine.getProgress(),
         ...processedLines.value
@@ -510,10 +540,15 @@ watch(
   },
 )
 
-onUnmounted(() => {
+// The spectrogram is kept alive while hidden, so hiding it deactivates rather than unmounts.
+// Closing it mid-word would otherwise leave the song playing past the word.
+function stopOnClose() {
   endDrag()
+  if (auditionTimer !== null) audioEngine.pause()
   stopAudition()
-})
+}
+onDeactivated(stopOnClose)
+onUnmounted(stopOnClose)
 </script>
 
 <style lang="scss">

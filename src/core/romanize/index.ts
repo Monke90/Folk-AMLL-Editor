@@ -1,10 +1,13 @@
-// Romanize lyric lines: Genius first, then the Google / local-library fallback from ttml-tool.
+// Romanize lyric lines: Genius first when there's a token, otherwise on this device (Google only
+// for Cantonese, and for Japanese if its dictionary can't be loaded).
 import type { LyricLine, LyricSyllable } from '@core/types'
 
 import { findGeniusRomanization } from './genius'
-import { type PhoneticLanguage, buildLineRomanization, getPhoneticSyllables } from './phonetic'
+import { detectSongLanguage, romanizeLine } from './line'
+import type { PhoneticLanguage } from './phonetic'
 
 export type { PhoneticLanguage } from './phonetic'
+export { romanizeLine, detectSongLanguage } from './line'
 
 export interface RomanizeInput {
   /** Every line of the project, in order */
@@ -45,6 +48,10 @@ async function inBatches<T>(items: readonly T[], size: number, work: (item: T) =
 export async function romanize(input: RomanizeInput): Promise<RomanizeReport> {
   const report: RomanizeReport = { fromGenius: 0, fromFallback: 0, geniusFound: false }
   const capsulesOf = (line: LyricLine) => line.syllables.map((syl) => syl.text)
+  const songLanguage = detectSongLanguage(
+    input.allLines.map((l) => l.syllables.map((s) => s.text).join('')).join('\n'),
+  )
+  const readLine = (capsules: string[]) => romanizeLine(capsules, input.language, songLanguage)
 
   // Individual syllables: ttml-tool's word mode. Works a line at a time so each reading keeps
   // the context of the whole line.
@@ -54,7 +61,7 @@ export async function romanize(input: RomanizeInput): Promise<RomanizeReport> {
     await inBatches(lines, PARALLEL_LINES, async (line) => {
       const capsules = capsulesOf(line)
       if (capsules.join('').trim() === '') return
-      const readings = await getPhoneticSyllables(capsules, input.language)
+      const readings = (await readLine(capsules))?.syllables ?? []
       line.syllables.forEach((syl, i) => {
         if (chosen.has(syl.id)) syl.romanization = readings[i] ?? ''
       })
@@ -101,7 +108,7 @@ export async function romanize(input: RomanizeInput): Promise<RomanizeReport> {
         }
       } else {
         // Otherwise syllables get the fallback's per-syllable readings, line keeps Genius' text
-        const readings = await getPhoneticSyllables(capsules, input.language)
+        const readings = (await readLine(capsules))?.syllables ?? []
         line.syllables.forEach((syl, i) => {
           if (readings[i]) syl.romanization = readings[i]!
         })
@@ -110,11 +117,11 @@ export async function romanize(input: RomanizeInput): Promise<RomanizeReport> {
       return
     }
 
-    const readings = await getPhoneticSyllables(capsules, input.language)
-    if (!readings.some(Boolean)) return
-    line.romanization = buildLineRomanization(capsules, readings)
+    const result = await readLine(capsules)
+    if (!result || !result.syllables.some(Boolean)) return
+    line.romanization = result.line
     line.syllables.forEach((syl, i) => {
-      syl.romanization = readings[i] ?? ''
+      syl.romanization = result.syllables[i] ?? ''
     })
     report.fromFallback++
   })
