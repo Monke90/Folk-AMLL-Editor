@@ -45,6 +45,10 @@ export interface PreferenceSchema {
   // Preview renderer choice, the docked preview panel, and the AMLL renderer's options
   previewRenderer: 'spicy' | 'amll'
   previewDock: boolean
+  /** The Genius lyrics panel on the right; it and the docked preview take turns */
+  geniusPanel: boolean
+  /** Mark Genius lines that differ from the editor */
+  geniusCompare: boolean
   amllAlignAnchor: 'top' | 'center' | 'bottom'
   /** Where the current line sits, as a fraction of the height from the top */
   amllAlignPosition: number
@@ -111,6 +115,8 @@ export const getDefaultPref = (): PreferenceSchema => ({
   spicyShowFps: false,
   previewRenderer: 'spicy',
   previewDock: false,
+  geniusPanel: false,
+  geniusCompare: true,
   amllAlignAnchor: 'center',
   amllAlignPosition: 0.4,
   amllSpring: true,

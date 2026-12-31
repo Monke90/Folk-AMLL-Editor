@@ -366,6 +366,14 @@ const toolsMenuItems = computed<MenuItem[]>(() => [
   },
   { separator: true },
   {
+    label: t.genius.toggle(),
+    icon: 'mdi mdi-text-box-search-outline',
+    command: () => {
+      prefStore.previewDock = false
+      prefStore.geniusPanel = !prefStore.geniusPanel
+    },
+  },
+  {
     label: tm.spotMatch(),
     icon: 'mdi mdi-spotify',
     command: toggleDialog('spotMatch'),

@@ -61,7 +61,17 @@
           :disabled="runtimeStore.isPreviewView"
           :aria-label="t.editor.preview.options.openDock()"
           v-tooltip="t.editor.preview.options.openDock()"
-          @click="prefStore.previewDock = !prefStore.previewDock"
+          @click="toggleRightPanel('previewDock')"
+        />
+        <Button
+          icon="mdi mdi-text-box-search-outline"
+          :severity="prefStore.geniusPanel ? 'primary' : 'secondary'"
+          :variant="prefStore.geniusPanel ? undefined : 'outlined'"
+          class="player-icon-btn"
+          :disabled="runtimeStore.isPreviewView"
+          :aria-label="t.genius.toggle()"
+          v-tooltip="t.genius.toggle()"
+          @click="toggleRightPanel('geniusPanel')"
         />
         <Button
           icon="mdi mdi-chart-box-outline"
@@ -177,6 +187,13 @@ useGlobalKeyboard('volumeUp', () => {
 
 const prefStore = usePrefStore()
 const runtimeStore = useRuntimeStore()
+/** The docked preview and the Genius panel share the right side, one at a time */
+function toggleRightPanel(key: 'previewDock' | 'geniusPanel') {
+  const open = !prefStore[key]
+  prefStore.previewDock = false
+  prefStore.geniusPanel = false
+  prefStore[key] = open
+}
 const optimizedStep = computed(
   () => (prefStore.audioSeekingStepMs || 5000) * audioEngine.playbackRateRef.value,
 )

@@ -14,6 +14,7 @@
       <Preview v-else-if="runtimeStore.isPreviewView" />
     </div>
     <PreviewDock v-if="prefStore.previewDock && !runtimeStore.isPreviewView" />
+    <GeniusPanel v-else-if="prefStore.geniusPanel && !runtimeStore.isPreviewView" />
   </main>
   <Player />
   <DialogIndex />
@@ -48,6 +49,7 @@ import LintHoverCard from './editor/lint/LintHoverCard.vue'
 import Preview from './editor/preview/Preview.vue'
 import PreviewDock from './editor/preview/PreviewDock.vue'
 import TimingEditor from './editor/timing/Editor.vue'
+import GeniusPanel from './genius/GeniusPanel.vue'
 import Player from './player/Player.vue'
 import ReviewView from './review/ReviewView.vue'
 import Ribbon from './ribbon/Ribbon.vue'

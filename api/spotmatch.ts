@@ -1,5 +1,6 @@
 /**
- * Folk's own CORS proxy for SpotMatch, as a Vercel edge function at /api/spotmatch?url=…
+ * Folk's own CORS proxy for SpotMatch and the Genius panel, as a Vercel edge function at
+ * /api/spotmatch?url=…
  *
  * Spotify's pages and catalog API only answer Spotify's own site, so the browser can't call
  * them directly. This forwards GET requests to the few hosts SpotMatch needs and nothing
@@ -7,7 +8,13 @@
  */
 export const config = { runtime: 'edge' }
 
-const ALLOWED_HOSTS = new Set(['open.spotify.com', 'api-partner.spotify.com', 'lyrics.rmmreviv.al'])
+const ALLOWED_HOSTS = new Set([
+  'open.spotify.com',
+  'api-partner.spotify.com',
+  'lyrics.rmmreviv.al',
+  // The Genius panel: song search without a token, and the lyrics embed
+  'genius.com',
+])
 /** The desktop app's page origins, which call the website's proxy */
 const DESKTOP_ORIGINS = new Set([
   'tauri://localhost',

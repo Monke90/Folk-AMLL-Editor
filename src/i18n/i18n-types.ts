@@ -4535,6 +4535,108 @@ type RootTranslation = {
 		 */
 		saveFlag: string
 	}
+	genius: {
+		/**
+		 * G​e​n​i​u​s
+		 */
+		title: string
+		/**
+		 * 关​闭​ ​G​e​n​i​u​s
+		 */
+		close: string
+		/**
+		 * 换​一​首​歌
+		 */
+		changeSong: string
+		/**
+		 * 歌​手​和​歌​名
+		 */
+		searchPlaceholder: string
+		/**
+		 * 正​在​使​用​你​的​ ​G​e​n​i​u​s​ ​访​问​令​牌​搜​索​。
+		 */
+		usingToken: string
+		/**
+		 * 移​除​令​牌
+		 */
+		forgetToken: string
+		/**
+		 * 添​加​ ​G​e​n​i​u​s​ ​访​问​令​牌​（​可​选​）
+		 */
+		addToken: string
+		/**
+		 * 客​户​端​访​问​令​牌
+		 */
+		tokenPlaceholder: string
+		/**
+		 * 保​存
+		 */
+		saveToken: string
+		/**
+		 * 如​何​获​取
+		 */
+		tokenGuide: string
+		/**
+		 * G​e​n​i​u​s​ ​拒​绝​了​搜​索​。​请​添​加​你​的​ ​G​e​n​i​u​s​ ​访​问​令​牌​后​重​试​。
+		 */
+		needToken: string
+		/**
+		 * G​e​n​i​u​s​ ​拒​绝​了​该​访​问​令​牌​。​请​检​查​，​或​移​除​令​牌​后​不​使​用​令​牌​搜​索​。
+		 */
+		badToken: string
+		/**
+		 * 无​法​连​接​ ​G​e​n​i​u​s​。​请​检​查​网​络​后​重​试​。
+		 */
+		unreachable: string
+		/**
+		 * 没​有​找​到​歌​曲​。​换​个​关​键​词​试​试​。
+		 */
+		noResults: string
+		/**
+		 * 在​ ​G​e​n​i​u​s​ ​打​开
+		 */
+		openOnGenius: string
+		/**
+		 * {​n​}​ ​行​相​同
+		 * @param {number} n
+		 */
+		matchCount: RequiredParams<'n'>
+		/**
+		 * {​n​}​ ​行​不​同
+		 * @param {number} n
+		 */
+		differCount: RequiredParams<'n'>
+		/**
+		 * {​n​}​ ​行​编​辑​器​中​没​有
+		 * @param {number} n
+		 */
+		missingCount: RequiredParams<'n'>
+		/**
+		 * 对​比
+		 */
+		compare: string
+		/**
+		 * 正​在​加​载​歌​词​.​.​.
+		 */
+		loading: string
+		/**
+		 * 重​试
+		 */
+		retry: string
+		/**
+		 * 编​辑​器​中​没​有​这​一​行
+		 */
+		missingTip: string
+		/**
+		 * 编​辑​器​：​{​t​e​x​t​}
+		 * @param {string} text
+		 */
+		differTip: RequiredParams<'text'>
+		/**
+		 * 与​ ​G​e​n​i​u​s​ ​对​比
+		 */
+		toggle: string
+	}
 }
 
 export type TranslationFunctions = {
@@ -9004,6 +9106,104 @@ export type TranslationFunctions = {
 		 * 保存标记
 		 */
 		saveFlag: () => LocalizedString
+	}
+	genius: {
+		/**
+		 * Genius
+		 */
+		title: () => LocalizedString
+		/**
+		 * 关闭 Genius
+		 */
+		close: () => LocalizedString
+		/**
+		 * 换一首歌
+		 */
+		changeSong: () => LocalizedString
+		/**
+		 * 歌手和歌名
+		 */
+		searchPlaceholder: () => LocalizedString
+		/**
+		 * 正在使用你的 Genius 访问令牌搜索。
+		 */
+		usingToken: () => LocalizedString
+		/**
+		 * 移除令牌
+		 */
+		forgetToken: () => LocalizedString
+		/**
+		 * 添加 Genius 访问令牌（可选）
+		 */
+		addToken: () => LocalizedString
+		/**
+		 * 客户端访问令牌
+		 */
+		tokenPlaceholder: () => LocalizedString
+		/**
+		 * 保存
+		 */
+		saveToken: () => LocalizedString
+		/**
+		 * 如何获取
+		 */
+		tokenGuide: () => LocalizedString
+		/**
+		 * Genius 拒绝了搜索。请添加你的 Genius 访问令牌后重试。
+		 */
+		needToken: () => LocalizedString
+		/**
+		 * Genius 拒绝了该访问令牌。请检查，或移除令牌后不使用令牌搜索。
+		 */
+		badToken: () => LocalizedString
+		/**
+		 * 无法连接 Genius。请检查网络后重试。
+		 */
+		unreachable: () => LocalizedString
+		/**
+		 * 没有找到歌曲。换个关键词试试。
+		 */
+		noResults: () => LocalizedString
+		/**
+		 * 在 Genius 打开
+		 */
+		openOnGenius: () => LocalizedString
+		/**
+		 * {n} 行相同
+		 */
+		matchCount: (arg: { n: number }) => LocalizedString
+		/**
+		 * {n} 行不同
+		 */
+		differCount: (arg: { n: number }) => LocalizedString
+		/**
+		 * {n} 行编辑器中没有
+		 */
+		missingCount: (arg: { n: number }) => LocalizedString
+		/**
+		 * 对比
+		 */
+		compare: () => LocalizedString
+		/**
+		 * 正在加载歌词...
+		 */
+		loading: () => LocalizedString
+		/**
+		 * 重试
+		 */
+		retry: () => LocalizedString
+		/**
+		 * 编辑器中没有这一行
+		 */
+		missingTip: () => LocalizedString
+		/**
+		 * 编辑器：{text}
+		 */
+		differTip: (arg: { text: string }) => LocalizedString
+		/**
+		 * 与 Genius 对比
+		 */
+		toggle: () => LocalizedString
 	}
 }
 

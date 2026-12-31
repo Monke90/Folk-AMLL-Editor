@@ -17,7 +17,7 @@ const tt = t.sidebar.preference.items
 // The preview's options have their own panel (PreviewOptions) and no entries here
 type NumberKeys = Exclude<
   PickTypeKeys<PreferenceSchema, number>,
-  `amll${string}` | `preview${string}`
+  `amll${string}` | `preview${string}` | `genius${string}`
 >
 
 const props = defineProps<{
