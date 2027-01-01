@@ -629,7 +629,7 @@ const en = {
         styleStandard: 'Standard',
         styleStandardDesc: 'Solid panels in your theme colours',
         styleGlass: 'Liquid Glass',
-        styleGlassDesc: 'Frosted glass over the moving Spicy Lyrics background',
+        styleGlassDesc: 'Frosted glass panels over a flowing background',
       },
       about: {
         tagline: 'A lyric editor for word-synced TTML',

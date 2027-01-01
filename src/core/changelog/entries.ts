@@ -30,7 +30,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       {
         lead: 'Liquid Glass.',
         detail:
-          'A new style in Settings → Appearance: frosted glass panels over the moving Spicy Lyrics background',
+          'A new style in Settings → Appearance: frosted glass panels over a flowing background',
       },
       {
         lead: 'Discord Rich Presence, your way.',

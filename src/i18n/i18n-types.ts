@@ -2091,7 +2091,7 @@ type RootTranslation = {
 				 */
 				styleGlass: string
 				/**
-				 * 动​态​ ​S​p​i​c​y​ ​L​y​r​i​c​s​ ​背​景​上​的​磨​砂​玻​璃
+				 * 流​动​背​景​上​的​磨​砂​玻​璃​面​板
 				 */
 				styleGlassDesc: string
 			}
@@ -8149,7 +8149,7 @@ export type TranslationFunctions = {
 				 */
 				styleGlass: () => LocalizedString
 				/**
-				 * 动态 Spicy Lyrics 背景上的磨砂玻璃
+				 * 流动背景上的磨砂玻璃面板
 				 */
 				styleGlassDesc: () => LocalizedString
 			}

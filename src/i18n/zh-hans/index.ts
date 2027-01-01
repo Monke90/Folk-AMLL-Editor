@@ -613,7 +613,7 @@ const zhHans = {
         styleStandard: '标准',
         styleStandardDesc: '使用主题颜色的实色面板',
         styleGlass: '液态玻璃',
-        styleGlassDesc: '动态 Spicy Lyrics 背景上的磨砂玻璃',
+        styleGlassDesc: '流动背景上的磨砂玻璃面板',
       },
       about: {
         tagline: '逐字 TTML 歌词编辑器',
