@@ -68,7 +68,7 @@
 
     <section class="ap-section">
       <div class="ap-label">{{ ta.style() }}</div>
-      <div class="ap-themes" role="radiogroup" :aria-label="ta.style()">
+      <div class="ap-themes ap-styles" role="radiogroup" :aria-label="ta.style()">
         <button
           v-for="st in themeStyles"
           :key="st.value"
@@ -522,6 +522,10 @@ const palettes = paletteNames.map(([value, label]) => {
 .ap-themes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  // Four styles: two even rows, so none sits alone with a gap beside it
+  &.ap-styles {
+    grid-template-columns: repeat(2, 1fr);
+  }
   gap: 0.5rem;
 }
 .ap-theme {

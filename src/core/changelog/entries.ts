@@ -42,11 +42,12 @@ export const CHANGELOG: ChangelogEntry[] = [
       {
         lead: 'Buttons match every style.',
         detail:
-          'Switches and choice buttons are square in system24 and Cyberpunk, the spectrogram options fill their rows, and the Genius row buttons no longer cover the words',
+          'Switches and choice buttons are square in system24 and Cyberpunk. The spectrogram, Spicy Lyrics and AMLL options fill their rows, the Settings tabs and style cards sit in even rows, and the Genius row buttons are centred and no longer cover the words',
       },
       {
         lead: 'The player label no longer covers its buttons in system24.',
-        detail: 'And menus and pop-ups in Liquid Glass are blurred again',
+        detail:
+          'The Reset all settings button shows its text again in system24, and menus and pop-ups in Liquid Glass are blurred again',
       },
     ],
   },

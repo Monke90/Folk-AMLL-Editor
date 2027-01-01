@@ -263,8 +263,9 @@ const specFollowOptns = [
   // between the panel's title and this bar
   top: -0.8rem;
   z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
+  // Two even rows of four, so no row ends in a gap (the panel is a fixed width)
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.25rem;
   margin-bottom: 0.7rem;
   padding: 0.3rem;
@@ -277,6 +278,9 @@ const specFollowOptns = [
   all: unset;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 0;
+  white-space: nowrap;
   gap: 0.35rem;
   padding: 0.3rem 0.65rem;
   border-radius: 7px;

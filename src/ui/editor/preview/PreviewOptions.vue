@@ -233,9 +233,21 @@ label.pv-row {
 }
 .pv-wide {
   grid-column: 1 / -1;
+  // The choices fill the rest of the row, so every row ends at the same place
+  > .p-selectbutton {
+    display: flex;
+    flex: 1 1 auto;
+    max-width: 24rem;
+    > .p-togglebutton {
+      flex: 1 1 auto;
+      justify-content: center;
+      white-space: nowrap;
+    }
+  }
 }
 .pv-slider {
-  flex: 0 1 14rem;
+  flex: 1 1 auto;
+  max-width: 24rem;
   margin-right: 0.4rem;
 }
 .pv-cover {

@@ -730,8 +730,11 @@ function removeExtra(id: string) {
 .g-actions {
   position: absolute;
   right: 0.2rem;
-  top: 50%;
-  transform: translateY(-50%);
+  // Centred with top/bottom, not a half-height transform, which can land on half a pixel
+  // and blur the icons
+  top: 0;
+  bottom: 0;
+  align-items: center;
   display: flex;
   gap: 0.15rem;
   opacity: 0;
@@ -740,8 +743,19 @@ function removeExtra(id: string) {
   button {
     width: 1.6rem;
     height: 1.6rem;
+    padding: 0;
     display: grid;
     place-items: center;
+    font-size: 1rem;
+    line-height: 1;
+    .mdi {
+      display: block;
+      line-height: 1;
+    }
+    .mdi::before {
+      display: block;
+      line-height: 1;
+    }
     border: 1px solid var(--p-content-border-color);
     border-radius: 6px;
     background: var(--p-content-background);
