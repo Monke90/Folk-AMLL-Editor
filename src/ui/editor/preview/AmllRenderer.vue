@@ -3,7 +3,11 @@
     class="amll-preview"
     :class="[
       `bg-${pref.amllBackground}`,
-      { light: onPageBackground && !isDark, 'roman-on': pref.amllShowRomanization },
+      {
+        light: onPageBackground && !isDark,
+        'roman-on': pref.amllShowRomanization,
+        'no-blur': !pref.amllBlur || docked,
+      },
     ]"
     :style="{
       '--amll-scale': pref.amllFontScale / 100,
@@ -18,7 +22,7 @@
       v-if="pref.amllBackground === 'mesh' || pref.amllBackground === 'pixi'"
       :kind="pref.amllBackground"
       :album="cover"
-      :fps="pref.amllBgFps"
+      :fps="docked ? Math.min(pref.amllBgFps, 24) : pref.amllBgFps"
       :flow-speed="pref.amllBgFlowSpeed"
       :playing="playingComputed"
       :has-lyric="lines.length > 0"
@@ -33,7 +37,7 @@
       :align-anchor="pref.amllAlignAnchor"
       :align-position="pref.amllAlignPosition"
       :enable-spring="pref.amllSpring"
-      :enable-blur="pref.amllBlur"
+      :enable-blur="pref.amllBlur && !docked"
       :enable-scale="pref.amllScale"
       :hide-passed-lines="pref.amllHidePassed"
       :word-fade-width="Math.max(0.01, pref.amllWordFade)"
@@ -139,6 +143,11 @@ onUnmounted(() => {
 
 <style lang="scss">
 .amll-preview {
+  // With blur off AMLL still sets blur(0px) on every line, which the browser redraws like a
+  // real blur on every frame
+  &.no-blur .amll-lyric-player > * {
+    filter: none !important;
+  }
   position: relative;
   height: 100%;
   overflow: hidden;
