@@ -86,6 +86,7 @@ interface AuthResult {
 
 /** Takes Discord's answer; false when it isn't for the sign-in in progress */
 function accept(data: AuthResult | undefined, finish: (ok: boolean, e?: AccountError) => void) {
+  // Answers for an earlier attempt (such as its window closing) are not for this one
   if (!data || (data.state && data.state !== localStorage.getItem(STATE_KEY))) return
   if (!data.state && data.access_token) return
   localStorage.removeItem(STATE_KEY)

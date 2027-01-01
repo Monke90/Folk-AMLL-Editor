@@ -128,12 +128,86 @@ pub async fn file_write(state: State<'_, FileState>, request: Request<'_>) -> Re
     let InvokeBody::Raw(bytes) = request.body() else {
         return Err("Expected the file's bytes".into());
     };
-    let tmp = path.with_extension("folk-tmp");
-    std::fs::write(&tmp, bytes).map_err(|e| e.to_string())?;
-    std::fs::rename(&tmp, &path).map_err(|e| {
+    write_replacing(&path, bytes)
+}
+
+/// Writes `bytes` to a new hidden file next to `path`, then moves it over `path`. The
+/// temporary name holds the whole file name plus a unique part, and is only ever created
+/// new, so it can't clash with another save or with a file the user made. It is removed if
+/// anything fails.
+fn write_replacing(path: &std::path::Path, bytes: &[u8]) -> Result<(), String> {
+    use std::io::Write;
+    let name = path.file_name().ok_or("Not a file")?.to_string_lossy().into_owned();
+    let dir = path.parent().ok_or("No folder")?;
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let mut attempt = 0u32;
+    let (tmp, mut file) = loop {
+        let tmp = dir.join(format!(".{name}.{}-{stamp}-{attempt}.folk-tmp", std::process::id()));
+        match std::fs::OpenOptions::new().write(true).create_new(true).open(&tmp) {
+            Ok(file) => break (tmp, file),
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists && attempt < 16 => attempt += 1,
+            Err(e) => return Err(e.to_string()),
+        }
+    };
+    let written = file
+        .write_all(bytes)
+        .and_then(|_| file.sync_all())
+        .map_err(|e| e.to_string());
+    drop(file);
+    let result = written.and_then(|_| std::fs::rename(&tmp, path).map_err(|e| e.to_string()));
+    if result.is_err() {
         let _ = std::fs::remove_file(&tmp);
-        e.to_string()
-    })
+    }
+    result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::write_replacing;
+
+    fn scratch(name: &str) -> std::path::PathBuf {
+        let dir = std::env::temp_dir().join(format!("folk-files-test-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn leaves_neighbours_alone() {
+        let dir = scratch("neighbours");
+        // Files the old temporary name would have used or clashed with
+        std::fs::write(dir.join("song.folk-tmp"), b"mine").unwrap();
+        std::fs::write(dir.join("song.lrc"), b"lrc").unwrap();
+        write_replacing(&dir.join("song.ttml"), b"ttml").unwrap();
+        write_replacing(&dir.join("song.lrc"), b"lrc 2").unwrap();
+        assert_eq!(std::fs::read(dir.join("song.folk-tmp")).unwrap(), b"mine");
+        assert_eq!(std::fs::read(dir.join("song.ttml")).unwrap(), b"ttml");
+        assert_eq!(std::fs::read(dir.join("song.lrc")).unwrap(), b"lrc 2");
+        let mut names: Vec<_> = std::fs::read_dir(&dir)
+            .unwrap()
+            .map(|e| e.unwrap().file_name().into_string().unwrap())
+            .collect();
+        names.sort();
+        assert_eq!(names, ["song.folk-tmp", "song.lrc", "song.ttml"]);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn cleans_up_when_the_move_fails() {
+        let dir = scratch("cleanup");
+        // A folder where the file should go makes the final move fail
+        std::fs::create_dir_all(dir.join("taken.ttml").join("inside")).unwrap();
+        assert!(write_replacing(&dir.join("taken.ttml"), b"x").is_err());
+        let left: Vec<_> = std::fs::read_dir(&dir)
+            .unwrap()
+            .map(|e| e.unwrap().file_name().into_string().unwrap())
+            .collect();
+        assert_eq!(left, ["taken.ttml"]);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }
 
 fn percent_decode(s: &str) -> Result<String, String> {

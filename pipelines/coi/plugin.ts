@@ -9,10 +9,14 @@ const INJECT_HEAD = /* html */ `
   <script src="coi-serviceworker.min.js" defer></script>
 `
 
+// credentialless, not require-corp: it still isolates the page for the spectrogram's threads
+// on Chromium and Firefox, but lets covers and other images from sites that send no
+// Cross-Origin-Resource-Policy load (they are fetched without cookies). Safari ignores it;
+// the spectrogram then draws without threads.
 const COI_HEADERS = `
 /*
   Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Embedder-Policy: credentialless
 `
 
 export function coiPlugin() {
@@ -27,14 +31,14 @@ function coiHeaderPlugin(): Plugin {
     configureServer(server) {
       server.middlewares.use((_req, res, next) => {
         res.setHeader('Cross-Origin-Opener-Policy', 'same-origin')
-        res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp')
+        res.setHeader('Cross-Origin-Embedder-Policy', 'credentialless')
         next()
       })
     },
     configurePreviewServer(server) {
       server.middlewares.use((_req, res, next) => {
         res.setHeader('Cross-Origin-Opener-Policy', 'same-origin')
-        res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp')
+        res.setHeader('Cross-Origin-Embedder-Policy', 'credentialless')
         next()
       })
     },

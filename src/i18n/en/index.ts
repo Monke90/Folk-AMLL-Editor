@@ -132,7 +132,7 @@ const en = {
         amllShowTranslation: 'Show translation',
         amllShowRomanization: 'Show romanization',
         amllSpring: 'Spring motion',
-        amllBlur: 'Blur other lines',
+        amllBlur: 'Blur other lines (full preview)',
         amllScale: 'Shrink other lines',
         amllHidePassed: 'Hide sung lines',
         bgMesh: 'Mesh',
@@ -711,12 +711,6 @@ const en = {
           custom: 'Custom',
         },
         verbs: {
-          listening: 'Listening to',
-          playing: 'Playing',
-          watching: 'Watching',
-          competing: 'Competing in',
-        },
-        verbsCaps: {
           listening: 'Listening to',
           playing: 'Playing',
           watching: 'Watching',

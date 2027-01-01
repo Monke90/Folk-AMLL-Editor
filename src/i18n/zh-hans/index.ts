@@ -129,7 +129,7 @@ const zhHans = {
         amllShowTranslation: '显示翻译',
         amllShowRomanization: '显示音译',
         amllSpring: '弹簧动画',
-        amllBlur: '模糊其他行',
+        amllBlur: '模糊其他行（完整预览）',
         amllScale: '缩小其他行',
         amllHidePassed: '隐藏已唱过的行',
         bgMesh: '网格渐变',
@@ -694,12 +694,6 @@ const zhHans = {
           custom: '自定义',
         },
         verbs: {
-          listening: '正在听',
-          playing: '正在玩',
-          watching: '正在看',
-          competing: '正在参加',
-        },
-        verbsCaps: {
           listening: '正在听',
           playing: '正在玩',
           watching: '正在看',

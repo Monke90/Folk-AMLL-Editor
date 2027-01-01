@@ -58,7 +58,7 @@ export default async function handler(req: Request): Promise<Response> {
         'content-type': res.headers.get('content-type') ?? 'text/plain',
         'cache-control': 'no-store',
         ...cors,
-        // The site is cross-origin isolated (COEP require-corp)
+        // The site is cross-origin isolated (COEP credentialless, which still checks CORS fetches)
         'cross-origin-resource-policy': DESKTOP_ORIGINS.has(origin)
           ? 'cross-origin'
           : 'same-origin',

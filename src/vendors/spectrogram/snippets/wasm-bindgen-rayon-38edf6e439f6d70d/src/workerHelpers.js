@@ -51,8 +51,15 @@ waitForMsgType(self, 'wasm_bindgen_worker_init').then(async ({ init, receiver })
   // OTOH, even though it can't be inlined, it should be still reasonably
   // cheap since the requested file is already in cache (it was loaded by
   // the main thread).
-  const pkg = await import('../../..');
-  await pkg.default(init);
+  // Folk: report a failed start instead of leaving the pool waiting forever
+  let pkg;
+  try {
+    pkg = await import('../../..');
+    await pkg.default(init);
+  } catch (e) {
+    postMessage({ type: 'wasm_bindgen_worker_error', message: String((e && e.message) || e) });
+    return;
+  }
   postMessage({ type: 'wasm_bindgen_worker_ready' });
   pkg.wbg_rayon_start_worker(receiver);
 });
@@ -77,6 +84,14 @@ export async function startWorkers(module, memory, builder) {
     receiver: builder.receiver()
   };
 
+  // Folk: the host may start the helpers itself (the desktop app can't load a worker started
+  // inside a worker, so the spectrogram worker asks the page to start them)
+  if (typeof globalThis.__folkSpawnHelpers === 'function') {
+    await globalThis.__folkSpawnHelpers(workerInit, builder.numThreads());
+    builder.build();
+    return;
+  }
+
   _workers = await Promise.all(
     Array.from({ length: builder.numThreads() }, async () => {
       // Self-spawn into a new Worker.
@@ -99,7 +114,20 @@ export async function startWorkers(module, memory, builder) {
         type: 'module'
       });
       worker.postMessage(workerInit);
-      await waitForMsgType(worker, 'wasm_bindgen_worker_ready');
+      // Folk: a helper that can't load or start rejects, with the reason, instead of hanging
+      await Promise.race([
+        waitForMsgType(worker, 'wasm_bindgen_worker_ready'),
+        waitForMsgType(worker, 'wasm_bindgen_worker_error').then(({ message }) => {
+          throw new Error(`helper failed to start: ${message}`);
+        }),
+        new Promise((_, reject) =>
+          worker.addEventListener(
+            'error',
+            (e) => reject(new Error(`helper failed to load: ${e.message || e.type}`)),
+            { once: true }
+          )
+        )
+      ]);
       return worker;
     })
   );

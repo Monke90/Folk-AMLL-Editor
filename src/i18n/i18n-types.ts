@@ -2410,24 +2410,6 @@ type RootTranslation = {
 					 */
 					competing: string
 				}
-				verbsCaps: {
-					/**
-					 * 正​在​听
-					 */
-					listening: string
-					/**
-					 * 正​在​玩
-					 */
-					playing: string
-					/**
-					 * 正​在​看
-					 */
-					watching: string
-					/**
-					 * 正​在​参​加
-					 */
-					competing: string
-				}
 				displays: {
 					/**
 					 * 应​用​名​称
@@ -8445,24 +8427,6 @@ export type TranslationFunctions = {
 					custom: () => LocalizedString
 				}
 				verbs: {
-					/**
-					 * 正在听
-					 */
-					listening: () => LocalizedString
-					/**
-					 * 正在玩
-					 */
-					playing: () => LocalizedString
-					/**
-					 * 正在看
-					 */
-					watching: () => LocalizedString
-					/**
-					 * 正在参加
-					 */
-					competing: () => LocalizedString
-				}
-				verbsCaps: {
 					/**
 					 * 正在听
 					 */

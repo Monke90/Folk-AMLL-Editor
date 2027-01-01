@@ -119,10 +119,17 @@
   .rpc-card-set,
   .cl-entry,
   .lint-row,
-  .p-card {
+  .p-card:not(.ribbon) {
     background: var(--glass-inner);
     border-color: var(--glass-rim);
     box-shadow: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.08));
+  }
+  // The ribbon's wrapper spans the whole width up to the right-hand panels; a tint on it
+  // would fill the gap between them. Its groups carry their own glass.
+  .p-card.ribbon {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
   }
   // Bars that stay on top of scrolling content blur what passes under them
   .pref-tabs,

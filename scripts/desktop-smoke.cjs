@@ -58,7 +58,14 @@ const notice = (title, data) =>
     logs.push(`worker started: ${w.url()}`)
     w.on('console', keep('worker'))
   })
-  await page.evaluate(() => localStorage.setItem('folk-smoke', '1'))
+  await page.evaluate(() => {
+    localStorage.setItem('folk-smoke', '1')
+    // The heat-map view, which needs the tile renderer (the bars view draws without it)
+    const raw = JSON.parse(localStorage.getItem('amll_editor:preference') || 'null')
+    const pref = raw && raw.data ? raw : { prefVersion: 1, data: {} }
+    pref.data.spectrogramStyle = 'spectrogram'
+    localStorage.setItem('amll_editor:preference', JSON.stringify(pref))
+  })
   step('reload')
   await page.reload({ timeout: 30_000 }).catch((e) => logs.push(`reload: ${e.message}`))
   step('mount')
@@ -69,17 +76,32 @@ const notice = (title, data) =>
     const buf = new ArrayBuffer(44 + n * 2)
     const v = new DataView(buf)
     const str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)))
-    str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVE'); str(12, 'fmt ')
-    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true)
-    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true)
-    v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true)
+    str(0, 'RIFF')
+    v.setUint32(4, 36 + n * 2, true)
+    str(8, 'WAVE')
+    str(12, 'fmt ')
+    v.setUint32(16, 16, true)
+    v.setUint16(20, 1, true)
+    v.setUint16(22, 1, true)
+    v.setUint32(24, rate, true)
+    v.setUint32(28, rate * 2, true)
+    v.setUint16(32, 2, true)
+    v.setUint16(34, 16, true)
+    str(36, 'data')
+    v.setUint32(40, n * 2, true)
     for (let i = 0; i < n; i++) {
       const t = i / rate
-      const s = Math.sin(2 * Math.PI * (220 + 200 * Math.sin(t)) * t) * 0.5 + (Math.random() - 0.5) * 0.1
+      const s =
+        Math.sin(2 * Math.PI * (220 + 200 * Math.sin(t)) * t) * 0.5 + (Math.random() - 0.5) * 0.1
       v.setInt16(44 + i * 2, s * 32767, true)
     }
-    if (!window.__folkSmoke) return 'no smoke hook'
-    window.__folkSmoke.audioEngine.mount(new File([buf], 'smoke.wav', { type: 'audio/wav' }))
+    const engine = window.__folkSmoke && window.__folkSmoke.audioEngine
+    if (!engine || typeof engine.mount !== 'function') return 'no smoke hook'
+    try {
+      engine.mount(new File([buf], 'smoke.wav', { type: 'audio/wav' }))
+    } catch (e) {
+      return `failed: ${e && e.message ? e.message : e}`
+    }
     return 'ok'
   })
   logs.push(`mount: ${mounted}`)
@@ -97,7 +119,16 @@ const notice = (title, data) =>
       present: true,
       box: [r.x, r.y, r.width, r.height].map(Math.round),
       canvases: el.querySelectorAll('canvas').length,
-      tiles: el.querySelectorAll('img, canvas').length,
+      // Canvases with lit pixels: tiles that were really drawn
+      drawn: [...el.querySelectorAll('canvas')].filter((c) => {
+        const x = c.width && c.height && c.getContext('2d')
+        if (!x) return false
+        const d = x.getImageData(0, 0, c.width, c.height).data
+        let lit = 0
+        for (let i = 0; i < d.length; i += 4 * 97) if (d[i] + d[i + 1] + d[i + 2] > 60) lit++
+        return lit > 20
+      }).length,
+      renderer: window.__folkSpectrogram ? window.__folkSpectrogram.value : 'unknown',
       text: el.innerText.slice(0, 200),
     }
   })
@@ -110,5 +141,6 @@ const notice = (title, data) =>
   await browser.close()
 })().catch((e) => {
   notice('desktop-error', { message: String(e && e.stack ? e.stack : e) })
-  process.exitCode = 1
+  // Leave now: the watchdog and the open connection would hold the job for two minutes
+  process.exit(1)
 })

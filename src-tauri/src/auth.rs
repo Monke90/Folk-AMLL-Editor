@@ -46,6 +46,12 @@ pub fn discord_sign_in(app: AppHandle, url: String) -> Result<(), String> {
     if let Some(old) = app.get_webview_window(LABEL) {
         let _ = old.close();
     }
+    // The attempt's own ID: a window closed because a newer attempt replaced it says which
+    // attempt it was, so the page doesn't take it as the newer one being cancelled
+    let attempt = target
+        .query_pairs()
+        .find(|(k, _)| k == "state")
+        .map(|(_, v)| v.into_owned());
     let done = Arc::new(AtomicBool::new(false));
     let nav_app = app.clone();
     let nav_done = done.clone();
@@ -82,7 +88,7 @@ pub fn discord_sign_in(app: AppHandle, url: String) -> Result<(), String> {
                 "main",
                 "folk-discord-auth",
                 AuthResult {
-                    state: None,
+                    state: attempt.clone(),
                     access_token: None,
                     expires_in: None,
                     error: Some("access_denied".into()),

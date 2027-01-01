@@ -49,14 +49,19 @@ async function keep() {
   timer = undefined
   try {
     // Saved to a file and nothing changed since: there is nothing to bring back
-    if (!editHistory.isDirty.value) return void (await run('readwrite', (s) => s.delete(KEY)))
+    if (!editHistory.isDirty.value) {
+      // The stored draft is gone, so the same lyrics must be stored again if they come back
+      lastSig = ''
+      return void (await run('readwrite', (s) => s.delete(KEY)))
+    }
     const [{ fileState }, { collectPersist }] = await deps()
     const data = collectPersist()
     const sig = JSON.stringify(data)
     if (sig === lastSig) return
-    lastSig = sig
     const draft: Draft = { at: Date.now(), name: fileState.suggestName(), data }
     await run('readwrite', (s) => s.put(draft, KEY))
+    // Only once it is stored: a failed write is tried again next time
+    lastSig = sig
   } catch (e) {
     console.warn('Could not keep the lyrics in the browser', e)
   }

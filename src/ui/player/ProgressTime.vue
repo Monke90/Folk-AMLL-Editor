@@ -42,12 +42,22 @@ onMounted(async () => {
   canvasReady.value = true
   nextTick(() => drawProgress())
 
-  window.addEventListener('resize', drawProgress)
+  // The size is measured only when it changes: reading it while playing forced the browser to
+  // lay out the whole page again on every frame
+  const resize = new ResizeObserver(() => {
+    cachedDPR = -1
+    drawProgress()
+  })
+  resize.observe(audioProgressWrapperEl.value)
   const mq = matchMedia(`(resolution: ${devicePixelRatio}dppx)`)
-  mq.addEventListener('change', drawProgress)
+  const onDpr = () => {
+    cachedDPR = -1
+    drawProgress()
+  }
+  mq.addEventListener('change', onDpr)
   revokeListeners = () => {
-    window.removeEventListener('resize', drawProgress)
-    mq.removeEventListener('change', drawProgress)
+    resize.disconnect()
+    mq.removeEventListener('change', onDpr)
   }
 })
 onUnmounted(() => revokeListeners?.())
@@ -69,44 +79,65 @@ const secondaryOffset = 0.8
 const secondaryOpacity = 0.7
 
 let cachedDPR = -1
+let cssWidth = 0
+let cssHeight = 0
+let lastDrawn = ''
+// Drawn off the page, then shown: setting a font on a canvas that is on the page makes the
+// browser recalculate the page's styles, and this runs on every frame while playing
+let offscreen: OffscreenCanvas | null = null
+let primaryFont = ''
+let secondaryFont = ''
 const drawProgress = () => {
   if (!canvasReady.value || !audioProgressCanvas.value) return
   if (cachedDPR !== devicePixelRatio) {
-    // Recalculate canvas size
+    // Recalculate canvas size (only after a resize or zoom, never while playing)
     if (!audioProgressWrapperEl.value) return
-    const width = audioProgressWrapperEl.value.clientWidth
-    const height = audioProgressWrapperEl.value.clientHeight
-    audioProgressCanvas.value.width = Math.ceil(width * devicePixelRatio)
-    audioProgressCanvas.value.height = Math.ceil(height * devicePixelRatio)
-    audioProgressCanvas.value.style.width = `${width}px`
-    audioProgressCanvas.value.style.height = `${height}px`
+    cssWidth = audioProgressWrapperEl.value.clientWidth
+    cssHeight = audioProgressWrapperEl.value.clientHeight
+    audioProgressCanvas.value.width = Math.ceil(cssWidth * devicePixelRatio)
+    audioProgressCanvas.value.height = Math.ceil(cssHeight * devicePixelRatio)
+    offscreen = new OffscreenCanvas(
+      audioProgressCanvas.value.width,
+      audioProgressCanvas.value.height,
+    )
+    audioProgressCanvas.value.style.width = `${cssWidth}px`
+    audioProgressCanvas.value.style.height = `${cssHeight}px`
     cachedDPR = devicePixelRatio
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+    primaryFont = `${primarySize * rem * devicePixelRatio}px ${fontFamily.value}`
+    secondaryFont = `${secondarySize * rem * devicePixelRatio}px ${fontFamily.value}`
+    lastDrawn = ''
   }
-  const ctx = audioProgressCanvas.value.getContext('2d')
-  if (!ctx) return
-  const width = audioProgressCanvas.value.clientWidth * devicePixelRatio
-  const height = audioProgressCanvas.value.clientHeight * devicePixelRatio
+  const progressStr = ms2str(amendedProgressComputed.value)
+  const percentageStr = `${percentageRef.value}%`
+  const lengthStr = ms2str(lengthComputed.value)
+  const key = `${progressStr}|${percentageStr}|${lengthStr}|${isDark.value}`
+  if (key === lastDrawn) return
+  lastDrawn = key
+  const ctx = offscreen?.getContext('2d')
+  const shown = audioProgressCanvas.value.getContext('bitmaprenderer')
+  if (!offscreen || !ctx || !shown) return
+  ctx.direction = 'ltr'
+  const width = cssWidth * devicePixelRatio
+  const height = cssHeight * devicePixelRatio
   ctx.clearRect(0, 0, width, height)
   // Top: progress 00:00.000
-  ctx.font = `${primarySize * devicePixelRatio}rem ${fontFamily.value}`
+  ctx.font = primaryFont
   ctx.fillStyle = isDark.value ? 'white' : 'black'
   ctx.textBaseline = 'top'
   ctx.textAlign = 'left'
-  const progressStr = ms2str(amendedProgressComputed.value)
   ctx.fillText(progressStr, 0, primaryOffset * devicePixelRatio)
   // Bottom: percentage and length
-  ctx.font = `${secondarySize * devicePixelRatio}rem ${fontFamily.value}`
+  ctx.font = secondaryFont
   ctx.fillStyle = isDark.value
     ? `rgba(255, 255, 255, ${secondaryOpacity})`
     : `rgba(0, 0, 0, ${secondaryOpacity})`
-  ctx.textBaseline = 'bottom'
-  const percentageStr = `${percentageRef.value}%`
-  const lengthStr = ms2str(lengthComputed.value)
   ctx.textBaseline = 'bottom'
   ctx.textAlign = 'left'
   ctx.fillText(percentageStr, 0, height + secondaryOffset * devicePixelRatio)
   ctx.textAlign = 'right'
   ctx.fillText(lengthStr, width, height + secondaryOffset * devicePixelRatio)
+  shown.transferFromImageBitmap(offscreen.transferToImageBitmap())
 }
 </script>
 

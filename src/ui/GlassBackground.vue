@@ -4,7 +4,7 @@
     <div
       v-if="backdropImage"
       class="glass-bg-picture"
-      :style="{ backgroundImage: `url(${backdropImage})` }"
+      :style="{ backgroundImage: `url(${JSON.stringify(backdropImage)})` }"
     ></div>
     <span v-for="n in 5" :key="n" class="glass-blob" :class="`b${n}`"></span>
     <div class="glass-bg-shade"></div>

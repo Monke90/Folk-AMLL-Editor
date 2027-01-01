@@ -91,15 +91,19 @@
     radial-gradient(
       circle at 20% 20%,
       var(--spicy-cover-highlight, color-mix(in srgb, var(--spicy-accent) 68%, transparent)),
-      transparent 42%
+      color-mix(in srgb, var(--spicy-cover-highlight, var(--spicy-accent)) 45%, transparent) 20%,
+      transparent 46%
     ),
     radial-gradient(
       circle at 80% 70%,
       var(--spicy-cover-base, color-mix(in srgb, var(--spicy-accent) 38%, #6b1b58)),
-      transparent 48%
+      color-mix(in srgb, var(--spicy-cover-base, var(--spicy-accent)) 40%, transparent) 24%,
+      transparent 52%
     ),
     #121212;
-  filter: blur(3.5cqw) saturate(1.35);
+  // No filter: a blurred layer that moves is blurred again on every frame, which made the
+  // whole app stutter while a song played. The wide, soft gradients look the same.
+  will-change: transform;
   animation: sp-ambient 18s ease-in-out infinite alternate;
 }
 .sp-backgroundCanvas {

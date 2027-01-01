@@ -147,13 +147,19 @@ async function jump(v: string) {
 onMounted(() => {
   // The side panel itself scrolls; the card nearest its top is the active one
   const root = listEl.value?.closest('.sidebar-inner') ?? null
+  // The browser only reports cards whose visibility changed, so keep the full set in view
+  // and pick the earliest one in the list
+  const inView = new Set<string>()
   observer = new IntersectionObserver(
     (entries) => {
-      const top = entries
-        .filter((en) => en.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
-      const v = (top?.target as HTMLElement | undefined)?.dataset.version
-      if (v) active.value = v
+      for (const en of entries) {
+        const v = (en.target as HTMLElement).dataset.version
+        if (!v) continue
+        if (en.isIntersecting) inView.add(v)
+        else inView.delete(v)
+      }
+      const top = CHANGELOG.find((e) => inView.has(e.version))
+      if (top) active.value = top.version
     },
     { root, rootMargin: '0px 0px -70% 0px' },
   )

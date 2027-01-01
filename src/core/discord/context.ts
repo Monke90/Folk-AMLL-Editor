@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 import { audioEngine } from '@core/audio'
 import { checklist } from '@core/checklist/store'
@@ -10,6 +10,20 @@ import { useCoreStore, useRuntimeStore } from '@states/stores'
 import type { RpcContext, RpcMode } from './activity'
 
 const norm = (s?: string) => (s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
+
+/** Covers looked up by Spotify track ID, kept for the session; undefined while looking */
+const spotifyCovers = new Map<string, Promise<string | undefined>>()
+function spotifyCover(id: string) {
+  let cover = spotifyCovers.get(id)
+  if (!cover) {
+    cover = import('@core/spotmatch/engine')
+      .then(({ resolveSourceTrack }) => resolveSourceTrack(id))
+      .then((track) => track.cover)
+      .catch(() => undefined)
+    spotifyCovers.set(id, cover)
+  }
+  return cover
+}
 
 /**
  * What is happening in the editor, for Discord Rich Presence and its preview in Settings.
@@ -48,13 +62,34 @@ export function useRpcContext(modeNames: Record<RpcMode, string>) {
     return total ? (done / total) * 100 : 0
   })
 
-  // A cover from the checklist, when the song there has the same title and artist
+  // The song's own Spotify ID, from the lyrics' metadata
+  const spotifyId = computed(() => {
+    const id = first('spotifyId')
+    return id && /^[A-Za-z0-9]{22}$/.test(id) ? id : undefined
+  })
+  const ownCover = ref<string>()
+  watch(
+    spotifyId,
+    async (id) => {
+      ownCover.value = undefined
+      if (!id) return
+      const found = await spotifyCover(id)
+      if (spotifyId.value === id) ownCover.value = found
+    },
+    { immediate: true },
+  )
+
+  // The song's cover from its Spotify ID, or else from the checklist entry with the same
+  // Spotify ID, or the same title and artist
   const cover = computed(() => {
+    if (ownCover.value) return ownCover.value
+    const id = spotifyId.value
     const t = norm(title.value)
-    if (!t) return undefined
     const a = norm(artist.value)
     return checklist.value.find(
-      (e) => e.cover && norm(e.song) === t && (!a || norm(e.artist) === a),
+      (e) =>
+        e.cover &&
+        ((id && e.spotifyId === id) || (t && norm(e.song) === t && (!a || norm(e.artist) === a))),
     )?.cover
   })
 

@@ -258,7 +258,8 @@ export function getUpdatedLineForLinePan(line: ProcessedLine, newStartMS: number
  */
 export function commitProcessedLine(updated: ProcessedLine) {
   const words = new Map<string, WordSegment>()
-  for (const segment of updated.segments) if (segment.type === 'word') words.set(segment.id, segment)
+  for (const segment of updated.segments)
+    if (segment.type === 'word') words.set(segment.id, segment)
 
   for (const syl of updated.line.syllables) {
     const word = words.get(syl.id)

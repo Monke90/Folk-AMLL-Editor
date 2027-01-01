@@ -27,6 +27,51 @@ export interface DiscordRpcSettings {
   idleMinutes: number
 }
 
+/** The values each choice may take, to check settings saved by another version */
+const CHOICES = {
+  preset: ['rich', 'minimal', 'private', 'custom'],
+  activityType: ['listening', 'playing', 'watching', 'competing'],
+  statusDisplay: ['name', 'details', 'state'],
+  timer: ['session', 'song', 'off'],
+  largeImage: ['icon', 'cover', 'mode', 'none'],
+  smallImage: ['mode', 'icon', 'none'],
+} as const satisfies { [K in keyof DiscordRpcSettings]?: readonly DiscordRpcSettings[K][] }
+
+/**
+ * Saved settings merged over the defaults, with anything unknown or of the wrong type (from
+ * an older or newer version, or edited by hand) replaced by its default.
+ */
+export function normalizeDiscordRpc(saved: unknown): DiscordRpcSettings {
+  const d = defaultDiscordRpc()
+  if (!saved || typeof saved !== 'object') return d
+  const s = saved as Record<string, unknown>
+  const choice = <K extends keyof typeof CHOICES>(k: K) =>
+    ((CHOICES[k] as readonly unknown[]).includes(s[k]) ? s[k] : d[k]) as DiscordRpcSettings[K]
+  const text = (v: unknown, fallback: string) => (typeof v === 'string' ? v : fallback)
+  const savedTexts = (s.texts && typeof s.texts === 'object' ? s.texts : {}) as Record<
+    string,
+    unknown
+  >
+  const texts = { ...d.texts }
+  for (const mode of Object.keys(texts) as RpcMode[])
+    texts[mode] = text(savedTexts[mode], texts[mode])
+  return {
+    preset: choice('preset'),
+    activityType: choice('activityType'),
+    statusDisplay: choice('statusDisplay'),
+    timer: choice('timer'),
+    largeImage: choice('largeImage'),
+    smallImage: choice('smallImage'),
+    details: text(s.details, d.details),
+    texts,
+    websiteButton: typeof s.websiteButton === 'boolean' ? s.websiteButton : d.websiteButton,
+    idleMinutes:
+      typeof s.idleMinutes === 'number' && Number.isFinite(s.idleMinutes) && s.idleMinutes >= 0
+        ? s.idleMinutes
+        : d.idleMinutes,
+  }
+}
+
 export const WEBSITE_URL = 'https://folk-amll-tool.xyz'
 export const WEBSITE_BUTTON_LABEL = 'Get Tool'
 /** Pictures for the activity, served by the website (public/rpc) */
@@ -103,6 +148,8 @@ const MODE_NAMES: Record<RpcMode, string> = {
   playing: 'Listening',
 }
 
+const SEPARATOR = '\\s*[-–·|:]\\s*'
+
 export function fillTemplate(template: string, ctx: RpcContext, hideSong: boolean) {
   const values: Record<(typeof PLACEHOLDERS)[number], string> = {
     title: hideSong ? '' : (ctx.title ?? 'Untitled'),
@@ -112,16 +159,21 @@ export function fillTemplate(template: string, ctx: RpcContext, hideSong: boolea
     lines: String(ctx.lines),
     file: hideSong ? '' : (ctx.file ?? ''),
   }
-  return (
-    template
-      .replace(/\{(\w+)\}/g, (m, key: string) =>
-        key in values ? values[key as keyof typeof values] : m,
-      )
-      // A missing artist or title leaves a stray dash or dot behind; tidy it
-      .replace(/^\s*[-–·|:]\s*|\s*[-–·|:]\s*$/g, '')
-      .replace(/\s{2,}/g, ' ')
-      .trim()
-  )
+  // An empty value takes the separator next to it along, so "{artist} - {title}" with no
+  // artist reads "Title", not "- Title"; the song's own dashes and colons stay as they are
+  let text = template
+  for (const [key, value] of Object.entries(values)) {
+    if (value) continue
+    text = text
+      .replace(new RegExp(`${SEPARATOR}\\{${key}\\}`, 'g'), '')
+      .replace(new RegExp(`\\{${key}\\}${SEPARATOR}`, 'g'), '')
+  }
+  return text
+    .replace(/\{(\w+)\}/g, (m, key: string) =>
+      key in values ? values[key as keyof typeof values] : m,
+    )
+    .replace(/\s{2,}/g, ' ')
+    .trim()
 }
 
 export function buildActivity(s: DiscordRpcSettings, ctx: RpcContext): RpcActivity {
@@ -138,8 +190,10 @@ export function buildActivity(s: DiscordRpcSettings, ctx: RpcContext): RpcActivi
     return undefined
   }
   const large = pick(s.largeImage)
-  // The small picture would repeat the large one
-  const small = s.smallImage === s.largeImage ? undefined : pick(s.smallImage)
+  // No small picture when it would repeat the large one (a missing cover falls back to the
+  // app icon, for instance)
+  const smallPick = pick(s.smallImage)
+  const small = smallPick?.image === large?.image ? undefined : smallPick
 
   const buttons: RpcActivity['buttons'] = s.websiteButton
     ? [{ label: WEBSITE_BUTTON_LABEL, url: WEBSITE_URL }]
@@ -147,7 +201,8 @@ export function buildActivity(s: DiscordRpcSettings, ctx: RpcContext): RpcActivi
 
   const activity: RpcActivity = {
     details: fillTemplate(s.details, ctx, hideSong) || undefined,
-    state: fillTemplate(s.texts[ctx.mode] || DEFAULT_TEXTS[ctx.mode], ctx, hideSong) || undefined,
+    // An emptied box hides the second line
+    state: fillTemplate(s.texts[ctx.mode] ?? DEFAULT_TEXTS[ctx.mode], ctx, hideSong) || undefined,
     activityType: s.activityType,
     statusDisplay: s.statusDisplay,
     largeImage: large?.image,
