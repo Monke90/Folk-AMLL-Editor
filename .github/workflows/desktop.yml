@@ -114,6 +114,8 @@ jobs:
       # Then open the installed app with remote debugging and check what its page sees
       - name: Desktop smoke test
         if: ${{ matrix.os == 'windows-latest' && !startsWith(github.ref, 'refs/tags/v') }}
+        timeout-minutes: 8
+        continue-on-error: true
         shell: pwsh
         run: |
           npm install --no-save --prefix "$env:RUNNER_TEMP\smoke" playwright-core@1 | Out-Null

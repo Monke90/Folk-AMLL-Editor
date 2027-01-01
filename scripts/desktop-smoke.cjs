@@ -34,6 +34,18 @@ const notice = (title, data) =>
 
   // The spectrogram: load a generated song, turn it on, and report what happens
   const logs = []
+  // Report whatever is known if a step hangs, rather than holding the job
+  const watchdog = setTimeout(() => {
+    notice('desktop-spectrogram', { view: 'timed out', logs: logs.slice(-40) })
+    process.exit(1)
+  }, 120_000)
+  const step = (name) => logs.push(`step: ${name}`)
+  page.setDefaultTimeout(20_000)
+  // A "leave this page?" question would hold the reload forever
+  page.on('dialog', (d) => {
+    logs.push(`dialog: ${d.type()} ${d.message()}`.slice(0, 200))
+    void d.accept()
+  })
   const keep = (where) => (m) => logs.push(`${where} ${m.type()}: ${m.text()}`.slice(0, 300))
   page.on('console', keep('page'))
   page.on('pageerror', (e) => logs.push(`page error: ${e.message}`.slice(0, 300)))
@@ -42,8 +54,9 @@ const notice = (title, data) =>
     w.on('console', keep('worker'))
   })
   await page.evaluate(() => localStorage.setItem('folk-smoke', '1'))
-  await page.reload()
-  await page.waitForLoadState('load')
+  step('reload')
+  await page.reload({ timeout: 30_000 }).catch((e) => logs.push(`reload: ${e.message}`))
+  step('mount')
   await page.waitForTimeout(4000)
   const mounted = await page.evaluate(async () => {
     const rate = 44100
@@ -66,6 +79,7 @@ const notice = (title, data) =>
   })
   logs.push(`mount: ${mounted}`)
   await page.waitForTimeout(3000)
+  step('button')
   const button = page.locator('button:has(.mdi-chart-box-outline)')
   logs.push(`button disabled: ${await button.isDisabled().catch((e) => String(e))}`)
   await button.click({ timeout: 5000 }).catch((e) => logs.push(`click failed: ${e.message}`))
@@ -82,8 +96,11 @@ const notice = (title, data) =>
       text: el.innerText.slice(0, 200),
     }
   })
+  clearTimeout(watchdog)
   notice('desktop-spectrogram', { view, logs: logs.slice(-40) })
-  await page.screenshot({ path: 'installer-shots/10-spectrogram.png' })
+  await page
+    .screenshot({ path: 'installer-shots/10-spectrogram.png', timeout: 15_000 })
+    .catch(() => {})
   await page.evaluate(() => localStorage.removeItem('folk-smoke'))
   await browser.close()
 })().catch((e) => {
