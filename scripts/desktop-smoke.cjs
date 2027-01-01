@@ -7,10 +7,15 @@ const notice = (title, data) =>
 
 ;(async () => {
   const browser = await chromium.connectOverCDP('http://127.0.0.1:9222')
-  const page = browser
-    .contexts()[0]
-    .pages()
-    .find((p) => !p.url().startsWith('devtools'))
+  // The window can still be starting when the debugging port opens: wait up to 30 s for it
+  const context = browser.contexts()[0]
+  const appPage = () => context.pages().find((p) => !p.url().startsWith('devtools'))
+  let page = appPage()
+  for (let i = 0; !page && i < 30; i++) {
+    await new Promise((r) => setTimeout(r, 1000))
+    page = appPage()
+  }
+  if (!page) throw new Error('the app window never appeared')
   await page.waitForLoadState('load')
   await page.waitForTimeout(4000)
   const info = await page.evaluate(async () => {
