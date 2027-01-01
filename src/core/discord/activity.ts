@@ -28,7 +28,7 @@ export interface DiscordRpcSettings {
 }
 
 export const WEBSITE_URL = 'https://folk-amll-tool.xyz'
-export const WEBSITE_BUTTON_LABEL = 'Get tool'
+export const WEBSITE_BUTTON_LABEL = 'Get Tool'
 /** Pictures for the activity, served by the website (public/rpc) */
 export const RPC_IMAGE_BASE = `${WEBSITE_URL}/rpc`
 

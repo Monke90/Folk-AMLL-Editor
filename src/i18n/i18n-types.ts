@@ -2316,11 +2316,11 @@ type RootTranslation = {
 				 */
 				secondLine: RequiredParams<'mode'>
 				/**
-				 * “​G​e​t​ ​t​o​o​l​”​ ​按​钮
+				 * “​G​e​t​ ​T​o​o​l​”​ ​按​钮
 				 */
 				button: string
 				/**
-				 * 在​动​态​下​方​添​加​打​开​网​站​的​“​G​e​t​ ​t​o​o​l​”​按​钮​。​好​友​可​以​看​到​，​D​i​s​c​o​r​d​ ​不​会​在​你​自​己​的​资​料​上​显​示​。
+				 * 在​动​态​下​方​添​加​打​开​网​站​的​“​G​e​t​ ​T​o​o​l​”​按​钮
 				 */
 				buttonDesc: string
 				/**
@@ -8349,11 +8349,11 @@ export type TranslationFunctions = {
 				 */
 				secondLine: (arg: { mode: unknown }) => LocalizedString
 				/**
-				 * “Get tool” 按钮
+				 * “Get Tool” 按钮
 				 */
 				button: () => LocalizedString
 				/**
-				 * 在动态下方添加打开网站的“Get tool”按钮。好友可以看到，Discord 不会在你自己的资料上显示。
+				 * 在动态下方添加打开网站的“Get Tool”按钮
 				 */
 				buttonDesc: () => LocalizedString
 				/**

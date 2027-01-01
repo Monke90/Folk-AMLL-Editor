@@ -688,9 +688,8 @@ const en = {
         insert: 'Add to the last box you used',
         firstLine: 'First line',
         secondLine: '{mode}',
-        button: 'Get tool button',
-        buttonDesc:
-          'Adds a "Get tool" button under your activity that opens the website. Friends see it; Discord hides it on your own profile.',
+        button: 'Get Tool button',
+        buttonDesc: 'Adds a "Get Tool" button under your activity that opens the website',
         never: 'Never',
         minutes: '{count} min',
         modes: {

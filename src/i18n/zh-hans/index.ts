@@ -671,9 +671,8 @@ const zhHans = {
         insert: '插入到上次使用的输入框',
         firstLine: '第一行',
         secondLine: '{mode}',
-        button: '“Get tool” 按钮',
-        buttonDesc:
-          '在动态下方添加打开网站的“Get tool”按钮。好友可以看到，Discord 不会在你自己的资料上显示。',
+        button: '“Get Tool” 按钮',
+        buttonDesc: '在动态下方添加打开网站的“Get Tool”按钮',
         never: '从不',
         minutes: '{count} 分钟',
         modes: {
