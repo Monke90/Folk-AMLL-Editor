@@ -1965,11 +1965,11 @@ type RootTranslation = {
 				/**
 				 * 背​景​图​片​模​糊
 				 */
-				appBackdropBlur: string
+				appBackdropBlurPct: string
 				/**
-				 * 背​景​图​片​的​模​糊​程​度​（​像​素​）
+				 * 背​景​图​片​的​柔​和​程​度​（​百​分​比​）
 				 */
-				appBackdropBlurDesc: string
+				appBackdropBlurPctDesc: string
 			}
 			tabs: {
 				/**
@@ -7676,11 +7676,11 @@ export type TranslationFunctions = {
 				/**
 				 * 背景图片模糊
 				 */
-				appBackdropBlur: () => LocalizedString
+				appBackdropBlurPct: () => LocalizedString
 				/**
-				 * 背景图片的模糊程度（像素）
+				 * 背景图片的柔和程度（百分比）
 				 */
-				appBackdropBlurDesc: () => LocalizedString
+				appBackdropBlurPctDesc: () => LocalizedString
 			}
 			tabs: {
 				/**

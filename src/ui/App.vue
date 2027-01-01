@@ -6,7 +6,9 @@
     :style="{
       backgroundImage: `url(${backdropImage})`,
       opacity: prefStore.appBackdropStrength / 100,
-      filter: prefStore.appBackdropBlur ? `blur(${prefStore.appBackdropBlur}px)` : undefined,
+      filter: prefStore.appBackdropBlurPct
+        ? `blur(${(prefStore.appBackdropBlurPct * BACKDROP_MAX_BLUR) / 100}px)`
+        : undefined,
     }"
   ></div>
   <FontLoader />
@@ -104,6 +106,8 @@ editHistory.markSaved() // Empty state is considered saved
 applyAppTheme()
 
 const isDesktopApp = '__TAURI_INTERNALS__' in window
+/** The background image's blur at 100 % */
+const BACKDROP_MAX_BLUR = 48
 
 const prefStore = usePrefStore()
 const runtimeStore = useRuntimeStore()

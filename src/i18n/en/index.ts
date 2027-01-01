@@ -595,8 +595,8 @@ const en = {
           'Background vocals and other lines that overlap get their own row of word blocks',
         appBackdropStrength: 'Background image strength',
         appBackdropStrengthDesc: 'How strongly the background image shows',
-        appBackdropBlur: 'Background image blur',
-        appBackdropBlurDesc: 'Blur on the background image, in pixels',
+        appBackdropBlurPct: 'Background image blur',
+        appBackdropBlurPctDesc: 'How soft the background image is, in percent',
       },
       tabs: {
         general: 'General',

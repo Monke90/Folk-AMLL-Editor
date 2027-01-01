@@ -1,0 +1,31 @@
+// How panels look over a background picture.
+//
+// With a picture set, the panels turn see-through so the picture sets the mood instead of the
+// theme colour. The picture itself is drawn at the back (App.vue), over the solid --app-base.
+// Menus, dialogs and tooltips keep their solid look so they stay easy to read.
+
+:root.has-backdrop:root {
+  --global-background: color-mix(in srgb, var(--app-base) 38%, transparent);
+  --p-content-background: color-mix(in srgb, var(--app-base) 50%, transparent);
+  --p-content-hover-background: color-mix(in srgb, var(--p-text-color) 8%, transparent);
+  --p-content-border-color: color-mix(in srgb, var(--p-text-color) 13%, transparent);
+  --p-form-field-background: color-mix(in srgb, var(--app-base) 42%, transparent);
+  --p-form-field-filled-background: color-mix(in srgb, var(--app-base) 50%, transparent);
+  --p-form-field-disabled-background: color-mix(in srgb, var(--app-base) 25%, transparent);
+  --p-form-field-border-color: color-mix(in srgb, var(--p-text-color) 16%, transparent);
+  --p-inputtext-background: var(--p-form-field-background);
+  --p-select-background: var(--p-form-field-background);
+  --p-inputnumber-background: var(--p-form-field-background);
+  --p-textarea-background: var(--p-form-field-background);
+  --p-togglebutton-background: transparent;
+  --p-slider-track-background: color-mix(in srgb, var(--p-text-color) 18%, transparent);
+  --p-toggleswitch-background: color-mix(in srgb, var(--p-text-color) 22%, transparent);
+  --p-toggleswitch-hover-background: color-mix(in srgb, var(--p-text-color) 28%, transparent);
+  --p-checkbox-background: color-mix(in srgb, var(--app-base) 40%, transparent);
+}
+
+// Sticky bars inside scrolling panels: soften what scrolls under them
+:root.has-backdrop .sidebar [class*='sticky'],
+:root.has-backdrop .sidebar-title {
+  backdrop-filter: blur(14px) saturate(1.2);
+}

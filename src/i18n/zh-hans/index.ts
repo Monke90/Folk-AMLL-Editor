@@ -578,8 +578,8 @@ const zhHans = {
         spectrogramLanesDesc: '背景人声等时间重叠的行各占一行字块',
         appBackdropStrength: '背景图片强度',
         appBackdropStrengthDesc: '背景图片的显示强度',
-        appBackdropBlur: '背景图片模糊',
-        appBackdropBlurDesc: '背景图片的模糊程度（像素）',
+        appBackdropBlurPct: '背景图片模糊',
+        appBackdropBlurPctDesc: '背景图片的柔和程度（百分比）',
       },
       tabs: {
         general: '常规',

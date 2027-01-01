@@ -160,12 +160,12 @@
           <label class="ap-slider">
             <span class="ap-slider-label">
               {{ ta.blur() }}
-              <b>{{ prefStore.appBackdropBlur }}px</b>
+              <b>{{ prefStore.appBackdropBlurPct }}%</b>
             </span>
             <Slider
-              v-model="prefStore.appBackdropBlur"
+              v-model="prefStore.appBackdropBlurPct"
               :min="0"
-              :max="30"
+              :max="100"
               :disabled="!backdropImage"
             />
           </label>

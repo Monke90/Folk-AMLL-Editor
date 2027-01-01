@@ -181,7 +181,7 @@ const rateSliderRef = computed({
     flex: 1;
     min-width: 0;
     padding-inline: 0;
-    font-size: 0.82rem;
+    font-size: 0.74rem;
     font-variant-numeric: tabular-nums;
   }
 }

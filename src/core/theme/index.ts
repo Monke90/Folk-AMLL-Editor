@@ -3,6 +3,8 @@ import { computed, watchEffect } from 'vue'
 
 import { usePrefStore } from '@states/stores'
 
+import { backdropImage } from './backdrop'
+
 /** 内置的几种基础配色主题，均取自 PrimeVue Aura 预设自带的调色板 */
 export const THEME_ACCENTS = ['emerald', 'blue', 'violet', 'rose', 'amber', 'teal'] as const
 export type ThemeAccent = (typeof THEME_ACCENTS)[number]
@@ -39,6 +41,8 @@ export function applyAppTheme() {
     root.classList.toggle('app-dark', isDark.value)
     root.style.colorScheme = prefStore.themeMode === 'system' ? 'light dark' : prefStore.themeMode
     root.dataset.accent = prefStore.themeAccent
+    // A background picture makes the panels see-through (styles/surfaces.scss)
+    root.classList.toggle('has-backdrop', !!backdropImage.value)
     if (prefStore.themeAccent === 'custom' && HEX_RE.test(prefStore.themeCustomAccent))
       root.style.setProperty('--custom-accent', prefStore.themeCustomAccent)
     else root.style.removeProperty('--custom-accent')
