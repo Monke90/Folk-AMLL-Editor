@@ -383,13 +383,7 @@ const bar = computed(() => {
   return { pos, len, pct: len ? (pos / len) * 100 : 0 }
 })
 
-const verbs = computed(() => ({
-  listening: td.verbsCaps.listening(),
-  playing: td.verbsCaps.playing(),
-  watching: td.verbsCaps.watching(),
-  competing: td.verbsCaps.competing(),
-}))
-const verbLine = computed(() => `${verbs.value[shown.value.activityType]} Folk AMLL Editor`)
+const verbLine = computed(() => `${td.verbs[shown.value.activityType]()} Folk AMLL Editor`)
 const memberLine = computed(() => {
   const a = shown.value
   const what =

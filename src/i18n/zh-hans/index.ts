@@ -699,12 +699,6 @@ const zhHans = {
           watching: '正在看',
           competing: '正在参加',
         },
-        verbsCaps: {
-          listening: '正在听',
-          playing: '正在玩',
-          watching: '正在看',
-          competing: '正在参加',
-        },
         displays: {
           name: '应用名称',
           details: '第一行',

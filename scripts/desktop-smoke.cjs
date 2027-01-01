@@ -69,13 +69,23 @@ const notice = (title, data) =>
     const buf = new ArrayBuffer(44 + n * 2)
     const v = new DataView(buf)
     const str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)))
-    str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVE'); str(12, 'fmt ')
-    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true)
-    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true)
-    v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true)
+    str(0, 'RIFF')
+    v.setUint32(4, 36 + n * 2, true)
+    str(8, 'WAVE')
+    str(12, 'fmt ')
+    v.setUint32(16, 16, true)
+    v.setUint16(20, 1, true)
+    v.setUint16(22, 1, true)
+    v.setUint32(24, rate, true)
+    v.setUint32(28, rate * 2, true)
+    v.setUint16(32, 2, true)
+    v.setUint16(34, 16, true)
+    str(36, 'data')
+    v.setUint32(40, n * 2, true)
     for (let i = 0; i < n; i++) {
       const t = i / rate
-      const s = Math.sin(2 * Math.PI * (220 + 200 * Math.sin(t)) * t) * 0.5 + (Math.random() - 0.5) * 0.1
+      const s =
+        Math.sin(2 * Math.PI * (220 + 200 * Math.sin(t)) * t) * 0.5 + (Math.random() - 0.5) * 0.1
       v.setInt16(44 + i * 2, s * 32767, true)
     }
     if (!window.__folkSmoke) return 'no smoke hook'
@@ -110,5 +120,6 @@ const notice = (title, data) =>
   await browser.close()
 })().catch((e) => {
   notice('desktop-error', { message: String(e && e.stack ? e.stack : e) })
-  process.exitCode = 1
+  // Leave now: the watchdog and the open connection would hold the job for two minutes
+  process.exit(1)
 })

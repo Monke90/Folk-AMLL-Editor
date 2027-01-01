@@ -716,12 +716,6 @@ const en = {
           watching: 'Watching',
           competing: 'Competing in',
         },
-        verbsCaps: {
-          listening: 'Listening to',
-          playing: 'Playing',
-          watching: 'Watching',
-          competing: 'Competing in',
-        },
         displays: {
           name: 'App name',
           details: 'First line',

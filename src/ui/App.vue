@@ -5,7 +5,7 @@
     class="app-backdrop"
     aria-hidden="true"
     :style="{
-      backgroundImage: `url(${backdropImage})`,
+      backgroundImage: `url(${JSON.stringify(backdropImage)})`,
       opacity: prefStore.appBackdropStrength / 100,
       filter: prefStore.appBackdropBlurPct
         ? `blur(${(prefStore.appBackdropBlurPct * BACKDROP_MAX_BLUR) / 100}px)`
