@@ -88,8 +88,13 @@ const notice = (title, data) =>
         Math.sin(2 * Math.PI * (220 + 200 * Math.sin(t)) * t) * 0.5 + (Math.random() - 0.5) * 0.1
       v.setInt16(44 + i * 2, s * 32767, true)
     }
-    if (!window.__folkSmoke) return 'no smoke hook'
-    window.__folkSmoke.audioEngine.mount(new File([buf], 'smoke.wav', { type: 'audio/wav' }))
+    const engine = window.__folkSmoke && window.__folkSmoke.audioEngine
+    if (!engine || typeof engine.mount !== 'function') return 'no smoke hook'
+    try {
+      engine.mount(new File([buf], 'smoke.wav', { type: 'audio/wav' }))
+    } catch (e) {
+      return `failed: ${e && e.message ? e.message : e}`
+    }
     return 'ok'
   })
   logs.push(`mount: ${mounted}`)

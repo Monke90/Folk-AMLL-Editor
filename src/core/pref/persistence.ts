@@ -1,6 +1,7 @@
 import stableStringify from 'json-stable-stringify'
 import { omit } from 'lodash-es'
 
+import { normalizeDiscordRpc } from '@core/discord/activity'
 import { getDefaultHotkeyMap } from '@core/hotkey'
 import { reservedHotkeyCommands } from '@core/hotkey/schema'
 
@@ -31,13 +32,7 @@ export function loadPreference(): PreferenceSchema {
       }
     const defaults = getDefaultPref()
     // Settings kept as one object get new fields from the defaults
-    const rpc = parsed.data.discordRpc
-    if (rpc)
-      parsed.data.discordRpc = {
-        ...defaults.discordRpc,
-        ...rpc,
-        texts: { ...defaults.discordRpc.texts, ...rpc.texts },
-      }
+    if (parsed.data.discordRpc) parsed.data.discordRpc = normalizeDiscordRpc(parsed.data.discordRpc)
     return {
       ...defaults,
       ...parsed.data,

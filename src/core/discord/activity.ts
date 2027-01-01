@@ -27,6 +27,51 @@ export interface DiscordRpcSettings {
   idleMinutes: number
 }
 
+/** The values each choice may take, to check settings saved by another version */
+const CHOICES = {
+  preset: ['rich', 'minimal', 'private', 'custom'],
+  activityType: ['listening', 'playing', 'watching', 'competing'],
+  statusDisplay: ['name', 'details', 'state'],
+  timer: ['session', 'song', 'off'],
+  largeImage: ['icon', 'cover', 'mode', 'none'],
+  smallImage: ['mode', 'icon', 'none'],
+} as const satisfies { [K in keyof DiscordRpcSettings]?: readonly DiscordRpcSettings[K][] }
+
+/**
+ * Saved settings merged over the defaults, with anything unknown or of the wrong type (from
+ * an older or newer version, or edited by hand) replaced by its default.
+ */
+export function normalizeDiscordRpc(saved: unknown): DiscordRpcSettings {
+  const d = defaultDiscordRpc()
+  if (!saved || typeof saved !== 'object') return d
+  const s = saved as Record<string, unknown>
+  const choice = <K extends keyof typeof CHOICES>(k: K) =>
+    ((CHOICES[k] as readonly unknown[]).includes(s[k]) ? s[k] : d[k]) as DiscordRpcSettings[K]
+  const text = (v: unknown, fallback: string) => (typeof v === 'string' ? v : fallback)
+  const savedTexts = (s.texts && typeof s.texts === 'object' ? s.texts : {}) as Record<
+    string,
+    unknown
+  >
+  const texts = { ...d.texts }
+  for (const mode of Object.keys(texts) as RpcMode[])
+    texts[mode] = text(savedTexts[mode], texts[mode])
+  return {
+    preset: choice('preset'),
+    activityType: choice('activityType'),
+    statusDisplay: choice('statusDisplay'),
+    timer: choice('timer'),
+    largeImage: choice('largeImage'),
+    smallImage: choice('smallImage'),
+    details: text(s.details, d.details),
+    texts,
+    websiteButton: typeof s.websiteButton === 'boolean' ? s.websiteButton : d.websiteButton,
+    idleMinutes:
+      typeof s.idleMinutes === 'number' && Number.isFinite(s.idleMinutes) && s.idleMinutes >= 0
+        ? s.idleMinutes
+        : d.idleMinutes,
+  }
+}
+
 export const WEBSITE_URL = 'https://folk-amll-tool.xyz'
 export const WEBSITE_BUTTON_LABEL = 'Get Tool'
 /** Pictures for the activity, served by the website (public/rpc) */
