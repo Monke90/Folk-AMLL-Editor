@@ -1,3 +1,4 @@
+import { type DiscordRpcSettings, defaultDiscordRpc } from '@core/discord/activity'
 import { type HotKey, getDefaultHotkeyMap } from '@core/hotkey'
 import type { RuleSetting } from '@core/lint'
 import type { SpectrogramColor } from '@core/spectrogram/colors'
@@ -10,12 +11,14 @@ export interface PreferenceSchema {
   // Data
   maxUndoSteps: number
   autoSaveEnabled: boolean
-  autoSaveIntervalMinutes: number
+  /** Seconds between autosaves */
+  autoSaveIntervalSeconds: number
   packAudioToProject: boolean
   ttmlAsDefault: boolean
-  askPermissionOnOpen: boolean
   allowConsecutiveBackgroundLines: boolean
   discordRichPresenceEnabled: boolean
+  /** What Discord Rich Presence shows (Settings → Discord) */
+  discordRpc: DiscordRpcSettings
   highPerformanceMode: boolean
   // Shortcuts
   macStyleShortcuts: boolean
@@ -76,14 +79,16 @@ export interface PreferenceSchema {
   amllBgFps: number
   // Theme
   themeMode: 'system' | 'light' | 'dark'
+  /** Standard panels, or Liquid Glass over an animated background (styles/glass.scss) */
+  themeStyle: 'standard' | 'glass'
   /** A built-in accent, or 'custom' for themeCustomAccent */
   themeAccent: ThemeAccent | 'custom'
   /** The custom accent color, as #rrggbb */
   themeCustomAccent: string
   /** How strongly the background image shows, 0-100 */
   appBackdropStrength: number
-  /** Blur on the background image, in px */
-  appBackdropBlur: number
+  /** Blur on the background image, 0-100 % (100 % is a fully soft, colour-only backdrop) */
+  appBackdropBlurPct: number
   // Spell check
   spellCheckEnabled: boolean
   /** CORS proxy for SpotMatch, with the page address added at the end; empty for the default */
@@ -101,12 +106,12 @@ export interface PreferenceSchema {
 export const getDefaultPref = (): PreferenceSchema => ({
   maxUndoSteps: 100,
   autoSaveEnabled: true,
-  autoSaveIntervalMinutes: 3,
+  autoSaveIntervalSeconds: 5,
   packAudioToProject: true,
   ttmlAsDefault: false,
-  askPermissionOnOpen: true,
   allowConsecutiveBackgroundLines: false,
   discordRichPresenceEnabled: false,
+  discordRpc: defaultDiscordRpc(),
   highPerformanceMode: false,
   macStyleShortcuts: isAppleDevice(),
   hotkeyMap: getDefaultHotkeyMap(),
@@ -152,10 +157,11 @@ export const getDefaultPref = (): PreferenceSchema => ({
   amllBgFlowSpeed: 2,
   amllBgFps: 30,
   themeMode: 'system',
+  themeStyle: 'standard',
   themeAccent: 'amber',
   themeCustomAccent: '#e0884a',
-  appBackdropStrength: 30,
-  appBackdropBlur: 0,
+  appBackdropStrength: 60,
+  appBackdropBlurPct: 100,
   spellCheckEnabled: false,
   spotMatchProxy: '',
   lintEnabled: true,

@@ -1,5 +1,12 @@
 <template>
-  <aside class="sidebar" :class="{ wide: currentSidebarTab?.key === SidebarKey.Preference }">
+  <aside
+    class="sidebar"
+    :class="{
+      wide:
+        currentSidebarTab?.key === SidebarKey.Preference ||
+        currentSidebarTab?.key === SidebarKey.Changelog,
+    }"
+  >
     <div
       v-if="currentSidebarTab && runtimeStore.openedSidebars.length === 1"
       class="sidebar-title single"

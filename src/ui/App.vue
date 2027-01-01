@@ -1,12 +1,15 @@
 <template>
+  <GlassBackground v-if="prefStore.themeStyle === 'glass'" />
   <div
-    v-if="backdropImage"
+    v-else-if="backdropImage"
     class="app-backdrop"
     aria-hidden="true"
     :style="{
       backgroundImage: `url(${backdropImage})`,
       opacity: prefStore.appBackdropStrength / 100,
-      filter: prefStore.appBackdropBlur ? `blur(${prefStore.appBackdropBlur}px)` : undefined,
+      filter: prefStore.appBackdropBlurPct
+        ? `blur(${(prefStore.appBackdropBlurPct * BACKDROP_MAX_BLUR) / 100}px)`
+        : undefined,
     }"
   ></div>
   <FontLoader />
@@ -55,6 +58,7 @@ import { backdropImage } from '@core/theme/backdrop'
 import { View } from '@core/types'
 import { startUpdateChecks } from '@core/updater'
 
+import { draftService } from '@states/services/draft'
 import { editHistory } from '@states/services/history'
 import { lintService } from '@states/services/lint'
 import { reviewService } from '@states/services/review'
@@ -65,6 +69,7 @@ import { hasOverlayScrollbar } from '@utils/checkOverlayScrollbar'
 import { isInputEl } from '@utils/isInputEl'
 
 import DiscordPresence from './DiscordPresence.vue'
+import GlassBackground from './GlassBackground.vue'
 import UpdatePrompt from './UpdatePrompt.vue'
 import FontLoader from './components/FontLoader.vue'
 import DialogIndex from './dialogs/DialogIndex.vue'
@@ -104,6 +109,8 @@ editHistory.markSaved() // Empty state is considered saved
 applyAppTheme()
 
 const isDesktopApp = '__TAURI_INTERNALS__' in window
+/** The background image's blur at 100 % */
+const BACKDROP_MAX_BLUR = 48
 
 const prefStore = usePrefStore()
 const runtimeStore = useRuntimeStore()
@@ -115,6 +122,14 @@ const notifier = (summary: string, detail: string, severity: ToastMessageOptions
   toast.add({ severity, summary, detail, life: 3000 })
 
 fileState.init(notifier)
+// Autosave in the browser, and unsaved work from last time brought back
+draftService.start()
+void draftService
+  .restore()
+  .then(
+    (name) =>
+      name && notifier(t.file.restoredDraft(), t.file.restoredDraftDetail({ name }), 'info'),
+  )
 
 // Desktop app only: tell it whether to start with high performance settings (see main.rs)
 if (isDesktopApp)
@@ -317,7 +332,8 @@ main {
   flex-shrink: 0;
   animation: main-in 0.5s;
   > * {
-    margin: 0 0.5rem 0.5rem 0 !important;
+    // The same gap below the top bar as the ribbon has
+    margin: 0.65rem 1rem 0.5rem 0 !important;
   }
   .timing-helper {
     order: -1;

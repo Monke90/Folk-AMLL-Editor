@@ -14,6 +14,7 @@ import { useCoreStore, usePrefStore } from '@states/stores'
 
 import type { TimeoutHandle, ValueOf } from '@utils/types'
 
+import { desktopBackend } from './backends/desktop'
 import { fileSystemBackend } from './backends/filesystem'
 import { h5NativeBackend } from './backends/h5native'
 import { collectProjectData, makeProjectFile, mountProjectData, parseProjectFile } from './project'
@@ -27,9 +28,12 @@ import {
 
 export { simpleChooseTextFile, simpleSaveTextFile } from './simple'
 
-export const fileBackend: FileBackend = compatibilityMap.fileSystem
-  ? fileSystemBackend
-  : h5NativeBackend
+const isDesktopApp = '__TAURI_INTERNALS__' in window
+export const fileBackend: FileBackend = isDesktopApp
+  ? desktopBackend
+  : compatibilityMap.fileSystem
+    ? fileSystemBackend
+    : h5NativeBackend
 
 // Native format (*.alp) and TTML format (*.ttml) are the first-class supported formats
 // When save, they are written directly by default
@@ -171,9 +175,7 @@ async function handleProjFile(result: FileReadResult) {
     displayFilename: filename,
   })
   editHistory.markSaved()
-  if (usePrefStore().askPermissionOnOpen) {
-    if (await askForWrite(handle)) scheduleAutoSave()
-  }
+  if (await askForWrite(handle)) scheduleAutoSave()
 }
 async function handleTTMLFile(result: FileReadResult) {
   const { handle, blob, filename } = result
@@ -187,9 +189,7 @@ async function handleTTMLFile(result: FileReadResult) {
     displayFilename: filename,
   })
   editHistory.markSaved()
-  if (usePrefStore().askPermissionOnOpen) {
-    if (await askForWrite(handle)) scheduleAutoSave()
-  }
+  if (await askForWrite(handle)) scheduleAutoSave()
 }
 async function handleMiscFile(result: FileReadResult) {
   const { blob, filename } = result
@@ -325,12 +325,16 @@ function scheduleAutoSave() {
     autoSaveTimer = undefined
   }
   const prefStore = usePrefStore()
-  if (!prefStore.autoSaveEnabled || prefStore.autoSaveIntervalMinutes < 1) return
+  if (!prefStore.autoSaveEnabled || prefStore.autoSaveIntervalSeconds < 1) return
   function doAutoSave() {
-    if (!editHistory.isDirty || readonlyRef.value) return scheduleAutoSave()
-    saveFile()
+    // Never ask where to save from a timer: only save into a file already linked and writable
+    if (!currHandle || !editHistory.isDirty.value || readonlyRef.value) return scheduleAutoSave()
+    saveFile().catch((e) => {
+      console.warn('Autosave failed', e)
+      scheduleAutoSave()
+    })
   }
-  autoSaveTimer = setTimeout(doAutoSave, prefStore.autoSaveIntervalMinutes * 60 * 1000)
+  autoSaveTimer = setTimeout(doAutoSave, Math.max(2, prefStore.autoSaveIntervalSeconds) * 1000)
 }
 
 type Notifier = (
@@ -404,6 +408,11 @@ function init(notifier: Notifier) {
   })
   initDragListener(notifier)
   fileBackend.onLaunchFile?.(async (result) => {
+    // A song dropped on the desktop app's window
+    if (possibleAudioExts.includes(breakExtension(result.filename)[1])) {
+      audioEngine.mount(result.blob as File)
+      return
+    }
     if (!(await checkDataDropConfirm())) return
     try {
       await handleFile(result)

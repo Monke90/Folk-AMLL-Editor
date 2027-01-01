@@ -32,7 +32,9 @@ body {
   user-select: none;
   font-size: 14px;
   color: var(--p-text-color);
-  background-color: var(--global-background);
+  // The solid page colour. --global-background can turn see-through (background picture,
+  // glass theme), so the root paints --app-base, which never does.
+  background-color: var(--app-base, var(--global-background));
 }
 
 :root,

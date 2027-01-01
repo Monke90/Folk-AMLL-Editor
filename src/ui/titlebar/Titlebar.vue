@@ -431,7 +431,7 @@ const helpMenuItems = computed<MenuItem[]>(() => [
   {
     label: tm.changelog(),
     icon: 'mdi mdi-update',
-    command: openUrl(`${__REPO_URL__}/releases`),
+    command: () => runtimeStore.openSidebar(SidebarKey.Changelog),
   },
 ])
 

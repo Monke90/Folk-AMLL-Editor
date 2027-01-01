@@ -2,9 +2,11 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod discord;
+mod auth;
+mod files;
 mod performance;
 
-use tauri::{WebviewUrl, WebviewWindowBuilder};
+use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
 
 /// The webview ignores `window.open` and `target="_blank"` links, so send external
 /// http(s) links to the user's default browser instead.
@@ -51,12 +53,26 @@ fn main() {
         // Updates: checked and installed from the page (src/core/updater), then restarted
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_dialog::init())
         .manage(discord::DiscordState::default())
+        .manage(files::FileState::default())
         .invoke_handler(tauri::generate_handler![
+            auth::discord_sign_in,
             discord::set_discord_activity,
             discord::clear_discord_activity,
-            performance::set_high_performance
+            performance::set_high_performance,
+            files::file_pick_open,
+            files::file_pick_save,
+            files::file_read,
+            files::file_write
         ])
+        // Files dropped on the window open in the editor (src/core/file/backends/desktop.ts)
+        .on_window_event(|window, event| {
+            if let tauri::WindowEvent::DragDrop(tauri::DragDropEvent::Drop { paths, .. }) = event {
+                let app = window.app_handle();
+                files::on_drop(app, &app.state::<files::FileState>(), paths);
+            }
+        })
         .setup(|app| {
             let builder = WebviewWindowBuilder::new(app, "main", WebviewUrl::default())
                 .title("Folk AMLL Editor")

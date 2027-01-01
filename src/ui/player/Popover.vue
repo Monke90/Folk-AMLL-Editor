@@ -1,43 +1,84 @@
 <template>
-  <div class="audio-popover-pane">
-    <span class="audio-popover-label">
-      <i class="mdi mdi-speedometer audio-popover-icon"></i>{{ tt.rate() }}</span
-    >
-    <Slider
-      class="audio-popover-slider from-middle"
-      :min="-DOMAIN"
-      :max="DOMAIN"
-      :step="1"
-      v-model="rateSliderRef"
-      :disabled="runtimeStore.isPreviewView"
-    />
-    <InputGroup>
+  <div class="speed-pane">
+    <div class="speed-head">
+      <span class="speed-icon"><i class="mdi mdi-speedometer" aria-hidden="true" /></span>
+      <div class="speed-titles">
+        <div class="speed-title">{{ tt.speedTitle() }}</div>
+        <div class="speed-sub">{{ tt.speedSub() }}</div>
+      </div>
+      <span class="speed-value monospace">{{ display }}×</span>
+    </div>
+
+    <div class="seg-group speed-presets" role="group" :aria-label="tt.speedTitle()">
+      <button
+        v-for="p in PRESETS"
+        :key="p"
+        type="button"
+        class="seg-btn"
+        :aria-pressed="Math.abs(playbackRateRef - p) < 0.001"
+        :disabled="runtimeStore.isPreviewView"
+        @click="setRate(p)"
+      >
+        {{ p }}×
+      </button>
+    </div>
+
+    <div class="speed-slider-row">
+      <span class="speed-end">{{ MINRATE }}×</span>
+      <Slider
+        class="speed-slider from-middle"
+        :min="-DOMAIN"
+        :max="DOMAIN"
+        :step="1"
+        v-model="rateSliderRef"
+        :disabled="runtimeStore.isPreviewView"
+      />
+      <span class="speed-end">{{ MAXRATE }}×</span>
+    </div>
+
+    <div class="speed-fine">
+      <button
+        type="button"
+        class="speed-step"
+        :disabled="runtimeStore.isPreviewView || playbackRateRef <= MINRATE"
+        :aria-label="tt.slower()"
+        v-tooltip="tt.slower()"
+        @click="setRate(playbackRateRef - STEP)"
+      >
+        <i class="mdi mdi-minus" aria-hidden="true" />
+      </button>
       <InputNumber
-        class="monospace audio-popover-input"
-        fluid
+        class="monospace speed-input"
         :min="MINRATE"
         :max="MAXRATE"
-        :step="0.01"
+        :step="STEP"
         :minFractionDigits="2"
+        :maxFractionDigits="2"
+        suffix="×"
         size="small"
-        placeholder="1.00"
+        placeholder="1.00×"
         v-model="rateInputRef"
         :disabled="runtimeStore.isPreviewView"
       />
-      <InputGroupAddon class="audio-popover-addon">
-        <Button
-          class="audio-popover-reset"
-          icon="mdi mdi-refresh"
-          severity="secondary"
-          variant="text"
-          size="small"
-          fluid
-          @click="rateInputRef = 1"
-          v-tooltip="tt.resetTo('1.00')"
-          :disabled="runtimeStore.isPreviewView"
-        />
-      </InputGroupAddon>
-    </InputGroup>
+      <button
+        type="button"
+        class="speed-step"
+        :disabled="runtimeStore.isPreviewView || playbackRateRef >= MAXRATE"
+        :aria-label="tt.faster()"
+        v-tooltip="tt.faster()"
+        @click="setRate(playbackRateRef + STEP)"
+      >
+        <i class="mdi mdi-plus" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        class="speed-reset"
+        :disabled="runtimeStore.isPreviewView || Math.abs(playbackRateRef - 1) < 0.001"
+        @click="setRate(1)"
+      >
+        <i class="mdi mdi-restore" aria-hidden="true" />{{ tt.resetTo('1×') }}
+      </button>
+    </div>
   </div>
 </template>
 
@@ -49,19 +90,25 @@ import { audioEngine } from '@core/audio'
 
 import { useRuntimeStore } from '@states/stores'
 
-import { Button, InputGroup, InputGroupAddon, InputNumber, Slider } from 'primevue'
+import { InputNumber, Slider } from 'primevue'
 
 const { playbackRateRef } = audioEngine
 const runtimeStore = useRuntimeStore()
 
 const tt = t.player
 
-const rateInputRef = ref<number | undefined>(parseFloat(playbackRateRef.value.toFixed(2)))
-
 const MAXRATE = 2
 const MINRATE = 0.25
+const STEP = 0.05
 const DOMAIN = 100
 const SMOOTH = 1.8
+const PRESETS = [0.5, 0.75, 1, 1.25, 1.5, 2]
+
+const clamp = (r: number) => Math.min(Math.max(Math.round(r * 100) / 100, MINRATE), MAXRATE)
+const setRate = (r: number) => (playbackRateRef.value = clamp(r))
+const display = computed(() => playbackRateRef.value.toFixed(2))
+
+const rateInputRef = ref<number | undefined>(parseFloat(playbackRateRef.value.toFixed(2)))
 
 const sliderToRate = (x: number) => {
   if (x > 0) return 1 + (MAXRATE - 1) * (x / DOMAIN) ** SMOOTH
@@ -89,41 +136,134 @@ const rateSliderRef = computed({
 </script>
 
 <style lang="scss">
-.audio-popover-pane {
-  display: grid;
-  grid-template-columns: auto 10rem 6.5rem;
-  align-items: center;
-  column-gap: 1.5rem;
-  row-gap: 0.5rem;
-}
-.audio-popover-label {
-  font-size: 1.1rem;
+.speed-pane {
+  width: 20rem;
   display: flex;
-  gap: 0.3rem;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.speed-head {
+  display: flex;
   align-items: center;
+  gap: 0.65rem;
 }
-.audio-popover-icon {
-  color: var(--p-navigation-item-icon-focus-color);
-  margin: 0 0.4rem;
+.speed-icon {
+  flex-shrink: 0;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  color: var(--p-primary-color);
+  background: color-mix(in srgb, var(--p-primary-color) 14%, transparent);
 }
-.audio-popover-input .p-inputtext {
-  font-size: 1rem !important;
-  --p-inputtext-sm-padding-x: 0;
-  --p-inputtext-sm-padding-y: 0;
-  text-align: center;
+.speed-titles {
+  flex: 1;
+  min-width: 0;
 }
-.audio-popover-slider.from-middle {
+.speed-title {
+  font-weight: 600;
+}
+.speed-sub {
+  font-size: 0.8rem;
+  color: var(--p-text-muted-color);
+}
+.speed-value {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--p-primary-color);
+}
+.speed-presets {
+  display: flex;
+  width: 100%;
+  .seg-btn {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 0;
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+.speed-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 0.15rem;
+}
+.speed-end {
+  font-size: 0.75rem;
+  color: var(--p-text-muted-color);
+  font-variant-numeric: tabular-nums;
+}
+.speed-slider {
+  flex: 1;
+}
+// The track fills from the middle (1×) towards the handle
+.speed-slider.from-middle {
   background: linear-gradient(
     90deg,
-    var(--p-slider-range-background) 5rem,
-    var(--p-slider-track-background) 5rem
+    var(--p-slider-range-background) 50%,
+    var(--p-slider-track-background) 50%
   );
   .p-slider-range {
     background: linear-gradient(
       90deg,
-      var(--p-slider-track-background) 5rem,
-      var(--p-slider-range-background) 5rem
+      var(--p-slider-track-background) 50%,
+      var(--p-slider-range-background) 50%
     );
   }
+}
+.speed-fine {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.speed-step,
+.speed-reset {
+  height: 2rem;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--p-text-color) 12%, transparent);
+  background: color-mix(in srgb, var(--p-text-color) 5%, transparent);
+  color: var(--p-text-color);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+  &:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--p-primary-color) 55%, transparent);
+    background: color-mix(in srgb, var(--p-primary-color) 12%, transparent);
+    color: var(--p-primary-color);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+.speed-step {
+  width: 2rem;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+}
+.speed-input {
+  width: 5.2rem;
+  .p-inputtext {
+    width: 100%;
+    height: 2rem;
+    text-align: center;
+    font-size: 0.95rem !important;
+    border-radius: 8px;
+  }
+}
+.speed-reset {
+  margin-left: auto;
+  padding: 0 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
 }
 </style>

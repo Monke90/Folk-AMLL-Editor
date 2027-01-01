@@ -3,13 +3,13 @@ import { currentLocaleItem, localeItemList, localeOptNotMatch, localeOptRef, t }
 import { useLocalStorage } from '@vueuse/core'
 import { shallowRef, watch } from 'vue'
 
-import { compatibilityMap } from '@core/compat'
 import { type PreferenceSchema, getDefaultPref } from '@core/pref'
 
 import { usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 
 import AboutPref from './AboutPref.vue'
 import AppearancePref from './AppearancePref.vue'
+import DiscordPref from './DiscordPref.vue'
 import LintRulesPref from './LintRulesPref.vue'
 import PrefItem from './PrefItem.vue'
 import PrefNumberItem from './PrefNumberItem.vue'
@@ -28,6 +28,7 @@ const prefTabs = [
   { key: 'preview', icon: 'mdi mdi-play-box-outline', label: tt.tabs.preview() },
   { key: 'linter', icon: 'mdi mdi-check-decagram-outline', label: tt.tabs.linter() },
   { key: 'services', icon: 'mdi mdi-connection', label: tt.tabs.services() },
+  { key: 'discord', icon: 'pi pi-discord', label: tt.tabs.discord() },
   { key: 'about', icon: 'mdi mdi-information-outline', label: tt.tabs.about() },
 ] as const
 type PrefTabKey = (typeof prefTabs)[number]['key']
@@ -54,9 +55,6 @@ async function handleReset() {
 }
 
 const isDesktopApp = '__TAURI_INTERNALS__' in window
-function openReleases() {
-  window.open(`${__REPO_URL__}/releases`, '_blank')
-}
 
 const selectedLanguageItem = shallowRef(currentLocaleItem)
 watch(selectedLanguageItem, (val) => {
@@ -111,33 +109,17 @@ const specFollowOptns = [
           size="small"
         />
       </PrefItem>
-      <PrefSwitchItem pref-key="autoSaveEnabled" :disabled="!compatibilityMap.fileSystem" />
+      <PrefSwitchItem pref-key="autoSaveEnabled" />
       <PrefNumberItem
-        pref-key="autoSaveIntervalMinutes"
-        :disabled="!compatibilityMap.fileSystem || !prefStore.autoSaveEnabled"
-        :min="1"
-        :max="60"
+        pref-key="autoSaveIntervalSeconds"
+        :disabled="!prefStore.autoSaveEnabled"
+        :min="2"
+        :max="600"
       />
       <PrefNumberItem pref-key="maxUndoSteps" :min="1" :max="5000" placeholder="100" />
       <PrefSwitchItem pref-key="packAudioToProject" />
       <PrefSwitchItem pref-key="ttmlAsDefault" />
-      <PrefSwitchItem pref-key="askPermissionOnOpen" />
       <PrefSwitchItem v-if="isDesktopApp" pref-key="highPerformanceMode" />
-      <PrefSwitchItem v-if="isDesktopApp" pref-key="discordRichPresenceEnabled" />
-      <PrefItem
-        v-else
-        :label="tt.items.discordRichPresenceEnabled()"
-        :desc="tt.items.discordRichPresenceWebHint()"
-      >
-        <Button
-          size="small"
-          severity="secondary"
-          icon="mdi mdi-download"
-          :aria-label="tt.items.discordRichPresenceDownload()"
-          v-tooltip.left="tt.items.discordRichPresenceDownload()"
-          @click="openReleases"
-        />
-      </PrefItem>
       <PrefSwitchItem pref-key="notifyCompatIssuesOnStartup" />
       <PrefItem :label="tt.items.compatibilityReport()" :desc="tt.items.compatibilityReportDesc()">
         <Button
@@ -260,6 +242,10 @@ const specFollowOptns = [
       <TranslateKeysPref />
     </div>
 
+    <div v-else-if="prefTab === 'discord'" class="pref-grid">
+      <DiscordPref class="pref-wide" />
+    </div>
+
     <div v-else class="pref-grid">
       <AboutPref class="pref-wide" />
     </div>
@@ -270,22 +256,22 @@ const specFollowOptns = [
 .pref-panel {
   padding: 0 0.9rem 1.5rem;
 }
+// A rounded bar that stays at the top while the settings scroll under it, blurred
 .pref-tabs {
   position: sticky;
-  // The panel has 0.8rem of padding above; stick over it so cards never show above the bar
+  // The scroll area has 0.8rem of padding on top; stick above it so nothing shows
+  // between the panel's title and this bar
   top: -0.8rem;
-  margin-top: -0.8rem !important;
-  padding-top: 0.95rem !important;
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-  // Same background as the side panel, so the bar blends in and only hides cards scrolled under it
-  margin: 0 -0.25rem;
-  padding: 0.15rem 0.25rem 0.7rem;
-  background: var(--global-background);
-  border-bottom: 1px solid var(--p-content-border-color);
   margin-bottom: 0.7rem;
+  padding: 0.3rem;
+  border: 1px solid var(--p-content-border-color);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--app-base, var(--global-background)) 85%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
 }
 .pref-tab {
   all: unset;

@@ -22,6 +22,8 @@ import '@ui/styles/segmented.scss'
 import '@ui/styles/redesign.scss'
 import '@ui/styles/rewrites.scss'
 import '@ui/styles/themes.scss'
+import '@ui/styles/surfaces.scss'
+import '@ui/styles/glass.scss'
 import 'floating-vue/dist/style.css'
 import 'primeicons/primeicons.css'
 
@@ -64,3 +66,9 @@ app.use(FloatingVue, {
 })
 
 app.mount('#app')
+
+// For the desktop smoke test in CI only (scripts/desktop-smoke.cjs), which sets this flag
+if (localStorage.getItem('folk-smoke') === '1')
+  void import('@core/audio').then(({ audioEngine }) => {
+    ;(window as unknown as { __folkSmoke: object }).__folkSmoke = { audioEngine }
+  })

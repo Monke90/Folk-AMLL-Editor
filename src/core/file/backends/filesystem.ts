@@ -15,11 +15,13 @@ export const fileSystemBackend = defineFileBackend<FileSystemFileHandle>({
       filename: handle.name,
     }
   },
+  // Only checks: asking would show the browser's "let this site edit the file?" prompt.
+  // Saving still asks, once, when the person saves.
   async askForWritePermission(handle) {
-    return await handle
-      .createWritable()
-      .then((w) => (w.abort(), true))
-      .catch(() => false)
+    const h = handle as FileSystemFileHandle & {
+      queryPermission?: (d: { mode: 'readwrite' }) => Promise<PermissionState>
+    }
+    return (await h.queryPermission?.({ mode: 'readwrite' }).catch(() => 'denied')) === 'granted'
   },
   async write(handle, blob) {
     const writable = await handle.createWritable()

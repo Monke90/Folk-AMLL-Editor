@@ -29,8 +29,17 @@ export function loadPreference(): PreferenceSchema {
         ...getDefaultHotkeyMap(),
         ...omit(parsed.data.hotkeyMap, reservedHotkeyCommands),
       }
+    const defaults = getDefaultPref()
+    // Settings kept as one object get new fields from the defaults
+    const rpc = parsed.data.discordRpc
+    if (rpc)
+      parsed.data.discordRpc = {
+        ...defaults.discordRpc,
+        ...rpc,
+        texts: { ...defaults.discordRpc.texts, ...rpc.texts },
+      }
     return {
-      ...getDefaultPref(),
+      ...defaults,
       ...parsed.data,
     }
   } catch {

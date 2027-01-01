@@ -1,0 +1,155 @@
+// Liquid Glass (Settings → Appearance → Style). Panels, bars and controls become frosted glass
+// over the animated background (GlassBackground.vue): see-through tint, a blur that brightens
+// what is behind, a light rim and a shine along the top edge. Different from the see-through
+// look over a background picture (surfaces.scss), which only lowers the panels' opacity.
+//
+// Only the outer panels blur what is behind them; cards inside them just get the tint and the
+// rim, since stacked blurs cost a lot and add nothing.
+
+:root.liquid-glass:root {
+  --glass-tint: light-dark(rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.065));
+  --glass-tint-top: light-dark(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.13));
+  --glass-inner: light-dark(rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.05));
+  --glass-rim: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.16));
+  --glass-shine: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.3));
+  --glass-drop: light-dark(rgb(40 30 80 / 0.12), rgb(0 0 0 / 0.38));
+  --glass-blur: blur(24px) saturate(1.8) brightness(light-dark(1.04, 1.02));
+  --glass-solid: light-dark(rgb(250 249 252 / 0.72), rgb(22 22 30 / 0.66));
+
+  // Grey text needs more contrast on coloured glass than on a solid panel
+  --p-text-muted-color: light-dark(rgb(40 32 56 / 0.68), rgb(255 255 255 / 0.66));
+
+  // The page itself is see-through; everything sits on the moving background
+  --global-background: transparent;
+  --p-content-background: var(--glass-inner);
+  --p-content-hover-background: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.1));
+  --p-content-border-color: var(--glass-rim);
+  --p-form-field-background: light-dark(rgb(255 255 255 / 0.5), rgb(0 0 0 / 0.18));
+  --p-form-field-filled-background: var(--p-form-field-background);
+  --p-form-field-disabled-background: light-dark(rgb(255 255 255 / 0.25), rgb(0 0 0 / 0.08));
+  --p-form-field-border-color: var(--glass-rim);
+  --p-inputtext-background: var(--p-form-field-background);
+  --p-select-background: var(--p-form-field-background);
+  --p-inputnumber-background: var(--p-form-field-background);
+  --p-textarea-background: var(--p-form-field-background);
+  --p-togglebutton-background: transparent;
+  --p-slider-track-background: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.18));
+  --p-toggleswitch-background: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.2));
+  --p-toggleswitch-hover-background: light-dark(rgb(0 0 0 / 0.2), rgb(255 255 255 / 0.26));
+  --p-checkbox-background: var(--p-form-field-background);
+  --p-button-secondary-background: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.1));
+  --p-button-secondary-hover-background: light-dark(
+    rgb(255 255 255 / 0.75),
+    rgb(255 255 255 / 0.16)
+  );
+  --p-button-secondary-border-color: var(--glass-rim);
+  // Overlays keep a fuller glass so what they say stays easy to read
+  --p-overlay-popover-background: var(--glass-solid);
+  --p-overlay-select-background: var(--glass-solid);
+  --p-overlay-modal-background: var(--glass-solid);
+  --p-dialog-background: var(--glass-solid);
+  --p-menu-background: var(--glass-solid);
+  --p-contextmenu-background: var(--glass-solid);
+  --p-tieredmenu-background: var(--glass-solid);
+  --p-popover-background: var(--glass-solid);
+  --p-toast-info-background: var(--glass-solid);
+  --p-tooltip-background: var(--glass-solid);
+  --p-tooltip-color: var(--p-text-color);
+}
+
+// The page's solid colour would hide the moving background
+:root.liquid-glass,
+:root.liquid-glass body {
+  background: transparent !important;
+}
+:root.liquid-glass .app-backdrop {
+  display: none;
+}
+
+// ---- Outer panels: blurred glass ----
+:root.liquid-glass {
+  .ribbon-group,
+  .player.player,
+  .sidebar.sidebar,
+  .genius-panel,
+  .preview-dock,
+  .spectrogram-view,
+  .titlebar .tb-open,
+  .titlebar .tb-tools,
+  .titlebar .tb-timer,
+  .p-selectbutton,
+  .empty-lyrics-card {
+    background: linear-gradient(170deg, var(--glass-tint-top), var(--glass-tint) 45%);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-rim) !important;
+    box-shadow:
+      inset 0 1px 0 var(--glass-shine),
+      inset 0 -1px 0 light-dark(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.04)),
+      0 10px 30px -8px var(--glass-drop);
+  }
+
+  // Floating things: menus, pop-ups, dialogs, toasts, tooltips
+  .p-popover,
+  .p-menu-overlay,
+  .p-tieredmenu-overlay,
+  .p-contextmenu,
+  .p-select-overlay,
+  .p-autocomplete-overlay,
+  .p-dialog,
+  .p-toast-message,
+  .p-tooltip-text {
+    backdrop-filter: blur(32px) saturate(1.9);
+    -webkit-backdrop-filter: blur(32px) saturate(1.9);
+    border: 1px solid var(--glass-rim) !important;
+    box-shadow:
+      inset 0 1px 0 var(--glass-shine),
+      0 18px 50px -12px var(--glass-drop) !important;
+  }
+  .p-popover::before,
+  .p-popover::after {
+    display: none;
+  }
+
+  // ---- Inside the panels: tinted glass, no extra blur ----
+  .cline,
+  .tline,
+  .pref-item,
+  .pref-tabs,
+  .rpc-card-set,
+  .cl-entry,
+  .lint-row,
+  .p-card {
+    background: var(--glass-inner);
+    border-color: var(--glass-rim);
+    box-shadow: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.08));
+  }
+  // Bars that stay on top of scrolling content blur what passes under them
+  .pref-tabs,
+  .sidebar [class*='sticky'],
+  .sidebar-title {
+    backdrop-filter: blur(18px) saturate(1.6);
+  }
+
+  // ---- Controls ----
+  // Filled buttons get a glossy top edge, like a drop of glass
+  .p-button:not(.p-button-text):not(.p-button-link):not(.p-button-outlined) {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      inset 0 -1px 0 rgb(0 0 0 / 0.08);
+  }
+  .p-toggleswitch-handle {
+    box-shadow:
+      0 1px 3px rgb(0 0 0 / 0.25),
+      inset 0 1px 0 rgb(255 255 255 / 0.8);
+  }
+  .p-togglebutton-checked,
+  .seg-btn[aria-pressed='true'] {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+  }
+  .p-inputtext,
+  .p-select,
+  .p-inputnumber-input {
+    backdrop-filter: none;
+  }
+}

@@ -1558,17 +1558,17 @@ type RootTranslation = {
 				 */
 				autoSaveEnabled: string
 				/**
-				 * 授​予​写​入​权​限​后​，​定​时​保​存​至​文​件​系​统
+				 * 每​隔​几​秒​保​存​一​次​，​不​会​丢​失​工​作
 				 */
 				autoSaveEnabledDesc: string
 				/**
 				 * 自​动​保​存​间​隔
 				 */
-				autoSaveIntervalMinutes: string
+				autoSaveIntervalSeconds: string
 				/**
-				 * 自​动​保​存​触​发​的​时​间​间​隔​ ​(​分​钟​)
+				 * 两​次​保​存​之​间​的​秒​数
 				 */
-				autoSaveIntervalMinutesDesc: string
+				autoSaveIntervalSecondsDesc: string
 				/**
 				 * 历​史​记​录​快​照​数
 				 */
@@ -1593,14 +1593,6 @@ type RootTranslation = {
 				 * 新​建​和​保​存​文​档​时​默​认​使​用​ ​T​T​M​L​ ​而​非​ ​A​L​P​ ​格​式
 				 */
 				ttmlAsDefaultDesc: string
-				/**
-				 * 打​开​文​件​时​请​求​写​权​限
-				 */
-				askPermissionOnOpen: string
-				/**
-				 * 打​开​文​件​时​立​即​请​求​写​入​权​限​，​以​启​用​自​动​保​存
-				 */
-				askPermissionOnOpenDesc: string
 				/**
 				 * 键​盘​快​捷​键
 				 */
@@ -1965,11 +1957,11 @@ type RootTranslation = {
 				/**
 				 * 背​景​图​片​模​糊
 				 */
-				appBackdropBlur: string
+				appBackdropBlurPct: string
 				/**
-				 * 背​景​图​片​的​模​糊​程​度​（​像​素​）
+				 * 背​景​图​片​的​柔​和​程​度​（​百​分​比​）
 				 */
-				appBackdropBlurDesc: string
+				appBackdropBlurPctDesc: string
 			}
 			tabs: {
 				/**
@@ -2000,6 +1992,10 @@ type RootTranslation = {
 				 * 关​于
 				 */
 				about: string
+				/**
+				 * D​i​s​c​o​r​d
+				 */
+				discord: string
 			}
 			appearance: {
 				/**
@@ -2078,6 +2074,26 @@ type RootTranslation = {
 				 * 频​谱​图
 				 */
 				spectrogram: string
+				/**
+				 * 风​格
+				 */
+				style: string
+				/**
+				 * 标​准
+				 */
+				styleStandard: string
+				/**
+				 * 使​用​主​题​颜​色​的​实​色​面​板
+				 */
+				styleStandardDesc: string
+				/**
+				 * 液​态​玻​璃
+				 */
+				styleGlass: string
+				/**
+				 * 流​动​背​景​上​的​磨​砂​玻​璃​面​板
+				 */
+				styleGlassDesc: string
 			}
 			about: {
 				/**
@@ -2196,6 +2212,328 @@ type RootTranslation = {
 				 */
 				updateFailed: string
 			}
+			discord: {
+				/**
+				 * 预​览
+				 */
+				preview: string
+				/**
+				 * 实​时
+				 */
+				live: string
+				/**
+				 * 你
+				 */
+				you: string
+				/**
+				 * 已​用​ ​{​t​i​m​e​}
+				 * @param {unknown} time
+				 */
+				elapsed: RequiredParams<'time'>
+				/**
+				 * 在​ ​D​i​s​c​o​r​d​ ​中​显​示​动​态
+				 */
+				enable: string
+				/**
+				 * 按​下​方​设​置​在​ ​D​i​s​c​o​r​d​ ​个​人​资​料​中​显​示​你​正​在​做​的​事
+				 */
+				enableDesc: string
+				/**
+				 * 只​有​桌​面​版​能​连​接​ ​D​i​s​c​o​r​d​。​可​以​先​在​这​里​设​置​，​使​用​桌​面​版​时​生​效​。
+				 */
+				webOnly: string
+				/**
+				 * 下​载​桌​面​版
+				 */
+				download: string
+				/**
+				 * 隐​私
+				 */
+				preset: string
+				/**
+				 * 别​人​能​看​到​多​少​歌​曲​信​息
+				 */
+				presetDesc: string
+				/**
+				 * 动​态​类​型
+				 */
+				activityType: string
+				/**
+				 * 应​用​名​称​前​的​文​字
+				 */
+				activityTypeDesc: string
+				/**
+				 * 成​员​列​表​显​示
+				 */
+				statusDisplay: string
+				/**
+				 * 成​员​列​表​中​显​示​的​内​容
+				 */
+				statusDisplayDesc: string
+				/**
+				 * 计​时
+				 */
+				timer: string
+				/**
+				 * 文​字​下​方​显​示​的​时​间
+				 */
+				timerDesc: string
+				/**
+				 * 大​图
+				 */
+				largeImage: string
+				/**
+				 * 左​侧​的​大​图
+				 */
+				largeImageDesc: string
+				/**
+				 * 小​图
+				 */
+				smallImage: string
+				/**
+				 * 大​图​上​的​小​徽​章
+				 */
+				smallImageDesc: string
+				/**
+				 * 空​闲​时​隐​藏
+				 */
+				idle: string
+				/**
+				 * 一​段​时​间​没​有​编​辑​或​播​放​后
+				 */
+				idleDesc: string
+				/**
+				 * 恢​复​默​认
+				 */
+				resetAll: string
+				/**
+				 * 所​有​ ​D​i​s​c​o​r​d​ ​设​置​恢​复​默​认
+				 */
+				resetAllDesc: string
+				/**
+				 * 重​置
+				 */
+				reset: string
+				/**
+				 * 文​字
+				 */
+				texts: string
+				/**
+				 * 点​击​插​入​：
+				 */
+				placeholdersHint: string
+				/**
+				 * 插​入​到​上​次​使​用​的​输​入​框
+				 */
+				insert: string
+				/**
+				 * 第​一​行
+				 */
+				firstLine: string
+				/**
+				 * {​m​o​d​e​}
+				 * @param {unknown} mode
+				 */
+				secondLine: RequiredParams<'mode'>
+				/**
+				 * “​G​e​t​ ​T​o​o​l​”​ ​按​钮
+				 */
+				button: string
+				/**
+				 * 在​动​态​下​方​添​加​打​开​网​站​的​“​G​e​t​ ​T​o​o​l​”​按​钮
+				 */
+				buttonDesc: string
+				/**
+				 * 从​不
+				 */
+				never: string
+				/**
+				 * {​c​o​u​n​t​}​ ​分​钟
+				 * @param {unknown} count
+				 */
+				minutes: RequiredParams<'count'>
+				modes: {
+					/**
+					 * 空​闲
+					 */
+					idle: string
+					/**
+					 * 编​辑
+					 */
+					edit: string
+					/**
+					 * 打​轴
+					 */
+					time: string
+					/**
+					 * 预​览
+					 */
+					preview: string
+					/**
+					 * 播​放
+					 */
+					playing: string
+				}
+				presets: {
+					/**
+					 * 全​部​（​歌​曲​和​模​式​）
+					 */
+					rich: string
+					/**
+					 * 仅​模​式
+					 */
+					minimal: string
+					/**
+					 * 不​显​示​歌​曲
+					 */
+					'private': string
+					/**
+					 * 自​定​义
+					 */
+					custom: string
+				}
+				verbs: {
+					/**
+					 * 正​在​听
+					 */
+					listening: string
+					/**
+					 * 正​在​玩
+					 */
+					playing: string
+					/**
+					 * 正​在​看
+					 */
+					watching: string
+					/**
+					 * 正​在​参​加
+					 */
+					competing: string
+				}
+				verbsCaps: {
+					/**
+					 * 正​在​听
+					 */
+					listening: string
+					/**
+					 * 正​在​玩
+					 */
+					playing: string
+					/**
+					 * 正​在​看
+					 */
+					watching: string
+					/**
+					 * 正​在​参​加
+					 */
+					competing: string
+				}
+				displays: {
+					/**
+					 * 应​用​名​称
+					 */
+					name: string
+					/**
+					 * 第​一​行
+					 */
+					details: string
+					/**
+					 * 第​二​行
+					 */
+					state: string
+				}
+				timers: {
+					/**
+					 * 歌​曲​进​度
+					 */
+					song: string
+					/**
+					 * 本​文​件​用​时
+					 */
+					session: string
+					/**
+					 * 不​显​示
+					 */
+					off: string
+				}
+				images: {
+					/**
+					 * 歌​曲​封​面
+					 */
+					cover: string
+					/**
+					 * 应​用​图​标
+					 */
+					icon: string
+					/**
+					 * 模​式​图​标
+					 */
+					mode: string
+					/**
+					 * 不​显​示
+					 */
+					none: string
+				}
+			}
+		}
+		changelog: {
+			/**
+			 * 更​新​日​志
+			 */
+			header: string
+			/**
+			 * 全​部
+			 */
+			everything: string
+			/**
+			 * 亮​点
+			 */
+			highlights: string
+			/**
+			 * 在​ ​G​i​t​H​u​b​ ​上​查​看​提​交
+			 */
+			viewCommits: string
+			/**
+			 * 版​本​ ​{​v​e​r​s​i​o​n​}​ ​可​以​安​装
+			 * @param {unknown} version
+			 */
+			updateReady: RequiredParams<'version'>
+			/**
+			 * 更​新​并​重​启
+			 */
+			updateRestart: string
+			/**
+			 * 版​本
+			 */
+			versions: string
+			/**
+			 * 当​前​构​建
+			 */
+			thisBuild: string
+			/**
+			 * 最​新
+			 */
+			latest: string
+			/**
+			 * 新​增
+			 */
+			added: string
+			/**
+			 * 改​动
+			 */
+			changed: string
+			/**
+			 * 修​复
+			 */
+			fixed: string
+			/**
+			 * 移​除
+			 */
+			removed: string
+			/**
+			 * 1​.​0​ ​之​前​的​版​本​按​日​期​归​纳​了​早​期​更​新​。
+			 */
+			earlyNote: string
 		}
 	}
 	player: {
@@ -2270,6 +2608,22 @@ type RootTranslation = {
 		 * 成​功​加​载​音​频
 		 */
 		loadAudioSuccess: string
+		/**
+		 * 播​放​速​度
+		 */
+		speedTitle: string
+		/**
+		 * 放​慢​速​度​以​便​为​快​速​音​节​打​轴
+		 */
+		speedSub: string
+		/**
+		 * 更​慢​（​−​0​.​0​5​×​）
+		 */
+		slower: string
+		/**
+		 * 更​快​（​+​0​.​0​5​×​）
+		 */
+		faster: string
 	}
 	spectrogram: {
 		emptyTip: {
@@ -2717,6 +3071,15 @@ type RootTranslation = {
 			 */
 			detailAborted: string
 		}
+		/**
+		 * 已​恢​复​未​保​存​的​工​作
+		 */
+		restoredDraft: string
+		/**
+		 * {​n​a​m​e​}​ ​来​自​上​次​的​自​动​保​存
+		 * @param {string} name
+		 */
+		restoredDraftDetail: RequiredParams<'name'>
 	}
 	find: {
 		/**
@@ -7254,17 +7617,17 @@ export type TranslationFunctions = {
 				 */
 				autoSaveEnabled: () => LocalizedString
 				/**
-				 * 授予写入权限后，定时保存至文件系统
+				 * 每隔几秒保存一次，不会丢失工作
 				 */
 				autoSaveEnabledDesc: () => LocalizedString
 				/**
 				 * 自动保存间隔
 				 */
-				autoSaveIntervalMinutes: () => LocalizedString
+				autoSaveIntervalSeconds: () => LocalizedString
 				/**
-				 * 自动保存触发的时间间隔 (分钟)
+				 * 两次保存之间的秒数
 				 */
-				autoSaveIntervalMinutesDesc: () => LocalizedString
+				autoSaveIntervalSecondsDesc: () => LocalizedString
 				/**
 				 * 历史记录快照数
 				 */
@@ -7289,14 +7652,6 @@ export type TranslationFunctions = {
 				 * 新建和保存文档时默认使用 TTML 而非 ALP 格式
 				 */
 				ttmlAsDefaultDesc: () => LocalizedString
-				/**
-				 * 打开文件时请求写权限
-				 */
-				askPermissionOnOpen: () => LocalizedString
-				/**
-				 * 打开文件时立即请求写入权限，以启用自动保存
-				 */
-				askPermissionOnOpenDesc: () => LocalizedString
 				/**
 				 * 键盘快捷键
 				 */
@@ -7660,11 +8015,11 @@ export type TranslationFunctions = {
 				/**
 				 * 背景图片模糊
 				 */
-				appBackdropBlur: () => LocalizedString
+				appBackdropBlurPct: () => LocalizedString
 				/**
-				 * 背景图片的模糊程度（像素）
+				 * 背景图片的柔和程度（百分比）
 				 */
-				appBackdropBlurDesc: () => LocalizedString
+				appBackdropBlurPctDesc: () => LocalizedString
 			}
 			tabs: {
 				/**
@@ -7695,6 +8050,10 @@ export type TranslationFunctions = {
 				 * 关于
 				 */
 				about: () => LocalizedString
+				/**
+				 * Discord
+				 */
+				discord: () => LocalizedString
 			}
 			appearance: {
 				/**
@@ -7773,6 +8132,26 @@ export type TranslationFunctions = {
 				 * 频谱图
 				 */
 				spectrogram: () => LocalizedString
+				/**
+				 * 风格
+				 */
+				style: () => LocalizedString
+				/**
+				 * 标准
+				 */
+				styleStandard: () => LocalizedString
+				/**
+				 * 使用主题颜色的实色面板
+				 */
+				styleStandardDesc: () => LocalizedString
+				/**
+				 * 液态玻璃
+				 */
+				styleGlass: () => LocalizedString
+				/**
+				 * 流动背景上的磨砂玻璃面板
+				 */
+				styleGlassDesc: () => LocalizedString
 			}
 			about: {
 				/**
@@ -7888,6 +8267,324 @@ export type TranslationFunctions = {
 				 */
 				updateFailed: () => LocalizedString
 			}
+			discord: {
+				/**
+				 * 预览
+				 */
+				preview: () => LocalizedString
+				/**
+				 * 实时
+				 */
+				live: () => LocalizedString
+				/**
+				 * 你
+				 */
+				you: () => LocalizedString
+				/**
+				 * 已用 {time}
+				 */
+				elapsed: (arg: { time: unknown }) => LocalizedString
+				/**
+				 * 在 Discord 中显示动态
+				 */
+				enable: () => LocalizedString
+				/**
+				 * 按下方设置在 Discord 个人资料中显示你正在做的事
+				 */
+				enableDesc: () => LocalizedString
+				/**
+				 * 只有桌面版能连接 Discord。可以先在这里设置，使用桌面版时生效。
+				 */
+				webOnly: () => LocalizedString
+				/**
+				 * 下载桌面版
+				 */
+				download: () => LocalizedString
+				/**
+				 * 隐私
+				 */
+				preset: () => LocalizedString
+				/**
+				 * 别人能看到多少歌曲信息
+				 */
+				presetDesc: () => LocalizedString
+				/**
+				 * 动态类型
+				 */
+				activityType: () => LocalizedString
+				/**
+				 * 应用名称前的文字
+				 */
+				activityTypeDesc: () => LocalizedString
+				/**
+				 * 成员列表显示
+				 */
+				statusDisplay: () => LocalizedString
+				/**
+				 * 成员列表中显示的内容
+				 */
+				statusDisplayDesc: () => LocalizedString
+				/**
+				 * 计时
+				 */
+				timer: () => LocalizedString
+				/**
+				 * 文字下方显示的时间
+				 */
+				timerDesc: () => LocalizedString
+				/**
+				 * 大图
+				 */
+				largeImage: () => LocalizedString
+				/**
+				 * 左侧的大图
+				 */
+				largeImageDesc: () => LocalizedString
+				/**
+				 * 小图
+				 */
+				smallImage: () => LocalizedString
+				/**
+				 * 大图上的小徽章
+				 */
+				smallImageDesc: () => LocalizedString
+				/**
+				 * 空闲时隐藏
+				 */
+				idle: () => LocalizedString
+				/**
+				 * 一段时间没有编辑或播放后
+				 */
+				idleDesc: () => LocalizedString
+				/**
+				 * 恢复默认
+				 */
+				resetAll: () => LocalizedString
+				/**
+				 * 所有 Discord 设置恢复默认
+				 */
+				resetAllDesc: () => LocalizedString
+				/**
+				 * 重置
+				 */
+				reset: () => LocalizedString
+				/**
+				 * 文字
+				 */
+				texts: () => LocalizedString
+				/**
+				 * 点击插入：
+				 */
+				placeholdersHint: () => LocalizedString
+				/**
+				 * 插入到上次使用的输入框
+				 */
+				insert: () => LocalizedString
+				/**
+				 * 第一行
+				 */
+				firstLine: () => LocalizedString
+				/**
+				 * {mode}
+				 */
+				secondLine: (arg: { mode: unknown }) => LocalizedString
+				/**
+				 * “Get Tool” 按钮
+				 */
+				button: () => LocalizedString
+				/**
+				 * 在动态下方添加打开网站的“Get Tool”按钮
+				 */
+				buttonDesc: () => LocalizedString
+				/**
+				 * 从不
+				 */
+				never: () => LocalizedString
+				/**
+				 * {count} 分钟
+				 */
+				minutes: (arg: { count: unknown }) => LocalizedString
+				modes: {
+					/**
+					 * 空闲
+					 */
+					idle: () => LocalizedString
+					/**
+					 * 编辑
+					 */
+					edit: () => LocalizedString
+					/**
+					 * 打轴
+					 */
+					time: () => LocalizedString
+					/**
+					 * 预览
+					 */
+					preview: () => LocalizedString
+					/**
+					 * 播放
+					 */
+					playing: () => LocalizedString
+				}
+				presets: {
+					/**
+					 * 全部（歌曲和模式）
+					 */
+					rich: () => LocalizedString
+					/**
+					 * 仅模式
+					 */
+					minimal: () => LocalizedString
+					/**
+					 * 不显示歌曲
+					 */
+					'private': () => LocalizedString
+					/**
+					 * 自定义
+					 */
+					custom: () => LocalizedString
+				}
+				verbs: {
+					/**
+					 * 正在听
+					 */
+					listening: () => LocalizedString
+					/**
+					 * 正在玩
+					 */
+					playing: () => LocalizedString
+					/**
+					 * 正在看
+					 */
+					watching: () => LocalizedString
+					/**
+					 * 正在参加
+					 */
+					competing: () => LocalizedString
+				}
+				verbsCaps: {
+					/**
+					 * 正在听
+					 */
+					listening: () => LocalizedString
+					/**
+					 * 正在玩
+					 */
+					playing: () => LocalizedString
+					/**
+					 * 正在看
+					 */
+					watching: () => LocalizedString
+					/**
+					 * 正在参加
+					 */
+					competing: () => LocalizedString
+				}
+				displays: {
+					/**
+					 * 应用名称
+					 */
+					name: () => LocalizedString
+					/**
+					 * 第一行
+					 */
+					details: () => LocalizedString
+					/**
+					 * 第二行
+					 */
+					state: () => LocalizedString
+				}
+				timers: {
+					/**
+					 * 歌曲进度
+					 */
+					song: () => LocalizedString
+					/**
+					 * 本文件用时
+					 */
+					session: () => LocalizedString
+					/**
+					 * 不显示
+					 */
+					off: () => LocalizedString
+				}
+				images: {
+					/**
+					 * 歌曲封面
+					 */
+					cover: () => LocalizedString
+					/**
+					 * 应用图标
+					 */
+					icon: () => LocalizedString
+					/**
+					 * 模式图标
+					 */
+					mode: () => LocalizedString
+					/**
+					 * 不显示
+					 */
+					none: () => LocalizedString
+				}
+			}
+		}
+		changelog: {
+			/**
+			 * 更新日志
+			 */
+			header: () => LocalizedString
+			/**
+			 * 全部
+			 */
+			everything: () => LocalizedString
+			/**
+			 * 亮点
+			 */
+			highlights: () => LocalizedString
+			/**
+			 * 在 GitHub 上查看提交
+			 */
+			viewCommits: () => LocalizedString
+			/**
+			 * 版本 {version} 可以安装
+			 */
+			updateReady: (arg: { version: unknown }) => LocalizedString
+			/**
+			 * 更新并重启
+			 */
+			updateRestart: () => LocalizedString
+			/**
+			 * 版本
+			 */
+			versions: () => LocalizedString
+			/**
+			 * 当前构建
+			 */
+			thisBuild: () => LocalizedString
+			/**
+			 * 最新
+			 */
+			latest: () => LocalizedString
+			/**
+			 * 新增
+			 */
+			added: () => LocalizedString
+			/**
+			 * 改动
+			 */
+			changed: () => LocalizedString
+			/**
+			 * 修复
+			 */
+			fixed: () => LocalizedString
+			/**
+			 * 移除
+			 */
+			removed: () => LocalizedString
+			/**
+			 * 1.0 之前的版本按日期归纳了早期更新。
+			 */
+			earlyNote: () => LocalizedString
 		}
 	}
 	player: {
@@ -7961,6 +8658,22 @@ export type TranslationFunctions = {
 		 * 成功加载音频
 		 */
 		loadAudioSuccess: () => LocalizedString
+		/**
+		 * 播放速度
+		 */
+		speedTitle: () => LocalizedString
+		/**
+		 * 放慢速度以便为快速音节打轴
+		 */
+		speedSub: () => LocalizedString
+		/**
+		 * 更慢（−0.05×）
+		 */
+		slower: () => LocalizedString
+		/**
+		 * 更快（+0.05×）
+		 */
+		faster: () => LocalizedString
 	}
 	spectrogram: {
 		emptyTip: {
@@ -8407,6 +9120,14 @@ export type TranslationFunctions = {
 			 */
 			detailAborted: () => LocalizedString
 		}
+		/**
+		 * 已恢复未保存的工作
+		 */
+		restoredDraft: () => LocalizedString
+		/**
+		 * {name} 来自上次的自动保存
+		 */
+		restoredDraftDetail: (arg: { name: string }) => LocalizedString
 	}
 	find: {
 		/**

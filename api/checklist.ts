@@ -34,6 +34,24 @@ interface Store {
 const MAX_BODY = 1_000_000
 const REQUESTS_PER_MINUTE = 60
 
+/**
+ * The desktop app's pages: tauri://localhost on macOS and Linux, tauri.localhost on Windows.
+ * Sign-in is a bearer token, not a cookie, so letting these read answers gives them nothing
+ * they don't already hold.
+ */
+const DESKTOP_ORIGINS = new Set([
+  'tauri://localhost',
+  'http://tauri.localhost',
+  'https://tauri.localhost',
+])
+const corsHeaders = (origin: string) => ({
+  'access-control-allow-origin': origin,
+  'access-control-allow-methods': 'GET, PUT',
+  'access-control-allow-headers': 'authorization, content-type',
+  'access-control-max-age': '86400',
+  vary: 'Origin',
+})
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -125,11 +143,24 @@ async function whoIs(token: string, store: Store): Promise<User | null | 'unavai
 // ---- Handler ----
 
 export default async function handler(req: Request): Promise<Response> {
+  const origin = req.headers.get('origin')
+  const desktop = !!origin && DESKTOP_ORIGINS.has(origin)
+  if (req.method === 'OPTIONS')
+    return new Response(
+      null,
+      desktop ? { status: 204, headers: corsHeaders(origin) } : { status: 403 },
+    )
+  const res = await handle(req, origin, desktop)
+  if (desktop) for (const [k, v] of Object.entries(corsHeaders(origin))) res.headers.set(k, v)
+  return res
+}
+
+async function handle(req: Request, origin: string | null, desktop: boolean) {
+  // Browsers send Origin on PUT; only Folk's own pages (the website and the desktop app) may write
   if (req.method !== 'GET' && req.method !== 'PUT')
     return new Response('Only GET and PUT are allowed', { status: 405 })
-  // Browsers send Origin on PUT; only Folk's own pages may write
-  const origin = req.headers.get('origin')
-  if (origin && origin !== new URL(req.url).origin) return json({ error: 'origin' }, 403)
+  if (origin && !desktop && origin !== new URL(req.url).origin)
+    return json({ error: 'origin' }, 403)
 
   const store = devHooks()?.store ?? upstash()
   if (!store) return json({ error: 'not_configured' }, 503)
