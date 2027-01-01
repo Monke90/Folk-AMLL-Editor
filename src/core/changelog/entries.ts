@@ -24,7 +24,7 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
-    version: '1.1.2',
+    version: '1.1.3',
     title: 'Covers for every song, and website updates',
     changed: [
       {
@@ -47,6 +47,12 @@ export const CHANGELOG: ChangelogEntry[] = [
         detail: 'It compares itself with the newest code, and shows the right version number',
       },
     ],
+  },
+  {
+    version: '1.1.2',
+    date: '2027-01-01',
+    title: 'A second build of 1.1.1',
+    changed: [{ lead: 'No changes.', detail: 'Built from the same code as 1.1.1' }],
   },
   {
     version: '1.1.1',
