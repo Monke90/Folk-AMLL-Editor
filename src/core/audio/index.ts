@@ -52,7 +52,6 @@ function _mount(src: Blob | File, filename?: string): void {
   audioEl.pause()
   audioEl.currentTime = 0
   audioEl.playbackRate = 1
-  audioEl.volume = 1
   filenameRef.value = filename ?? (src instanceof File ? src.name : undefined)
   revokeUrlHook?.()
   revokeUrlHook = null
@@ -128,9 +127,17 @@ audioEl.onplay = () => {
 }
 audioEl.onpause = () => (playingRef.value = false)
 
+/** Starts quiet (songs at full volume are very loud); the chosen volume is remembered */
+const VOLUME_KEY = 'folk-volume'
+const DEFAULT_VOLUME = 0.1
+const savedVolume = Number(localStorage.getItem(VOLUME_KEY) ?? NaN)
+audioEl.volume = Number.isFinite(savedVolume)
+  ? Math.min(Math.max(0, savedVolume), 1)
+  : DEFAULT_VOLUME
 const _volume = ref(audioEl.volume)
 audioEl.onvolumechange = () => {
   _volume.value = audioEl.volume
+  localStorage.setItem(VOLUME_KEY, String(audioEl.volume))
 }
 const volumeRef = computed({
   get: () => _volume.value,

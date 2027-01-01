@@ -158,7 +158,7 @@ export const getDefaultPref = (): PreferenceSchema => ({
   amllBgFps: 30,
   themeMode: 'system',
   themeStyle: 'standard',
-  themeAccent: 'amber',
+  themeAccent: 'emerald',
   themeCustomAccent: '#e0884a',
   appBackdropStrength: 60,
   appBackdropBlurPct: 100,
