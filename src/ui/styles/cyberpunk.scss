@@ -175,6 +175,11 @@
     @include cut;
   }
 
+  // The lyrics area is a bordered box here, so it keeps the same gap from the side panels,
+  // the ribbon and the player as they keep from each other
+  .editor-shell {
+    margin: 0.6rem 1rem 0.5rem;
+  }
   // ---- Type ----
   h1,
   h2,
