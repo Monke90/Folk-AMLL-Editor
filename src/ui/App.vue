@@ -57,6 +57,7 @@ import { backdropImage } from '@core/theme/backdrop'
 import { View } from '@core/types'
 import { startUpdateChecks } from '@core/updater'
 
+import { draftService } from '@states/services/draft'
 import { editHistory } from '@states/services/history'
 import { lintService } from '@states/services/lint'
 import { reviewService } from '@states/services/review'
@@ -119,6 +120,14 @@ const notifier = (summary: string, detail: string, severity: ToastMessageOptions
   toast.add({ severity, summary, detail, life: 3000 })
 
 fileState.init(notifier)
+// Autosave in the browser, and unsaved work from last time brought back
+draftService.start()
+void draftService
+  .restore()
+  .then(
+    (name) =>
+      name && notifier(t.file.restoredDraft(), t.file.restoredDraftDetail({ name }), 'info'),
+  )
 
 // Desktop app only: tell it whether to start with high performance settings (see main.rs)
 if (isDesktopApp)

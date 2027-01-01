@@ -1558,17 +1558,17 @@ type RootTranslation = {
 				 */
 				autoSaveEnabled: string
 				/**
-				 * 授​予​写​入​权​限​后​，​定​时​保​存​至​文​件​系​统
+				 * 每​隔​几​秒​保​存​一​次​，​不​会​丢​失​工​作
 				 */
 				autoSaveEnabledDesc: string
 				/**
 				 * 自​动​保​存​间​隔
 				 */
-				autoSaveIntervalMinutes: string
+				autoSaveIntervalSeconds: string
 				/**
-				 * 自​动​保​存​触​发​的​时​间​间​隔​ ​(​分​钟​)
+				 * 两​次​保​存​之​间​的​秒​数
 				 */
-				autoSaveIntervalMinutesDesc: string
+				autoSaveIntervalSecondsDesc: string
 				/**
 				 * 历​史​记​录​快​照​数
 				 */
@@ -1593,14 +1593,6 @@ type RootTranslation = {
 				 * 新​建​和​保​存​文​档​时​默​认​使​用​ ​T​T​M​L​ ​而​非​ ​A​L​P​ ​格​式
 				 */
 				ttmlAsDefaultDesc: string
-				/**
-				 * 打​开​文​件​时​请​求​写​权​限
-				 */
-				askPermissionOnOpen: string
-				/**
-				 * 打​开​文​件​时​立​即​请​求​写​入​权​限​，​以​启​用​自​动​保​存
-				 */
-				askPermissionOnOpenDesc: string
 				/**
 				 * 键​盘​快​捷​键
 				 */
@@ -2733,6 +2725,15 @@ type RootTranslation = {
 			 */
 			detailAborted: string
 		}
+		/**
+		 * 已​恢​复​未​保​存​的​工​作
+		 */
+		restoredDraft: string
+		/**
+		 * {​n​a​m​e​}​ ​来​自​上​次​的​自​动​保​存
+		 * @param {string} name
+		 */
+		restoredDraftDetail: RequiredParams<'name'>
 	}
 	find: {
 		/**
@@ -7270,17 +7271,17 @@ export type TranslationFunctions = {
 				 */
 				autoSaveEnabled: () => LocalizedString
 				/**
-				 * 授予写入权限后，定时保存至文件系统
+				 * 每隔几秒保存一次，不会丢失工作
 				 */
 				autoSaveEnabledDesc: () => LocalizedString
 				/**
 				 * 自动保存间隔
 				 */
-				autoSaveIntervalMinutes: () => LocalizedString
+				autoSaveIntervalSeconds: () => LocalizedString
 				/**
-				 * 自动保存触发的时间间隔 (分钟)
+				 * 两次保存之间的秒数
 				 */
-				autoSaveIntervalMinutesDesc: () => LocalizedString
+				autoSaveIntervalSecondsDesc: () => LocalizedString
 				/**
 				 * 历史记录快照数
 				 */
@@ -7305,14 +7306,6 @@ export type TranslationFunctions = {
 				 * 新建和保存文档时默认使用 TTML 而非 ALP 格式
 				 */
 				ttmlAsDefaultDesc: () => LocalizedString
-				/**
-				 * 打开文件时请求写权限
-				 */
-				askPermissionOnOpen: () => LocalizedString
-				/**
-				 * 打开文件时立即请求写入权限，以启用自动保存
-				 */
-				askPermissionOnOpenDesc: () => LocalizedString
 				/**
 				 * 键盘快捷键
 				 */
@@ -8439,6 +8432,14 @@ export type TranslationFunctions = {
 			 */
 			detailAborted: () => LocalizedString
 		}
+		/**
+		 * 已恢复未保存的工作
+		 */
+		restoredDraft: () => LocalizedString
+		/**
+		 * {name} 来自上次的自动保存
+		 */
+		restoredDraftDetail: (arg: { name: string }) => LocalizedString
 	}
 	find: {
 		/**

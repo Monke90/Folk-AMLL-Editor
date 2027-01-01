@@ -10,10 +10,10 @@ export interface PreferenceSchema {
   // Data
   maxUndoSteps: number
   autoSaveEnabled: boolean
-  autoSaveIntervalMinutes: number
+  /** Seconds between autosaves */
+  autoSaveIntervalSeconds: number
   packAudioToProject: boolean
   ttmlAsDefault: boolean
-  askPermissionOnOpen: boolean
   allowConsecutiveBackgroundLines: boolean
   discordRichPresenceEnabled: boolean
   highPerformanceMode: boolean
@@ -101,10 +101,9 @@ export interface PreferenceSchema {
 export const getDefaultPref = (): PreferenceSchema => ({
   maxUndoSteps: 100,
   autoSaveEnabled: true,
-  autoSaveIntervalMinutes: 3,
+  autoSaveIntervalSeconds: 5,
   packAudioToProject: true,
   ttmlAsDefault: false,
-  askPermissionOnOpen: true,
   allowConsecutiveBackgroundLines: false,
   discordRichPresenceEnabled: false,
   highPerformanceMode: false,

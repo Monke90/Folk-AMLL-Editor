@@ -111,17 +111,16 @@ const specFollowOptns = [
           size="small"
         />
       </PrefItem>
-      <PrefSwitchItem pref-key="autoSaveEnabled" :disabled="!compatibilityMap.fileSystem" />
+      <PrefSwitchItem pref-key="autoSaveEnabled" />
       <PrefNumberItem
-        pref-key="autoSaveIntervalMinutes"
-        :disabled="!compatibilityMap.fileSystem || !prefStore.autoSaveEnabled"
-        :min="1"
-        :max="60"
+        pref-key="autoSaveIntervalSeconds"
+        :disabled="!prefStore.autoSaveEnabled"
+        :min="2"
+        :max="600"
       />
       <PrefNumberItem pref-key="maxUndoSteps" :min="1" :max="5000" placeholder="100" />
       <PrefSwitchItem pref-key="packAudioToProject" />
       <PrefSwitchItem pref-key="ttmlAsDefault" />
-      <PrefSwitchItem pref-key="askPermissionOnOpen" />
       <PrefSwitchItem v-if="isDesktopApp" pref-key="highPerformanceMode" />
       <PrefSwitchItem v-if="isDesktopApp" pref-key="discordRichPresenceEnabled" />
       <PrefItem
