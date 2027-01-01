@@ -75,7 +75,7 @@
           v-if="discordSignInAvailable"
           class="discord-button"
           :label="account.signingIn ? tt.waiting() : tt.signIn()"
-          :icon="account.signingIn ? 'pi pi-spin pi-spinner' : 'mdi mdi-discord'"
+          :icon="account.signingIn ? 'pi pi-spin pi-spinner' : 'pi pi-discord'"
           :disabled="account.signingIn"
           fluid
           @click="signIn"

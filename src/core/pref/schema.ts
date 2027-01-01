@@ -1,3 +1,4 @@
+import { type DiscordRpcSettings, defaultDiscordRpc } from '@core/discord/activity'
 import { type HotKey, getDefaultHotkeyMap } from '@core/hotkey'
 import type { RuleSetting } from '@core/lint'
 import type { SpectrogramColor } from '@core/spectrogram/colors'
@@ -16,6 +17,8 @@ export interface PreferenceSchema {
   ttmlAsDefault: boolean
   allowConsecutiveBackgroundLines: boolean
   discordRichPresenceEnabled: boolean
+  /** What Discord Rich Presence shows (Settings → Discord) */
+  discordRpc: DiscordRpcSettings
   highPerformanceMode: boolean
   // Shortcuts
   macStyleShortcuts: boolean
@@ -106,6 +109,7 @@ export const getDefaultPref = (): PreferenceSchema => ({
   ttmlAsDefault: false,
   allowConsecutiveBackgroundLines: false,
   discordRichPresenceEnabled: false,
+  discordRpc: defaultDiscordRpc(),
   highPerformanceMode: false,
   macStyleShortcuts: isAppleDevice(),
   hotkeyMap: getDefaultHotkeyMap(),

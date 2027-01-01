@@ -1992,6 +1992,10 @@ type RootTranslation = {
 				 * 关​于
 				 */
 				about: string
+				/**
+				 * D​i​s​c​o​r​d
+				 */
+				discord: string
 			}
 			appearance: {
 				/**
@@ -2187,6 +2191,281 @@ type RootTranslation = {
 				 * 无​法​安​装​更​新
 				 */
 				updateFailed: string
+			}
+			discord: {
+				/**
+				 * 预​览
+				 */
+				preview: string
+				/**
+				 * 实​时
+				 */
+				live: string
+				/**
+				 * 你
+				 */
+				you: string
+				/**
+				 * 已​用​ ​{​t​i​m​e​}
+				 * @param {unknown} time
+				 */
+				elapsed: RequiredParams<'time'>
+				/**
+				 * 在​ ​D​i​s​c​o​r​d​ ​中​显​示​动​态
+				 */
+				enable: string
+				/**
+				 * 按​下​方​设​置​在​ ​D​i​s​c​o​r​d​ ​个​人​资​料​中​显​示​你​正​在​做​的​事
+				 */
+				enableDesc: string
+				/**
+				 * 只​有​桌​面​版​能​连​接​ ​D​i​s​c​o​r​d​。​可​以​先​在​这​里​设​置​，​使​用​桌​面​版​时​生​效​。
+				 */
+				webOnly: string
+				/**
+				 * 下​载​桌​面​版
+				 */
+				download: string
+				/**
+				 * 隐​私
+				 */
+				preset: string
+				/**
+				 * 别​人​能​看​到​多​少​歌​曲​信​息
+				 */
+				presetDesc: string
+				/**
+				 * 动​态​类​型
+				 */
+				activityType: string
+				/**
+				 * 应​用​名​称​前​的​文​字
+				 */
+				activityTypeDesc: string
+				/**
+				 * 成​员​列​表​显​示
+				 */
+				statusDisplay: string
+				/**
+				 * 成​员​列​表​中​显​示​的​内​容
+				 */
+				statusDisplayDesc: string
+				/**
+				 * 计​时
+				 */
+				timer: string
+				/**
+				 * 文​字​下​方​显​示​的​时​间
+				 */
+				timerDesc: string
+				/**
+				 * 大​图
+				 */
+				largeImage: string
+				/**
+				 * 左​侧​的​大​图
+				 */
+				largeImageDesc: string
+				/**
+				 * 小​图
+				 */
+				smallImage: string
+				/**
+				 * 大​图​上​的​小​徽​章
+				 */
+				smallImageDesc: string
+				/**
+				 * 空​闲​时​隐​藏
+				 */
+				idle: string
+				/**
+				 * 一​段​时​间​没​有​编​辑​或​播​放​后
+				 */
+				idleDesc: string
+				/**
+				 * 恢​复​默​认
+				 */
+				resetAll: string
+				/**
+				 * 所​有​ ​D​i​s​c​o​r​d​ ​设​置​恢​复​默​认
+				 */
+				resetAllDesc: string
+				/**
+				 * 重​置
+				 */
+				reset: string
+				/**
+				 * 文​字
+				 */
+				texts: string
+				/**
+				 * 点​击​插​入​：
+				 */
+				placeholdersHint: string
+				/**
+				 * 插​入​到​上​次​使​用​的​输​入​框
+				 */
+				insert: string
+				/**
+				 * 第​一​行
+				 */
+				firstLine: string
+				/**
+				 * {​m​o​d​e​}
+				 * @param {unknown} mode
+				 */
+				secondLine: RequiredParams<'mode'>
+				/**
+				 * 按​钮
+				 */
+				buttons: string
+				/**
+				 * 动​态​下​方​最​多​两​个​可​点​击​的​按​钮
+				 */
+				buttonsHint: string
+				/**
+				 * 按​钮​文​字
+				 */
+				label: string
+				/**
+				 * 请​使​用​完​整​的​ ​h​t​t​p​s​:​/​/​ ​地​址
+				 */
+				badUrl: string
+				/**
+				 * D​i​s​c​o​r​d​ ​不​会​在​你​自​己​的​资​料​上​显​示​按​钮​，​好​友​可​以​看​到​。
+				 */
+				buttonsNote: string
+				/**
+				 * 从​不
+				 */
+				never: string
+				/**
+				 * {​c​o​u​n​t​}​ ​分​钟
+				 * @param {unknown} count
+				 */
+				minutes: RequiredParams<'count'>
+				modes: {
+					/**
+					 * 空​闲
+					 */
+					idle: string
+					/**
+					 * 编​辑
+					 */
+					edit: string
+					/**
+					 * 打​轴
+					 */
+					time: string
+					/**
+					 * 预​览
+					 */
+					preview: string
+					/**
+					 * 播​放
+					 */
+					playing: string
+				}
+				presets: {
+					/**
+					 * 全​部​（​歌​曲​和​模​式​）
+					 */
+					rich: string
+					/**
+					 * 仅​模​式
+					 */
+					minimal: string
+					/**
+					 * 不​显​示​歌​曲
+					 */
+					'private': string
+					/**
+					 * 自​定​义
+					 */
+					custom: string
+				}
+				verbs: {
+					/**
+					 * 正​在​听
+					 */
+					listening: string
+					/**
+					 * 正​在​玩
+					 */
+					playing: string
+					/**
+					 * 正​在​看
+					 */
+					watching: string
+					/**
+					 * 正​在​参​加
+					 */
+					competing: string
+				}
+				verbsCaps: {
+					/**
+					 * 正​在​听
+					 */
+					listening: string
+					/**
+					 * 正​在​玩
+					 */
+					playing: string
+					/**
+					 * 正​在​看
+					 */
+					watching: string
+					/**
+					 * 正​在​参​加
+					 */
+					competing: string
+				}
+				displays: {
+					/**
+					 * 应​用​名​称
+					 */
+					name: string
+					/**
+					 * 第​一​行
+					 */
+					details: string
+					/**
+					 * 第​二​行
+					 */
+					state: string
+				}
+				timers: {
+					/**
+					 * 歌​曲​进​度
+					 */
+					song: string
+					/**
+					 * 本​文​件​用​时
+					 */
+					session: string
+					/**
+					 * 不​显​示
+					 */
+					off: string
+				}
+				images: {
+					/**
+					 * 歌​曲​封​面
+					 */
+					cover: string
+					/**
+					 * 应​用​图​标
+					 */
+					icon: string
+					/**
+					 * 模​式​图​标
+					 */
+					mode: string
+					/**
+					 * 不​显​示
+					 */
+					none: string
+				}
 			}
 		}
 		changelog: {
@@ -7763,6 +8042,10 @@ export type TranslationFunctions = {
 				 * 关于
 				 */
 				about: () => LocalizedString
+				/**
+				 * Discord
+				 */
+				discord: () => LocalizedString
 			}
 			appearance: {
 				/**
@@ -7955,6 +8238,278 @@ export type TranslationFunctions = {
 				 * 无法安装更新
 				 */
 				updateFailed: () => LocalizedString
+			}
+			discord: {
+				/**
+				 * 预览
+				 */
+				preview: () => LocalizedString
+				/**
+				 * 实时
+				 */
+				live: () => LocalizedString
+				/**
+				 * 你
+				 */
+				you: () => LocalizedString
+				/**
+				 * 已用 {time}
+				 */
+				elapsed: (arg: { time: unknown }) => LocalizedString
+				/**
+				 * 在 Discord 中显示动态
+				 */
+				enable: () => LocalizedString
+				/**
+				 * 按下方设置在 Discord 个人资料中显示你正在做的事
+				 */
+				enableDesc: () => LocalizedString
+				/**
+				 * 只有桌面版能连接 Discord。可以先在这里设置，使用桌面版时生效。
+				 */
+				webOnly: () => LocalizedString
+				/**
+				 * 下载桌面版
+				 */
+				download: () => LocalizedString
+				/**
+				 * 隐私
+				 */
+				preset: () => LocalizedString
+				/**
+				 * 别人能看到多少歌曲信息
+				 */
+				presetDesc: () => LocalizedString
+				/**
+				 * 动态类型
+				 */
+				activityType: () => LocalizedString
+				/**
+				 * 应用名称前的文字
+				 */
+				activityTypeDesc: () => LocalizedString
+				/**
+				 * 成员列表显示
+				 */
+				statusDisplay: () => LocalizedString
+				/**
+				 * 成员列表中显示的内容
+				 */
+				statusDisplayDesc: () => LocalizedString
+				/**
+				 * 计时
+				 */
+				timer: () => LocalizedString
+				/**
+				 * 文字下方显示的时间
+				 */
+				timerDesc: () => LocalizedString
+				/**
+				 * 大图
+				 */
+				largeImage: () => LocalizedString
+				/**
+				 * 左侧的大图
+				 */
+				largeImageDesc: () => LocalizedString
+				/**
+				 * 小图
+				 */
+				smallImage: () => LocalizedString
+				/**
+				 * 大图上的小徽章
+				 */
+				smallImageDesc: () => LocalizedString
+				/**
+				 * 空闲时隐藏
+				 */
+				idle: () => LocalizedString
+				/**
+				 * 一段时间没有编辑或播放后
+				 */
+				idleDesc: () => LocalizedString
+				/**
+				 * 恢复默认
+				 */
+				resetAll: () => LocalizedString
+				/**
+				 * 所有 Discord 设置恢复默认
+				 */
+				resetAllDesc: () => LocalizedString
+				/**
+				 * 重置
+				 */
+				reset: () => LocalizedString
+				/**
+				 * 文字
+				 */
+				texts: () => LocalizedString
+				/**
+				 * 点击插入：
+				 */
+				placeholdersHint: () => LocalizedString
+				/**
+				 * 插入到上次使用的输入框
+				 */
+				insert: () => LocalizedString
+				/**
+				 * 第一行
+				 */
+				firstLine: () => LocalizedString
+				/**
+				 * {mode}
+				 */
+				secondLine: (arg: { mode: unknown }) => LocalizedString
+				/**
+				 * 按钮
+				 */
+				buttons: () => LocalizedString
+				/**
+				 * 动态下方最多两个可点击的按钮
+				 */
+				buttonsHint: () => LocalizedString
+				/**
+				 * 按钮文字
+				 */
+				label: () => LocalizedString
+				/**
+				 * 请使用完整的 https:// 地址
+				 */
+				badUrl: () => LocalizedString
+				/**
+				 * Discord 不会在你自己的资料上显示按钮，好友可以看到。
+				 */
+				buttonsNote: () => LocalizedString
+				/**
+				 * 从不
+				 */
+				never: () => LocalizedString
+				/**
+				 * {count} 分钟
+				 */
+				minutes: (arg: { count: unknown }) => LocalizedString
+				modes: {
+					/**
+					 * 空闲
+					 */
+					idle: () => LocalizedString
+					/**
+					 * 编辑
+					 */
+					edit: () => LocalizedString
+					/**
+					 * 打轴
+					 */
+					time: () => LocalizedString
+					/**
+					 * 预览
+					 */
+					preview: () => LocalizedString
+					/**
+					 * 播放
+					 */
+					playing: () => LocalizedString
+				}
+				presets: {
+					/**
+					 * 全部（歌曲和模式）
+					 */
+					rich: () => LocalizedString
+					/**
+					 * 仅模式
+					 */
+					minimal: () => LocalizedString
+					/**
+					 * 不显示歌曲
+					 */
+					'private': () => LocalizedString
+					/**
+					 * 自定义
+					 */
+					custom: () => LocalizedString
+				}
+				verbs: {
+					/**
+					 * 正在听
+					 */
+					listening: () => LocalizedString
+					/**
+					 * 正在玩
+					 */
+					playing: () => LocalizedString
+					/**
+					 * 正在看
+					 */
+					watching: () => LocalizedString
+					/**
+					 * 正在参加
+					 */
+					competing: () => LocalizedString
+				}
+				verbsCaps: {
+					/**
+					 * 正在听
+					 */
+					listening: () => LocalizedString
+					/**
+					 * 正在玩
+					 */
+					playing: () => LocalizedString
+					/**
+					 * 正在看
+					 */
+					watching: () => LocalizedString
+					/**
+					 * 正在参加
+					 */
+					competing: () => LocalizedString
+				}
+				displays: {
+					/**
+					 * 应用名称
+					 */
+					name: () => LocalizedString
+					/**
+					 * 第一行
+					 */
+					details: () => LocalizedString
+					/**
+					 * 第二行
+					 */
+					state: () => LocalizedString
+				}
+				timers: {
+					/**
+					 * 歌曲进度
+					 */
+					song: () => LocalizedString
+					/**
+					 * 本文件用时
+					 */
+					session: () => LocalizedString
+					/**
+					 * 不显示
+					 */
+					off: () => LocalizedString
+				}
+				images: {
+					/**
+					 * 歌曲封面
+					 */
+					cover: () => LocalizedString
+					/**
+					 * 应用图标
+					 */
+					icon: () => LocalizedString
+					/**
+					 * 模式图标
+					 */
+					mode: () => LocalizedString
+					/**
+					 * 不显示
+					 */
+					none: () => LocalizedString
+				}
 			}
 		}
 		changelog: {

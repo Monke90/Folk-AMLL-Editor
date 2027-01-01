@@ -3,13 +3,13 @@ import { currentLocaleItem, localeItemList, localeOptNotMatch, localeOptRef, t }
 import { useLocalStorage } from '@vueuse/core'
 import { shallowRef, watch } from 'vue'
 
-import { compatibilityMap } from '@core/compat'
 import { type PreferenceSchema, getDefaultPref } from '@core/pref'
 
 import { usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
 
 import AboutPref from './AboutPref.vue'
 import AppearancePref from './AppearancePref.vue'
+import DiscordPref from './DiscordPref.vue'
 import LintRulesPref from './LintRulesPref.vue'
 import PrefItem from './PrefItem.vue'
 import PrefNumberItem from './PrefNumberItem.vue'
@@ -28,6 +28,7 @@ const prefTabs = [
   { key: 'preview', icon: 'mdi mdi-play-box-outline', label: tt.tabs.preview() },
   { key: 'linter', icon: 'mdi mdi-check-decagram-outline', label: tt.tabs.linter() },
   { key: 'services', icon: 'mdi mdi-connection', label: tt.tabs.services() },
+  { key: 'discord', icon: 'pi pi-discord', label: tt.tabs.discord() },
   { key: 'about', icon: 'mdi mdi-information-outline', label: tt.tabs.about() },
 ] as const
 type PrefTabKey = (typeof prefTabs)[number]['key']
@@ -54,9 +55,6 @@ async function handleReset() {
 }
 
 const isDesktopApp = '__TAURI_INTERNALS__' in window
-function openReleases() {
-  window.open(`${__REPO_URL__}/releases`, '_blank')
-}
 
 const selectedLanguageItem = shallowRef(currentLocaleItem)
 watch(selectedLanguageItem, (val) => {
@@ -122,21 +120,6 @@ const specFollowOptns = [
       <PrefSwitchItem pref-key="packAudioToProject" />
       <PrefSwitchItem pref-key="ttmlAsDefault" />
       <PrefSwitchItem v-if="isDesktopApp" pref-key="highPerformanceMode" />
-      <PrefSwitchItem v-if="isDesktopApp" pref-key="discordRichPresenceEnabled" />
-      <PrefItem
-        v-else
-        :label="tt.items.discordRichPresenceEnabled()"
-        :desc="tt.items.discordRichPresenceWebHint()"
-      >
-        <Button
-          size="small"
-          severity="secondary"
-          icon="mdi mdi-download"
-          :aria-label="tt.items.discordRichPresenceDownload()"
-          v-tooltip.left="tt.items.discordRichPresenceDownload()"
-          @click="openReleases"
-        />
-      </PrefItem>
       <PrefSwitchItem pref-key="notifyCompatIssuesOnStartup" />
       <PrefItem :label="tt.items.compatibilityReport()" :desc="tt.items.compatibilityReportDesc()">
         <Button
@@ -259,6 +242,10 @@ const specFollowOptns = [
       <TranslateKeysPref />
     </div>
 
+    <div v-else-if="prefTab === 'discord'" class="pref-grid">
+      <DiscordPref class="pref-wide" />
+    </div>
+
     <div v-else class="pref-grid">
       <AboutPref class="pref-wide" />
     </div>
@@ -272,7 +259,9 @@ const specFollowOptns = [
 // A rounded bar that stays at the top while the settings scroll under it, blurred
 .pref-tabs {
   position: sticky;
-  top: 0;
+  // The scroll area has 0.8rem of padding on top; stick above it so nothing shows
+  // between the panel's title and this bar
+  top: -0.8rem;
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
