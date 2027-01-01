@@ -1,5 +1,7 @@
 import { useLocalStorage } from '@vueuse/core'
 
+import { type Rgb, resolveColor, rgbCss } from '@core/theme/resolveColor'
+
 /** The picture behind the AMLL preview, shrunk and kept in the browser between visits */
 export const amllCover = useLocalStorage('folk-amll-cover', '')
 
@@ -17,8 +19,11 @@ export async function setCoverFromFile(file: File) {
 
 /** Without a cover, a blend of the app's accent colours stands in for one */
 export function accentCover(): string {
-  const css = getComputedStyle(document.documentElement)
-  const color = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback
+  // Styles write these in several colour formats; the canvas gets them as plain RGB
+  const color = (name: string, fallback: string) => {
+    const hex = fallback.match(/[0-9a-f]{2}/gi)!.map((h) => parseInt(h, 16))
+    return rgbCss(resolveColor(`var(${name}, ${fallback})`, hex as Rgb))
+  }
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 256
   const ctx = canvas.getContext('2d')!

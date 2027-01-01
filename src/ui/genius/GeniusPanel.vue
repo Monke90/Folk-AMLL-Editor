@@ -686,6 +686,10 @@ function removeExtra(id: string) {
     padding: 0 0.1em;
   }
   position: relative;
+  // Room for the row's buttons, so they never cover the words
+  &:has(.g-actions) {
+    padding-right: 3.6rem;
+  }
   &:hover .g-actions,
   &:focus-within .g-actions {
     opacity: 1;

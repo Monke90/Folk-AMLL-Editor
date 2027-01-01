@@ -253,6 +253,14 @@
   .p-toggleswitch-handle {
     box-shadow: none;
   }
+  // Square choices; the standard rounding is set with !important
+  .seg-group,
+  .seg-group .seg-btn,
+  .p-selectbutton,
+  .p-selectbutton:not(.view-switcher) .p-togglebutton,
+  .p-selectbutton .p-togglebutton-content {
+    border-radius: 0 !important;
+  }
   .p-togglebutton-checked,
   .seg-btn[aria-pressed='true'] {
     color: var(--cp-bg) !important;

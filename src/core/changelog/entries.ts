@@ -24,7 +24,35 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.1.6',
+    title: 'Fix words while timing, and tidier styles',
+    added: [
+      {
+        lead: 'Double-click a word in Time to fix its text.',
+        detail:
+          'The word turns into a text box right where it is. Enter or clicking away saves it, Esc cancels. Ctrl or ⌘ + double-click opens Split Word for it',
+      },
+    ],
+    fixed: [
+      {
+        lead: 'The spectrogram bars and the waveform follow your colour.',
+        detail:
+          'They stayed black in system24 and red after leaving Cyberpunk; now they change with the accent and the style straight away',
+      },
+      {
+        lead: 'Buttons match every style.',
+        detail:
+          'Switches and choice buttons are square in system24 and Cyberpunk, the spectrogram options fill their rows, and the Genius row buttons no longer cover the words',
+      },
+      {
+        lead: 'The player label no longer covers its buttons in system24.',
+        detail: 'And menus and pop-ups in Liquid Glass are blurred again',
+      },
+    ],
+  },
+  {
     version: '1.1.5',
+    date: '2027-01-01',
     title: 'Easier word splitting, and dragging in the desktop app',
     added: [
       {

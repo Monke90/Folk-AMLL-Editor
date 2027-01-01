@@ -67,7 +67,9 @@
     transform: scale(1.1);
   }
   &.selected {
-    box-shadow: 0 0 0 2px var(--p-content-background), 0 0 0 4px var(--swatch-color, currentColor);
+    box-shadow:
+      0 0 0 2px var(--p-content-background),
+      0 0 0 4px var(--swatch-color, currentColor);
   }
 }
 

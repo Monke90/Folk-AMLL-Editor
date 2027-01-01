@@ -42,7 +42,32 @@
   --p-button-secondary-active-background: var(--s24-bg-1);
   --p-button-secondary-border-color: var(--s24-border);
   --p-button-secondary-color: var(--s24-text-2);
-  --p-toggleswitch-background: var(--s24-bg-1);
+  // Switches: a small outlined box with a square knob, like a text-mode [■ ] toggle
+  --p-toggleswitch-width: 2.3rem;
+  --p-toggleswitch-height: 1.2rem;
+  --p-toggleswitch-gap: 0.2rem;
+  --p-toggleswitch-handle-size: 0.7rem;
+  --p-toggleswitch-border-width: 1px;
+  --p-toggleswitch-border-color: var(--s24-text-5);
+  --p-toggleswitch-hover-border-color: var(--s24-text-4);
+  --p-toggleswitch-background: var(--s24-bg-3);
+  --p-toggleswitch-hover-background: var(--s24-bg-2);
+  --p-toggleswitch-checked-background: color-mix(
+    in srgb,
+    var(--p-primary-color) 18%,
+    var(--s24-bg-3)
+  );
+  --p-toggleswitch-checked-hover-background: color-mix(
+    in srgb,
+    var(--p-primary-color) 26%,
+    var(--s24-bg-3)
+  );
+  --p-toggleswitch-checked-border-color: var(--p-primary-color);
+  --p-toggleswitch-checked-hover-border-color: var(--p-primary-color);
+  --p-toggleswitch-handle-background: var(--s24-text-4);
+  --p-toggleswitch-handle-hover-background: var(--s24-text-3);
+  --p-toggleswitch-handle-checked-background: var(--p-primary-color);
+  --p-toggleswitch-handle-checked-hover-background: var(--p-primary-color);
   --p-slider-track-background: var(--s24-bg-1);
   --p-overlay-popover-background: var(--s24-bg-3);
   --p-overlay-select-background: var(--s24-bg-3);
@@ -120,6 +145,10 @@
   .player.player::before {
     content: 'player';
   }
+  // The player's buttons sit just under its top border; keep them clear of its name
+  .player.player {
+    padding-top: 0.45rem;
+  }
   .sidebar.sidebar::before {
     content: 'panel';
   }
@@ -194,6 +223,38 @@
   }
   .p-toggleswitch-handle {
     box-shadow: none;
+  }
+  // Segmented choices: one outlined strip, the chosen one filled with a tint of the accent
+  // The rounded corners of the standard choices are set with !important; square them here
+  .seg-group .seg-btn,
+  .p-selectbutton:not(.view-switcher) .p-togglebutton,
+  .p-selectbutton .p-togglebutton-content {
+    border-radius: 0 !important;
+  }
+  .seg-group,
+  .p-selectbutton {
+    border: 1px solid var(--s24-border);
+    background: var(--s24-bg-3);
+    padding: 2px;
+  }
+  .seg-btn,
+  .p-selectbutton .p-togglebutton {
+    font-family: var(--font-monospace);
+    box-shadow: none !important;
+    &::after,
+    &::before {
+      display: none;
+    }
+  }
+  .seg-btn[aria-pressed='true'],
+  .p-selectbutton .p-togglebutton-checked {
+    color: var(--p-primary-color) !important;
+    background: color-mix(in srgb, var(--p-primary-color) 16%, var(--s24-bg-3)) !important;
+    box-shadow: inset 0 0 0 1px var(--p-primary-color) !important;
+    .p-togglebutton-content {
+      background: transparent;
+      box-shadow: none;
+    }
   }
   // Menus and pop-ups: a plain box with a border in the accent colour
   .p-popover,

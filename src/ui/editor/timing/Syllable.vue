@@ -18,7 +18,23 @@
         class="pi pi-bookmark-fill"
         style="color: var(--p-button-text-warn-color); margin-right: 0.3em"
       ></i>
-      <span class="tsyl-text" @dblclick="handleTextDbClick">
+      <input
+        v-if="editing"
+        ref="editInput"
+        v-model="draft"
+        class="tsyl-edit"
+        type="text"
+        spellcheck="false"
+        :size="Math.max(draft.length, 2)"
+        :aria-label="tt.editText()"
+        @keydown.enter.prevent="commitEdit"
+        @keydown.esc.prevent.stop="editing = false"
+        @keydown.stop
+        @blur="commitEdit"
+        @mousedown.stop
+        @dblclick.stop
+      />
+      <span v-else class="tsyl-text" :data-tip="tt.dblclickTip()" @dblclick="handleTextDbClick">
         {{ props.syllable.text }}
       </span>
     </div>
@@ -36,16 +52,16 @@
 
 <script setup lang="ts">
 import { t } from '@i18n'
-import { computed, watch } from 'vue'
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 
 import { audioEngine } from '@core/audio'
-import { type LyricLine, type LyricSyllable, View } from '@core/types'
+import type { LyricLine, LyricSyllable } from '@core/types'
 
-import { usePrefStore, useRuntimeStore, useStaticStore } from '@states/stores'
+import { usePrefStore, useRuntimeStore } from '@states/stores'
 
 import { forceOutsideBlur } from '@utils/forceOutsideBlur'
-import { tryRaf } from '@utils/tryRaf'
 
+import { splitTarget } from '@ui/editor/content/splitWord'
 import { useSyllableLint } from '@ui/editor/lint/hover'
 
 import Timestamp from './Timestamp.vue'
@@ -97,16 +113,32 @@ watch([isActive, () => prefStore.scrollWithPlayback], () => {
 //   if (isSelected.value && !prefStore.scrollWithPlayback) emit('needScroll', props.parentIndex)
 // })
 
-function handleTextDbClick() {
-  runtimeStore.currentView = View.Content
-  const id = props.syllable.id
-  tryRaf(() => {
-    const hooks = useStaticStore().syllableHooks.get(id)
-    if (hooks) {
-      hooks.focusInput()
-      return true
-    }
+// Double-click a word to fix its text right here, while timing (like Spicy's tool);
+// Ctrl or ⌘ + double-click opens Split Word for it
+const editing = ref(false)
+const draft = ref('')
+const editInput = useTemplateRef('editInput')
+function handleTextDbClick(e: MouseEvent) {
+  if (e.ctrlKey || e.metaKey) {
+    splitTarget.value = { line: props.parent, syllable: props.syllable }
+    runtimeStore.dialogShown.splitWord = true
+    return
+  }
+  draft.value = props.syllable.text
+  editing.value = true
+  void nextTick(() => {
+    const el = editInput.value
+    if (!el) return
+    el.focus()
+    // Select the word but not the space after it, which most edits keep
+    el.setSelectionRange(0, draft.value.trimEnd().length)
   })
+}
+function commitEdit() {
+  if (!editing.value) return
+  editing.value = false
+  // An emptied word keeps its text; delete it from the Edit tab or its menu
+  if (draft.value.trim() && draft.value !== props.syllable.text) props.syllable.text = draft.value
 }
 </script>
 
@@ -172,6 +204,22 @@ function handleTextDbClick() {
   .timestamp-input {
     border: 1px solid var(--p-content-border-color);
   }
+}
+.tsyl-edit {
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  min-width: 2ch;
+  max-width: 24ch;
+}
+.tsyl-content:has(.tsyl-edit) {
+  border-color: var(--p-primary-color);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--p-primary-color) 35%, transparent);
 }
 .tsyl-content {
   min-width: 3rem;

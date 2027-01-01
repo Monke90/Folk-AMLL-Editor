@@ -35,12 +35,13 @@
 </template>
 
 <script setup lang="ts">
-import { useCssVar, useElementBounding } from '@vueuse/core'
+import { useElementBounding } from '@vueuse/core'
 import { clamp } from 'lodash-es'
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import WaveSurfer from 'wavesurfer.js'
 
 import { audioEngine } from '@core/audio'
+import { resolveColor, rgbCss, useThemeColorVersion } from '@core/theme/resolveColor'
 
 import { usePrefStore, useRuntimeStore } from '@states/stores'
 
@@ -125,17 +126,24 @@ const highlightRanges = computed(() => {
 })
 
 const wavesurferEl = useTemplateRef('wavesurferEl')
-const primaryColor = useCssVar('--p-primary-color')
+// The accent as plain RGB: wavesurfer paints on a canvas, which cannot read CSS variables,
+// and it must follow every style and accent change
+const waveColor = () => rgbCss(resolveColor('var(--p-primary-color)', [245, 166, 91]))
 let wsInstance: WaveSurfer | null = null
+watch(useThemeColorVersion(), () => {
+  const color = waveColor()
+  wsInstance?.setOptions({ waveColor: color, progressColor: color })
+})
 const createWs = () => {
   if (!wavesurferEl.value || !containerEl.value) return
+  const color = waveColor()
   wsInstance = WaveSurfer.create({
     media: audioEngine.audioEl,
     container: wavesurferEl.value,
     height: containerEl.value.clientHeight + 1,
     hideScrollbar: true,
-    waveColor: primaryColor.value,
-    progressColor: primaryColor.value,
+    waveColor: color,
+    progressColor: color,
     cursorWidth: 0,
     barHeight: 0.8,
     barWidth: 3,

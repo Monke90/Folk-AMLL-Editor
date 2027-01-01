@@ -16,7 +16,6 @@ $menu-spring: cubic-bezier(0.2, 1.25, 0.4, 1);
   border: 1px solid var(--menu-border) !important;
   background: var(--menu-bg) !important;
   backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
   box-shadow:
     0 1px 0 color-mix(in srgb, white 6%, transparent) inset,
     0 14px 38px -10px rgb(0 0 0 / 0.45),

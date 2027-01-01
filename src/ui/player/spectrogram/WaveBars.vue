@@ -8,9 +8,7 @@ import { nextTick, onMounted, onUnmounted, useTemplateRef, watch } from 'vue'
 
 import { audioEngine } from '@core/audio'
 import { useSpectrogramContext } from '@core/spectrogram/SpectrogramContext'
-import { useEffectiveDark } from '@core/theme'
-
-import { usePrefStore } from '@states/stores'
+import { type Rgb, resolveColor, useThemeColorVersion } from '@core/theme/resolveColor'
 
 // The band is drawn as a row of bars, one per slice of time: tall bars in the accent color,
 // shorter ones fading toward the background. A bar is BAR_PX wide on screen whatever the
@@ -21,8 +19,6 @@ const GAP_PX = 1
 const CHIPS_RESERVE_PX = 46
 
 const ctx = useSpectrogramContext()
-const prefStore = usePrefStore()
-const isDark = useEffectiveDark()
 const canvasEl = useTemplateRef('canvasEl')
 const { width, height } = useElementSize(canvasEl)
 
@@ -54,13 +50,6 @@ function getEnvelope(buffer: AudioBuffer) {
   return envelope
 }
 
-type Rgb = [number, number, number]
-function readColor(el: HTMLElement, cssColor: string): Rgb {
-  el.style.color = cssColor
-  const match = getComputedStyle(el).color.match(/\d+(\.\d+)?/g)
-  if (!match) return [245, 166, 91]
-  return [Number(match[0]), Number(match[1]), Number(match[2])]
-}
 const mixRgb = (a: Rgb, b: Rgb, t: number): Rgb => [
   Math.round(a[0] * t + b[0] * (1 - t)),
   Math.round(a[1] * t + b[1] * (1 - t)),
@@ -71,10 +60,10 @@ const css = (c: Rgb) => `rgb(${c[0]},${c[1]},${c[2]})`
 // Theme colors, read once per theme change: reading them on every frame made the browser
 // recalculate the page's styles twice a frame while scrolling
 let colors: { accent: Rgb; ground: Rgb } | null = null
-function themeColors(canvas: HTMLCanvasElement) {
+function themeColors() {
   colors ??= {
-    accent: readColor(canvas, 'var(--p-primary-color)'),
-    ground: readColor(canvas, 'var(--global-background)'),
+    accent: resolveColor('var(--p-primary-color)', [245, 166, 91]),
+    ground: resolveColor('var(--global-background)', [20, 20, 20]),
   }
   return colors
 }
@@ -103,7 +92,7 @@ function draw() {
   g.clearRect(0, 0, width.value, height.value)
   if (!buffer) return
 
-  const { accent, ground } = themeColors(canvas)
+  const { accent, ground } = themeColors()
   // Loud bars are the most saturated, quiet ones fade toward the background. Bars of each
   // shade are collected into one path and filled together.
   const shades = [0.22, 0.55, 1].map((t) => css(mixRgb(accent, ground, t)))
@@ -143,10 +132,9 @@ watch(
   [ctx.scrollLeft, ctx.zoom, ctx.gain, width, height, () => audioEngine.audioBuffer],
   scheduleDraw,
 )
-watch([() => prefStore.themeAccent, isDark], () => {
+watch(useThemeColorVersion(), () => {
   colors = null
-  // The new colors are only in the page once the theme change has been drawn
-  requestAnimationFrame(scheduleDraw)
+  scheduleDraw()
 })
 </script>
 

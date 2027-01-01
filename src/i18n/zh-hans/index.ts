@@ -115,6 +115,8 @@ const zhHans = {
     },
     syllable: {
       startTime: '音节起始时间',
+      editText: '单词文本',
+      dblclickTip: '双击修改文本 · Ctrl+双击拆分',
       endTime: '音节结束时间',
     },
     preview: {

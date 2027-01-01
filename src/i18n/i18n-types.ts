@@ -320,6 +320,14 @@ type RootTranslation = {
 			 */
 			startTime: string
 			/**
+			 * 单​词​文​本
+			 */
+			editText: string
+			/**
+			 * 双​击​修​改​文​本​ ​·​ ​C​t​r​l​+​双​击​拆​分
+			 */
+			dblclickTip: string
+			/**
 			 * 音​节​结​束​时​间
 			 */
 			endTime: string
@@ -6614,6 +6622,14 @@ export type TranslationFunctions = {
 			 * 音节起始时间
 			 */
 			startTime: () => LocalizedString
+			/**
+			 * 单词文本
+			 */
+			editText: () => LocalizedString
+			/**
+			 * 双击修改文本 · Ctrl+双击拆分
+			 */
+			dblclickTip: () => LocalizedString
 			/**
 			 * 音节结束时间
 			 */

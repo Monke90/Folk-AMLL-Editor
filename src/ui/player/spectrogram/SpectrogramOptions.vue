@@ -104,7 +104,8 @@ const rows = computed(() => {
 <style lang="scss">
 .spec-options {
   display: grid;
-  grid-template-columns: auto auto;
+  // The choices fill the rest of the row, so every row ends at the same place
+  grid-template-columns: auto 1fr;
   gap: 0.5rem 0.9rem;
   align-items: center;
 }
@@ -113,6 +114,15 @@ const rows = computed(() => {
   > span {
     font-size: 0.85rem;
     color: var(--p-text-muted-color);
+  }
+  > .p-selectbutton {
+    display: flex;
+    width: 100%;
+    > .p-togglebutton {
+      flex: 1 1 auto;
+      justify-content: center;
+      white-space: nowrap;
+    }
   }
 }
 </style>

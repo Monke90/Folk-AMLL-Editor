@@ -118,6 +118,8 @@ const en = {
     },
     syllable: {
       startTime: 'Syllable start time',
+      editText: 'Word text',
+      dblclickTip: 'Double-click to fix the text · Ctrl+double-click to split',
       endTime: 'Syllable end time',
     },
     preview: {
