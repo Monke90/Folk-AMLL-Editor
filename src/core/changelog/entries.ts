@@ -24,7 +24,7 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
-    version: '1.1.2',
+    version: '1.1.3',
     title: 'Covers for every song, and website updates',
     changed: [
       {
@@ -36,7 +36,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       {
         lead: 'Discord finds the cover for any song.',
         detail:
-          'From the lyrics’ Spotify ID, your checklist, or a Spotify search by the song’s title and artist, or by the lyrics’ or audio file’s name',
+          'No Spotify ID or checklist needed: it uses the song’s title and artist from the lyrics, the audio file’s tags or the file names, and looks them up on Apple Music, Deezer and MusicBrainz',
       },
       {
         lead: 'Checklist covers match more songs.',
@@ -47,6 +47,12 @@ export const CHANGELOG: ChangelogEntry[] = [
         detail: 'It compares itself with the newest code, and shows the right version number',
       },
     ],
+  },
+  {
+    version: '1.1.2',
+    date: '2027-01-01',
+    title: 'A second build of 1.1.1',
+    changed: [{ lead: 'No changes.', detail: 'Built from the same code as 1.1.1' }],
   },
   {
     version: '1.1.1',
