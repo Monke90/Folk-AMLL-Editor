@@ -123,7 +123,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       {
         lead: 'The spectrogram shows in the desktop app.',
         detail:
-          'Its fast renderer could wait forever to start; a second renderer now draws whenever it can’t',
+          'Its fast renderer’s helpers couldn’t load there, so it waited forever; they start from the page now, and a second renderer draws if they ever can’t',
       },
       {
         lead: 'Song covers load.',
