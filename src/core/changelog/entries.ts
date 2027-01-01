@@ -25,8 +25,22 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     version: '1.1.0',
-    title: 'Autosave, see-through themes, fewer prompts',
+    title: 'Liquid Glass, Discord presence and autosave',
     highlights: [
+      {
+        lead: 'Liquid Glass.',
+        detail:
+          'A new style in Settings → Appearance: frosted glass panels over the moving Spicy Lyrics background',
+      },
+      {
+        lead: 'Discord Rich Presence, your way.',
+        detail:
+          'Settings → Discord shows a live preview of your activity, with privacy presets, pictures, timer, text for each mode and a Get Tool button',
+      },
+      {
+        lead: 'Sign in with Discord in the desktop app.',
+        detail: 'Your TTML checklist syncs there too, not only on the website',
+      },
       {
         lead: 'Nothing gets lost anymore.',
         detail:
@@ -69,11 +83,23 @@ export const CHANGELOG: ChangelogEntry[] = [
     ],
     added: [
       {
+        lead: 'Hide when idle.',
+        detail: 'Discord stops showing your activity after a while without edits or playback',
+      },
+      {
         lead: 'Drop files on the desktop app.',
         detail: 'Lyric files and songs dropped on the window open straight away',
       },
     ],
     fixed: [
+      {
+        lead: 'The Discord logo shows again.',
+        detail: 'The sign-in button had a blank icon',
+      },
+      {
+        lead: 'Nothing peeks out above the Settings tab bar.',
+        detail: 'It now sticks flush to the top while you scroll',
+      },
       {
         lead: 'The background picture’s drop zone text is centred.',
         detail: '"Choose or drop an image" no longer sits to one side',
