@@ -81,3 +81,13 @@ interface ImportMetaEnv {
 
   readonly VITE_BUILD_CHANNEL: 'STABLE' | 'BETA' | undefined
 }
+
+// Signalsmith Stretch ships no types: it resolves to an AudioNode with extra methods
+// (see src/core/audio/stretch.ts for the ones used)
+declare module 'signalsmith-stretch' {
+  const SignalsmithStretch: (
+    context: BaseAudioContext,
+    channelOptions?: AudioWorkletNodeOptions,
+  ) => Promise<AudioWorkletNode>
+  export default SignalsmithStretch
+}

@@ -5,6 +5,7 @@ import { usePrefStore } from '@states/stores'
 import { provideListener } from '@utils/provideListener'
 
 import { useNcmResolver } from './ncm'
+import { attachStretch, detachStretch } from './stretch'
 
 const audioEl = new Audio()
 let revokeUrlHook: (() => void) | null = null
@@ -50,6 +51,7 @@ function _mount(src: Blob, filename: string): void
 function _mount(src: File): void
 function _mount(src: Blob | File, filename?: string): void {
   audioEl.pause()
+  detachStretch()
   audioEl.currentTime = 0
   audioEl.playbackRate = 1
   filenameRef.value = filename ?? (src instanceof File ? src.name : undefined)
@@ -72,6 +74,8 @@ function _mount(src: Blob | File, filename?: string): void {
       audioEl.playbackRate = playbackRateRef.value
       audioEl.volume = volumeRef.value
       maintainMediaSession()
+      // Clean sound at any speed (see stretch.ts); the element's own sound until it's ready
+      void attachStretch(audioEl, decoded)
       _dispatchLoaded()
     },
     { once: true },
@@ -161,6 +165,7 @@ const playbackRateRef = computed({
 
 const destroy = () => {
   audioEl.pause()
+  detachStretch()
   revokeUrlHook?.()
   revokeUrlHook = null
   audioEl.src = ''
