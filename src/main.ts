@@ -65,3 +65,9 @@ app.use(FloatingVue, {
 })
 
 app.mount('#app')
+
+// For the desktop smoke test in CI only (scripts/desktop-smoke.cjs), which sets this flag
+if (localStorage.getItem('folk-smoke') === '1')
+  void import('@core/audio').then(({ audioEngine }) => {
+    ;(window as unknown as { __folkSmoke: object }).__folkSmoke = { audioEngine }
+  })

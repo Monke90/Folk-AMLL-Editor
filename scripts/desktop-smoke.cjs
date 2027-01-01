@@ -31,6 +31,60 @@ const notice = (title, data) =>
   })
   notice('desktop-page', info)
   await page.screenshot({ path: 'installer-shots/9-app.png' })
+
+  // The spectrogram: load a generated song, turn it on, and report what happens
+  const logs = []
+  const keep = (where) => (m) => logs.push(`${where} ${m.type()}: ${m.text()}`.slice(0, 300))
+  page.on('console', keep('page'))
+  page.on('pageerror', (e) => logs.push(`page error: ${e.message}`.slice(0, 300)))
+  page.on('worker', (w) => {
+    logs.push(`worker started: ${w.url()}`)
+    w.on('console', keep('worker'))
+  })
+  await page.evaluate(() => localStorage.setItem('folk-smoke', '1'))
+  await page.reload()
+  await page.waitForLoadState('load')
+  await page.waitForTimeout(4000)
+  const mounted = await page.evaluate(async () => {
+    const rate = 44100
+    const n = rate * 8
+    const buf = new ArrayBuffer(44 + n * 2)
+    const v = new DataView(buf)
+    const str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)))
+    str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVE'); str(12, 'fmt ')
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true)
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true)
+    v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 2, true)
+    for (let i = 0; i < n; i++) {
+      const t = i / rate
+      const s = Math.sin(2 * Math.PI * (220 + 200 * Math.sin(t)) * t) * 0.5 + (Math.random() - 0.5) * 0.1
+      v.setInt16(44 + i * 2, s * 32767, true)
+    }
+    if (!window.__folkSmoke) return 'no smoke hook'
+    window.__folkSmoke.audioEngine.mount(new File([buf], 'smoke.wav', { type: 'audio/wav' }))
+    return 'ok'
+  })
+  logs.push(`mount: ${mounted}`)
+  await page.waitForTimeout(3000)
+  const button = page.locator('button:has(.mdi-chart-box-outline)')
+  logs.push(`button disabled: ${await button.isDisabled().catch((e) => String(e))}`)
+  await button.click({ timeout: 5000 }).catch((e) => logs.push(`click failed: ${e.message}`))
+  await page.waitForTimeout(10000)
+  const view = await page.evaluate(() => {
+    const el = document.querySelector('.spectrogram-view')
+    if (!el) return { present: false }
+    const r = el.getBoundingClientRect()
+    return {
+      present: true,
+      box: [r.x, r.y, r.width, r.height].map(Math.round),
+      canvases: el.querySelectorAll('canvas').length,
+      tiles: el.querySelectorAll('img, canvas').length,
+      text: el.innerText.slice(0, 200),
+    }
+  })
+  notice('desktop-spectrogram', { view, logs: logs.slice(-40) })
+  await page.screenshot({ path: 'installer-shots/10-spectrogram.png' })
+  await page.evaluate(() => localStorage.removeItem('folk-smoke'))
   await browser.close()
 })().catch((e) => {
   notice('desktop-error', { message: String(e && e.stack ? e.stack : e) })
