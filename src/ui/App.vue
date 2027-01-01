@@ -1,6 +1,7 @@
 <template>
+  <GlassBackground v-if="prefStore.themeStyle === 'glass'" />
   <div
-    v-if="backdropImage"
+    v-else-if="backdropImage"
     class="app-backdrop"
     aria-hidden="true"
     :style="{
@@ -68,6 +69,7 @@ import { hasOverlayScrollbar } from '@utils/checkOverlayScrollbar'
 import { isInputEl } from '@utils/isInputEl'
 
 import DiscordPresence from './DiscordPresence.vue'
+import GlassBackground from './GlassBackground.vue'
 import UpdatePrompt from './UpdatePrompt.vue'
 import FontLoader from './components/FontLoader.vue'
 import DialogIndex from './dialogs/DialogIndex.vue'

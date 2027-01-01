@@ -67,6 +67,32 @@
     </section>
 
     <section class="ap-section">
+      <div class="ap-label">{{ ta.style() }}</div>
+      <div class="ap-themes" role="radiogroup" :aria-label="ta.style()">
+        <button
+          v-for="st in themeStyles"
+          :key="st.value"
+          type="button"
+          role="radio"
+          class="ap-theme"
+          :class="{ selected: prefStore.themeStyle === st.value }"
+          :aria-checked="prefStore.themeStyle === st.value"
+          @click="prefStore.themeStyle = st.value"
+        >
+          <span class="ap-style-look" :class="`style-${st.value}`">
+            <span class="panel"><i></i><i></i></span>
+            <span class="panel"><i></i><i></i></span>
+          </span>
+          <span class="ap-theme-name">
+            <i :class="st.icon" aria-hidden="true" />
+            {{ st.label }}
+          </span>
+          <span class="ap-style-desc">{{ st.desc }}</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="ap-section">
       <div class="ap-label">{{ ta.accent() }}</div>
       <div class="ap-accents" role="radiogroup" :aria-label="ta.accent()">
         <button
@@ -232,6 +258,21 @@ const themeModes = [
   { value: 'light' as const, label: ta.light(), icon: 'mdi mdi-white-balance-sunny' },
   { value: 'dark' as const, label: ta.dark(), icon: 'mdi mdi-weather-night' },
   { value: 'system' as const, label: ta.system(), icon: 'mdi mdi-monitor' },
+]
+
+const themeStyles = [
+  {
+    value: 'standard' as const,
+    label: ta.styleStandard(),
+    desc: ta.styleStandardDesc(),
+    icon: 'mdi mdi-card-outline',
+  },
+  {
+    value: 'glass' as const,
+    label: ta.styleGlass(),
+    desc: ta.styleGlassDesc(),
+    icon: 'mdi mdi-water-outline',
+  },
 ]
 
 const accentNow = computed(() => accentCss(prefStore.themeAccent, prefStore.themeCustomAccent))
@@ -790,5 +831,59 @@ const palettes = paletteNames.map(([value, label]) => {
   font-size: 0.8rem;
   font-weight: 500;
   padding: 0 0.1rem;
+}
+.ap-style-desc {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--p-text-muted-color);
+  text-align: left;
+}
+// Little pictures of each style: flat cards, or glass over moving colour
+.ap-style-look {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  height: 64px;
+  padding: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--p-text-color) 6%, transparent);
+  .panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 7px;
+    border-radius: 6px;
+    border: 1px solid var(--p-content-border-color);
+    background: var(--p-content-background);
+    i {
+      height: 5px;
+      border-radius: 3px;
+      background: color-mix(in srgb, var(--p-text-color) 22%, transparent);
+      &:last-child {
+        width: 60%;
+      }
+    }
+  }
+  &.style-glass {
+    background:
+      radial-gradient(circle at 25% 30%, var(--p-primary-400), transparent 55%),
+      radial-gradient(
+        circle at 80% 75%,
+        color-mix(in srgb, var(--p-primary-600) 60%, #6b1b58),
+        transparent 60%
+      ),
+      color-mix(in srgb, var(--p-primary-900) 60%, #111);
+    .panel {
+      background: linear-gradient(170deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.08));
+      border-color: rgb(255 255 255 / 0.35);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+      backdrop-filter: blur(6px);
+      i {
+        background: rgb(255 255 255 / 0.55);
+      }
+    }
+  }
 }
 </style>

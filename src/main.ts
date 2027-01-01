@@ -23,6 +23,7 @@ import '@ui/styles/redesign.scss'
 import '@ui/styles/rewrites.scss'
 import '@ui/styles/themes.scss'
 import '@ui/styles/surfaces.scss'
+import '@ui/styles/glass.scss'
 import 'floating-vue/dist/style.css'
 import 'primeicons/primeicons.css'
 

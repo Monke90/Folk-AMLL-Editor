@@ -609,6 +609,11 @@ const zhHans = {
         imageFailed: '无法读取该图片。',
         palette: '频谱图配色',
         spectrogram: '频谱图',
+        style: '风格',
+        styleStandard: '标准',
+        styleStandardDesc: '使用主题颜色的实色面板',
+        styleGlass: '液态玻璃',
+        styleGlassDesc: '动态 Spicy Lyrics 背景上的磨砂玻璃',
       },
       about: {
         tagline: '逐字 TTML 歌词编辑器',

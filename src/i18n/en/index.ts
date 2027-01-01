@@ -625,6 +625,11 @@ const en = {
         imageFailed: 'Could not read that image.',
         palette: 'Spectrogram colors',
         spectrogram: 'Spectrogram',
+        style: 'Style',
+        styleStandard: 'Standard',
+        styleStandardDesc: 'Solid panels in your theme colours',
+        styleGlass: 'Liquid Glass',
+        styleGlassDesc: 'Frosted glass over the moving Spicy Lyrics background',
       },
       about: {
         tagline: 'A lyric editor for word-synced TTML',

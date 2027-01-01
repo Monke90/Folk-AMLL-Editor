@@ -2074,6 +2074,26 @@ type RootTranslation = {
 				 * 频​谱​图
 				 */
 				spectrogram: string
+				/**
+				 * 风​格
+				 */
+				style: string
+				/**
+				 * 标​准
+				 */
+				styleStandard: string
+				/**
+				 * 使​用​主​题​颜​色​的​实​色​面​板
+				 */
+				styleStandardDesc: string
+				/**
+				 * 液​态​玻​璃
+				 */
+				styleGlass: string
+				/**
+				 * 动​态​ ​S​p​i​c​y​ ​L​y​r​i​c​s​ ​背​景​上​的​磨​砂​玻​璃
+				 */
+				styleGlassDesc: string
 			}
 			about: {
 				/**
@@ -8112,6 +8132,26 @@ export type TranslationFunctions = {
 				 * 频谱图
 				 */
 				spectrogram: () => LocalizedString
+				/**
+				 * 风格
+				 */
+				style: () => LocalizedString
+				/**
+				 * 标准
+				 */
+				styleStandard: () => LocalizedString
+				/**
+				 * 使用主题颜色的实色面板
+				 */
+				styleStandardDesc: () => LocalizedString
+				/**
+				 * 液态玻璃
+				 */
+				styleGlass: () => LocalizedString
+				/**
+				 * 动态 Spicy Lyrics 背景上的磨砂玻璃
+				 */
+				styleGlassDesc: () => LocalizedString
 			}
 			about: {
 				/**

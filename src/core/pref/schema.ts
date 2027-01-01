@@ -79,6 +79,8 @@ export interface PreferenceSchema {
   amllBgFps: number
   // Theme
   themeMode: 'system' | 'light' | 'dark'
+  /** Standard panels, or Liquid Glass over an animated background (styles/glass.scss) */
+  themeStyle: 'standard' | 'glass'
   /** A built-in accent, or 'custom' for themeCustomAccent */
   themeAccent: ThemeAccent | 'custom'
   /** The custom accent color, as #rrggbb */
@@ -155,6 +157,7 @@ export const getDefaultPref = (): PreferenceSchema => ({
   amllBgFlowSpeed: 2,
   amllBgFps: 30,
   themeMode: 'system',
+  themeStyle: 'standard',
   themeAccent: 'amber',
   themeCustomAccent: '#e0884a',
   appBackdropStrength: 60,

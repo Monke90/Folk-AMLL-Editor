@@ -43,6 +43,7 @@ export function applyAppTheme() {
     root.dataset.accent = prefStore.themeAccent
     // A background picture makes the panels see-through (styles/surfaces.scss)
     root.classList.toggle('has-backdrop', !!backdropImage.value)
+    root.classList.toggle('liquid-glass', prefStore.themeStyle === 'glass')
     if (prefStore.themeAccent === 'custom' && HEX_RE.test(prefStore.themeCustomAccent))
       root.style.setProperty('--custom-accent', prefStore.themeCustomAccent)
     else root.style.removeProperty('--custom-accent')
