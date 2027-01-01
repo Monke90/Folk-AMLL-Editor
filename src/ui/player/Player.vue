@@ -80,15 +80,8 @@
             type="button"
             class="seg-btn"
             :aria-pressed="showSpectrogram"
-            :disabled="!compatibilityMap.sharedArrayBuffer"
             :aria-label="showSpectrogram ? tt.hideSpectrogram() : tt.showSpectrogram()"
-            v-tooltip="
-              !compatibilityMap.sharedArrayBuffer
-                ? tt.spectrogramUnavailable()
-                : showSpectrogram
-                  ? tt.hideSpectrogram()
-                  : tt.showSpectrogram()
-            "
+            v-tooltip="showSpectrogram ? tt.hideSpectrogram() : tt.showSpectrogram()"
             @click="showSpectrogram = !showSpectrogram"
           >
             <i class="mdi mdi-chart-box-outline"></i>
@@ -105,7 +98,6 @@ import { clamp } from 'lodash-es'
 import { computed, ref, useTemplateRef } from 'vue'
 
 import { audioEngine } from '@core/audio'
-import { compatibilityMap } from '@core/compat'
 import { fileBackend, possibleAudioExts } from '@core/file'
 import { useGlobalKeyboard } from '@core/hotkey'
 import {

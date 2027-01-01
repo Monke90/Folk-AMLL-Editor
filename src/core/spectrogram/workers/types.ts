@@ -21,6 +21,8 @@ export type WorkerResponse =
   | { type: 'INIT_COMPLETE' }
   | { type: 'TILE_READY'; reqId: number; imageBitmap: ImageBitmap }
   | { type: 'ERROR'; reqId: number; message: string }
+  /** Which renderer draws the tiles, and why it isn't the WebAssembly one */
+  | { type: 'RENDERER'; renderer: 'wasm' | 'js'; reason?: string }
 
 export interface SpectrogramWorker extends Omit<Worker, 'postMessage'> {
   postMessage(message: WorkerRequest, transfer?: Transferable[]): void

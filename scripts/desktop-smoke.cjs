@@ -58,7 +58,14 @@ const notice = (title, data) =>
     logs.push(`worker started: ${w.url()}`)
     w.on('console', keep('worker'))
   })
-  await page.evaluate(() => localStorage.setItem('folk-smoke', '1'))
+  await page.evaluate(() => {
+    localStorage.setItem('folk-smoke', '1')
+    // The heat-map view, which needs the tile renderer (the bars view draws without it)
+    const raw = JSON.parse(localStorage.getItem('amll_editor:preference') || 'null')
+    const pref = raw && raw.data ? raw : { prefVersion: 1, data: {} }
+    pref.data.spectrogramStyle = 'spectrogram'
+    localStorage.setItem('amll_editor:preference', JSON.stringify(pref))
+  })
   step('reload')
   await page.reload({ timeout: 30_000 }).catch((e) => logs.push(`reload: ${e.message}`))
   step('mount')
@@ -112,7 +119,16 @@ const notice = (title, data) =>
       present: true,
       box: [r.x, r.y, r.width, r.height].map(Math.round),
       canvases: el.querySelectorAll('canvas').length,
-      tiles: el.querySelectorAll('img, canvas').length,
+      // Canvases with lit pixels: tiles that were really drawn
+      drawn: [...el.querySelectorAll('canvas')].filter((c) => {
+        const x = c.width && c.height && c.getContext('2d')
+        if (!x) return false
+        const d = x.getImageData(0, 0, c.width, c.height).data
+        let lit = 0
+        for (let i = 0; i < d.length; i += 4 * 97) if (d[i] + d[i + 1] + d[i + 2] > 60) lit++
+        return lit > 20
+      }).length,
+      renderer: window.__folkSpectrogram ? window.__folkSpectrogram.value : 'unknown',
       text: el.innerText.slice(0, 200),
     }
   })

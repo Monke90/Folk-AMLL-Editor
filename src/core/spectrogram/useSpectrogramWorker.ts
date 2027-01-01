@@ -11,6 +11,12 @@ import SpectrogramWorker from './workers/spectrogram.worker?worker'
 
 const MAX_CACHED_TILES = 70
 
+/** Which renderer the spectrogram uses; the desktop smoke test reads it too */
+export const spectrogramRenderer = ref<{ renderer: 'wasm' | 'js' | 'failed'; reason?: string }>()
+if (typeof window !== 'undefined')
+  (window as unknown as { __folkSpectrogram?: typeof spectrogramRenderer }).__folkSpectrogram =
+    spectrogramRenderer
+
 export type TileEntry = {
   bitmap: ImageBitmap
   width: number
@@ -34,6 +40,14 @@ class SpectrogramWorkerClient {
   constructor() {
     this.worker = new SpectrogramWorker()
     this.worker.onmessage = this.handleMessage.bind(this)
+    // A worker that fails to load or crashes would otherwise leave every tile waiting forever
+    this.worker.onerror = (e) => {
+      console.error('Spectrogram worker failed', e.message || e)
+      spectrogramRenderer.value = { renderer: 'failed', reason: e.message || 'worker error' }
+      for (const request of this.pendingRequests.values())
+        request.reject(new Error('Spectrogram worker failed'))
+      this.pendingRequests.clear()
+    }
   }
 
   private handleMessage(event: MessageEvent<WorkerResponse>) {
@@ -46,6 +60,10 @@ class SpectrogramWorkerClient {
       } else {
         msg.imageBitmap.close()
       }
+    } else if (msg.type === 'RENDERER') {
+      spectrogramRenderer.value = { renderer: msg.renderer, reason: msg.reason }
+      if (msg.renderer === 'js')
+        console.info('Spectrogram: drawing without WebAssembly', msg.reason)
     } else if (msg.type === 'ERROR') {
       const request = this.pendingRequests.get(msg.reqId)
       if (request) {

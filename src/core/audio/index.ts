@@ -62,7 +62,9 @@ function _mount(src: Blob | File, filename?: string): void {
     'loadedmetadata',
     async () => {
       const srcBuffer = await src.arrayBuffer()
-      const decoded = await new AudioContext().decodeAudioData(srcBuffer)
+      // Closed afterwards: browsers allow only a few open audio contexts
+      const decoder = new AudioContext()
+      const decoded = await decoder.decodeAudioData(srcBuffer).finally(() => void decoder.close())
       audioBufferRef.value = decoded
       lengthRef.value = Math.round(audioEl.duration * 1000)
       activatedRef.value = true
