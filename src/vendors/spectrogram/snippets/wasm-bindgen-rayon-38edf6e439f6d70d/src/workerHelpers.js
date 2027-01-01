@@ -84,6 +84,14 @@ export async function startWorkers(module, memory, builder) {
     receiver: builder.receiver()
   };
 
+  // Folk: the host may start the helpers itself (the desktop app can't load a worker started
+  // inside a worker, so the spectrogram worker asks the page to start them)
+  if (typeof globalThis.__folkSpawnHelpers === 'function') {
+    await globalThis.__folkSpawnHelpers(workerInit, builder.numThreads());
+    builder.build();
+    return;
+  }
+
   _workers = await Promise.all(
     Array.from({ length: builder.numThreads() }, async () => {
       // Self-spawn into a new Worker.

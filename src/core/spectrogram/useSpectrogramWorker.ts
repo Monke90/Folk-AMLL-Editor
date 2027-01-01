@@ -1,6 +1,7 @@
 import { type Ref, onUnmounted, ref, watch } from 'vue'
 
 import type {
+  HelperInit,
   SpectrogramWorker as SpectrogramWorkerType,
   TileGenerationParams,
   WorkerResponse,
@@ -26,8 +27,56 @@ export type TileEntry = {
   scaleKey: string
 }
 
+/** How long the page gives the pool's helpers to load before the fallback renderer takes over */
+const HELPER_TIMEOUT_MS = 6000
+
+/** Starts the thread pool's helper workers from the page and waits until each has joined */
+async function spawnHelpers(init: HelperInit, count: number): Promise<Worker[]> {
+  const workers: Worker[] = []
+  try {
+    await Promise.all(
+      Array.from({ length: count }, () => {
+        const worker = new Worker(
+          new URL(
+            '../../vendors/spectrogram/snippets/wasm-bindgen-rayon-38edf6e439f6d70d/src/workerHelpers.js',
+            import.meta.url,
+          ),
+          { type: 'module' },
+        )
+        workers.push(worker)
+        return new Promise<void>((resolve, reject) => {
+          const timer = setTimeout(
+            () => reject(new Error('helper did not start')),
+            HELPER_TIMEOUT_MS,
+          )
+          worker.addEventListener('message', ({ data }) => {
+            if (data?.type === 'wasm_bindgen_worker_ready') {
+              clearTimeout(timer)
+              resolve()
+            } else if (data?.type === 'wasm_bindgen_worker_error') {
+              clearTimeout(timer)
+              reject(new Error(`helper failed to start: ${data.message}`))
+            }
+          })
+          worker.addEventListener('error', (e) => {
+            clearTimeout(timer)
+            reject(new Error(`helper failed to load: ${e.message || e.type}`))
+          })
+          worker.postMessage(init)
+        })
+      }),
+    )
+    return workers
+  } catch (e) {
+    for (const worker of workers) worker.terminate()
+    throw e
+  }
+}
+
 class SpectrogramWorkerClient {
   private worker: SpectrogramWorkerType
+  /** The thread pool's helpers, kept so they aren't collected, and stopped with the worker */
+  private helpers: Worker[] = []
   private reqIdCounter = 0
   private pendingRequests = new Map<
     number,
@@ -60,6 +109,14 @@ class SpectrogramWorkerClient {
       } else {
         msg.imageBitmap.close()
       }
+    } else if (msg.type === 'SPAWN_HELPERS') {
+      spawnHelpers(msg.init, msg.count).then(
+        (workers) => {
+          this.helpers = workers
+          this.worker.postMessage({ type: 'HELPERS_READY' })
+        },
+        (e: Error) => this.worker.postMessage({ type: 'HELPERS_FAILED', reason: e.message }),
+      )
     } else if (msg.type === 'RENDERER') {
       spectrogramRenderer.value = { renderer: msg.renderer, reason: msg.reason }
       if (msg.renderer === 'js')
@@ -96,6 +153,8 @@ class SpectrogramWorkerClient {
 
   public terminate() {
     this.worker.terminate()
+    for (const helper of this.helpers) helper.terminate()
+    this.helpers = []
     this.pendingRequests.clear()
   }
 }

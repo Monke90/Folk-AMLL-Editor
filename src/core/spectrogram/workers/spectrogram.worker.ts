@@ -5,7 +5,7 @@ import init, {
 } from '@vendors/spectrogram'
 
 import { renderSpectrogram } from './jsSpectrogram'
-import type { SpectrogramWorkerScope } from './types'
+import type { HelperInit, SpectrogramWorkerScope } from './types'
 
 const ctx: SpectrogramWorkerScope = self as SpectrogramWorkerScope
 
@@ -20,6 +20,18 @@ const POOL_TIMEOUT_MS = 8000
 
 type Renderer = 'wasm' | 'js'
 let renderer: Promise<Renderer> | null = null
+
+// The thread pool's helpers are started by the page: the desktop app (WebView2) can't load a
+// worker started inside a worker, and from the page they load everywhere
+let helpersAnswer: { resolve: () => void; reject: (e: Error) => void } | null = null
+;(self as unknown as { __folkSpawnHelpers: unknown }).__folkSpawnHelpers = (
+  init: HelperInit,
+  count: number,
+) =>
+  new Promise<void>((resolve, reject) => {
+    helpersAnswer = { resolve, reject }
+    ctx.postMessage({ type: 'SPAWN_HELPERS', count, init })
+  })
 
 /**
  * Starts the WebAssembly renderer, or settles on the JavaScript one when it can't start:
@@ -55,9 +67,17 @@ function fallBackToJs(reason: string) {
 }
 
 ctx.onmessage = async (event) => {
-  const using = await chooseRenderer()
-
   const msg = event.data
+  // Answers to SPAWN_HELPERS come while the renderer is still starting, so they can't wait for it
+  if (msg.type === 'HELPERS_READY' || msg.type === 'HELPERS_FAILED') {
+    const answer = helpersAnswer
+    helpersAnswer = null
+    if (msg.type === 'HELPERS_READY') answer?.resolve()
+    else answer?.reject(new Error(msg.reason))
+    return
+  }
+
+  const using = await chooseRenderer()
 
   switch (msg.type) {
     case 'INIT':
