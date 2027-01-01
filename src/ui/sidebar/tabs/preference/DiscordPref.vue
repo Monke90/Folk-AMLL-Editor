@@ -223,59 +223,13 @@
       </label>
     </section>
 
-    <!-- Buttons under the activity -->
-    <section class="rpc-card-set">
-      <div class="rpc-set-head">{{ td.buttons() }}</div>
-      <p class="rpc-hint">{{ td.buttonsHint() }}</p>
-      <div class="rpc-button-row">
-        <ToggleSwitch
-          :model-value="s.websiteButton"
-          @update:model-value="(v) => set('websiteButton', v)"
-        />
-        <div class="rpc-button-fields">
-          <InputText
-            :model-value="s.websiteLabel"
-            size="small"
-            fluid
-            maxlength="32"
-            :disabled="!s.websiteButton"
-            :placeholder="td.label()"
-            @update:model-value="(v) => set('websiteLabel', v ?? '')"
-          />
-          <span class="rpc-url"><i class="mdi mdi-link-variant"></i> {{ WEBSITE_URL }}</span>
-        </div>
-      </div>
-      <div class="rpc-button-row">
-        <ToggleSwitch
-          :model-value="s.customButton"
-          @update:model-value="(v) => set('customButton', v)"
-        />
-        <div class="rpc-button-fields two">
-          <InputText
-            :model-value="s.customLabel"
-            size="small"
-            fluid
-            maxlength="32"
-            :disabled="!s.customButton"
-            :placeholder="td.label()"
-            @update:model-value="(v) => set('customLabel', v ?? '')"
-          />
-          <InputText
-            :model-value="s.customUrl"
-            size="small"
-            fluid
-            :disabled="!s.customButton"
-            placeholder="https://"
-            :invalid="s.customButton && !!s.customUrl && !isSafeUrl(s.customUrl)"
-            @update:model-value="(v) => set('customUrl', v ?? '')"
-          />
-        </div>
-      </div>
-      <p v-if="s.customButton && s.customUrl && !isSafeUrl(s.customUrl)" class="rpc-error">
-        {{ td.badUrl() }}
-      </p>
-      <p class="rpc-hint">{{ td.buttonsNote() }}</p>
-    </section>
+    <!-- The button under the activity -->
+    <PrefItem class="pref-wide" :label="td.button()" :desc="td.buttonDesc()">
+      <ToggleSwitch
+        :model-value="s.websiteButton"
+        @update:model-value="(v) => set('websiteButton', v)"
+      />
+    </PrefItem>
   </div>
 </template>
 
@@ -291,10 +245,8 @@ import {
   RPC_IMAGE_BASE,
   type RpcMode,
   type RpcPreset,
-  WEBSITE_URL,
   buildActivity,
   defaultDiscordRpc,
-  isSafeUrl,
 } from '@core/discord/activity'
 import { useRpcContext } from '@core/discord/context'
 
@@ -691,11 +643,6 @@ const openDownload = () => window.open(`${__REPO_URL__}/releases/latest`, '_blan
   line-height: 1.6;
   color: var(--p-text-muted-color);
 }
-.rpc-error {
-  margin: 0;
-  font-size: 0.78rem;
-  color: var(--p-red-400);
-}
 .rpc-chip {
   all: unset;
   margin: 0 0.15rem;
@@ -727,30 +674,5 @@ const openDownload = () => window.open(`${__REPO_URL__}/releases/latest`, '_blan
   i {
     color: var(--p-text-muted-color);
   }
-}
-.rpc-button-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  > .p-toggleswitch {
-    margin-top: 0.3rem;
-    flex-shrink: 0;
-  }
-}
-.rpc-button-fields {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  &.two {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 0.4rem;
-  }
-}
-.rpc-url {
-  font-size: 0.72rem;
-  color: var(--p-text-muted-color);
 }
 </style>

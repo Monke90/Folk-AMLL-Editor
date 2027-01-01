@@ -663,7 +663,8 @@ const en = {
         elapsed: '{time} elapsed',
         enable: 'Show activity in Discord',
         enableDesc: 'Shows what you are working on in your Discord profile, as set up below',
-        webOnly: 'Only the desktop app can talk to Discord. Set it up here; it applies once you use the app.',
+        webOnly:
+          'Only the desktop app can talk to Discord. Set it up here; it applies once you use the app.',
         download: 'Get the app',
         preset: 'Privacy',
         presetDesc: 'How much of the song others see',
@@ -687,11 +688,9 @@ const en = {
         insert: 'Add to the last box you used',
         firstLine: 'First line',
         secondLine: '{mode}',
-        buttons: 'Buttons',
-        buttonsHint: 'Up to two buttons under your activity that others can click',
-        label: 'Button text',
-        badUrl: 'Use a full https:// address',
-        buttonsNote: 'Discord hides buttons on your own profile; your friends see them.',
+        button: 'Get tool button',
+        buttonDesc:
+          'Adds a "Get tool" button under your activity that opens the website. Friends see it; Discord hides it on your own profile.',
         never: 'Never',
         minutes: '{count} min',
         modes: {

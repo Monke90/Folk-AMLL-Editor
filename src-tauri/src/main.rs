@@ -2,6 +2,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod discord;
+mod auth;
 mod files;
 mod performance;
 
@@ -56,6 +57,7 @@ fn main() {
         .manage(discord::DiscordState::default())
         .manage(files::FileState::default())
         .invoke_handler(tauri::generate_handler![
+            auth::discord_sign_in,
             discord::set_discord_activity,
             discord::clear_discord_activity,
             performance::set_high_performance,

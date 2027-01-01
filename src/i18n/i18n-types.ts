@@ -2316,25 +2316,13 @@ type RootTranslation = {
 				 */
 				secondLine: RequiredParams<'mode'>
 				/**
-				 * 按​钮
+				 * “​G​e​t​ ​t​o​o​l​”​ ​按​钮
 				 */
-				buttons: string
+				button: string
 				/**
-				 * 动​态​下​方​最​多​两​个​可​点​击​的​按​钮
+				 * 在​动​态​下​方​添​加​打​开​网​站​的​“​G​e​t​ ​t​o​o​l​”​按​钮​。​好​友​可​以​看​到​，​D​i​s​c​o​r​d​ ​不​会​在​你​自​己​的​资​料​上​显​示​。
 				 */
-				buttonsHint: string
-				/**
-				 * 按​钮​文​字
-				 */
-				label: string
-				/**
-				 * 请​使​用​完​整​的​ ​h​t​t​p​s​:​/​/​ ​地​址
-				 */
-				badUrl: string
-				/**
-				 * D​i​s​c​o​r​d​ ​不​会​在​你​自​己​的​资​料​上​显​示​按​钮​，​好​友​可​以​看​到​。
-				 */
-				buttonsNote: string
+				buttonDesc: string
 				/**
 				 * 从​不
 				 */
@@ -8361,25 +8349,13 @@ export type TranslationFunctions = {
 				 */
 				secondLine: (arg: { mode: unknown }) => LocalizedString
 				/**
-				 * 按钮
+				 * “Get tool” 按钮
 				 */
-				buttons: () => LocalizedString
+				button: () => LocalizedString
 				/**
-				 * 动态下方最多两个可点击的按钮
+				 * 在动态下方添加打开网站的“Get tool”按钮。好友可以看到，Discord 不会在你自己的资料上显示。
 				 */
-				buttonsHint: () => LocalizedString
-				/**
-				 * 按钮文字
-				 */
-				label: () => LocalizedString
-				/**
-				 * 请使用完整的 https:// 地址
-				 */
-				badUrl: () => LocalizedString
-				/**
-				 * Discord 不会在你自己的资料上显示按钮，好友可以看到。
-				 */
-				buttonsNote: () => LocalizedString
+				buttonDesc: () => LocalizedString
 				/**
 				 * 从不
 				 */

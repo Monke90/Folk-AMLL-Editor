@@ -21,16 +21,14 @@ export interface DiscordRpcSettings {
   details: string
   /** The second line for each mode, with {placeholders} */
   texts: Record<RpcMode, string>
+  /** A "Get tool" button under the activity, opening the website */
   websiteButton: boolean
-  websiteLabel: string
-  customButton: boolean
-  customLabel: string
-  customUrl: string
   /** Hide the activity after this many minutes without edits or playback; 0 keeps it */
   idleMinutes: number
 }
 
 export const WEBSITE_URL = 'https://folk-amll-tool.xyz'
+export const WEBSITE_BUTTON_LABEL = 'Get tool'
 /** Pictures for the activity, served by the website (public/rpc) */
 export const RPC_IMAGE_BASE = `${WEBSITE_URL}/rpc`
 
@@ -52,10 +50,6 @@ export const defaultDiscordRpc = (): DiscordRpcSettings => ({
   details: '{artist} - {title}',
   texts: { ...DEFAULT_TEXTS },
   websiteButton: true,
-  websiteLabel: 'Open Folk AMLL Editor',
-  customButton: false,
-  customLabel: '',
-  customUrl: '',
   idleMinutes: 10,
 })
 
@@ -130,8 +124,6 @@ export function fillTemplate(template: string, ctx: RpcContext, hideSong: boolea
   )
 }
 
-export const isSafeUrl = (url: string) => /^https:\/\/[^\s]+\.[^\s]+/.test(url.trim())
-
 export function buildActivity(s: DiscordRpcSettings, ctx: RpcContext): RpcActivity {
   const hideSong = s.preset === 'private'
   const modeImage = `${RPC_IMAGE_BASE}/${ctx.mode}.png`
@@ -149,11 +141,9 @@ export function buildActivity(s: DiscordRpcSettings, ctx: RpcContext): RpcActivi
   // The small picture would repeat the large one
   const small = s.smallImage === s.largeImage ? undefined : pick(s.smallImage)
 
-  const buttons: RpcActivity['buttons'] = []
-  if (s.websiteButton && s.websiteLabel.trim())
-    buttons.push({ label: s.websiteLabel.trim().slice(0, 32), url: WEBSITE_URL })
-  if (s.customButton && s.customLabel.trim() && isSafeUrl(s.customUrl))
-    buttons.push({ label: s.customLabel.trim().slice(0, 32), url: s.customUrl.trim() })
+  const buttons: RpcActivity['buttons'] = s.websiteButton
+    ? [{ label: WEBSITE_BUTTON_LABEL, url: WEBSITE_URL }]
+    : []
 
   const activity: RpcActivity = {
     details: fillTemplate(s.details, ctx, hideSong) || undefined,
@@ -164,7 +154,7 @@ export function buildActivity(s: DiscordRpcSettings, ctx: RpcContext): RpcActivi
     largeText: large?.text || undefined,
     smallImage: small?.image,
     smallText: small?.text || undefined,
-    buttons: buttons.slice(0, 2),
+    buttons,
   }
   if (s.timer === 'session') activity.startTimestamp = ctx.sessionStart
   else if (s.timer === 'song' && ctx.mode === 'playing') {
