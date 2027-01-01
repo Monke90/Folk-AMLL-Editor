@@ -105,28 +105,85 @@
         <button class="genius-link" @click="loadLyrics(song)">{{ tt.retry() }}</button>
       </p>
       <div v-else class="genius-lyrics" :class="{ plain: !pref.geniusCompare }">
+        <template v-if="pref.geniusCompare">
+          <div v-for="x in extrasAfter.get(-1) ?? []" :key="x.id" class="g-line g-extra">
+            <span v-tooltip.left="tt.extraTip()" class="g-extra-text" @click="jumpToId(x.id)">{{
+              x.text
+            }}</span>
+            <span class="g-actions">
+              <button v-tooltip.left="tt.removeLine()" @click="removeExtra(x.id)">
+                <i class="mdi mdi-delete-outline" />
+              </button>
+            </span>
+          </div>
+        </template>
         <template v-for="(item, i) in items" :key="i">
           <div v-if="item.kind === 'section'" class="g-section">{{ item.text }}</div>
           <div v-else-if="item.kind === 'blank'" class="g-gap" />
-          <div
-            v-else
-            class="g-line"
-            :class="pref.geniusCompare ? `g-${compared.get(item.index)?.status}` : ''"
-            :role="compared.get(item.index)?.editorIds.length ? 'button' : undefined"
-            :tabindex="compared.get(item.index)?.editorIds.length ? 0 : undefined"
-            v-tooltip.left="pref.geniusCompare ? lineTip(item.index) : undefined"
-            @click="jumpTo(item.index)"
-            @keydown.enter="jumpTo(item.index)"
-          >
-            <template v-if="pref.geniusCompare">
-              <template v-for="(w, k) in compared.get(item.index)?.words ?? []" :key="k">
-                <mark v-if="w.changed">{{ w.text }}</mark
-                ><template v-else>{{ w.text }}</template
-                >{{ ' ' }}
+          <template v-else>
+            <div
+              class="g-line"
+              :class="pref.geniusCompare ? `g-${compared.get(item.index)?.status}` : ''"
+              :role="compared.get(item.index)?.editorIds.length ? 'button' : undefined"
+              :tabindex="compared.get(item.index)?.editorIds.length ? 0 : undefined"
+              v-tooltip.left="pref.geniusCompare ? lineTip(item.index) : undefined"
+              @click="jumpTo(item.index)"
+              @keydown.enter="jumpTo(item.index)"
+            >
+              <template v-if="pref.geniusCompare">
+                <template v-for="(w, k) in compared.get(item.index)?.words ?? []" :key="k">
+                  <template v-if="w.kind === 'same'">{{ w.text }}</template
+                  ><button
+                    v-else
+                    class="g-word"
+                    :class="`w-${w.kind}`"
+                    v-tooltip.top="wordTip(w.kind)"
+                    @click.stop="applyWord(item, w.gap)"
+                  >
+                    {{ w.text }}</button
+                  >{{ ' ' }}
+                </template>
+                <span class="g-actions" @click.stop>
+                  <button
+                    v-if="compared.get(item.index)?.gapCount"
+                    v-tooltip.left="tt.useLine()"
+                    @click="applyLine(item)"
+                  >
+                    <i class="mdi mdi-check-all" />
+                  </button>
+                  <template v-if="compared.get(item.index)?.status === 'missing'">
+                    <button
+                      v-if="movable.get(item.index)"
+                      v-tooltip.left="tt.moveHere()"
+                      @click="moveHere(item.index)"
+                    >
+                      <i class="mdi mdi-swap-vertical" />
+                    </button>
+                    <button v-tooltip.left="tt.addLine()" @click="addHere(item)">
+                      <i class="mdi mdi-plus" />
+                    </button>
+                  </template>
+                </span>
               </template>
+              <template v-else>{{ item.text }}</template>
+            </div>
+            <template v-if="pref.geniusCompare">
+              <div
+                v-for="x in extrasAfter.get(item.index) ?? []"
+                :key="x.id"
+                class="g-line g-extra"
+              >
+                <span v-tooltip.left="tt.extraTip()" class="g-extra-text" @click="jumpToId(x.id)">{{
+                  x.text
+                }}</span>
+                <span class="g-actions">
+                  <button v-tooltip.left="tt.removeLine()" @click="removeExtra(x.id)">
+                    <i class="mdi mdi-delete-outline" />
+                  </button>
+                </span>
+              </div>
             </template>
-            <template v-else>{{ item.text }}</template>
-          </div>
+          </template>
         </template>
       </div>
     </div>
@@ -138,8 +195,22 @@ import { t } from '@i18n'
 import { useLocalStorage, watchDebounced } from '@vueuse/core'
 import { computed, onMounted, ref, shallowRef } from 'vue'
 
+import {
+  applyGeniusGap,
+  applyGeniusLine,
+  insertGeniusLine,
+  moveLine,
+  removeLines,
+} from '@core/genius/apply'
 import { type GeniusSong, fetchGeniusLyrics, searchGeniusSongs } from '@core/genius/client'
-import { compareWithEditor, parseGeniusLyrics } from '@core/genius/compare'
+import {
+  type GeniusItem,
+  type WordMark,
+  compareWithEditor,
+  normalizeWord,
+  parseGeniusLyrics,
+  tokenize,
+} from '@core/genius/compare'
 import { GENIUS_TOKEN_GUIDE_URL } from '@core/lyricsImport/sources/genius'
 import { ImportHttpError } from '@core/lyricsImport/sources/http'
 import { geniusAccessToken } from '@core/lyricsImport/storage'
@@ -272,12 +343,118 @@ function lineTip(index: number) {
 
 function jumpTo(index: number) {
   const ids = compared.value.get(index)?.editorIds
-  if (!ids?.length) return
-  const lineIndex = coreStore.lyricLines.findIndex((l) => l.id === ids[0])
+  if (ids?.length) jumpToId(ids[0]!)
+}
+function jumpToId(id: string) {
+  const lineIndex = coreStore.lyricLines.findIndex((l) => l.id === id)
   const line = coreStore.lyricLines[lineIndex]
   if (!line) return
   runtimeStore.selectLine(line)
   staticStore.editorHook?.scrollTo(lineIndex, { align: 'center' })
+}
+//#endregion
+
+//#region Fixing the editor from Genius
+type Lyric = Extract<GeniusItem, { kind: 'lyric' }>
+
+/** Editor lines no Genius line matched, placed after the Genius line they follow (-1: first) */
+const extrasAfter = computed(() => {
+  const at = new Map<string, number>()
+  editorText.value.forEach((l, k) => at.set(l.id, k))
+  const matched = new Set<string>()
+  // For each editor line, the Genius line matched just before it
+  const anchors: [number, number][] = []
+  for (const [index, c] of compared.value) {
+    c.editorIds.forEach((id) => matched.add(id))
+    if (c.editorIds.length) anchors.push([Math.max(...c.editorIds.map((id) => at.get(id)!)), index])
+  }
+  anchors.sort((a, b) => a[0] - b[0])
+  const out = new Map<number, { id: string; text: string }[]>()
+  editorText.value.forEach((l, k) => {
+    if (matched.has(l.id) || !l.text.trim()) return
+    const after = anchors.filter(([e]) => e < k).at(-1)?.[1] ?? -1
+    out.set(after, [...(out.get(after) ?? []), { id: l.id, text: l.text.trim() }])
+  })
+  return out
+})
+
+/** Where a missing Genius line belongs in the editor: after the line matched before it */
+function insertIndexFor(index: number) {
+  const lines = coreStore.lyricLines
+  const pos = (id: string) => lines.findIndex((l) => l.id === id)
+  let before = -1
+  let after = Infinity
+  for (const [i, c] of compared.value) {
+    if (!c.editorIds.length) continue
+    if (i < index) before = Math.max(before, ...c.editorIds.map(pos))
+    else if (i > index) after = Math.min(after, ...c.editorIds.map(pos))
+  }
+  if (before >= 0) {
+    while (lines[before + 1]?.background) before++
+    return before + 1
+  }
+  return Number.isFinite(after) ? after : lines.length
+}
+
+const words = (s: string) => tokenize(s).map((t) => normalizeWord(t.text))
+function similar(a: string[], b: string[]) {
+  if (!a.length || !b.length) return 0
+  const set = new Set(b)
+  const shared = a.filter((w) => set.has(w)).length
+  return (2 * shared) / (a.length + b.length)
+}
+/** For a missing Genius line, an editor line in the wrong place that reads the same */
+const movable = computed(() => {
+  const extras = [...extrasAfter.value.values()].flat()
+  const out = new Map<number, string>()
+  for (const item of items.value) {
+    if (item.kind !== 'lyric' || compared.value.get(item.index)?.status !== 'missing') continue
+    const g = words(item.text)
+    const best = extras
+      .map((x) => ({ id: x.id, score: similar(g, words(x.text)) }))
+      .sort((a, b) => b.score - a.score)[0]
+    if (best && best.score >= 0.7) out.set(item.index, best.id)
+  }
+  return out
+})
+
+/** Redo the comparison at once, so a second click works on the editor as it now is */
+const refresh = () => (editorText.value = readEditor())
+
+function wordTip(kind: WordMark['kind']) {
+  if (kind === 'add') return tt.wordAddTip()
+  if (kind === 'remove') return tt.wordRemoveTip()
+  return tt.wordPunctTip()
+}
+function applyWord(item: Lyric, gap: number | undefined) {
+  const c = compared.value.get(item.index)
+  if (gap === undefined || !c) return
+  if (c.status === 'missing') return addHere(item)
+  applyGeniusGap(item.text, c.editorIds, gap)
+  refresh()
+}
+function applyLine(item: Lyric) {
+  const c = compared.value.get(item.index)
+  if (!c?.editorIds.length) return
+  applyGeniusLine(item.text, c.editorIds)
+  refresh()
+}
+function addHere(item: Lyric) {
+  const index = insertIndexFor(item.index)
+  const line = insertGeniusLine(item.text, index)
+  refresh()
+  jumpToId(line.id)
+}
+function moveHere(index: number) {
+  const id = movable.value.get(index)
+  if (!id) return
+  moveLine(id, insertIndexFor(index))
+  refresh()
+  jumpToId(id)
+}
+function removeExtra(id: string) {
+  removeLines(id)
+  refresh()
 }
 //#endregion
 </script>
@@ -507,6 +684,80 @@ function jumpTo(index: number) {
     color: inherit;
     border-radius: 3px;
     padding: 0 0.1em;
+  }
+  position: relative;
+  &:hover .g-actions,
+  &:focus-within .g-actions {
+    opacity: 1;
+  }
+}
+// A word that differs: click it to make the editor match
+.g-word {
+  font: inherit;
+  color: inherit;
+  border: none;
+  padding: 0 0.15em;
+  margin: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+  &.w-add {
+    background: color-mix(in srgb, var(--g-differ) 30%, transparent);
+  }
+  &.w-remove {
+    background: color-mix(in srgb, var(--g-missing) 18%, transparent);
+    text-decoration: line-through;
+    color: var(--p-text-muted-color);
+  }
+  &.w-punct {
+    background: none;
+    text-decoration: underline dotted var(--g-differ) 2px;
+    text-underline-offset: 3px;
+  }
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 0 0 1.5px var(--p-primary-color);
+    outline: none;
+  }
+}
+// Buttons that show on a line while the pointer is over it
+.g-actions {
+  position: absolute;
+  right: 0.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 0.15rem;
+  opacity: 0;
+  transition: opacity 0.15s;
+  font-style: normal;
+  button {
+    width: 1.6rem;
+    height: 1.6rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--p-content-border-color);
+    border-radius: 6px;
+    background: var(--p-content-background);
+    color: var(--p-text-color);
+    cursor: pointer;
+    &:hover {
+      background: var(--p-primary-color);
+      border-color: var(--p-primary-color);
+      color: var(--p-primary-contrast-color);
+    }
+  }
+}
+// An editor line Genius doesn't have
+.g-line.g-extra {
+  border-left-color: color-mix(in srgb, var(--g-missing) 55%, transparent);
+  border-left-style: dashed;
+  color: var(--p-text-muted-color);
+  .g-extra-text {
+    text-decoration: line-through;
+    cursor: pointer;
   }
 }
 </style>

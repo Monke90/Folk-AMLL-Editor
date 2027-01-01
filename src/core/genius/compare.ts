@@ -18,16 +18,21 @@ export type LineStatus = 'match' | 'differ' | 'missing'
 
 export interface WordMark {
   text: string
-  /** True when the editor's line has no such word at this place */
-  changed: boolean
+  /** same: as in the editor; add: not in the editor; remove: only in the editor; punct:
+   * the editor writes it with other punctuation or capitals */
+  kind: 'same' | 'add' | 'remove' | 'punct'
+  /** The gap (see diffWords) this word belongs to, to apply it on click */
+  gap?: number
 }
 
 export interface ComparedLine {
   status: LineStatus
   /** Editor line ids this Genius line matched, a main line plus its background line */
   editorIds: string[]
-  /** The Genius line, word by word, with the words that differ marked */
+  /** The Genius line, word by word, with the editor's extra words in place, differences marked */
   words: WordMark[]
+  /** How many places differ, punctuation included */
+  gapCount: number
   /** The editor's words that Genius does not have, for the tooltip */
   editorOnly: string[]
   /** The editor's text, for the tooltip */
@@ -60,17 +65,72 @@ export function normalizeWord(word: string): string {
     .replace(/^'+|'+$/g, '')
 }
 
-/** Words of a line, split on spaces; scripts written without spaces count each character */
-function tokens(text: string): string[] {
-  return text
-    .split(/\s+/)
-    .flatMap((w) =>
-      /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u.test(w)
-        ? [...w]
-        : [w],
-    )
-    .filter((w) => normalizeWord(w))
+export interface Token {
+  text: string
+  /** Where it is in the line's text */
+  start: number
+  end: number
 }
+
+const NO_SPACES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u
+
+/** Words of a line, split on spaces; scripts written without spaces count each character */
+export function tokenize(text: string): Token[] {
+  const out: Token[] = []
+  for (const m of text.matchAll(/\S+/g)) {
+    const word = m[0]
+    if (NO_SPACES.test(word)) {
+      let at = m.index
+      for (const ch of word) {
+        if (normalizeWord(ch)) out.push({ text: ch, start: at, end: at + ch.length })
+        at += ch.length
+      }
+    } else if (normalizeWord(word))
+      out.push({ text: word, start: m.index, end: m.index + word.length })
+  }
+  return out
+}
+function tokens(text: string): string[] {
+  return tokenize(text).map((t) => t.text)
+}
+
+/** A word without the brackets Genius puts around background vocals */
+export const unbracket = (word: string) => word.replace(/[()[\]]/g, '')
+
+/** One place where a line differs: Genius words `g` stand where the editor has words `e` */
+export interface Gap {
+  /** Genius word indexes, in order (none when the editor has extra words) */
+  g: number[]
+  /** Editor word indexes, in order (none when Genius has words the editor lacks) */
+  e: number[]
+  /** Only punctuation or capitals differ (the words themselves are the same) */
+  punct: boolean
+  /** The editor word after which Genius's words go, when `e` is empty (-1: at the start) */
+  after: number
+}
+
+/** Where a Genius line and the editor's words differ, in order */
+export function diffWords(genius: string[], editor: string[]): Gap[] {
+  const pairs = lcsPairs(genius.map(normalizeWord), editor.map(normalizeWord))
+  const gaps: Gap[] = []
+  let gi = 0
+  let ei = 0
+  const flush = (gTo: number, eTo: number) => {
+    const g = range(gi, gTo)
+    const e = range(ei, eTo)
+    if (g.length || e.length) gaps.push({ g, e, punct: false, after: ei - 1 })
+  }
+  for (const [g, e] of pairs) {
+    flush(g, e)
+    if (unbracket(genius[g]!) !== unbracket(editor[e]!))
+      gaps.push({ g: [g], e: [e], punct: true, after: e - 1 })
+    gi = g + 1
+    ei = e + 1
+  }
+  flush(genius.length, editor.length)
+  return gaps
+}
+const range = (from: number, to: number) => Array.from({ length: to - from }, (_, i) => from + i)
 
 /** The indexes of a's and b's longest common run of words, as matched pairs */
 function lcsPairs(a: string[], b: string[]): [number, number][] {
@@ -137,7 +197,8 @@ export function compareWithEditor(
       result.set(item.index, {
         status: 'missing',
         editorIds: [],
-        words: geniusWords.map((text) => ({ text, changed: false })),
+        words: geniusWords.map((text) => ({ text, kind: 'same' as const })),
+        gapCount: 0,
         editorOnly: [],
         editorText: '',
       })
@@ -145,16 +206,25 @@ export function compareWithEditor(
     }
 
     const editorWords = best.ids.flatMap((k) => editorTokens[k]!)
-    const editorNorm = editorWords.map(normalizeWord)
-    const pairs = lcsPairs(geniusNorm, editorNorm)
-    const keptGenius = new Set(pairs.map(([g]) => g))
-    const keptEditor = new Set(pairs.map(([, e]) => e))
-    const words = geniusWords.map((text, k) => ({ text, changed: !keptGenius.has(k) }))
-    const editorOnly = editorWords.filter((_, k) => !keptEditor.has(k))
-    const exact = words.every((w) => !w.changed) && !editorOnly.length
+    const gaps = diffWords(geniusWords, editorWords)
+    const words: WordMark[] = []
+    let gi = 0
+    gaps.forEach((gap, n) => {
+      const first = gap.g[0] ?? gi
+      while (gi < first) words.push({ text: geniusWords[gi++]!, kind: 'same' })
+      for (const e of gap.punct ? [] : gap.e)
+        words.push({ text: editorWords[e]!, kind: 'remove', gap: n })
+      for (const g of gap.g)
+        words.push({ text: geniusWords[g]!, kind: gap.punct ? 'punct' : 'add', gap: n })
+      gi = (gap.g.at(-1) ?? gi - 1) + 1
+    })
+    while (gi < geniusWords.length) words.push({ text: geniusWords[gi++]!, kind: 'same' })
+    const editorOnly = gaps.flatMap((gap) => (gap.punct ? [] : gap.e.map((e) => editorWords[e]!)))
+    const exact = gaps.every((gap) => gap.punct)
 
     result.set(item.index, {
       status: exact ? 'match' : 'differ',
+      gapCount: gaps.length,
       editorIds: best.ids.map((k) => editorLines[k]!.id),
       words,
       editorOnly,

@@ -5529,6 +5529,38 @@ type RootTranslation = {
 	}
 	genius: {
 		/**
+		 * 点​击​加​入​编​辑​器
+		 */
+		wordAddTip: string
+		/**
+		 * 仅​在​编​辑​器​中​：​点​击​删​除
+		 */
+		wordRemoveTip: string
+		/**
+		 * 编​辑​器​中​写​法​不​同​：​点​击​使​用​此​写​法
+		 */
+		wordPunctTip: string
+		/**
+		 * 让​编​辑​器​中​的​这​一​行​与​此​一​致
+		 */
+		useLine: string
+		/**
+		 * 将​此​行​添​加​到​编​辑​器​的​这​个​位​置
+		 */
+		addLine: string
+		/**
+		 * 将​编​辑​器​中​对​应​的​行​移​到​这​里
+		 */
+		moveHere: string
+		/**
+		 * 从​编​辑​器​中​删​除​此​行
+		 */
+		removeLine: string
+		/**
+		 * 编​辑​器​中​有​，​但​ ​G​e​n​i​u​s​ ​上​没​有
+		 */
+		extraTip: string
+		/**
 		 * G​e​n​i​u​s
 		 */
 		title: string
@@ -11521,6 +11553,38 @@ export type TranslationFunctions = {
 		saveFlag: () => LocalizedString
 	}
 	genius: {
+		/**
+		 * 点击加入编辑器
+		 */
+		wordAddTip: () => LocalizedString
+		/**
+		 * 仅在编辑器中：点击删除
+		 */
+		wordRemoveTip: () => LocalizedString
+		/**
+		 * 编辑器中写法不同：点击使用此写法
+		 */
+		wordPunctTip: () => LocalizedString
+		/**
+		 * 让编辑器中的这一行与此一致
+		 */
+		useLine: () => LocalizedString
+		/**
+		 * 将此行添加到编辑器的这个位置
+		 */
+		addLine: () => LocalizedString
+		/**
+		 * 将编辑器中对应的行移到这里
+		 */
+		moveHere: () => LocalizedString
+		/**
+		 * 从编辑器中删除此行
+		 */
+		removeLine: () => LocalizedString
+		/**
+		 * 编辑器中有，但 Genius 上没有
+		 */
+		extraTip: () => LocalizedString
 		/**
 		 * Genius
 		 */
