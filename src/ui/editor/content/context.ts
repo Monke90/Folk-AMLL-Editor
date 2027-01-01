@@ -1,5 +1,5 @@
 import { t } from '@i18n'
-import { type Ref, computed, nextTick } from 'vue'
+import { type Ref, computed, nextTick, shallowRef, watch } from 'vue'
 
 import { compatibilityMap } from '@core/compat'
 import { getHotkeyStr } from '@core/hotkey'
@@ -35,10 +35,31 @@ import {
   selectWholeLines,
   toggleBookmark,
 } from './contextExtras'
+import {
+  cleanCuts,
+  letterCuts,
+  piecesOf,
+  splitAndSelect,
+  splitIntoSyllables,
+  splitTarget,
+  syllableCuts,
+} from './splitWord'
 
 interface ContentCtxStates {
   lineIndex: Ref<number | undefined>
   sylIndex: Ref<number | undefined>
+  /** Where in the word's text the menu was opened, when it was opened on the text */
+  splitAt: Ref<number | undefined>
+  /** Goes up each time the menu opens */
+  openCount: Ref<number>
+}
+
+/** A short preview of a split, like `beau·ti·ful` */
+function previewOf(text: string, cuts: readonly number[], mark = '·') {
+  const shown = piecesOf(text, cuts)
+    .map((p) => p.trim())
+    .join(mark)
+  return shown.length > 26 ? shown.slice(0, 25) + '…' : shown
 }
 
 const tt = t.editor.context
@@ -198,7 +219,8 @@ export function breakLine() {
 
 //#endregion
 
-export function useContentCtxItems({ lineIndex }: ContentCtxStates) {
+export function useContentCtxItems(states: ContentCtxStates) {
+  const { lineIndex } = states
   const coreStore = useCoreStore()
   const runtimeStore = useRuntimeStore()
   const staticStore = useStaticStore()
@@ -457,7 +479,96 @@ export function useContentCtxItems({ lineIndex }: ContentCtxStates) {
     coreStore.deleteSyllable(...runtimeStore.selectedSyllables)
   }
 
+  //#region Splitting a word
+  const ctxTarget = () => {
+    const line = coreStore.lyricLines[states.lineIndex.value ?? -1]
+    const syllable = line?.syllables[states.sylIndex.value ?? -1]
+    return line && syllable ? { line, syllable } : null
+  }
+  const autoCuts = shallowRef<{ id: string; text: string; cuts: number[] } | null>(null)
+  watch(states.openCount, async () => {
+    const target = ctxTarget()
+    autoCuts.value = null
+    if (!target) return
+    const { id, text } = target.syllable
+    const cuts = await syllableCuts(text)
+    if (ctxTarget()?.syllable.id === id) autoCuts.value = { id, text, cuts }
+  })
+  /** The selected words, in order, when the menu was opened on one of them */
+  const selectedTargets = () => {
+    const target = ctxTarget()
+    if (!target || !runtimeStore.selectedSyllables.has(target.syllable)) return []
+    return coreStore.lyricLines.flatMap((line) =>
+      line.syllables
+        .filter((s) => runtimeStore.selectedSyllables.has(s))
+        .map((syllable) => ({ line, syllable })),
+    )
+  }
+  const splitHereItem = computed<MenuItem | null>(() => {
+    const target = ctxTarget()
+    const at = states.splitAt.value
+    if (!target || at === undefined) return null
+    const cuts = cleanCuts(target.syllable.text, [at])
+    if (!cuts.length) return null
+    return {
+      label: tt.syllable.splitHere(),
+      icon: 'mdi mdi-content-cut',
+      tip: previewOf(target.syllable.text, cuts, '|'),
+      command: () => splitAndSelect(target.line, target.syllable, cuts, true),
+    }
+  })
+  const splitWordItem = computed<MenuItem | null>(() => {
+    const target = ctxTarget()
+    if (!target) return null
+    const { line, syllable } = target
+    const letters = letterCuts(syllable.text)
+    const many = selectedTargets().filter((t) => t.syllable.text.trim().length > 1)
+    if (!letters.length && many.length < 2) return null
+    const auto = autoCuts.value?.id === syllable.id ? autoCuts.value : null
+    const items: MenuItem[] = []
+    if (many.length > 1)
+      items.push({
+        label: tt.syllable.splitSelected({ n: many.length }),
+        icon: 'mdi mdi-auto-fix',
+        command: () => void splitIntoSyllables(selectedTargets()),
+      })
+    else
+      items.push({
+        label: tt.syllable.splitSyllables(),
+        icon: 'mdi mdi-auto-fix',
+        tip: auto
+          ? auto.cuts.length
+            ? previewOf(syllable.text, auto.cuts)
+            : tt.syllable.splitNone()
+          : '…',
+        disabled: !auto?.cuts.length,
+        command: () => auto && splitAndSelect(line, syllable, auto.cuts),
+      })
+    if (letters.length)
+      items.push({
+        label: tt.syllable.splitLetters(),
+        icon: 'mdi mdi-alphabetical-variant',
+        tip: previewOf(syllable.text, letters),
+        command: () => splitAndSelect(line, syllable, letters),
+      })
+    if (letters.length)
+      items.push(
+        { separator: true },
+        {
+          label: tt.syllable.splitChoose(),
+          icon: 'mdi mdi-scissors-cutting',
+          command: () => {
+            splitTarget.value = { line, syllable }
+            runtimeStore.dialogShown.splitWord = true
+          },
+        },
+      )
+    return { label: tt.syllable.splitWord(), icon: 'mdi mdi-call-split', items }
+  })
+  //#endregion
+
   const sylMenuItems = computed<MenuItem[]>(() => [
+    ...(splitHereItem.value ? [splitHereItem.value, { separator: true }] : []),
     ...(compatibilityMap.clipboard
       ? [
           {
@@ -491,6 +602,7 @@ export function useContentCtxItems({ lineIndex }: ContentCtxStates) {
           { separator: true },
         ]
       : []),
+    ...(splitWordItem.value ? [splitWordItem.value] : []),
     {
       label: tt.syllable.insertSylBefore(),
       icon: 'mdi mdi-arrow-left',

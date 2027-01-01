@@ -16,6 +16,7 @@ import HistoryDialog from './dialogComponents/HistoryDialog.vue'
 import KeyBindingDialog from './dialogComponents/KeyBindingDialog.vue'
 import LatencyTestDialog from './dialogComponents/LatencyTestDialog.vue'
 import LintDialog from './dialogComponents/LintDialog.vue'
+import SplitWordDialog from './dialogComponents/SplitWordDialog.vue'
 import SpotMatchDialog from './dialogComponents/SpotMatchDialog.vue'
 import StartGuideDialog from './dialogComponents/StartGuideDialog.vue'
 import TimeStretchDialog from './dialogComponents/TimeStretchDialog.vue'
@@ -40,6 +41,7 @@ export const DialogKey = {
   Translate: 'translate',
   Checklist: 'checklist',
   GetSong: 'getSong',
+  SplitWord: 'splitWord',
 } as const
 export type DialogKey = ValueOf<typeof DialogKey>
 
@@ -67,4 +69,5 @@ export const dialogRegs: DialogReg[] = [
   { key: DialogKey.Translate, component: TranslateDialog },
   { key: DialogKey.Checklist, component: ChecklistDialog },
   { key: DialogKey.GetSong, component: GetSongDialog },
+  { key: DialogKey.SplitWord, component: SplitWordDialog },
 ]

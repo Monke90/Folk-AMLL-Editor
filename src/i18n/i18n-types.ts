@@ -153,6 +153,35 @@ type RootTranslation = {
 				 * 选​中​整​行
 				 */
 				selectLine: string
+				/**
+				 * 在​此​处​拆​分
+				 */
+				splitHere: string
+				/**
+				 * 拆​分​单​词
+				 */
+				splitWord: string
+				/**
+				 * 按​音​节​拆​分
+				 */
+				splitSyllables: string
+				/**
+				 * 将​ ​{​n​}​ ​个​单​词​按​音​节​拆​分
+				 * @param {unknown} n
+				 */
+				splitSelected: RequiredParams<'n'>
+				/**
+				 * 只​有​一​个​音​节
+				 */
+				splitNone: string
+				/**
+				 * 按​字​母​拆​分
+				 */
+				splitLetters: string
+				/**
+				 * 选​择​拆​分​位​置​…
+				 */
+				splitChoose: string
 			}
 		}
 		timingHelper: {
@@ -5547,6 +5576,59 @@ type RootTranslation = {
 		 */
 		saveFlag: string
 	}
+	splitWord: {
+		/**
+		 * 拆​分​单​词
+		 */
+		header: string
+		/**
+		 * 点​击​字​母​之​间​的​位​置​即​可​在​此​处​拆​分​，​或​在​需​要​拆​分​的​位​置​输​入​ ​|​。​每​一​部​分​按​长​度​分​得​单​词​的​时​间​。
+		 */
+		hint: string
+		/**
+		 * 在​ ​{​b​e​f​o​r​e​}​ ​和​ ​{​a​f​t​e​r​}​ ​之​间​拆​分
+		 * @param {unknown} after
+		 * @param {unknown} before
+		 */
+		gapLabel: RequiredParams<'after' | 'before'>
+		/**
+		 * 用​ ​|​ ​标​出​拆​分​位​置​的​单​词
+		 */
+		typedLabel: string
+		/**
+		 * 输​入​ ​|​ ​添​加​拆​分​点​，​删​除​ ​|​ ​取​消​拆​分​点
+		 */
+		typedNote: string
+		/**
+		 * 这​里​只​能​添​加​或​删​除​ ​|​，​字​母​需​保​持​不​变
+		 */
+		typedBad: string
+		/**
+		 * 音​节
+		 */
+		syllables: string
+		/**
+		 * 字​母
+		 */
+		letters: string
+		/**
+		 * 清​除
+		 */
+		clear: string
+		/**
+		 * 取​消
+		 */
+		cancel: string
+		/**
+		 * 拆​分​为​ ​{​n​}​ ​个
+		 * @param {unknown} n
+		 */
+		split: RequiredParams<'n'>
+		/**
+		 * 请​选​择​拆​分​点
+		 */
+		splitNothing: string
+	}
 	getSong: {
 		/**
 		 * 获​取​歌​曲
@@ -6367,6 +6449,34 @@ export type TranslationFunctions = {
 				 * 选中整行
 				 */
 				selectLine: () => LocalizedString
+				/**
+				 * 在此处拆分
+				 */
+				splitHere: () => LocalizedString
+				/**
+				 * 拆分单词
+				 */
+				splitWord: () => LocalizedString
+				/**
+				 * 按音节拆分
+				 */
+				splitSyllables: () => LocalizedString
+				/**
+				 * 将 {n} 个单词按音节拆分
+				 */
+				splitSelected: (arg: { n: unknown }) => LocalizedString
+				/**
+				 * 只有一个音节
+				 */
+				splitNone: () => LocalizedString
+				/**
+				 * 按字母拆分
+				 */
+				splitLetters: () => LocalizedString
+				/**
+				 * 选择拆分位置…
+				 */
+				splitChoose: () => LocalizedString
 			}
 		}
 		timingHelper: {
@@ -11688,6 +11798,56 @@ export type TranslationFunctions = {
 		 * 保存标记
 		 */
 		saveFlag: () => LocalizedString
+	}
+	splitWord: {
+		/**
+		 * 拆分单词
+		 */
+		header: () => LocalizedString
+		/**
+		 * 点击字母之间的位置即可在此处拆分，或在需要拆分的位置输入 |。每一部分按长度分得单词的时间。
+		 */
+		hint: () => LocalizedString
+		/**
+		 * 在 {before} 和 {after} 之间拆分
+		 */
+		gapLabel: (arg: { after: unknown, before: unknown }) => LocalizedString
+		/**
+		 * 用 | 标出拆分位置的单词
+		 */
+		typedLabel: () => LocalizedString
+		/**
+		 * 输入 | 添加拆分点，删除 | 取消拆分点
+		 */
+		typedNote: () => LocalizedString
+		/**
+		 * 这里只能添加或删除 |，字母需保持不变
+		 */
+		typedBad: () => LocalizedString
+		/**
+		 * 音节
+		 */
+		syllables: () => LocalizedString
+		/**
+		 * 字母
+		 */
+		letters: () => LocalizedString
+		/**
+		 * 清除
+		 */
+		clear: () => LocalizedString
+		/**
+		 * 取消
+		 */
+		cancel: () => LocalizedString
+		/**
+		 * 拆分为 {n} 个
+		 */
+		split: (arg: { n: unknown }) => LocalizedString
+		/**
+		 * 请选择拆分点
+		 */
+		splitNothing: () => LocalizedString
 	}
 	getSong: {
 		/**

@@ -71,4 +71,12 @@ const props = defineProps<{
 .p-tieredmenu-item-label.p-tieredmenu-item-label {
   line-height: 1.15;
 }
+// A label and its tip stay on one line; the menu grows to fit them
+.p-tieredmenu-item-label.p-tieredmenu-item-label,
+.p-tieredmenu-item-tip {
+  white-space: nowrap;
+}
+.p-tieredmenu-item-tip {
+  margin-left: 1rem;
+}
 </style>

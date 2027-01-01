@@ -81,6 +81,11 @@ fn main() {
                 // The editor draws its own title bar and window buttons
                 .decorations(false)
                 .initialization_script(OPEN_EXTERNAL_LINKS);
+            // On Windows the native file-drop handler turns off the page's own drag and
+            // drop, which moving syllables and lines needs. Files dropped there go through
+            // the page instead (src/core/file/backends/desktop.ts).
+            #[cfg(target_os = "windows")]
+            let builder = builder.disable_drag_drop_handler();
             let builder = performance::apply(app.handle(), builder);
             builder.build()?;
             Ok(())

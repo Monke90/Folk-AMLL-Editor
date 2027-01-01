@@ -24,7 +24,30 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.1.5',
+    title: 'Easier word splitting, and dragging in the desktop app',
+    added: [
+      {
+        lead: 'Split words from the right-click menu.',
+        detail:
+          'Right-click between two letters of a word and choose Split here. Split word also splits it into syllables, into letters, or opens a window where you click between letters (or type |) to choose each cut',
+      },
+    ],
+    fixed: [
+      {
+        lead: 'Dragging works in the desktop app on Windows.',
+        detail:
+          'Syllables and lines can be moved again. A file dropped on the window asks where to save the first time you save it',
+      },
+      {
+        lead: 'Right-clicking a word opens Folk’s menu.',
+        detail: 'Hold Shift, or select text in the word, for the browser’s own menu',
+      },
+    ],
+  },
+  {
     version: '1.1.4',
+    date: '2027-01-01',
     title: 'Clean slow playback, Genius fixes and two new styles',
     added: [
       {

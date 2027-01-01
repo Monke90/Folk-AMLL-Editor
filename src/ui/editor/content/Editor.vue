@@ -67,6 +67,7 @@ import { t } from '@i18n'
 import type { ScrollToIndexOpts } from 'virtua/unstable_core'
 import { VList } from 'virtua/vue'
 import {
+  computed,
   nextTick,
   onBeforeUnmount,
   onMounted,
@@ -104,6 +105,7 @@ import {
   execPaste,
   useContentCtxItems,
 } from './context'
+import { offsetAtPoint } from './splitWord'
 import { dropSyllables } from './syllableDrop'
 
 const tt = t.editor
@@ -167,21 +169,46 @@ const contextSylIndex = ref<number | undefined>(undefined)
 
 const menu = useTemplateRef('menu')
 
+const contextSplitAt = ref<number | undefined>(undefined)
+const contextOpenCount = ref(0)
+
 const menuItemsMap = useContentCtxItems({
   lineIndex: contextLineIndex,
   sylIndex: contextSylIndex,
+  splitAt: contextSplitAt,
+  openCount: contextOpenCount,
 })
-const menuItems = shallowRef([] as MenuItem[])
+const menuSrc = shallowRef<keyof typeof menuItemsMap | null>(null)
+// Live, so items that fill in a moment later (the syllable preview) update in the open menu
+const menuItems = computed<MenuItem[]>(() =>
+  menuSrc.value ? menuItemsMap[menuSrc.value].value : [],
+)
 
 const handleContext =
   (src: keyof typeof menuItemsMap) => (e: MouseEvent, lineIndex?: number, sylIndex?: number) => {
-    if (isInputEl(e.target as HTMLElement)) {
-      menu.value?.hide()
-      return
+    const target = e.target as HTMLElement
+    contextSplitAt.value = undefined
+    if (isInputEl(target)) {
+      // A word's own text gets Folk's menu, so it can be split where it was clicked. Shift,
+      // or text selected in it, keeps the browser's menu for copying and spelling.
+      const input = target.closest<HTMLInputElement>('input[data-syllable-field]')
+      const hasSelection = !!input && input.selectionStart !== input.selectionEnd
+      if (
+        src !== 'syl' ||
+        !input ||
+        e.shiftKey ||
+        (hasSelection && document.activeElement === input)
+      ) {
+        menu.value?.hide()
+        return
+      }
+      e.preventDefault()
+      contextSplitAt.value = offsetAtPoint(input, e.clientX)
     }
     contextLineIndex.value = lineIndex
     contextSylIndex.value = sylIndex
-    menuItems.value = menuItemsMap[src].value
+    menuSrc.value = src
+    contextOpenCount.value++
     menu.value?.show(e)
   }
 const handleBlankContext = handleContext('blank')

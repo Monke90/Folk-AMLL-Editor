@@ -10,6 +10,7 @@ import { type FileBackendPickerAccept, defineFileBackend } from '../types'
  * "let this site edit the file?", so saving and autosaving just work.
  */
 interface DesktopFileHandle {
+  /** Empty for a file dropped on the window on Windows: the page gets no path */
   path: string
   name: string
 }
@@ -49,11 +50,24 @@ export const desktopBackend = defineFileBackend<DesktopFileHandle>({
     if (!file) throw aborted()
     return await readPicked(file)
   },
-  // The app can always write the files it opened
-  async askForWritePermission() {
-    return true
+  // The app can always write the files it opened; a dropped file first needs a place
+  async askForWritePermission(handle) {
+    return !!handle.path
   },
-  write: writeTo,
+  async write(handle, blob) {
+    if (!handle.path) {
+      const ext = handle.name.split('.').pop() ?? ''
+      const file = await invoke<PickedFile | null>('file_pick_save', {
+        filters: ext ? [{ name: ext.toUpperCase(), extensions: [ext] }] : [],
+        suggestedName: handle.name,
+      })
+      if (!file) throw aborted()
+      // Saves after this one go to the same place
+      handle.path = file.path
+      handle.name = file.name
+    }
+    return await writeTo(handle, blob)
+  },
   async writeAs(_id, types, suggestedBaseName, blobGenerator) {
     const [dotExt = ''] = extractDotExts(...types)
     const file = await invoke<PickedFile | null>('file_pick_save', {
@@ -67,10 +81,14 @@ export const desktopBackend = defineFileBackend<DesktopFileHandle>({
     return { handle, filename: file.name, blob }
   },
   adapters: {
-    // The desktop app catches dropped files itself and hands them over through
-    // onLaunchFile, so the page's own drop event has nothing to do here
-    async dragDrop() {
-      return null
+    // On macOS and Linux the app catches dropped files itself and hands them over through
+    // onLaunchFile. On Windows that is off so dragging inside the page works, and the
+    // file arrives here, without its path.
+    async dragDrop(e: DragEvent) {
+      if (!navigator.userAgent.includes('Windows')) return null
+      const file = e.dataTransfer?.files[0]
+      if (!file) return null
+      return { handle: { path: '', name: file.name }, filename: file.name, blob: file }
     },
   },
   onLaunchFile(callback) {
