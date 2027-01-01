@@ -2189,6 +2189,94 @@ type RootTranslation = {
 				updateFailed: string
 			}
 		}
+		changelog: {
+			/**
+			 * 更​新​日​志
+			 */
+			header: string
+			/**
+			 * 正​在​检​查​更​新​…
+			 */
+			checking: string
+			/**
+			 * 已​是​最​新​版​本
+			 */
+			upToDate: string
+			/**
+			 * 版​本​ ​{​v​e​r​s​i​o​n​}​ ​可​以​安​装
+			 * @param {unknown} version
+			 */
+			desktopAvailable: RequiredParams<'version'>
+			/**
+			 * 自​页​面​加​载​后​有​ ​{​c​o​u​n​t​}​ ​项​新​改​动
+			 * @param {unknown} count
+			 */
+			webAvailable: RequiredParams<'count'>
+			/**
+			 * 无​法​检​查​更​新
+			 */
+			checkFailed: string
+			/**
+			 * 更​新​并​重​启
+			 */
+			updateRestart: string
+			/**
+			 * 重​新​加​载
+			 */
+			reload: string
+			/**
+			 * 再​次​检​查
+			 */
+			checkAgain: string
+			/**
+			 * 发​行​版
+			 */
+			releases: string
+			/**
+			 * 最​近​改​动
+			 */
+			recent: string
+			/**
+			 * 无​法​连​接​ ​G​i​t​H​u​b​，​请​检​查​网​络​后​重​试​。
+			 */
+			loadFailed: string
+			/**
+			 * 暂​无​发​行​版
+			 */
+			noReleases: string
+			/**
+			 * 此​版​本​没​有​说​明
+			 */
+			noNotes: string
+			/**
+			 * 最​新
+			 */
+			latest: string
+			/**
+			 * 当​前​版​本
+			 */
+			yours: string
+			/**
+			 * 在​ ​G​i​t​H​u​b​ ​上​查​看
+			 */
+			onGithub: string
+			/**
+			 * 网​站​的​每​项​改​动​，​最​新​的​在​前​。​网​站​会​自​动​更​新​；​桌​面​版​会​在​下​个​版​本​中​获​得​这​些​改​动​。
+			 */
+			recentIntro: string
+			/**
+			 * 新
+			 */
+			'new': string
+			/**
+			 * 今​天
+			 */
+			today: string
+			/**
+			 * 昨​天
+			 */
+			yesterday: string
+		}
 	}
 	player: {
 		/**
@@ -7897,6 +7985,92 @@ export type TranslationFunctions = {
 				 */
 				updateFailed: () => LocalizedString
 			}
+		}
+		changelog: {
+			/**
+			 * 更新日志
+			 */
+			header: () => LocalizedString
+			/**
+			 * 正在检查更新…
+			 */
+			checking: () => LocalizedString
+			/**
+			 * 已是最新版本
+			 */
+			upToDate: () => LocalizedString
+			/**
+			 * 版本 {version} 可以安装
+			 */
+			desktopAvailable: (arg: { version: unknown }) => LocalizedString
+			/**
+			 * 自页面加载后有 {count} 项新改动
+			 */
+			webAvailable: (arg: { count: unknown }) => LocalizedString
+			/**
+			 * 无法检查更新
+			 */
+			checkFailed: () => LocalizedString
+			/**
+			 * 更新并重启
+			 */
+			updateRestart: () => LocalizedString
+			/**
+			 * 重新加载
+			 */
+			reload: () => LocalizedString
+			/**
+			 * 再次检查
+			 */
+			checkAgain: () => LocalizedString
+			/**
+			 * 发行版
+			 */
+			releases: () => LocalizedString
+			/**
+			 * 最近改动
+			 */
+			recent: () => LocalizedString
+			/**
+			 * 无法连接 GitHub，请检查网络后重试。
+			 */
+			loadFailed: () => LocalizedString
+			/**
+			 * 暂无发行版
+			 */
+			noReleases: () => LocalizedString
+			/**
+			 * 此版本没有说明
+			 */
+			noNotes: () => LocalizedString
+			/**
+			 * 最新
+			 */
+			latest: () => LocalizedString
+			/**
+			 * 当前版本
+			 */
+			yours: () => LocalizedString
+			/**
+			 * 在 GitHub 上查看
+			 */
+			onGithub: () => LocalizedString
+			/**
+			 * 网站的每项改动，最新的在前。网站会自动更新；桌面版会在下个版本中获得这些改动。
+			 */
+			recentIntro: () => LocalizedString
+			/**
+			 * 新
+			 */
+			'new': () => LocalizedString
+			/**
+			 * 今天
+			 */
+			today: () => LocalizedString
+			/**
+			 * 昨天
+			 */
+			yesterday: () => LocalizedString
 		}
 	}
 	player: {

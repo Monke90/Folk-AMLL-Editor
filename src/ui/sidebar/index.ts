@@ -3,6 +3,7 @@ import type { Component } from 'vue'
 
 import type { ValueOf } from '@utils/types'
 
+import ChangelogTab from './tabs/changelog/ChangelogTab.vue'
 import ImportLyricsTab from './tabs/importLyrics/ImportLyricsTab.vue'
 import MetadataTab from './tabs/metadata/MetadataTab.vue'
 import PreferenceTab from './tabs/preference/PreferenceTab.vue'
@@ -15,6 +16,7 @@ export const SidebarKey = {
   Metadata: 'Metadata',
   Preference: 'Preference',
   ImportLyrics: 'ImportLyrics',
+  Changelog: 'Changelog',
 } as const
 export type SidebarKey = ValueOf<typeof SidebarKey>
 
@@ -44,5 +46,10 @@ export const sidebarRegs = {
     key: SidebarKey.ImportLyrics,
     title: t.importLyrics.header(),
     component: ImportLyricsTab,
+  },
+  [SidebarKey.Changelog]: {
+    key: SidebarKey.Changelog,
+    title: tt.changelog.header(),
+    component: ChangelogTab,
   },
 } as const satisfies Record<SidebarKey, SidebarTab>
