@@ -630,6 +630,10 @@ const en = {
         styleStandardDesc: 'Solid panels in your theme colours',
         styleGlass: 'Liquid Glass',
         styleGlassDesc: 'Frosted glass panels over a flowing background',
+        styleSystem24: 'system24',
+        styleSystem24Desc: 'A text-interface look: boxed panels, square corners, monospace',
+        styleCyberpunk: 'Cyberpunk',
+        styleCyberpunkDesc: 'Neon HUD: red and cyan, cut corners, scanlines. Uses its own colours',
       },
       about: {
         tagline: 'A lyric editor for word-synced TTML',

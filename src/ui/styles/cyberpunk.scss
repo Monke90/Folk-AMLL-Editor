@@ -1,0 +1,291 @@
+// Cyberpunk (Settings → Appearance → Style): a neon HUD look inspired by cyberpunk game menus.
+// Near-black with a faint grid and scanlines, hot red panels with cut corners and a yellow tab,
+// cyan for whatever is under the pointer, Rajdhani in capitals for titles and buttons. Its own
+// colours replace the accent. Always dark. No game art or fonts are used: Rajdhani and Share
+// Tech Mono are free fonts (OFL).
+
+:root[data-style='cyberpunk']:root {
+  --cp-red: #ff5851;
+  --cp-red-dim: rgb(255 88 81 / 0.38);
+  --cp-red-faint: rgb(255 88 81 / 0.1);
+  --cp-cyan: #5ef6ff;
+  --cp-cyan-dim: rgb(94 246 255 / 0.35);
+  --cp-yellow: #fcee0a;
+  --cp-bg: #07070b;
+  --cp-panel: rgb(14 8 11 / 0.9);
+  --cp-panel-2: rgb(26 12 16 / 0.92);
+  --cp-text: #eedcd8;
+  --cp-muted: #c4716b;
+  --cp-cut: 14px;
+
+  --font-main: 'Rajdhani', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+  --font-monospace: 'Share Tech Mono', 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 15px;
+
+  // A red scale in place of the accent
+  --p-primary-50: #fff1f0;
+  --p-primary-100: #ffdcd9;
+  --p-primary-200: #ffb9b3;
+  --p-primary-300: #ff8f87;
+  --p-primary-400: #ff6b62;
+  --p-primary-500: #ff4d42;
+  --p-primary-600: #e0342a;
+  --p-primary-700: #b8261e;
+  --p-primary-800: #8c1d17;
+  --p-primary-900: #5e1511;
+  --p-primary-950: #360b09;
+  --p-primary-color: var(--cp-red);
+  --p-primary-hover-color: var(--cp-cyan);
+  --p-primary-active-color: var(--cp-cyan);
+  --p-primary-contrast-color: #0a0508;
+  --p-highlight-background: var(--cp-red-faint);
+  --p-highlight-color: var(--cp-red);
+
+  --global-background: var(--cp-bg);
+  --app-base: var(--cp-bg);
+  --p-text-color: var(--cp-text);
+  --p-text-muted-color: var(--cp-muted);
+  --p-text-hover-color: var(--cp-cyan);
+  --p-content-background: var(--cp-panel);
+  --p-content-hover-background: rgb(94 246 255 / 0.07);
+  --p-content-border-color: var(--cp-red-dim);
+  --p-form-field-background: rgb(255 88 81 / 0.06);
+  --p-form-field-filled-background: rgb(255 88 81 / 0.06);
+  --p-form-field-disabled-background: rgb(255 255 255 / 0.03);
+  --p-form-field-border-color: var(--cp-red-dim);
+  --p-form-field-hover-border-color: var(--cp-cyan-dim);
+  --p-form-field-focus-border-color: var(--cp-cyan);
+  --p-form-field-color: var(--cp-text);
+  --p-inputtext-background: var(--p-form-field-background);
+  --p-select-background: var(--p-form-field-background);
+  --p-button-secondary-background: rgb(255 88 81 / 0.08);
+  --p-button-secondary-hover-background: rgb(94 246 255 / 0.14);
+  --p-button-secondary-active-background: rgb(94 246 255 / 0.22);
+  --p-button-secondary-border-color: var(--cp-red-dim);
+  --p-button-secondary-color: var(--cp-text);
+  --p-toggleswitch-background: rgb(255 88 81 / 0.18);
+  --p-toggleswitch-checked-background: var(--cp-red);
+  --p-slider-track-background: rgb(255 88 81 / 0.2);
+  --p-overlay-popover-background: var(--cp-panel-2);
+  --p-overlay-select-background: var(--cp-panel-2);
+  --p-overlay-modal-background: var(--cp-panel-2);
+  --p-menu-background: var(--cp-panel-2);
+  --p-contextmenu-background: var(--cp-panel-2);
+  --p-tieredmenu-background: var(--cp-panel-2);
+  --p-popover-background: var(--cp-panel-2);
+  --p-dialog-background: var(--cp-panel-2);
+  --p-tooltip-background: #12080b;
+  --p-tooltip-color: var(--cp-cyan);
+
+  --p-border-radius-xs: 0;
+  --p-border-radius-sm: 0;
+  --p-border-radius-md: 0;
+  --p-border-radius-lg: 0;
+  --p-border-radius-xl: 0;
+}
+
+// Cut corners: top right and bottom left
+@mixin cut($size: var(--cp-cut)) {
+  clip-path: polygon(
+    0 0,
+    calc(100% - #{$size}) 0,
+    100% #{$size},
+    100% 100%,
+    #{$size} 100%,
+    0 calc(100% - #{$size})
+  );
+}
+
+:root[data-style='cyberpunk'] {
+  // The backdrop: a red glow, a cyan glow and a faint grid
+  &,
+  body {
+    background:
+      radial-gradient(ellipse 60% 50% at 0% 0%, rgb(255 60 60 / 0.14), transparent 70%),
+      radial-gradient(ellipse 50% 45% at 100% 100%, rgb(94 246 255 / 0.08), transparent 70%),
+      repeating-linear-gradient(0deg, rgb(255 88 81 / 0.035) 0 1px, transparent 1px 32px),
+      repeating-linear-gradient(90deg, rgb(255 88 81 / 0.035) 0 1px, transparent 1px 32px),
+      var(--cp-bg) !important;
+  }
+  // Scanlines over everything
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+  }
+  .app-backdrop {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+
+  // ---- Panels ----
+  .ribbon-group,
+  .player.player,
+  .sidebar.sidebar,
+  .genius-panel,
+  .preview-dock,
+  .spectrogram-view,
+  .editor-shell,
+  .empty-lyrics-card {
+    position: relative;
+    background: linear-gradient(180deg, rgb(255 88 81 / 0.05), transparent 40%), var(--cp-panel);
+    border: 1px solid var(--cp-red-dim) !important;
+    box-shadow: inset 0 0 24px rgb(255 88 81 / 0.05);
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+    // The yellow tab at the top left
+    &::after {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      width: 34px;
+      height: 3px;
+      background: var(--cp-yellow);
+      box-shadow: 0 0 8px rgb(252 238 10 / 0.6);
+      z-index: 6;
+      pointer-events: none;
+    }
+    &:hover,
+    &:focus-within {
+      border-color: var(--cp-cyan-dim) !important;
+      box-shadow:
+        inset 0 0 24px rgb(94 246 255 / 0.05),
+        0 0 14px rgb(94 246 255 / 0.12);
+    }
+  }
+  // Cut corners on the panels whose content stays inside (menus and drag pictures of the
+  // editor and player are drawn elsewhere, so those two keep square corners)
+  .ribbon-group,
+  .sidebar.sidebar,
+  .genius-panel,
+  .preview-dock,
+  .spectrogram-view,
+  .empty-lyrics-card {
+    @include cut;
+  }
+
+  // ---- Type ----
+  h1,
+  h2,
+  h3,
+  .sidebar-title,
+  .ribbon-group-label-text,
+  .g-section,
+  .ap-label,
+  .pref-group-title {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: var(--cp-yellow);
+    text-shadow:
+      1px 0 rgb(94 246 255 / 0.45),
+      -1px 0 rgb(255 88 81 / 0.55);
+  }
+  .monospace,
+  .timeinput,
+  .durationinput input {
+    color: var(--cp-cyan);
+  }
+
+  // ---- Inside the panels ----
+  .cline,
+  .tline,
+  .pref-item,
+  .lint-row,
+  .cl-entry,
+  .p-card:not(.ribbon) {
+    background: rgb(255 88 81 / 0.04);
+    border-color: var(--cp-red-dim);
+    box-shadow: none;
+  }
+  .pref-tabs {
+    background: var(--cp-panel-2);
+    border-color: var(--cp-red-dim);
+  }
+  .p-card.ribbon {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  // ---- Controls ----
+  .p-button {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    box-shadow: none !important;
+    transition:
+      background-color 0.12s,
+      color 0.12s,
+      border-color 0.12s;
+  }
+  .p-button:not(.p-button-text):not(.p-button-link):not(.p-button-icon-only) {
+    @include cut(8px);
+  }
+  .p-button:not(.p-button-text):not(.p-button-link):not(.p-button-secondary):hover {
+    background: var(--cp-cyan) !important;
+    border-color: var(--cp-cyan) !important;
+    color: #031216 !important;
+  }
+  .p-inputtext:focus,
+  .p-select.p-focus,
+  .p-inputnumber-input:focus {
+    box-shadow:
+      0 0 0 1px var(--cp-cyan),
+      0 0 10px rgb(94 246 255 / 0.25) !important;
+  }
+  .p-toggleswitch-handle {
+    box-shadow: none;
+  }
+  .p-togglebutton-checked,
+  .seg-btn[aria-pressed='true'] {
+    color: var(--cp-bg) !important;
+    background: var(--cp-red) !important;
+  }
+
+  // Menus and pop-ups: dark glass with a red edge and a cyan line on top
+  .p-popover,
+  .p-menu-overlay,
+  .p-tieredmenu-overlay,
+  .p-contextmenu,
+  .p-select-overlay,
+  .p-dialog,
+  .p-toast-message {
+    border: 1px solid var(--cp-red-dim) !important;
+    border-top: 2px solid var(--cp-cyan) !important;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.6),
+      0 12px 32px rgb(0 0 0 / 0.6),
+      0 0 18px rgb(255 88 81 / 0.15) !important;
+  }
+  .p-popover::before,
+  .p-popover::after {
+    display: none;
+  }
+  .p-menu-item-content:hover,
+  .p-tieredmenu-item-content:hover,
+  .p-contextmenu-item-content:hover {
+    color: var(--cp-cyan);
+  }
+  ::selection {
+    background-color: rgb(94 246 255 / 0.3);
+    color: #fff;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--cp-red-dim);
+  }
+  a[href] {
+    color: var(--cp-cyan);
+  }
+}

@@ -1,0 +1,210 @@
+// system24 (Settings → Appearance → Style): a text-interface look after refact0r's system24
+// Discord theme (MIT, github.com/refact0r/system24). Flat dark greys, square corners, DM Mono,
+// and every main panel drawn as a thin box with its name set into the top border. The border
+// lights up in the accent colour under the pointer. Always dark.
+
+:root[data-style='system24']:root {
+  --s24-bg-1: oklch(31% 0 0);
+  --s24-bg-2: oklch(27% 0 0);
+  --s24-bg-3: oklch(23% 0 0);
+  --s24-bg-4: oklch(19% 0 0);
+  --s24-hover: oklch(54% 0 0 / 0.1);
+  --s24-active: oklch(54% 0 0 / 0.2);
+  --s24-border: oklch(54% 0 0 / 0.2);
+  --s24-text-1: oklch(95% 0 0);
+  --s24-text-2: oklch(85% 0 0);
+  --s24-text-3: oklch(78% 0 0);
+  --s24-text-4: oklch(60% 0 0);
+  --s24-text-5: oklch(45% 0 0);
+
+  --font-main: 'DM Mono', 'JetBrains Mono', 'Sarasa Term SC', monospace;
+  --font-monospace: 'DM Mono', 'JetBrains Mono', monospace;
+  letter-spacing: -0.03ch;
+
+  --global-background: var(--s24-bg-4);
+  --app-base: var(--s24-bg-4);
+  --p-text-color: var(--s24-text-3);
+  --p-text-muted-color: var(--s24-text-4);
+  --p-text-hover-color: var(--s24-text-2);
+  --p-content-background: var(--s24-bg-4);
+  --p-content-hover-background: var(--s24-hover);
+  --p-content-border-color: var(--s24-border);
+  --p-form-field-background: var(--s24-bg-3);
+  --p-form-field-filled-background: var(--s24-bg-3);
+  --p-form-field-disabled-background: var(--s24-bg-3);
+  --p-form-field-border-color: var(--s24-border);
+  --p-form-field-hover-border-color: var(--s24-text-5);
+  --p-form-field-color: var(--s24-text-2);
+  --p-inputtext-background: var(--s24-bg-3);
+  --p-select-background: var(--s24-bg-3);
+  --p-button-secondary-background: var(--s24-bg-2);
+  --p-button-secondary-hover-background: var(--s24-bg-1);
+  --p-button-secondary-active-background: var(--s24-bg-1);
+  --p-button-secondary-border-color: var(--s24-border);
+  --p-button-secondary-color: var(--s24-text-2);
+  --p-toggleswitch-background: var(--s24-bg-1);
+  --p-slider-track-background: var(--s24-bg-1);
+  --p-overlay-popover-background: var(--s24-bg-3);
+  --p-overlay-select-background: var(--s24-bg-3);
+  --p-overlay-modal-background: var(--s24-bg-3);
+  --p-menu-background: var(--s24-bg-3);
+  --p-contextmenu-background: var(--s24-bg-3);
+  --p-tieredmenu-background: var(--s24-bg-3);
+  --p-popover-background: var(--s24-bg-3);
+  --p-dialog-background: var(--s24-bg-3);
+  --p-tooltip-background: var(--s24-bg-2);
+  --p-tooltip-color: var(--s24-text-2);
+
+  // Square everything
+  --p-border-radius-xs: 0;
+  --p-border-radius-sm: 0;
+  --p-border-radius-md: 0;
+  --p-border-radius-lg: 0;
+  --p-border-radius-xl: 0;
+}
+
+:root[data-style='system24'] {
+  &,
+  body {
+    background: var(--s24-bg-4) !important;
+  }
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+  .app-backdrop {
+    display: none;
+  }
+
+  // ---- Boxed panels with their name in the border ----
+  .ribbon-group,
+  .player.player,
+  .sidebar.sidebar,
+  .genius-panel,
+  .preview-dock,
+  .spectrogram-view,
+  .editor-shell,
+  .empty-lyrics-card {
+    position: relative;
+    overflow: visible;
+    background: var(--s24-bg-4);
+    border: 2px solid var(--s24-border) !important;
+    box-shadow: none;
+    transition: border-color 0.2s ease;
+    &:hover,
+    &:focus-within {
+      border-color: var(--p-primary-color) !important;
+    }
+    &::before {
+      position: absolute;
+      top: -0.72em;
+      left: 0.7rem;
+      z-index: 5;
+      padding: 0 0.35rem;
+      font-family: var(--font-monospace);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: 0;
+      color: var(--s24-text-4);
+      background: var(--s24-bg-4);
+      pointer-events: none;
+      transition: color 0.2s ease;
+    }
+    &:hover::before,
+    &:focus-within::before {
+      color: var(--p-primary-color);
+    }
+  }
+  .player.player::before {
+    content: 'player';
+  }
+  .sidebar.sidebar::before {
+    content: 'panel';
+  }
+  .genius-panel::before {
+    content: 'genius';
+  }
+  .preview-dock::before {
+    content: 'preview';
+  }
+  .spectrogram-view::before {
+    content: 'spectrogram';
+  }
+  .editor-shell::before {
+    content: 'lyrics';
+  }
+  // Ribbon groups already show their name at the top
+  .ribbon-group::before {
+    content: none;
+  }
+  // The inner scrollers keep their clipping, so labels outside the box stay visible
+  .editor-shell {
+    overflow: visible !important;
+    > * {
+      overflow-x: hidden;
+    }
+  }
+
+  // ---- Inside the panels ----
+  .cline,
+  .tline,
+  .pref-item,
+  .pref-tabs,
+  .lint-row,
+  .cl-entry,
+  .p-card:not(.ribbon) {
+    background: var(--s24-bg-4);
+    border-color: var(--s24-border);
+    box-shadow: none;
+  }
+  .p-card.ribbon {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  h1,
+  h2,
+  h3,
+  .sidebar-title,
+  .ribbon-group-label-text {
+    color: var(--s24-text-2);
+    text-transform: lowercase;
+    font-weight: 500;
+  }
+
+  // ---- Controls: flat, outlined, no shine ----
+  .p-button {
+    box-shadow: none !important;
+    font-weight: 500;
+  }
+  .p-button:not(.p-button-text):not(.p-button-link):not(.p-button-secondary) {
+    color: var(--s24-bg-4);
+  }
+  .p-inputtext,
+  .p-select,
+  .p-inputnumber-input {
+    box-shadow: none;
+  }
+  .p-toggleswitch-handle {
+    box-shadow: none;
+  }
+  // Menus and pop-ups: a plain box with a border in the accent colour
+  .p-popover,
+  .p-menu-overlay,
+  .p-tieredmenu-overlay,
+  .p-contextmenu,
+  .p-select-overlay,
+  .p-dialog,
+  .p-toast-message {
+    border: 2px solid var(--s24-border) !important;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.45) !important;
+  }
+  ::selection {
+    background-color: color-mix(in srgb, var(--p-primary-color), transparent 60%);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--s24-bg-1);
+  }
+}

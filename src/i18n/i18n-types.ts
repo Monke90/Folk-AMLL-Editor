@@ -2094,6 +2094,22 @@ type RootTranslation = {
 				 * 流​动​背​景​上​的​磨​砂​玻​璃​面​板
 				 */
 				styleGlassDesc: string
+				/**
+				 * s​y​s​t​e​m​2​4
+				 */
+				styleSystem24: string
+				/**
+				 * 文​本​界​面​风​格​：​方​框​面​板​、​直​角​、​等​宽​字​体
+				 */
+				styleSystem24Desc: string
+				/**
+				 * 赛​博​朋​克
+				 */
+				styleCyberpunk: string
+				/**
+				 * 霓​虹​ ​H​U​D​：​红​与​青​、​切​角​、​扫​描​线​。​使​用​自​带​配​色
+				 */
+				styleCyberpunkDesc: string
 			}
 			about: {
 				/**
@@ -8170,6 +8186,22 @@ export type TranslationFunctions = {
 				 * 流动背景上的磨砂玻璃面板
 				 */
 				styleGlassDesc: () => LocalizedString
+				/**
+				 * system24
+				 */
+				styleSystem24: () => LocalizedString
+				/**
+				 * 文本界面风格：方框面板、直角、等宽字体
+				 */
+				styleSystem24Desc: () => LocalizedString
+				/**
+				 * 赛博朋克
+				 */
+				styleCyberpunk: () => LocalizedString
+				/**
+				 * 霓虹 HUD：红与青、切角、扫描线。使用自带配色
+				 */
+				styleCyberpunkDesc: () => LocalizedString
 			}
 			about: {
 				/**

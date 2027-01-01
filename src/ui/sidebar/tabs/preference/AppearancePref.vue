@@ -273,6 +273,18 @@ const themeStyles = [
     desc: ta.styleGlassDesc(),
     icon: 'mdi mdi-water-outline',
   },
+  {
+    value: 'system24' as const,
+    label: ta.styleSystem24(),
+    desc: ta.styleSystem24Desc(),
+    icon: 'mdi mdi-console-line',
+  },
+  {
+    value: 'cyberpunk' as const,
+    label: ta.styleCyberpunk(),
+    desc: ta.styleCyberpunkDesc(),
+    icon: 'mdi mdi-flash-outline',
+  },
 ]
 
 const accentNow = computed(() => accentCss(prefStore.themeAccent, prefStore.themeCustomAccent))
@@ -882,6 +894,79 @@ const palettes = paletteNames.map(([value, label]) => {
       backdrop-filter: blur(6px);
       i {
         background: rgb(255 255 255 / 0.55);
+      }
+    }
+  }
+  &.style-system24 {
+    background: oklch(19% 0 0);
+    border-radius: 0;
+    gap: 8px;
+    padding-top: 12px;
+    font-family: 'DM Mono', monospace;
+    .panel {
+      position: relative;
+      border-radius: 0;
+      border: 2px solid oklch(54% 0 0 / 0.3);
+      background: oklch(19% 0 0);
+      i {
+        border-radius: 0;
+        background: oklch(60% 0 0 / 0.5);
+      }
+      &:first-child {
+        border-color: var(--p-primary-color);
+      }
+      &::before {
+        position: absolute;
+        top: -7px;
+        left: 5px;
+        padding: 0 3px;
+        font-size: 8px;
+        line-height: 1;
+        color: oklch(60% 0 0);
+        background: oklch(19% 0 0);
+        content: 'lyrics';
+      }
+      &:first-child::before {
+        color: var(--p-primary-color);
+      }
+      &:last-child::before {
+        content: 'player';
+      }
+    }
+  }
+  &.style-cyberpunk {
+    border-radius: 0;
+    background:
+      repeating-linear-gradient(0deg, rgb(0 0 0 / 0.25) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at 0 0, rgb(255 60 60 / 0.3), transparent 70%), #07070b;
+    .panel {
+      position: relative;
+      border-radius: 0;
+      border: 1px solid rgb(255 88 81 / 0.5);
+      background: rgb(14 8 11 / 0.9);
+      clip-path: polygon(
+        0 0,
+        calc(100% - 8px) 0,
+        100% 8px,
+        100% 100%,
+        8px 100%,
+        0 calc(100% - 8px)
+      );
+      i {
+        border-radius: 0;
+        background: rgb(255 88 81 / 0.6);
+        &:last-child {
+          background: #5ef6ff;
+        }
+      }
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 16px;
+        height: 2px;
+        background: #fcee0a;
       }
     }
   }

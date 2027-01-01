@@ -24,11 +24,20 @@ export const HEX_RE = /^#[0-9a-f]{6}$/i
 export const accentCss = (accent: ThemeAccent | 'custom', custom: string) =>
   accent === 'custom' ? (HEX_RE.test(custom) ? custom : '#e0884a') : `var(--p-${accent}-500)`
 
+/** Styles with their own dark colours, whatever the light/dark setting */
+export const DARK_ONLY_STYLES = ['system24', 'cyberpunk'] as const
+/** Styles with their own colours in place of the accent */
+export const OWN_ACCENT_STYLES = ['cyberpunk'] as const
+
 export function useEffectiveDark() {
   const prefStore = usePrefStore()
   const prefersDark = usePreferredDark()
   return computed(() =>
-    prefStore.themeMode === 'system' ? prefersDark.value : prefStore.themeMode === 'dark',
+    (DARK_ONLY_STYLES as readonly string[]).includes(prefStore.themeStyle)
+      ? true
+      : prefStore.themeMode === 'system'
+        ? prefersDark.value
+        : prefStore.themeMode === 'dark',
   )
 }
 
@@ -39,7 +48,13 @@ export function applyAppTheme() {
   watchEffect(() => {
     const root = document.documentElement
     root.classList.toggle('app-dark', isDark.value)
-    root.style.colorScheme = prefStore.themeMode === 'system' ? 'light dark' : prefStore.themeMode
+    const darkOnly = (DARK_ONLY_STYLES as readonly string[]).includes(prefStore.themeStyle)
+    root.style.colorScheme = darkOnly
+      ? 'dark'
+      : prefStore.themeMode === 'system'
+        ? 'light dark'
+        : prefStore.themeMode
+    root.dataset.style = prefStore.themeStyle
     root.dataset.accent = prefStore.themeAccent
     // A background picture makes the panels see-through (styles/surfaces.scss)
     root.classList.toggle('has-backdrop', !!backdropImage.value)
@@ -48,6 +63,17 @@ export function applyAppTheme() {
       root.style.setProperty('--custom-accent', prefStore.themeCustomAccent)
     else root.style.removeProperty('--custom-accent')
 
+    const primaryVars = [
+      '--p-primary-color',
+      '--p-primary-contrast-color',
+      '--p-primary-hover-color',
+      '--p-primary-active-color',
+    ]
+    // A style with its own colours sets these in its stylesheet
+    if ((OWN_ACCENT_STYLES as readonly string[]).includes(prefStore.themeStyle)) {
+      primaryVars.forEach((v) => root.style.removeProperty(v))
+      return
+    }
     root.style.setProperty(
       '--p-primary-color',
       'light-dark(var(--p-primary-500), var(--p-primary-400))',

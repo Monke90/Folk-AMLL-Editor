@@ -37,6 +37,15 @@ importers:
       '@codemirror/view':
         specifier: ^6.40.0
         version: 6.40.0
+      '@fontsource/dm-mono':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource/rajdhani':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/share-tech-mono':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@mdi/font':
         specifier: ^7.4.47
         version: 7.4.47
@@ -505,6 +514,15 @@ packages:
 
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
+
+  '@fontsource/dm-mono@6.0.1':
+    resolution: {integrity: sha512-/SwJg0LIV6BjGQEPbS5H3VZy7VLaPrJvr3JoKurLGuiWYP++oSvyAIX2/eJ9Luv19ymgrAygi5X2PFY1Xlq1Pw==}
+
+  '@fontsource/rajdhani@6.0.0':
+    resolution: {integrity: sha512-b8ULzeQhYonGxOKEfzGKRb+qpleUmuQlYdbK3XfW6kgPgC4dsy4+mN17YMhRHI+H9AXenHhCsYlenfgnoY38qw==}
+
+  '@fontsource/share-tech-mono@6.0.0':
+    resolution: {integrity: sha512-CCthASJn85NjQuRboTyDwtv6k8b4Ls6IvhVQuCGMAXJ6xJKC6yB8PUlJ63DoOScmkJa/cMoUZsNUGpyX7mHJJg==}
 
   '@humanfs/core@0.19.1':
     resolution: {integrity: sha512-5DyQ4+1JEUzejeK1JGICcideyfUbGixgS9jNgex5nqkW+cY7WZhxBigmieN5Qnw9ZosSNVC9KQKyb+GUaGyKUA==}
@@ -3003,6 +3021,12 @@ snapshots:
       '@floating-ui/core': 1.7.5
 
   '@floating-ui/utils@0.2.11': {}
+
+  '@fontsource/dm-mono@6.0.1': {}
+
+  '@fontsource/rajdhani@6.0.0': {}
+
+  '@fontsource/share-tech-mono@6.0.0': {}
 
   '@humanfs/core@0.19.1': {}
 

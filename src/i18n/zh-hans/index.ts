@@ -614,6 +614,10 @@ const zhHans = {
         styleStandardDesc: '使用主题颜色的实色面板',
         styleGlass: '液态玻璃',
         styleGlassDesc: '流动背景上的磨砂玻璃面板',
+        styleSystem24: 'system24',
+        styleSystem24Desc: '文本界面风格：方框面板、直角、等宽字体',
+        styleCyberpunk: '赛博朋克',
+        styleCyberpunkDesc: '霓虹 HUD：红与青、切角、扫描线。使用自带配色',
       },
       about: {
         tagline: '逐字 TTML 歌词编辑器',

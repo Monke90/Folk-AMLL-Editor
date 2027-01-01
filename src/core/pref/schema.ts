@@ -79,8 +79,9 @@ export interface PreferenceSchema {
   amllBgFps: number
   // Theme
   themeMode: 'system' | 'light' | 'dark'
-  /** Standard panels, or Liquid Glass over an animated background (styles/glass.scss) */
-  themeStyle: 'standard' | 'glass'
+  /** Standard panels, Liquid Glass over an animated background (styles/glass.scss), or the
+   * system24 and Cyberpunk looks (styles/system24.scss, styles/cyberpunk.scss) */
+  themeStyle: 'standard' | 'glass' | 'system24' | 'cyberpunk'
   /** A built-in accent, or 'custom' for themeCustomAccent */
   themeAccent: ThemeAccent | 'custom'
   /** The custom accent color, as #rrggbb */
