@@ -782,6 +782,10 @@ type RootTranslation = {
 			 */
 			spotMatch: string
 			/**
+			 * 获​取​歌​曲​.​.​.
+			 */
+			getSong: string
+			/**
 			 * 翻​译​歌​词​.​.​.
 			 */
 			translate: string
@@ -5543,6 +5547,103 @@ type RootTranslation = {
 		 */
 		saveFlag: string
 	}
+	getSong: {
+		/**
+		 * 获​取​歌​曲
+		 */
+		header: string
+		/**
+		 * 所​有​者​免​费​分​享​的​歌​曲​：​公​有​领​域​与​知​识​共​享​（​C​C​）​许​可​。​每​首​都​会​显​示​其​许​可​，​请​遵​守​（​署​名​艺​术​家​，​并​确​认​许​可​允​许​你​发​布​的​用​途​）​。
+		 */
+		hint: string
+		/**
+		 * 链​接
+		 */
+		link: string
+		/**
+		 * h​t​t​p​s​:​/​/​…​ ​音​频​文​件​的​链​接
+		 */
+		linkPlaceholder: string
+		/**
+		 * 请​只​使​用​你​有​权​使​用​的​文​件​。​文​件​会​载​入​到​播​放​器​。
+		 */
+		linkNote: string
+		/**
+		 * 歌​曲​、​艺​术​家​或​专​辑
+		 */
+		searchPlaceholder: string
+		/**
+		 * 搜​索
+		 */
+		search: string
+		/**
+		 * 载​入
+		 */
+		load: string
+		/**
+		 * 曲​目
+		 */
+		tracks: string
+		/**
+		 * 收​起
+		 */
+		hideTracks: string
+		/**
+		 * 此​条​目​中​没​有​可​播​放​的​文​件
+		 */
+		noTracks: string
+		/**
+		 * 没​有​找​到​。​试​试​更​少​或​不​同​的​关​键​词​。
+		 */
+		noResults: string
+		/**
+		 * J​a​m​e​n​d​o​ ​需​要​一​个​免​费​的​ ​C​l​i​e​n​t​ ​I​D​。​在​ ​J​a​m​e​n​d​o​ ​开​发​者​门​户​登​录​并​创​建​应​用​，​然​后​把​ ​C​l​i​e​n​t​ ​I​D​ ​粘​贴​到​这​里​。​它​只​保​存​在​此​浏​览​器​中​。
+		 */
+		jamendoKey: string
+		/**
+		 * 获​取​ ​C​l​i​e​n​t​ ​I​D
+		 */
+		jamendoKeyLink: string
+		/**
+		 * C​l​i​e​n​t​ ​I​D
+		 */
+		jamendoKeyPlaceholder: string
+		/**
+		 * 保​存
+		 */
+		save: string
+		/**
+		 * 更​换​ ​C​l​i​e​n​t​ ​I​D
+		 */
+		changeKey: string
+		/**
+		 * J​a​m​e​n​d​o​ ​不​接​受​此​ ​C​l​i​e​n​t​ ​I​D
+		 */
+		badKey: string
+		/**
+		 * 无​法​连​接​音​乐​服​务
+		 */
+		unreachable: string
+		/**
+		 * 该​网​站​不​允​许​其​他​页​面​下​载​其​文​件​。​请​自​行​下​载​，​然​后​通​过​ ​打​开​ ​→​ ​音​频​ ​载​入​。
+		 */
+		blocked: string
+		/**
+		 * 正​在​下​载​ ​{​n​a​m​e​}​…
+		 * @param {unknown} name
+		 */
+		downloading: RequiredParams<'name'>
+		/**
+		 * 歌​曲​已​载​入
+		 */
+		loaded: string
+		/**
+		 * {​n​a​m​e​}​ ​·​ ​{​l​i​c​e​n​s​e​}
+		 * @param {unknown} license
+		 * @param {unknown} name
+		 */
+		loadedDetail: RequiredParams<'license' | 'name'>
+	}
 	genius: {
 		/**
 		 * 点​击​加​入​编​辑​器
@@ -6885,6 +6986,10 @@ export type TranslationFunctions = {
 			 * SpotMatch...
 			 */
 			spotMatch: () => LocalizedString
+			/**
+			 * 获取歌曲...
+			 */
+			getSong: () => LocalizedString
 			/**
 			 * 翻译歌词...
 			 */
@@ -11583,6 +11688,100 @@ export type TranslationFunctions = {
 		 * 保存标记
 		 */
 		saveFlag: () => LocalizedString
+	}
+	getSong: {
+		/**
+		 * 获取歌曲
+		 */
+		header: () => LocalizedString
+		/**
+		 * 所有者免费分享的歌曲：公有领域与知识共享（CC）许可。每首都会显示其许可，请遵守（署名艺术家，并确认许可允许你发布的用途）。
+		 */
+		hint: () => LocalizedString
+		/**
+		 * 链接
+		 */
+		link: () => LocalizedString
+		/**
+		 * https://… 音频文件的链接
+		 */
+		linkPlaceholder: () => LocalizedString
+		/**
+		 * 请只使用你有权使用的文件。文件会载入到播放器。
+		 */
+		linkNote: () => LocalizedString
+		/**
+		 * 歌曲、艺术家或专辑
+		 */
+		searchPlaceholder: () => LocalizedString
+		/**
+		 * 搜索
+		 */
+		search: () => LocalizedString
+		/**
+		 * 载入
+		 */
+		load: () => LocalizedString
+		/**
+		 * 曲目
+		 */
+		tracks: () => LocalizedString
+		/**
+		 * 收起
+		 */
+		hideTracks: () => LocalizedString
+		/**
+		 * 此条目中没有可播放的文件
+		 */
+		noTracks: () => LocalizedString
+		/**
+		 * 没有找到。试试更少或不同的关键词。
+		 */
+		noResults: () => LocalizedString
+		/**
+		 * Jamendo 需要一个免费的 Client ID。在 Jamendo 开发者门户登录并创建应用，然后把 Client ID 粘贴到这里。它只保存在此浏览器中。
+		 */
+		jamendoKey: () => LocalizedString
+		/**
+		 * 获取 Client ID
+		 */
+		jamendoKeyLink: () => LocalizedString
+		/**
+		 * Client ID
+		 */
+		jamendoKeyPlaceholder: () => LocalizedString
+		/**
+		 * 保存
+		 */
+		save: () => LocalizedString
+		/**
+		 * 更换 Client ID
+		 */
+		changeKey: () => LocalizedString
+		/**
+		 * Jamendo 不接受此 Client ID
+		 */
+		badKey: () => LocalizedString
+		/**
+		 * 无法连接音乐服务
+		 */
+		unreachable: () => LocalizedString
+		/**
+		 * 该网站不允许其他页面下载其文件。请自行下载，然后通过 打开 → 音频 载入。
+		 */
+		blocked: () => LocalizedString
+		/**
+		 * 正在下载 {name}…
+		 */
+		downloading: (arg: { name: unknown }) => LocalizedString
+		/**
+		 * 歌曲已载入
+		 */
+		loaded: () => LocalizedString
+		/**
+		 * {name} · {license}
+		 */
+		loadedDetail: (arg: { license: unknown, name: unknown }) => LocalizedString
 	}
 	genius: {
 		/**

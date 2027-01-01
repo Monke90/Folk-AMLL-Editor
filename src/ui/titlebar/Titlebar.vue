@@ -386,6 +386,11 @@ const toolsMenuItems = computed<MenuItem[]>(() => [
     command: toggleDialog('spotMatch'),
   },
   {
+    label: tm.getSong(),
+    icon: 'mdi mdi-music-box-outline',
+    command: toggleDialog('getSong'),
+  },
+  {
     label: tm.checklist(),
     icon: 'mdi mdi-playlist-check',
     command: toggleDialog('checklist'),

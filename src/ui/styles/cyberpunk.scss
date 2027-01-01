@@ -257,6 +257,13 @@
   .seg-btn[aria-pressed='true'] {
     color: var(--cp-bg) !important;
     background: var(--cp-red) !important;
+    // Icons are drawn in the accent colour elsewhere, which would vanish on the red fill
+    .mdi,
+    .pi,
+    .p-togglebutton-icon,
+    svg {
+      color: var(--cp-bg) !important;
+    }
   }
 
   // Menus and pop-ups: dark glass with a red edge and a cyan line on top

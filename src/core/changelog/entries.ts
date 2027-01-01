@@ -24,7 +24,43 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.1.4',
+    title: 'Clean slow playback, Genius fixes and two new styles',
+    added: [
+      {
+        lead: 'Get a Song.',
+        detail:
+          'Tools → Get a Song finds free songs on the Internet Archive and Jamendo (public domain and Creative Commons, each with its licence) or takes a link, and loads it into the player',
+      },
+      {
+        lead: 'Fix lyrics from Genius.',
+        detail:
+          'With Compare on, click a highlighted word to use it, a struck-out word to remove it, or use a line’s buttons to fix it, add it, move it into place or remove it',
+      },
+      {
+        lead: 'Two new styles: system24 and Cyberpunk.',
+        detail:
+          'A boxed text-interface look, and a neon HUD with cut corners and scanlines, each with its own fonts and colours',
+      },
+      {
+        lead: 'Hold to drag syllables.',
+        detail: 'In Edit, press and hold a syllable’s text, then drag it to another spot or line',
+      },
+      {
+        lead: 'A handle on the spectrogram’s playhead.',
+        detail: 'Drag the triangle at its foot to move through the song',
+      },
+    ],
+    fixed: [
+      {
+        lead: 'Slowed-down playback sounds clean.',
+        detail: 'Speed changes and jumps no longer crackle or click; the pitch stays the same',
+      },
+    ],
+  },
+  {
     version: '1.1.3',
+    date: '2027-01-01',
     title: 'Covers for every song, and website updates',
     changed: [
       {

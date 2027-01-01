@@ -11,7 +11,7 @@ export function apiDevPlugin(): Plugin {
     apply: 'serve',
     configureServer(server) {
       installDevHooks()
-      for (const name of ['spotmatch', 'checklist'])
+      for (const name of ['spotmatch', 'checklist', 'song'])
         server.middlewares.use(`/api/${name}`, (req, res) => serve(server, name, req, res))
     },
   }
@@ -37,7 +37,8 @@ async function serve(
   const response: Response = await handler(new Request(url, { method, headers, body }))
   res.statusCode = response.status
   response.headers.forEach((v, k) => res.setHeader(k, v))
-  res.end(await response.text())
+  // As bytes: /api/song passes audio through
+  res.end(Buffer.from(await response.arrayBuffer()))
 }
 
 /**

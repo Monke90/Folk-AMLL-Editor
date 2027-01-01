@@ -11,6 +11,7 @@ import FetchSongwritersDialog from './dialogComponents/FetchSongwritersDialog.vu
 import FindReplaceDialog from './dialogComponents/FindReplaceDialog.vue'
 import FromOtherFormatModal from './dialogComponents/FromOtherFormatModal.vue'
 import FromTextModal from './dialogComponents/FromTextModal.vue'
+import GetSongDialog from './dialogComponents/GetSongDialog.vue'
 import HistoryDialog from './dialogComponents/HistoryDialog.vue'
 import KeyBindingDialog from './dialogComponents/KeyBindingDialog.vue'
 import LatencyTestDialog from './dialogComponents/LatencyTestDialog.vue'
@@ -38,6 +39,7 @@ export const DialogKey = {
   SpotMatch: 'spotMatch',
   Translate: 'translate',
   Checklist: 'checklist',
+  GetSong: 'getSong',
 } as const
 export type DialogKey = ValueOf<typeof DialogKey>
 
@@ -64,4 +66,5 @@ export const dialogRegs: DialogReg[] = [
   { key: DialogKey.SpotMatch, component: SpotMatchDialog },
   { key: DialogKey.Translate, component: TranslateDialog },
   { key: DialogKey.Checklist, component: ChecklistDialog },
+  { key: DialogKey.GetSong, component: GetSongDialog },
 ]
