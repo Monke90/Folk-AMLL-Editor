@@ -88,7 +88,8 @@ let offscreen: OffscreenCanvas | null = null
 function drawRuler() {
   if (!canvasReady) return
   const canvas = canvasEl.value
-  if (!canvas) return
+  // Before the panel has a size there is nothing to draw, and copying an empty canvas throws
+  if (!canvas || props.width <= 0) return
   const dpr = window.devicePixelRatio || 1
   const width = props.width * dpr
   const height = RULER_HEIGHT * dpr
