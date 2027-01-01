@@ -180,7 +180,11 @@
 
 // ---- Sidebar ----
 .sidebar.sidebar {
-  margin: 0;
+  // A rounded card lined up with the ribbon and the player
+  margin: 0.5rem 0 0.5rem 1rem;
+  border: 1px solid var(--p-content-border-color);
+  border-radius: 12px;
+  overflow: hidden;
   // Sidebar tabs paint their sticky bars with the page background, so the sidebar itself
   // must sit on the page background too or those bars show up as darker strips.
   background: var(--global-background);

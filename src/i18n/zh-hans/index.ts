@@ -663,6 +663,10 @@ const zhHans = {
       detailAborted: '文件访问被用户或平台拒绝',
     },
     loadAudioSuccess: '成功加载音频',
+    speedTitle: '播放速度',
+    speedSub: '放慢速度以便为快速音节打轴',
+    slower: '更慢（−0.05×）',
+    faster: '更快（+0.05×）',
   },
   spectrogram: {
     emptyTip: {

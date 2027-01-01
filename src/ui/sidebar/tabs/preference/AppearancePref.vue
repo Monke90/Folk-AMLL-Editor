@@ -684,7 +684,11 @@ const palettes = paletteNames.map(([value, label]) => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.25rem;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0 0.6rem;
+  text-align: center;
+  line-height: 1.3;
   font-size: 0.8rem;
   color: var(--p-text-muted-color);
   i {
@@ -710,6 +714,8 @@ const palettes = paletteNames.map(([value, label]) => {
 .ap-bg-controls {
   flex: 1;
   min-width: 0;
+  // Room for the slider handles at either end
+  padding: 0 0.55rem;
   display: flex;
   flex-direction: column;
   justify-content: center;

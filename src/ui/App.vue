@@ -317,7 +317,8 @@ main {
   flex-shrink: 0;
   animation: main-in 0.5s;
   > * {
-    margin: 0 0.5rem 0.5rem 0 !important;
+    // The same gap below the top bar as the ribbon has
+    margin: 0.65rem 1rem 0.5rem 0 !important;
   }
   .timing-helper {
     order: -1;

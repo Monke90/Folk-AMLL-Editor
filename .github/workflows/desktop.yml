@@ -118,9 +118,14 @@ jobs:
         run: |
           npm install --no-save --prefix "$env:RUNNER_TEMP\smoke" playwright-core@1 | Out-Null
           $env:NODE_PATH = "$env:RUNNER_TEMP\smoke\node_modules"
-          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222'
-          $app = Start-Process "$env:LOCALAPPDATA\Folk AMLL Editor\folk-amll-editor.exe" -PassThru
-          Start-Sleep 12
+          $env:FOLK_WEBVIEW_DEBUG_PORT = '9222'
+          $dir = "$env:LOCALAPPDATA\Folk AMLL Editor"
+          Get-ChildItem $dir | ForEach-Object { Write-Output $_.Name }
+          $exe = Get-ChildItem $dir -Filter *.exe | Where-Object { $_.Name -notlike 'uninstall*' } | Select-Object -First 1
+          $app = Start-Process $exe.FullName -PassThru
+          for ($i = 0; $i -lt 30; $i++) {
+            try { Invoke-WebRequest http://127.0.0.1:9222/json/version -UseBasicParsing | Out-Null; break } catch { Start-Sleep 1 }
+          }
           node scripts/desktop-smoke.cjs
           Stop-Process $app -Force -ErrorAction SilentlyContinue
       - uses: actions/upload-artifact@v4

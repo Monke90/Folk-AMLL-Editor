@@ -680,6 +680,10 @@ const en = {
       detailAborted: 'File access denied by user or platform',
     },
     loadAudioSuccess: 'Audio loaded',
+    speedTitle: 'Playback speed',
+    speedSub: 'Slow down to time fast syllables',
+    slower: 'Slower (−0.05×)',
+    faster: 'Faster (+0.05×)',
   },
   spectrogram: {
     emptyTip: {

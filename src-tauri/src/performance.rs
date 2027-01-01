@@ -43,10 +43,23 @@ pub fn apply<'a, R: Runtime, M: Manager<R>>(
     const HIGH: &str = "--ignore-gpu-blocklist --enable-gpu-rasterization --enable-zero-copy \
         --disable-renderer-backgrounding --disable-background-timer-throttling \
         --disable-backgrounding-occluded-windows";
+    let mut args = String::from(DEFAULTS);
     if is_enabled(app) {
-        builder.additional_browser_args(&format!("{DEFAULTS} {HIGH}"))
-    } else {
+        args.push(' ');
+        args.push_str(HIGH);
+    }
+    // For the desktop smoke test in CI: FOLK_WEBVIEW_DEBUG_PORT=9222 opens the web view to
+    // remote debugging on that port. Only a number is accepted.
+    let debug_port = std::env::var("FOLK_WEBVIEW_DEBUG_PORT")
+        .ok()
+        .and_then(|p| p.parse::<u16>().ok());
+    if let Some(port) = debug_port {
+        args.push_str(&format!(" --remote-debugging-port={port}"));
+    }
+    if args == DEFAULTS {
         builder
+    } else {
+        builder.additional_browser_args(&args)
     }
 }
 

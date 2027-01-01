@@ -2270,6 +2270,22 @@ type RootTranslation = {
 		 * 成​功​加​载​音​频
 		 */
 		loadAudioSuccess: string
+		/**
+		 * 播​放​速​度
+		 */
+		speedTitle: string
+		/**
+		 * 放​慢​速​度​以​便​为​快​速​音​节​打​轴
+		 */
+		speedSub: string
+		/**
+		 * 更​慢​（​−​0​.​0​5​×​）
+		 */
+		slower: string
+		/**
+		 * 更​快​（​+​0​.​0​5​×​）
+		 */
+		faster: string
 	}
 	spectrogram: {
 		emptyTip: {
@@ -7961,6 +7977,22 @@ export type TranslationFunctions = {
 		 * 成功加载音频
 		 */
 		loadAudioSuccess: () => LocalizedString
+		/**
+		 * 播放速度
+		 */
+		speedTitle: () => LocalizedString
+		/**
+		 * 放慢速度以便为快速音节打轴
+		 */
+		speedSub: () => LocalizedString
+		/**
+		 * 更慢（−0.05×）
+		 */
+		slower: () => LocalizedString
+		/**
+		 * 更快（+0.05×）
+		 */
+		faster: () => LocalizedString
 	}
 	spectrogram: {
 		emptyTip: {

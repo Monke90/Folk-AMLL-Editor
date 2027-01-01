@@ -7,7 +7,10 @@ const notice = (title, data) =>
 
 ;(async () => {
   const browser = await chromium.connectOverCDP('http://127.0.0.1:9222')
-  const page = browser.contexts()[0].pages().find((p) => !p.url().startsWith('devtools')) 
+  const page = browser
+    .contexts()[0]
+    .pages()
+    .find((p) => !p.url().startsWith('devtools'))
   await page.waitForLoadState('load')
   await page.waitForTimeout(4000)
   const info = await page.evaluate(async () => {
