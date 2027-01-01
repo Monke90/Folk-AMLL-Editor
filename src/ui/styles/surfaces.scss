@@ -29,3 +29,9 @@
 :root.has-backdrop .sidebar-title {
   backdrop-filter: blur(14px) saturate(1.2);
 }
+
+// Bars that stay on top while things scroll under them: see-through like the panels,
+// with the blur keeping the text on them readable
+:root.has-backdrop .pref-tabs {
+  background: color-mix(in srgb, var(--app-base) 42%, transparent);
+}
