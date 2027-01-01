@@ -269,22 +269,20 @@ const specFollowOptns = [
 .pref-panel {
   padding: 0 0.9rem 1.5rem;
 }
+// A rounded bar that stays at the top while the settings scroll under it, blurred
 .pref-tabs {
   position: sticky;
-  // The panel has 0.8rem of padding above; stick over it so cards never show above the bar
-  top: -0.8rem;
-  margin-top: -0.8rem !important;
-  padding-top: 0.95rem !important;
+  top: 0;
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-  // Same background as the side panel, so the bar blends in and only hides cards scrolled under it
-  margin: 0 -0.25rem;
-  padding: 0.15rem 0.25rem 0.7rem;
-  background: var(--global-background);
-  border-bottom: 1px solid var(--p-content-border-color);
   margin-bottom: 0.7rem;
+  padding: 0.3rem;
+  border: 1px solid var(--p-content-border-color);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--app-base, var(--global-background)) 85%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
 }
 .pref-tab {
   all: unset;
