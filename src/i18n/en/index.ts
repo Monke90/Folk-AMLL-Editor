@@ -777,6 +777,7 @@ const en = {
     faster: 'Faster (+0.05×)',
   },
   spectrogram: {
+    playhead: 'Playhead: drag to move through the song',
     emptyTip: {
       title: 'No Audio Data',
       detail: 'Load an audio file to render the spectrogram',

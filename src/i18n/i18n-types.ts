@@ -366,7 +366,7 @@ type RootTranslation = {
 				 */
 				amllSpring: string
 				/**
-				 * 模​糊​其​他​行
+				 * 模​糊​其​他​行​（​完​整​预​览​）
 				 */
 				amllBlur: string
 				/**
@@ -2608,6 +2608,10 @@ type RootTranslation = {
 		faster: string
 	}
 	spectrogram: {
+		/**
+		 * 播​放​位​置​：​拖​动​以​跳​转
+		 */
+		playhead: string
 		emptyTip: {
 			/**
 			 * 没​有​音​频​数​据
@@ -6427,7 +6431,7 @@ export type TranslationFunctions = {
 				 */
 				amllSpring: () => LocalizedString
 				/**
-				 * 模糊其他行
+				 * 模糊其他行（完整预览）
 				 */
 				amllBlur: () => LocalizedString
 				/**
@@ -8640,6 +8644,10 @@ export type TranslationFunctions = {
 		faster: () => LocalizedString
 	}
 	spectrogram: {
+		/**
+		 * 播放位置：拖动以跳转
+		 */
+		playhead: () => LocalizedString
 		emptyTip: {
 			/**
 			 * 没有音频数据

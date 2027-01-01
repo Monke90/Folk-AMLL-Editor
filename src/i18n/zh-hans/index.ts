@@ -760,6 +760,7 @@ const zhHans = {
     faster: '更快（+0.05×）',
   },
   spectrogram: {
+    playhead: '播放位置：拖动以跳转',
     emptyTip: {
       title: '没有音频数据',
       detail: '加载音频文件后将渲染频谱图',
