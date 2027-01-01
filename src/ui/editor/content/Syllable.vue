@@ -1,8 +1,11 @@
 <template>
   <div
     class="csyl"
+    :data-line="props.lineIndex"
+    :data-index="props.index"
     :class="[
       {
+        holding,
         selected: isSelected,
         removing: isSelected && runtimeStore.isDragging && !runtimeStore.isDraggingCopy,
       },
@@ -33,7 +36,7 @@
         {{ props.syllable.placeholdingBeat }}
       </div>
     </div>
-    <div class="csyl-input-shell" :class="{ focused }">
+    <div class="csyl-input-shell" :class="{ focused }" @pointerdown="onHoldStart">
       <div class="csyl-input-widthcontrol csyl-input-alike">
         {{ widthController }}
       </div>
@@ -88,6 +91,7 @@ import type { Maybe, TimeoutHandle } from '@utils/types'
 
 import { useSyllableLint } from '@ui/editor/lint/hover'
 
+import { startHoldDrag } from './holdDrag'
 import { handleSylInputKeydown } from './syllableLogics/inputHotkeys'
 import { handleSylRomanInputKeydown } from './syllableLogics/romanHotkeys'
 import { type SyllableState, hijackCompositionBackquote } from './syllableLogics/shared'
@@ -175,6 +179,19 @@ function handleFocus() {
   touch()
   runtimeStore.selectLineSyl(props.parent, props.syllable)
 }
+// Press and hold the text to drag the syllable (see holdDrag.ts)
+const holding = ref(false)
+function onHoldStart(e: PointerEvent) {
+  startHoldDrag(e, {
+    select: () => {
+      if (isSelected.value) return
+      touch()
+      runtimeStore.selectLineSyl(props.parent, props.syllable)
+    },
+    setHolding: (v) => (holding.value = v),
+  })
+}
+
 const dragGhostEl = useTemplateRef('dragGhostEl')
 function handleDragStart(e: DragEvent) {
   touch()
@@ -326,6 +343,14 @@ onUnmounted(() => {
     --csyl-head-bg: var(--p-inputtext-border-color);
     --csyl-border-color: var(--p-inputtext-hover-border-color);
   }
+  // Picked up by holding its text (holdDrag.ts)
+  &.holding {
+    transform: scale(1.06);
+    box-shadow:
+      var(--p-primary-color) 0 0 0 2px inset,
+      0 6px 18px rgb(0 0 0 / 0.35);
+    z-index: 4;
+  }
   &.selected {
     --csyl-head-bg: var(--p-primary-color);
     --csyl-border-color: var(--p-primary-color);
@@ -459,5 +484,12 @@ onUnmounted(() => {
   left: 0;
   width: 0;
   height: 0;
+}
+
+// While a syllable is dragged by its text: no text selection, a grabbing hand everywhere
+body.folk-hold-dragging,
+body.folk-hold-dragging * {
+  user-select: none !important;
+  cursor: grabbing !important;
 }
 </style>

@@ -53,9 +53,12 @@ const handleMouseMove = (e: MouseEvent) => {
 }
 onMounted(() => {
   window.addEventListener('dragover', handleMouseMove)
+  // A syllable dragged by holding its text (holdDrag.ts) moves with the pointer instead
+  window.addEventListener('pointermove', handleMouseMove)
 })
 onUnmounted(() => {
   window.removeEventListener('dragover', handleMouseMove)
+  window.removeEventListener('pointermove', handleMouseMove)
 })
 </script>
 
