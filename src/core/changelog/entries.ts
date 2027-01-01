@@ -36,7 +36,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       {
         lead: 'Discord finds the cover for any song.',
         detail:
-          'From the lyrics’ Spotify ID, your checklist, or a Spotify search by the song’s title and artist, or by the lyrics’ or audio file’s name',
+          'No Spotify ID or checklist needed: it uses the song’s title and artist from the lyrics, the audio file’s tags or the file names, and looks them up on Apple Music, Deezer and MusicBrainz',
       },
       {
         lead: 'Checklist covers match more songs.',

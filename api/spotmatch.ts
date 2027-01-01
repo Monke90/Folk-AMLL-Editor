@@ -14,6 +14,11 @@ const ALLOWED_HOSTS = new Set([
   'lyrics.rmmreviv.al',
   // The Genius panel: song search without a token, and the lyrics embed
   'genius.com',
+  // Song covers for Discord (core/cover/find.ts): public catalog APIs
+  'itunes.apple.com',
+  'api.deezer.com',
+  'musicbrainz.org',
+  'coverartarchive.org',
 ])
 /** The desktop app's page origins, which call the website's proxy */
 const DESKTOP_ORIGINS = new Set([
@@ -45,7 +50,12 @@ export default async function handler(req: Request): Promise<Response> {
   if (url.protocol !== 'https:' || !ALLOWED_HOSTS.has(url.hostname))
     return new Response('Host not allowed', { status: 403 })
 
-  const headers = new Headers({ 'user-agent': 'Mozilla/5.0 (compatible; FolkAMLLEditor)' })
+  const headers = new Headers({
+    // MusicBrainz asks every client to name itself
+    'user-agent': url.hostname.endsWith('musicbrainz.org')
+      ? 'FolkAMLLEditor/1.1 ( https://github.com/Monke90/Folk-AMLL-Editor )'
+      : 'Mozilla/5.0 (compatible; FolkAMLLEditor)',
+  })
   for (const name of FORWARDED_HEADERS) {
     const value = req.headers.get(name)
     if (value) headers.set(name, value)
