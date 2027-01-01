@@ -666,6 +666,28 @@ async function searchSpotifyPathfinder(
   return { tracks: [], albumIds: [], playlistIds: [], total: 0 }
 }
 
+/**
+ * Finds a song on Spotify from a title (and artist, when known) and returns its cover: the
+ * first result whose title closely matches, so a vague guess never brings the wrong album.
+ */
+export async function findSpotifyCover(
+  title: string,
+  artist?: string,
+): Promise<string | undefined> {
+  const token = await getSpotifyAnonymousToken()
+  if (!token) return undefined
+  const query = [artist, title].filter(Boolean).join(' ')
+  const { tracks } = await searchSpotifyPathfinder(query, token, 10)
+  const want = normalize(stripDashSuffix(stripParentheses(title)))
+  const hit = tracks.find((t) => {
+    if (!t.cover) return false
+    const got = normalize(stripDashSuffix(stripParentheses(t.title)))
+    if (similarity(want, got) < 0.8) return false
+    return !artist || scoreArtists([artist], t.artists) >= 0.5
+  })
+  return hit?.cover
+}
+
 async function paginatedTrackSearch(
   query: string,
   token: string,

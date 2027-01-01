@@ -24,7 +24,89 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.1.2',
+    title: 'Covers for every song, and website updates',
+    changed: [
+      {
+        lead: 'Discord shows the app icon by default.',
+        detail: 'Pick Song cover under Large picture to show the album instead',
+      },
+    ],
+    fixed: [
+      {
+        lead: 'Discord finds the cover for any song.',
+        detail:
+          'From the lyrics’ Spotify ID, your checklist, or a Spotify search by the song’s title and artist, or by the lyrics’ or audio file’s name',
+      },
+      {
+        lead: 'Checklist covers match more songs.',
+        detail: 'Songs with several artists, or “(feat. …)” in the title, now match',
+      },
+      {
+        lead: 'The website stops offering the same update.',
+        detail: 'It compares itself with the newest code, and shows the right version number',
+      },
+    ],
+  },
+  {
+    version: '1.1.1',
+    date: '2027-01-01',
+    title: 'Spectrogram on desktop, covers and smoother playback',
+    changed: [
+      {
+        lead: 'Songs start at 10 % volume.',
+        detail: 'Full volume was very loud; the volume you pick is remembered',
+      },
+      {
+        lead: 'Emerald is the default accent.',
+        detail: 'Pick another in Settings → Appearance',
+      },
+      {
+        lead: 'The docked AMLL preview skips line blur.',
+        detail: 'It was the costliest part at that size; the full preview keeps every effect',
+      },
+    ],
+    fixed: [
+      {
+        lead: 'The spectrogram shows in the desktop app.',
+        detail:
+          'Its fast renderer’s helpers couldn’t load there, so it waited forever; they start from the page now, and a second renderer draws if they ever can’t',
+      },
+      {
+        lead: 'Song covers load.',
+        detail: 'In the checklist, the Discord preview and the player',
+      },
+      {
+        lead: 'Discord shows the song’s cover.',
+        detail: 'From the lyrics’ Spotify ID, or from the checklist',
+      },
+      {
+        lead: 'Smooth playback with the preview open.',
+        detail: 'The Spicy background and the time display no longer slow the whole app down',
+      },
+      {
+        lead: 'Liquid Glass keeps the gap before the right-hand panels.',
+        detail: 'The Time view’s panel and the preview no longer run into the ribbon',
+      },
+      {
+        lead: 'Loading a song no longer resets the volume to full.',
+      },
+      {
+        lead: 'Desktop saves are safer.',
+        detail: 'A file is written in full before it replaces the old one',
+      },
+      {
+        lead: 'Unsaved work comes back more reliably.',
+        detail: 'A browser save that fails is tried again',
+      },
+      {
+        lead: 'Odd saved Discord settings no longer break Settings → Discord.',
+      },
+    ],
+  },
+  {
     version: '1.1.0',
+    date: '2027-01-01',
     title: 'Liquid Glass, Discord presence and autosave',
     highlights: [
       {
@@ -80,18 +162,6 @@ export const CHANGELOG: ChangelogEntry[] = [
         detail:
           'Change it in Settings → General; the "Request write permission on open" setting is gone',
       },
-      {
-        lead: 'Songs start at 10 % volume.',
-        detail: 'Full volume was very loud; the volume you pick is remembered',
-      },
-      {
-        lead: 'Emerald is the default accent.',
-        detail: 'Pick another in Settings → Appearance',
-      },
-      {
-        lead: 'The docked AMLL preview skips line blur.',
-        detail: 'It was the costliest part at that size; the full preview keeps every effect',
-      },
     ],
     added: [
       {
@@ -119,30 +189,6 @@ export const CHANGELOG: ChangelogEntry[] = [
       {
         lead: 'Autosave only saves when something changed.',
         detail: 'It used to treat every file as changed',
-      },
-      {
-        lead: 'The spectrogram shows in the desktop app.',
-        detail:
-          'Its fast renderer’s helpers couldn’t load there, so it waited forever; they start from the page now, and a second renderer draws if they ever can’t',
-      },
-      {
-        lead: 'Song covers load.',
-        detail: 'In the checklist, the Discord preview and the player',
-      },
-      {
-        lead: 'Discord shows the song’s cover.',
-        detail: 'From the lyrics’ Spotify ID, or from the checklist',
-      },
-      {
-        lead: 'Smooth playback with the preview open.',
-        detail: 'The Spicy background and the time display no longer slow the whole app down',
-      },
-      {
-        lead: 'Liquid Glass keeps the gap before the right-hand panels.',
-        detail: 'The Time view’s panel and the preview no longer run into the ribbon',
-      },
-      {
-        lead: 'Loading a song no longer resets the volume to full.',
       },
     ],
   },

@@ -90,7 +90,7 @@ export const defaultDiscordRpc = (): DiscordRpcSettings => ({
   activityType: 'listening',
   statusDisplay: 'details',
   timer: 'song',
-  largeImage: 'cover',
+  largeImage: 'icon',
   smallImage: 'mode',
   details: '{artist} - {title}',
   texts: { ...DEFAULT_TEXTS },
@@ -100,7 +100,7 @@ export const defaultDiscordRpc = (): DiscordRpcSettings => ({
 
 /** What each preset changes; picking a preset writes these, any later change makes it Custom */
 export const PRESETS: Record<Exclude<RpcPreset, 'custom'>, Partial<DiscordRpcSettings>> = {
-  rich: { details: '{artist} - {title}', largeImage: 'cover', smallImage: 'mode', timer: 'song' },
+  rich: { details: '{artist} - {title}', largeImage: 'icon', smallImage: 'mode', timer: 'song' },
   minimal: { details: '{mode}', largeImage: 'icon', smallImage: 'mode', timer: 'session' },
   private: { details: 'Working on lyrics', largeImage: 'icon', smallImage: 'none', timer: 'off' },
 }

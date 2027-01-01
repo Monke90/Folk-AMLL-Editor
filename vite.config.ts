@@ -26,9 +26,12 @@ const aliasRelMap: Record<string, string> = {
 const isBeta = process.env.VITE_BUILD_CHANNEL === 'BETA'
 const defineObjMap: Record<string, string | number | boolean | undefined> = {
   __APP_VERSION__: packageJSON.version,
-  __APP_COMMIT_HASH__: await simpleGit()
-    .revparse(['HEAD'])
-    .catch(() => 'unknown'), // e.g. built from a downloaded ZIP, which has no .git folder
+  // Vercel names the commit it builds (the website compares it with main to offer a reload)
+  __APP_COMMIT_HASH__:
+    process.env.VERCEL_GIT_COMMIT_SHA ||
+    (await simpleGit()
+      .revparse(['HEAD'])
+      .catch(() => 'unknown')), // e.g. built from a downloaded ZIP, which has no .git folder
   __REPO_URL__: packageJSON.repository,
   __APP_DISPLAY_NAME__: packageJSON.displayName + (isBeta ? ` BETA` : ''),
   __APP_BUILD_CHANNEL__: process.env.VITE_BUILD_CHANNEL || 'Stable',

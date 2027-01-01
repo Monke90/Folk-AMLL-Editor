@@ -146,20 +146,6 @@ const update = reactive<{
   url: string
 }>({ state: 'idle', latest: '', aheadBy: 0, url: '' })
 
-const newer = (a: string, b: string) => {
-  const pa = a
-    .replace(/^v/, '')
-    .split(/[.-]/)
-    .map((x) => parseInt(x) || 0)
-  const pb = b
-    .replace(/^v/, '')
-    .split(/[.-]/)
-    .map((x) => parseInt(x) || 0)
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++)
-    if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) > (pb[i] ?? 0)
-  return false
-}
-
 async function checkForUpdates() {
   update.state = 'checking'
   if (isDesktopApp) {
@@ -171,17 +157,10 @@ async function checkForUpdates() {
   }
   try {
     const api = `https://api.github.com/repos/${repoPath}`
-    const rel = await fetch(`${api}/releases/latest`)
-    if (rel.ok) {
-      const data = (await rel.json()) as { tag_name: string; html_url: string }
-      update.latest = data.tag_name.replace(/^v/, '')
-      update.url = data.html_url
-      update.state = newer(data.tag_name, appVersion) ? 'available' : 'latest'
-      return
-    }
-    if (rel.status !== 404) throw new Error(String(rel.status))
-    // No releases: newer only if main has commits this build lacks. A build from another
-    // branch (a preview) has its own commits, so it counts as up to date.
+    // The website is always built from main, so a release number says nothing about it: it is
+    // out of date only when main has commits this copy lacks, and reloading then fetches them.
+    // (Comparing release numbers offered a reload forever whenever package.json lagged behind
+    // the newest release.) A build from another branch (a preview) counts as up to date.
     update.latest = ''
     update.url = repoUrl
     if (!commitKnown) {
