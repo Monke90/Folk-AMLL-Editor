@@ -24,7 +24,33 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.1.2',
+    title: 'Covers for every song, and website updates',
+    changed: [
+      {
+        lead: 'Discord shows the app icon by default.',
+        detail: 'Pick Song cover under Large picture to show the album instead',
+      },
+    ],
+    fixed: [
+      {
+        lead: 'Discord finds the cover for any song.',
+        detail:
+          'From the lyrics’ Spotify ID, your checklist, or a Spotify search by the song’s title and artist, or by the lyrics’ or audio file’s name',
+      },
+      {
+        lead: 'Checklist covers match more songs.',
+        detail: 'Songs with several artists, or “(feat. …)” in the title, now match',
+      },
+      {
+        lead: 'The website stops offering the same update.',
+        detail: 'It compares itself with the newest code, and shows the right version number',
+      },
+    ],
+  },
+  {
     version: '1.1.1',
+    date: '2027-01-01',
     title: 'Spectrogram on desktop, covers and smoother playback',
     changed: [
       {
