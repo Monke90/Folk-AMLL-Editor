@@ -19,6 +19,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, useTemplateRef, watch 
 
 import { audioEngine } from '@core/audio'
 import { useEffectiveDark } from '@core/theme'
+import { useThemeColorVersion } from '@core/theme/resolveColor'
 
 import { ms2str } from '@utils/formatTime'
 
@@ -55,13 +56,30 @@ onMounted(async () => {
     drawProgress()
   }
   mq.addEventListener('change', onDpr)
+  // A style's font can finish loading after the first draw; draw again with it
+  const onFontsLoaded = () => {
+    if (!audioProgressWrapperEl.value) return
+    fontFamily.value = getComputedStyle(audioProgressWrapperEl.value).fontFamily
+    cachedDPR = -1
+    drawProgress()
+  }
+  document.fonts.addEventListener('loadingdone', onFontsLoaded)
   revokeListeners = () => {
+    document.fonts.removeEventListener('loadingdone', onFontsLoaded)
     resize.disconnect()
     mq.removeEventListener('change', onDpr)
   }
 })
 onUnmounted(() => revokeListeners?.())
 watch([amendedProgressComputed, lengthComputed, isDark], () => drawProgress())
+// Styles have their own fonts: pick up the new one after a style change
+watch(useThemeColorVersion(), async () => {
+  if (!audioProgressWrapperEl.value) return
+  await document.fonts.ready
+  fontFamily.value = getComputedStyle(audioProgressWrapperEl.value).fontFamily
+  cachedDPR = -1
+  drawProgress()
+})
 
 // Where sizes from:
 // Primary:   00:00.000      <- 9 ch
@@ -87,6 +105,7 @@ let lastDrawn = ''
 let offscreen: OffscreenCanvas | null = null
 let primaryFont = ''
 let secondaryFont = ''
+let rem = 16
 const drawProgress = () => {
   if (!canvasReady.value || !audioProgressCanvas.value) return
   if (cachedDPR !== devicePixelRatio) {
@@ -103,7 +122,7 @@ const drawProgress = () => {
     audioProgressCanvas.value.style.width = `${cssWidth}px`
     audioProgressCanvas.value.style.height = `${cssHeight}px`
     cachedDPR = devicePixelRatio
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+    rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
     primaryFont = `${primarySize * rem * devicePixelRatio}px ${fontFamily.value}`
     secondaryFont = `${secondarySize * rem * devicePixelRatio}px ${fontFamily.value}`
     lastDrawn = ''
@@ -123,12 +142,22 @@ const drawProgress = () => {
   ctx.clearRect(0, 0, width, height)
   // Top: progress 00:00.000
   ctx.font = primaryFont
+  // Never cut off: a wider font than the one the box was sized with shrinks to fit
+  const primaryW = ctx.measureText(progressStr).width
+  if (primaryW > width)
+    ctx.font = `${(primarySize * rem * devicePixelRatio * width) / primaryW}px ${fontFamily.value}`
   ctx.fillStyle = isDark.value ? 'white' : 'black'
   ctx.textBaseline = 'top'
   ctx.textAlign = 'left'
   ctx.fillText(progressStr, 0, primaryOffset * devicePixelRatio)
   // Bottom: percentage and length
   ctx.font = secondaryFont
+  // Keep a gap between the two: fonts whose digits are wider than a monospace "ch" (the
+  // Cyberpunk style's) would run them together, so shrink this row just enough to fit
+  const secondaryPx = secondarySize * rem * devicePixelRatio
+  const gap = secondaryPx * 0.6
+  const needed = ctx.measureText(percentageStr).width + gap + ctx.measureText(lengthStr).width
+  if (needed > width) ctx.font = `${(secondaryPx * width) / needed}px ${fontFamily.value}`
   ctx.fillStyle = isDark.value
     ? `rgba(255, 255, 255, ${secondaryOpacity})`
     : `rgba(0, 0, 0, ${secondaryOpacity})`

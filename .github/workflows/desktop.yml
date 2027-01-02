@@ -62,6 +62,16 @@ jobs:
           echo "::warning::No TAURI_SIGNING_PRIVATE_KEY secret, so this test build has no update files."
           echo 'NO_UPDATER=--config {"bundle":{"createUpdaterArtifacts":false}}' >> "$GITHUB_ENV"
 
+      # A silent update: when the tagged commit's message contains [silent], the release notes
+      # start with [silent]. Installed apps then show no prompt and install it when they close
+      # (src/core/updater, src-tauri/src/updates.rs).
+      - name: Release notes
+        shell: bash
+        run: |
+          NOTES='Download the installer for your system below. After installing, Folk AMLL Editor updates itself: it tells you when a new version is ready.'
+          if git log -1 --format=%B | grep -qF '[silent]'; then NOTES="[silent] $NOTES"; fi
+          echo "RELEASE_NOTES=$NOTES" >> "$GITHUB_ENV"
+
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.os == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
@@ -79,7 +89,7 @@ jobs:
           tauriScript: npx --yes @tauri-apps/cli@2.13.1
           tagName: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
           releaseName: ${{ startsWith(github.ref, 'refs/tags/v') && format('Folk AMLL Editor {0}', github.ref_name) || '' }}
-          releaseBody: 'Download the installer for your system below. After installing, Folk AMLL Editor updates itself: it tells you when a new version is ready.'
+          releaseBody: ${{ env.RELEASE_NOTES }}
           releaseDraft: true
           # latest.json: what installed apps read to find this version once the release is published
           includeUpdaterJson: true

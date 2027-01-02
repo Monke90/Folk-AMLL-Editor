@@ -20,7 +20,10 @@
     </div>
 
     <!-- The desktop app found a newer version -->
-    <div v-if="isDesktopApp && appUpdate.state === 'available'" class="cl-update">
+    <div
+      v-if="isDesktopApp && appUpdate.state === 'available' && !appUpdate.silent"
+      class="cl-update"
+    >
       <i class="mdi mdi-arrow-up-circle-outline"></i>
       <span>{{ tt.updateReady({ version: appUpdate.version }) }}</span>
       <Button :label="tt.updateRestart()" size="small" @click="installAppUpdate" />

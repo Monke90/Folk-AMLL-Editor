@@ -91,7 +91,14 @@
           :class="{ checked: selected.has(m.trackId) }"
           @click="toggle(m.trackId)"
         >
-          <Checkbox :model-value="selected.has(m.trackId)" binary @click.stop="toggle(m.trackId)" />
+          <!-- The box sets the state it shows; a click on it doesn't also reach the row -->
+          <span class="spotmatch-check" @click.stop>
+            <Checkbox
+              :model-value="selected.has(m.trackId)"
+              binary
+              @update:model-value="(on: boolean) => setPicked(m.trackId, on)"
+            />
+          </span>
           <img
             v-if="m.cover"
             :src="m.cover"
@@ -250,9 +257,12 @@ async function search() {
   }
 }
 
+function setPicked(id: string, on: boolean) {
+  if (on) selected.add(id)
+  else selected.delete(id)
+}
 function toggle(id: string) {
-  if (selected.has(id)) selected.delete(id)
-  else selected.add(id)
+  setPicked(id, !selected.has(id))
 }
 function toggleAll() {
   if (selected.size === matches.value.length) selected.clear()
@@ -330,6 +340,9 @@ const scoreClass = (score: number) => (score >= 85 ? 'high' : score >= 70 ? 'mid
 }
 .spotmatch-include {
   margin-right: auto;
+}
+.spotmatch-check {
+  display: inline-flex;
 }
 .spotmatch-selected {
   font-weight: 400;

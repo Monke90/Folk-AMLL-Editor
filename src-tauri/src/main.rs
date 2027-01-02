@@ -5,6 +5,7 @@ mod discord;
 mod auth;
 mod files;
 mod performance;
+mod updates;
 
 use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
 
@@ -56,6 +57,7 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .manage(discord::DiscordState::default())
         .manage(files::FileState::default())
+        .manage(updates::QuietUpdate::default())
         .invoke_handler(tauri::generate_handler![
             auth::discord_sign_in,
             discord::set_discord_activity,
@@ -64,14 +66,22 @@ fn main() {
             files::file_pick_open,
             files::file_pick_save,
             files::file_read,
-            files::file_write
+            files::file_write,
+            updates::queue_quiet_update
         ])
         // Files dropped on the window open in the editor (src/core/file/backends/desktop.ts)
-        .on_window_event(|window, event| {
-            if let tauri::WindowEvent::DragDrop(tauri::DragDropEvent::Drop { paths, .. }) = event {
+        .on_window_event(|window, event| match event {
+            tauri::WindowEvent::DragDrop(tauri::DragDropEvent::Drop { paths, .. }) => {
                 let app = window.app_handle();
                 files::on_drop(app, &app.state::<files::FileState>(), paths);
             }
+            // A silent update waiting to be installed goes in when the window closes
+            tauri::WindowEvent::CloseRequested { api, .. } => {
+                if updates::on_close_requested(window) {
+                    api.prevent_close();
+                }
+            }
+            _ => {}
         })
         .setup(|app| {
             let builder = WebviewWindowBuilder::new(app, "main", WebviewUrl::default())

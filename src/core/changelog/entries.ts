@@ -25,6 +25,7 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     version: '1.1.7',
+    date: '2027-01-02',
     title: 'TTML only',
     changed: [
       {

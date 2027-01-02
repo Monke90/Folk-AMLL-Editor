@@ -50,7 +50,9 @@ const working = computed(() => ['downloading', 'installing'].includes(appUpdate.
 const shown = computed(
   () =>
     working.value ||
-    (appUpdate.state === 'available' && appUpdate.dismissedVersion !== appUpdate.version),
+    (appUpdate.state === 'available' &&
+      !appUpdate.silent &&
+      appUpdate.dismissedVersion !== appUpdate.version),
 )
 const percent = computed(() =>
   appUpdate.total ? Math.min(100, Math.round((appUpdate.downloaded / appUpdate.total) * 100)) : 0,

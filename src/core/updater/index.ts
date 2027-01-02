@@ -27,7 +27,14 @@ export const appUpdate = reactive({
   total: 0,
   /** The prompt was closed with Later; it stays closed until the next version */
   dismissedVersion: '',
+  /**
+   * A silent update (release notes starting with [silent]): no prompt or banner; it installs
+   * when the app closes. Settings → About still offers it to anyone who checks.
+   */
+  silent: false,
 })
+
+const SILENT_MARK = '[silent]'
 
 let pending: Update | null = null
 const busy = () => ['checking', 'downloading', 'installing'].includes(appUpdate.state)
@@ -46,8 +53,15 @@ export async function checkAppUpdate(): Promise<boolean> {
       return false
     }
     appUpdate.version = found.version
-    appUpdate.notes = found.body?.trim() ?? ''
+    const notes = found.body?.trim() ?? ''
+    appUpdate.silent = notes.startsWith(SILENT_MARK)
+    appUpdate.notes = appUpdate.silent ? '' : notes
     appUpdate.state = 'available'
+    // Installed by the desktop app when its window closes (src-tauri/src/updates.rs)
+    if (appUpdate.silent) {
+      const { invoke } = await import('@tauri-apps/api/core')
+      await invoke('queue_quiet_update').catch((e) => console.warn('Could not queue update', e))
+    }
     return true
   } catch (e) {
     console.warn('Update check failed', e)
