@@ -62,15 +62,22 @@ jobs:
           echo "::warning::No TAURI_SIGNING_PRIVATE_KEY secret, so this test build has no update files."
           echo 'NO_UPDATER=--config {"bundle":{"createUpdaterArtifacts":false}}' >> "$GITHUB_ENV"
 
-      # A silent update: when the tagged commit's message contains [silent], the release notes
-      # start with [silent]. Installed apps then show no prompt and install it when they close
+      # Release notes: this version's entry in the in-app changelog (src/core/changelog/entries.ts).
+      # They go into latest.json, which the update prompt shows, and onto the release page.
+      # A silent update: when the tagged commit's message contains [silent], the notes start with
+      # a hidden [silent] mark; installed apps then show no prompt and install it when they close
       # (src/core/updater, src-tauri/src/updates.rs).
       - name: Release notes
         shell: bash
         run: |
-          NOTES='Download the installer for your system below. After installing, Folk AMLL Editor updates itself: it tells you when a new version is ready.'
-          if git log -1 --format=%B | grep -qF '[silent]'; then NOTES="[silent] $NOTES"; fi
-          echo "RELEASE_NOTES=$NOTES" >> "$GITHUB_ENV"
+          FLAG=''
+          if git log -1 --format=%B | grep -qF '[silent]'; then FLAG='--silent'; fi
+          node --experimental-strip-types --no-warnings scripts/release-notes.mjs "${GITHUB_REF_NAME}" $FLAG > "$RUNNER_TEMP/notes.md"
+          {
+            echo 'RELEASE_NOTES<<FOLK_NOTES_END'
+            cat "$RUNNER_TEMP/notes.md"
+            echo 'FOLK_NOTES_END'
+          } >> "$GITHUB_ENV"
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -94,6 +101,20 @@ jobs:
           # latest.json: what installed apps read to find this version once the release is published
           includeUpdaterJson: true
           args: ${{ matrix.args }} ${{ env.NO_UPDATER }}
+
+      # A release made on GitHub without a description gets the changelog as its description
+      - name: Fill in the release description
+        if: ${{ matrix.os == 'ubuntu-22.04' && startsWith(github.ref, 'refs/tags/v') }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          api="repos/$GITHUB_REPOSITORY/releases/tags/$GITHUB_REF_NAME"
+          body=$(gh api "$api" --jq '.body // ""')
+          if [ -z "$(echo "$body" | tr -d '[:space:]')" ]; then
+            id=$(gh api "$api" --jq .id)
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" -F "body=@$RUNNER_TEMP/notes.md" >/dev/null
+          fi
 
       # Manual runs on Windows: run the installer and screenshot each page, to check its look
       - name: Screenshot the installer

@@ -24,6 +24,29 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.1.8',
+    date: '2027-01-02',
+    title: 'SpotMatch and timer fixes',
+    fixed: [
+      {
+        lead: 'SpotMatch selection count.',
+        detail:
+          'Unticking IDs now lowers the "selected" count every time, so the count always matches the ticks',
+      },
+      {
+        lead: 'Timer spacing in Cyberpunk.',
+        detail:
+          "The percent and the song length no longer run into each other, and the time is never cut off with the style's wider font",
+      },
+    ],
+    changed: [
+      {
+        lead: 'Quieter updates.',
+        detail: 'Small fixes can now install on their own when you close the app, without a prompt',
+      },
+    ],
+  },
+  {
     version: '1.1.7',
     date: '2027-01-02',
     title: 'TTML only',
