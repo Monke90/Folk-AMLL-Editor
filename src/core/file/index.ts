@@ -12,12 +12,11 @@ import { editHistory } from '@states/services/history'
 import { applyPersist, collectPersist } from '@states/services/port'
 import { useCoreStore, usePrefStore } from '@states/stores'
 
-import type { TimeoutHandle, ValueOf } from '@utils/types'
+import type { TimeoutHandle } from '@utils/types'
 
 import { desktopBackend } from './backends/desktop'
 import { fileSystemBackend } from './backends/filesystem'
 import { h5NativeBackend } from './backends/h5native'
-import { collectProjectData, makeProjectFile, mountProjectData, parseProjectFile } from './project'
 import { breakExtension, checkDataDropConfirm } from './shared'
 import {
   type FileBackend,
@@ -35,22 +34,12 @@ export const fileBackend: FileBackend = isDesktopApp
     ? fileSystemBackend
     : h5NativeBackend
 
-// Native format (*.alp) and TTML format (*.ttml) are the first-class supported formats
-// When save, they are written directly by default
-
-// Other formats are supported via import/export services
-// Won't be saved directly
+// TTML (*.ttml) is the one format Folk saves to directly.
+// Other formats come in and go out through import and export, and are never saved to.
 
 const tt = t.file
 
-const BackingFmt = {
-  TTML: 'TTML',
-  ALP: 'ALP',
-} as const
-type BackingFmt = ValueOf<typeof BackingFmt>
-
 const allSupportedExt = new Set([
-  '.alp',
   '.ttml',
   ...portFormatRegister.map((f) => f.accept).flat(),
 ]) as Set<string>
@@ -63,20 +52,17 @@ const manifest2formats = (
   accept: { [mItem.mime]: mItem.accept },
 })
 const allSupportedExtArr = [...allSupportedExt]
-const alpPickerType: FileBackendPickerAccept[] = [manifest2formats('alp', FORMAT_MANIFEST.alp)]
 const ttmlPickerType: FileBackendPickerAccept[] = [manifest2formats('ttml', FORMAT_MANIFEST.ttml)]
 const allPickerTypes: FileBackendPickerAccept[] = [
   {
     description: tt.allSupportedFormats(),
     accept: { 'application/x-amll-editor-allsupported': allSupportedExtArr },
   },
-  ...alpPickerType,
   ...ttmlPickerType,
   ...portFormatRegister.map(({ key, accept, mime }) => manifest2formats(key, { accept, mime })),
 ]
 
 let currHandle: FileHandle | null = null
-let currBackingFmt: BackingFmt = BackingFmt.ALP
 const createdAtRef = ref<Date | null>(null)
 const readonlyRef = ref<boolean>(true)
 const displayFilenameRef = ref<string>('')
@@ -86,7 +72,6 @@ const openedAtRef = ref(Date.now())
 
 interface FileState {
   handle: FileHandle | null
-  currBackingFmt: BackingFmt
   createdAt: Date | null
   displayFilename: string
   isReadonly: boolean
@@ -95,7 +80,6 @@ interface FileState {
 function setFileState(state: Partial<FileState> | null) {
   if (!state) state = {}
   currHandle = state.handle ?? null
-  currBackingFmt = state.currBackingFmt ?? currBackingFmt
   createdAtRef.value = state.createdAt ?? null
   displayFilenameRef.value = state.displayFilename ?? tt.untitled()
   readonlyRef.value = state.isReadonly ?? true
@@ -106,12 +90,7 @@ function setFileState(state: Partial<FileState> | null) {
 }
 
 function useDefaultFormat(basename: string) {
-  const prefStore = usePrefStore()
-  const ext = prefStore.ttmlAsDefault ? 'ttml' : 'alp'
-  return {
-    displayFilename: `${basename}.${ext}`,
-    currBackingFmt: prefStore.ttmlAsDefault ? BackingFmt.TTML : BackingFmt.ALP,
-  }
+  return { displayFilename: `${basename}.ttml` }
 }
 
 const throwUserAbort = () => {
@@ -127,17 +106,6 @@ async function openFile() {
   if (!(await checkDataDropConfirm())) throwUserAbort()
   const result = await fileBackend.read('amll-ttml-tool-file-open', allPickerTypes)
   await handleFile(result)
-  return result.filename
-}
-/**
- * Handle opening of project file (*.alp).
- * @throws User cancel; unsupported format; parsing errors.
- * @returns Filename
- */
-async function openProjFile() {
-  if (!(await checkDataDropConfirm())) throwUserAbort()
-  const result = await fileBackend.read('amll-ttml-tool-file-open', alpPickerType)
-  await handleProjFile(result)
   return result.filename
 }
 /**
@@ -160,22 +128,8 @@ const askForWrite = async (handle: FileHandle) => {
 async function handleFile(result: FileReadResult) {
   const [, ext] = breakExtension(result.filename)
   if (!allSupportedExt.has(`.${ext}`)) throw new Error(tt.failedToReadErr.typeNotSupported(ext))
-  if (ext === 'alp') await handleProjFile(result)
-  else if (ext === 'ttml') await handleTTMLFile(result)
+  if (ext === 'ttml') await handleTTMLFile(result)
   else await handleMiscFile(result)
-}
-async function handleProjFile(result: FileReadResult) {
-  const { handle, blob, filename } = result
-  const payload = await parseProjectFile(blob)
-  mountProjectData(payload)
-  setFileState({
-    handle,
-    currBackingFmt: BackingFmt.ALP,
-    createdAt: payload.createdAt,
-    displayFilename: filename,
-  })
-  editHistory.markSaved()
-  if (await askForWrite(handle)) scheduleAutoSave()
 }
 async function handleTTMLFile(result: FileReadResult) {
   const { handle, blob, filename } = result
@@ -184,7 +138,6 @@ async function handleTTMLFile(result: FileReadResult) {
   applyPersist(data)
   setFileState({
     handle,
-    currBackingFmt: BackingFmt.TTML,
     createdAt: new Date(),
     displayFilename: filename,
   })
@@ -216,10 +169,8 @@ async function createBlankProject() {
   editHistory.markSaved()
 }
 
-const blobGenerators: Record<BackingFmt, () => Promise<Blob>> = {
-  ALP: async () => makeProjectFile(collectProjectData()),
-  TTML: async () => new Blob([stringifyTTML(collectPersist())], { type: 'application/xml' }),
-}
+const makeTTMLBlob = async () =>
+  new Blob([stringifyTTML(collectPersist())], { type: 'application/xml' })
 
 /**
  * Save to backing format file
@@ -231,7 +182,7 @@ async function saveFile() {
     console.log('No file handle, invoking Save As...')
     return await saveAsFile()
   }
-  const blob = await blobGenerators[currBackingFmt]()
+  const blob = await makeTTMLBlob()
   const filename = await fileBackend.write(currHandle, blob)
   editHistory.markSaved()
   savedAtRef.value = new Date()
@@ -248,11 +199,10 @@ async function saveFile() {
 function renameFile(newName: string) {
   const base = newName
     .replace(/[\\/:*?"<>|]/g, '')
-    .replace(/\.(ttml|alp)$/i, '')
+    .replace(/\.ttml$/i, '')
     .trim()
   if (!base) return false
-  const ext = displayFilenameRef.value.match(/\.(ttml|alp)$/i)?.[0] ?? ''
-  displayFilenameRef.value = `${base}${ext}`
+  displayFilenameRef.value = `${base}.ttml`
   if (currHandle) {
     currHandle = null
     readonlyRef.value = false
@@ -276,7 +226,7 @@ function suggestName() {
 
 /**
  * Save as a new file
- * Only for backing formats (*.alp, *.ttml)
+ * Always TTML (*.ttml)
  * For other formats, use export service instead.
  * @throws User cancel; write errors.
  * @returns Filename
@@ -288,14 +238,13 @@ async function __saveAsFile(types: FileBackendPickerAccept[]) {
     suggestName(),
     (filename: string) => {
       const [, ext] = breakExtension(filename)
-      if (ext !== 'alp' && ext !== 'ttml') throw new Error('Cannot save as non-backing format.')
-      currBackingFmt = ext === 'ttml' ? BackingFmt.TTML : BackingFmt.ALP
-      return blobGenerators[currBackingFmt]()
+      if (ext !== 'ttml')
+        throw new Error('Folk saves lyrics as TTML. Use Export for other formats.')
+      return makeTTMLBlob()
     },
   )
   setFileState({
     handle,
-    currBackingFmt,
     displayFilename: filename,
     isReadonly: false,
     savedAt: new Date(),
@@ -305,17 +254,7 @@ async function __saveAsFile(types: FileBackendPickerAccept[]) {
   return filename
 }
 async function saveAsFile() {
-  const prefStore = usePrefStore()
-  const types = prefStore.ttmlAsDefault
-    ? [...ttmlPickerType, ...alpPickerType]
-    : [...alpPickerType, ...ttmlPickerType]
-  return await __saveAsFile(types)
-}
-async function saveAsTTMLFile() {
   return await __saveAsFile(ttmlPickerType)
-}
-async function saveAsProjectFile() {
-  return await __saveAsFile(alpPickerType)
 }
 
 let autoSaveTimer: TimeoutHandle | undefined = undefined
@@ -425,12 +364,9 @@ function init(notifier: Notifier) {
 
 export const fileState = {
   openFile,
-  openProjFile,
   openTTMLFile,
   saveFile,
   saveAsFile,
-  saveAsTTMLFile,
-  saveAsProjectFile,
   importPersist,
   createBlankProject,
   suggestName,

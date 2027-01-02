@@ -161,7 +161,7 @@ const renaming = ref(false)
 const renameDraft = ref('')
 const renameInput = useTemplateRef('renameInput')
 function startRename() {
-  renameDraft.value = filename.value.replace(/\.(ttml|alp)$/i, '')
+  renameDraft.value = filename.value.replace(/\.ttml$/i, '')
   renaming.value = true
   nextTick(() => {
     renameInput.value?.focus()

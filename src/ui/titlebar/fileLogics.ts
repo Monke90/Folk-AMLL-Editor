@@ -126,12 +126,6 @@ export function useTitlebarFileLogics({ openWorking, saveWorking }: TitlebarFile
   function handleSaveAsClick() {
     __handleSaveAs(FS.saveAsFile())
   }
-  function handleSaveAsTTMLClick() {
-    __handleSaveAs(FS.saveAsTTMLFile())
-  }
-  function handleSaveAsProjectClick() {
-    __handleSaveAs(FS.saveAsProjectFile())
-  }
 
   const exportFormatItems = computed<MenuItem[]>(() =>
     portFormatRegister.map((format) => ({
@@ -233,12 +227,7 @@ export function useTitlebarFileLogics({ openWorking, saveWorking }: TitlebarFile
         {
           label: tm.exportTTML(),
           icon: 'mdi mdi-file-document-outline',
-          command: handleSaveAsTTMLClick,
-        },
-        {
-          label: tm.exportProject(),
-          icon: 'mdi mdi-movie-outline',
-          command: handleSaveAsProjectClick,
+          command: handleSaveAsClick,
         },
         { separator: true },
         ...exportFormatItems.value,

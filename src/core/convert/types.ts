@@ -29,5 +29,5 @@ export namespace Convert {
   export type PortFormatMap = Record<PortFormatKey, PortFormatWithKey>
 
   export type PortFormatKey = (typeof portFormats)[number]
-  export type AllFormatKey = 'alp' | 'ttml' | PortFormatKey
+  export type AllFormatKey = 'ttml' | PortFormatKey
 }

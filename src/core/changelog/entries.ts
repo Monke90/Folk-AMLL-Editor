@@ -24,7 +24,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.1.7',
+    title: 'TTML only',
+    changed: [
+      {
+        lead: 'TTML is the only save format.',
+        detail:
+          'New lyrics start as .ttml, and Save and Save As always write TTML. The old .alp project format is gone, along with its two settings. Other formats still come in through Import and go out through Export',
+      },
+    ],
+  },
+  {
     version: '1.1.6',
+    date: '2027-01-02',
     title: 'Fix words while timing, and tidier styles',
     added: [
       {

@@ -13,8 +13,6 @@ export interface PreferenceSchema {
   autoSaveEnabled: boolean
   /** Seconds between autosaves */
   autoSaveIntervalSeconds: number
-  packAudioToProject: boolean
-  ttmlAsDefault: boolean
   allowConsecutiveBackgroundLines: boolean
   discordRichPresenceEnabled: boolean
   /** What Discord Rich Presence shows (Settings → Discord) */
@@ -108,8 +106,6 @@ export const getDefaultPref = (): PreferenceSchema => ({
   maxUndoSteps: 100,
   autoSaveEnabled: true,
   autoSaveIntervalSeconds: 5,
-  packAudioToProject: true,
-  ttmlAsDefault: false,
   allowConsecutiveBackgroundLines: false,
   discordRichPresenceEnabled: false,
   discordRpc: defaultDiscordRpc(),

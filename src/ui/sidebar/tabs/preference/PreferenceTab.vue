@@ -117,8 +117,6 @@ const specFollowOptns = [
         :max="600"
       />
       <PrefNumberItem pref-key="maxUndoSteps" :min="1" :max="5000" placeholder="100" />
-      <PrefSwitchItem pref-key="packAudioToProject" />
-      <PrefSwitchItem pref-key="ttmlAsDefault" />
       <PrefSwitchItem v-if="isDesktopApp" pref-key="highPerformanceMode" />
       <PrefSwitchItem pref-key="notifyCompatIssuesOnStartup" />
       <PrefItem :label="tt.items.compatibilityReport()" :desc="tt.items.compatibilityReportDesc()">

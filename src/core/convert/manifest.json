@@ -1,8 +1,4 @@
 {
-  "alp": {
-    "mime": "application/x-amll-editor-project",
-    "accept": [".alp"]
-  },
   "ttml": {
     "mime": "application/ttml+xml",
     "accept": [".ttml"]

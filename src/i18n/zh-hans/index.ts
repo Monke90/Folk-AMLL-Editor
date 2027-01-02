@@ -222,7 +222,6 @@ const zhHans = {
       importOther: '从其他格式...',
       exportLyrics: '导出歌词',
       exportTTML: 'TTML 文件',
-      exportProject: 'Folk 项目文件',
       find: '查找',
       replace: '替换',
       selectAllLines: '选择所有行',
@@ -488,10 +487,6 @@ const zhHans = {
         autoSaveIntervalSecondsDesc: '两次保存之间的秒数',
         maxUndoSteps: '历史记录快照数',
         maxUndoStepsDesc: '允许撤销的最大操作步数',
-        packAudioToProject: '将音频嵌入项目文件',
-        packAudioToProjectDesc: '将音频文件打包在项目文件中，以便归档或分享',
-        ttmlAsDefault: '以 TTML 为默认格式',
-        ttmlAsDefaultDesc: '新建和保存文档时默认使用 TTML 而非 ALP 格式',
         keyBinding: '键盘快捷键',
         keyBindingDesc: '在键盘上查看并更改所有快捷键',
         keyBindingAction: '打开',
@@ -855,10 +850,6 @@ const zhHans = {
     sharedReferences: {
       wikipedia: '维基百科',
       officialDoc: '官方文档',
-    },
-    alp: {
-      name: 'AMLL Editor 工程',
-      description: 'AMLL Editor 的项目文件格式，内嵌音频文件和歌词数据，适合项目保存和传输。',
     },
     ttml: {
       name: 'AMLL TTML',

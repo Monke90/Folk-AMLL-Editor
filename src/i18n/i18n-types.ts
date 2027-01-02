@@ -698,10 +698,6 @@ type RootTranslation = {
 			 */
 			exportTTML: string
 			/**
-			 * F​o​l​k​ ​项​目​文​件
-			 */
-			exportProject: string
-			/**
 			 * 查​找
 			 */
 			find: string
@@ -1618,22 +1614,6 @@ type RootTranslation = {
 				 * 允​许​撤​销​的​最​大​操​作​步​数
 				 */
 				maxUndoStepsDesc: string
-				/**
-				 * 将​音​频​嵌​入​项​目​文​件
-				 */
-				packAudioToProject: string
-				/**
-				 * 将​音​频​文​件​打​包​在​项​目​文​件​中​，​以​便​归​档​或​分​享
-				 */
-				packAudioToProjectDesc: string
-				/**
-				 * 以​ ​T​T​M​L​ ​为​默​认​格​式
-				 */
-				ttmlAsDefault: string
-				/**
-				 * 新​建​和​保​存​文​档​时​默​认​使​用​ ​T​T​M​L​ ​而​非​ ​A​L​P​ ​格​式
-				 */
-				ttmlAsDefaultDesc: string
 				/**
 				 * 键​盘​快​捷​键
 				 */
@@ -2898,16 +2878,6 @@ type RootTranslation = {
 			 * 官​方​文​档
 			 */
 			officialDoc: string
-		}
-		alp: {
-			/**
-			 * A​M​L​L​ ​E​d​i​t​o​r​ ​工​程
-			 */
-			name: string
-			/**
-			 * A​M​L​L​ ​E​d​i​t​o​r​ ​的​项​目​文​件​格​式​，​内​嵌​音​频​文​件​和​歌​词​数​据​，​适​合​项​目​保​存​和​传​输​。
-			 */
-			description: string
 		}
 		ttml: {
 			/**
@@ -6997,10 +6967,6 @@ export type TranslationFunctions = {
 			 */
 			exportTTML: () => LocalizedString
 			/**
-			 * Folk 项目文件
-			 */
-			exportProject: () => LocalizedString
-			/**
 			 * 查找
 			 */
 			find: () => LocalizedString
@@ -7901,22 +7867,6 @@ export type TranslationFunctions = {
 				 * 允许撤销的最大操作步数
 				 */
 				maxUndoStepsDesc: () => LocalizedString
-				/**
-				 * 将音频嵌入项目文件
-				 */
-				packAudioToProject: () => LocalizedString
-				/**
-				 * 将音频文件打包在项目文件中，以便归档或分享
-				 */
-				packAudioToProjectDesc: () => LocalizedString
-				/**
-				 * 以 TTML 为默认格式
-				 */
-				ttmlAsDefault: () => LocalizedString
-				/**
-				 * 新建和保存文档时默认使用 TTML 而非 ALP 格式
-				 */
-				ttmlAsDefaultDesc: () => LocalizedString
 				/**
 				 * 键盘快捷键
 				 */
@@ -9172,16 +9122,6 @@ export type TranslationFunctions = {
 			 * 官方文档
 			 */
 			officialDoc: () => LocalizedString
-		}
-		alp: {
-			/**
-			 * AMLL Editor 工程
-			 */
-			name: () => LocalizedString
-			/**
-			 * AMLL Editor 的项目文件格式，内嵌音频文件和歌词数据，适合项目保存和传输。
-			 */
-			description: () => LocalizedString
 		}
 		ttml: {
 			/**

@@ -1,5 +1,5 @@
 import stableStringify from 'json-stable-stringify'
-import { omit } from 'lodash-es'
+import { omit, pick } from 'lodash-es'
 
 import { normalizeDiscordRpc } from '@core/discord/activity'
 import { getDefaultHotkeyMap } from '@core/hotkey'
@@ -35,7 +35,8 @@ export function loadPreference(): PreferenceSchema {
     if (parsed.data.discordRpc) parsed.data.discordRpc = normalizeDiscordRpc(parsed.data.discordRpc)
     return {
       ...defaults,
-      ...parsed.data,
+      // Only settings that still exist, so removed ones don't linger
+      ...pick(parsed.data, Object.keys(defaults)),
     }
   } catch {
     return getDefaultPref()

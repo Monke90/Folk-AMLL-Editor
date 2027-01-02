@@ -225,7 +225,6 @@ const en = {
       importOther: 'From another format...',
       exportLyrics: 'Export lyrics',
       exportTTML: 'TTML file',
-      exportProject: 'Folk project file',
       find: 'Find',
       replace: 'Replace',
       selectAllLines: 'Select all lines',
@@ -497,10 +496,6 @@ const en = {
         autoSaveIntervalSecondsDesc: 'Seconds between saves',
         maxUndoSteps: 'Maximum undo steps',
         maxUndoStepsDesc: 'Maximum snapshots stored',
-        packAudioToProject: 'Embed audio in project file',
-        packAudioToProjectDesc: 'For archiving or sharing',
-        ttmlAsDefault: 'Use TTML as default format',
-        ttmlAsDefaultDesc: 'For new documents and saves',
         keyBinding: 'Keyboard shortcuts',
         keyBindingDesc: 'See every shortcut on a keyboard and change them',
         keyBindingAction: 'Open',
@@ -878,11 +873,6 @@ const en = {
     sharedReferences: {
       wikipedia: 'Wikipedia',
       officialDoc: 'Official Docs',
-    },
-    alp: {
-      name: 'AMLL Editor Project',
-      description:
-        'AMLL Editor project file format. Embeds audio and lyric data, ideal for saving and sharing projects.',
     },
     ttml: {
       name: 'AMLL TTML',
